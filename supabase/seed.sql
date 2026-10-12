@@ -1,0 +1,3 @@
+-- Local dev seed data. Real seeding comes from api/app/seed/run.py
+-- (NYC Open Data), not this file; kept empty so `supabase db reset`
+-- doesn't warn about a missing seed.sql.
