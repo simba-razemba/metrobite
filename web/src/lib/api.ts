@@ -1,0 +1,75 @@
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+
+export type SearchFilters = {
+  station_query: string | null;
+  max_price_cents: number | null;
+  cuisine: string | null;
+  dietary_tags: string[];
+};
+
+export type SearchSpot = {
+  id: string;
+  name: string;
+  cuisine: string | null;
+  address: string | null;
+  latitude: number;
+  longitude: number;
+  score: number;
+  reason: string;
+};
+
+export type Station = {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+};
+
+export type SearchResults = {
+  station: Station | null;
+  spots: SearchSpot[];
+};
+
+async function parseApiError(response: Response): Promise<string> {
+  try {
+    const body = await response.json();
+    return body.detail ?? response.statusText;
+  } catch {
+    return response.statusText;
+  }
+}
+
+export async function parseSearchQuery(query: string): Promise<SearchFilters> {
+  const response = await fetch(`${API_BASE_URL}/search/parse`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query }),
+  });
+  if (!response.ok) {
+    throw new Error(await parseApiError(response));
+  }
+  return response.json();
+}
+
+export async function fetchSearchResults(filters: SearchFilters): Promise<SearchResults> {
+  if (!filters.station_query) {
+    throw new Error("Enter a subway station to search near.");
+  }
+
+  const params = new URLSearchParams({ station_query: filters.station_query });
+  if (filters.max_price_cents != null) {
+    params.set("max_price_cents", String(filters.max_price_cents));
+  }
+  if (filters.cuisine) {
+    params.set("cuisine", filters.cuisine);
+  }
+  for (const tag of filters.dietary_tags) {
+    params.append("dietary_tags", tag);
+  }
+
+  const response = await fetch(`${API_BASE_URL}/search/results?${params.toString()}`);
+  if (!response.ok) {
+    throw new Error(await parseApiError(response));
+  }
+  return response.json();
+}

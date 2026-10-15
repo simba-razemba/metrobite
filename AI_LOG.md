@@ -2,6 +2,20 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-10-15 — Search, map UI, login/auth (weeks 4-6)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** Build the plain-English search assistant (filter extraction + ranking), the MapLibre map UI, and Supabase email/password auth with RLS-backed profiles, per the proposal's weeks 4-6.
+- **Outcome:** The backend (search parsing with structured Claude output, SQL ranking, auth/profile creation) worked close to first-try. The frontend took real debugging to get right -- actually driving it in a browser (not just `tsc`/tests passing) caught several bugs that would have shipped silently otherwise:
+  - **Generated Supabase types were missing a required field.** `supabase gen types typescript --local` (even on the latest CLI, v2.121.0) omits `__InternalSupabase: { PostgrestVersion }` from the `Database` type, which newer `@supabase/supabase-js` needs to resolve the default schema -- without it, every `.from("table")` call silently degrades to accepting a plain `string`, losing all type safety, with a wall of near-unreadable generic errors as the only symptom. Patched the generated file to add the key by hand.
+  - **A real bug, not a tooling one: `AuthStatus` had no `.catch()` on `getUser()`.** Combined with the type bug above making typecheck slower to pin down the real cause, this cost real debugging time -- an unhandled rejection would have left the sign-in/sign-up links stuck invisible forever on any Supabase hiccup.
+  - **`127.0.0.1` vs `localhost` broke local dev silently.** Testing against `http://127.0.0.1:3000` instead of `http://localhost:3000` made Next.js treat every request as cross-origin from its own dev server, which silently killed HMR -- the browser kept running stale JS while believing it had the latest. No error dialog, just code that "didn't do anything." Lesson: when a component behaves like its code isn't running, check HMR/dev-server origin mismatches before assuming the component logic is wrong.
+  - **MapLibre's worker failed to load under Turbopack** (`Worker failed to load. Check that the worker URL is correct.`) -- it silently fell back to blocking main-thread tile processing, which is what was actually causing the page to feel "frozen" during testing, not a real hang. Fixed with `setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href)`.
+  - **Next.js 16 deprecated `middleware.ts` in favor of `proxy.ts`** (different export name: `proxy` not `middleware`) -- caught from a dev-server warning, migrated by hand since the official codemod requires a clean git tree we didn't have mid-session.
+  - Station-name search surfaced a real data-matching gap, not a bug: typing "Union Square" (how a person would actually say it) doesn't match the MTA's actual record, "14 St-Union Sq" -- exactly the gap plain-English parsing is supposed to close, and a good argument for not skipping that feature even as a "nice to have."
+  - Also added a manual fallback path (skip the AI step, enter a station name directly) after noticing the search page had no way to function at all without `ANTHROPIC_API_KEY` configured -- found by testing the real missing-key condition, not by code review.
+- **Verified, not just assumed:** ran the full flow live in a browser against the local Supabase+API stack -- signed up a test account, confirmed the `profiles` row and RLS behavior directly in Postgres, and ran a real search (station resolution, price-filtered ranking, map markers) against the seeded NYC Open Data, not canned fixtures. 26 pytest + 7 Playwright tests green, including new coverage for auth pages and the manual search fallback added as a direct result of what testing surfaced.
+
 ## 2026-10-12 — Data model, local Supabase, seed pipeline
 
 - **Who:** Simbarashe, via Claude Code

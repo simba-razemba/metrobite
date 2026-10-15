@@ -2,7 +2,9 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
-  
+  __InternalSupabase: {
+    PostgrestVersion: "13.0.4"
+  }
   "graphql_public": {
           Tables: {
             [_ in never]: never
