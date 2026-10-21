@@ -2,6 +2,19 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-10-20 — Budget meal-plan assistant (weeks 7-9)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** Build the budget meal-plan assistant: pick one real spot per day from a student's weekly schedule (station per day) and budget, using Claude, with the same "never invent a spot" safeguard as the search assistant.
+- **Design decision:** split drafting from saving. `POST /meal-plan/draft` is stateless and needs no auth (same shape as `/search/results` — day/station/budget in, suggestions out); saving goes straight from the browser to Supabase via `supabase-js`, relying on RLS instead of adding JWT verification to the API. This avoids a chunk of auth-plumbing code the feature didn't actually need. Documented in `docs/DATA_MODEL.md`.
+- **Safeguard, not just a prompt instruction:** the LLM is only ever shown a pre-filtered candidate list per day (already resolved from real stations/spots in the DB) and every returned `spot_id` is checked against that day's actual candidates before being trusted — a hallucinated or cross-day id is silently dropped, not surfaced as a bug to the student. Unit-tested directly (`test_draft.py`), not just assumed from the prompt wording.
+- **Resilience, consistent with the search assistant's manual fallback:** if `ANTHROPIC_API_KEY` is missing or the API call fails, the draft endpoint falls back to the already-computed top-ranked candidate per day instead of erroring, so a plan can always be drafted. Verified live: with no key configured, the endpoint correctly returned `source: "fallback_top_ranked"` entries for two real stations and a `404`-equivalent "no station matching" message for a bogus one.
+- **Found while writing the prompt-formatting code, not after:** `search_near_station()` never actually returned a spot's price or health grade as structured fields — only baked into the free-text `reason` string. The meal-plan prompt needs real price per candidate to reason about budget, so this surfaced immediately rather than silently degrading. Fixed by adding `typical_meal_price_cents`/`health_grade` to the returned dict (also benefits the existing search UI, which was quietly relying on parsing them back out of `reason` text).
+- **A real bug caught by browser testing, not code review:** typed two different stations into the plan form's day inputs, and a third day (left blank) picked up stray values ("world trade center", "23 st") neither of us had typed. Chrome's form autofill was matching the inputs by placeholder shape across the form. Fixed with `autoComplete="off"` on the day inputs.
+- **Verified, not just assumed:** signed in as the existing test account, drafted a real 2-day plan against the live seeded database, saved it, and confirmed the exact rows in Postgres. Then re-drafted and re-saved the same week with a different day/spot and confirmed the save path overwrites (one `meal_plans` row, old entries replaced) rather than erroring or duplicating -- the upsert logic was correct on the first real test, but only because it was actually run against Postgres, not just read.
+- **Known current limitation, not a bug:** every seeded spot's `price_source` is still `unknown` (price_source='unknown' for all 27,032 rows) -- the ~300 hand-checked spots from the proposal haven't been entered yet, so any budget-constrained search or meal plan currently returns zero priced candidates and falls through to the "no limit" path. Worth flagging before a demo that leads with the budget-filtering story.
+- 38 pytest (12 new: candidates/draft/assemble) + 9 Playwright (2 new, including a real signed-in draft-and-save flow) all green.
+
 ## 2026-10-15 — Search, map UI, login/auth (weeks 4-6)
 
 - **Who:** Simbarashe, via Claude Code

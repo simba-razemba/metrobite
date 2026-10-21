@@ -4,8 +4,11 @@ import anthropic
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from app.mealplan.assemble import assemble_entries
+from app.mealplan.candidates import build_day_candidates
+from app.mealplan.draft import draft_meal_plan
 from app.search import query as search_query
 from app.search.filters import SearchFilters, parse_query
 
@@ -77,3 +80,51 @@ def search_results(
         dietary_tags=dietary_tags,
     )
     return SearchResultsResponse(station=station, spots=spots)
+
+
+class MealPlanDayRequest(BaseModel):
+    day_of_week: int = Field(ge=0, le=6, description="0=Monday through 6=Sunday")
+    meal_label: str = "Lunch"
+    station_query: str
+
+
+class MealPlanDraftRequest(BaseModel):
+    days: list[MealPlanDayRequest] = Field(min_length=1, max_length=7)
+    weekly_budget_cents: int | None = None
+    dietary_tags: list[str] | None = None
+
+
+class MealPlanDraftResponse(BaseModel):
+    entries: list[dict]
+    unresolved: list[dict]
+
+
+@app.post("/meal-plan/draft", response_model=MealPlanDraftResponse)
+def draft_meal_plan_route(
+    request: MealPlanDraftRequest,
+    conn: psycopg.Connection = Depends(get_db_connection),
+) -> MealPlanDraftResponse:
+    """Draft a week of lunches. Never requires auth or saves anything --
+    the student reviews and the web app saves via Supabase once signed in.
+
+    Falls back to the top-ranked candidate per day (no AI) if the
+    assistant is unconfigured or fails, so a plan can always be drafted.
+    """
+    day_candidates = build_day_candidates(
+        conn,
+        days=[d.model_dump() for d in request.days],
+        weekly_budget_cents=request.weekly_budget_cents,
+        dietary_tags=request.dietary_tags,
+    )
+
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    picks: list = []
+    if api_key:
+        try:
+            client = anthropic.Anthropic(api_key=api_key)
+            picks = draft_meal_plan(client, day_candidates)
+        except anthropic.APIError:
+            picks = []
+
+    entries, unresolved = assemble_entries(day_candidates, picks)
+    return MealPlanDraftResponse(entries=entries, unresolved=unresolved)

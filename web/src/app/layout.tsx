@@ -34,6 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/search" className="text-sm hover:underline">
               Search
             </Link>
+            <Link href="/plan" className="text-sm hover:underline">
+              Plan
+            </Link>
             <AuthStatus />
           </nav>
         </header>

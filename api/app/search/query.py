@@ -96,6 +96,8 @@ def search_near_station(
             "address": row[3],
             "latitude": row[4],
             "longitude": row[5],
+            "typical_meal_price_cents": row[7],
+            "health_grade": row[8],
         }
         candidates.append(
             {

@@ -54,3 +54,21 @@ to a specific student (`profiles`, `favorites`, `community_reports`,
 student, via `auth.uid()` checks. The seed pipeline and any future
 moderation tooling write through the Postgres service role, which
 bypasses RLS entirely.
+
+## Meal-plan assistant: draft vs. save split
+
+Drafting a meal plan (`POST /meal-plan/draft` on the API) needs no auth
+and saves nothing — it's a stateless function from (day, station,
+budget) inputs to suggested spots, the same shape as `/search/results`.
+Saving a plan happens entirely client-side via `supabase-js`, straight
+into `meal_plans`/`meal_plan_entries`, relying on RLS to enforce
+ownership. This means the API never needs to verify a Supabase JWT or
+know who the student is — a student can draft a plan while signed out,
+and only needs to sign in to save it.
+
+`day_of_week` follows 0=Monday..6=Sunday throughout (the web app's
+`getWeekStartDate()` computes the most recent Monday, or today if it's
+already Monday, as the plan's `week_start_date`). Saving a plan for a
+week that already has one overwrites it (delete the old entries, keep
+the same `meal_plans` row) rather than erroring or duplicating, since a
+student re-drafting the same week is the expected case, not an edge one.

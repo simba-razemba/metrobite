@@ -14,6 +14,8 @@ export type SearchSpot = {
   address: string | null;
   latitude: number;
   longitude: number;
+  typical_meal_price_cents: number | null;
+  health_grade: string | null;
   score: number;
   reason: string;
 };
@@ -28,6 +30,33 @@ export type Station = {
 export type SearchResults = {
   station: Station | null;
   spots: SearchSpot[];
+};
+
+export type MealPlanDayInput = {
+  day_of_week: number;
+  meal_label: string;
+  station_query: string;
+};
+
+export type MealPlanEntry = {
+  day_of_week: number;
+  meal_label: string;
+  station: Station;
+  spot: SearchSpot;
+  reason: string;
+  source: "ai" | "fallback_top_ranked";
+};
+
+export type MealPlanUnresolved = {
+  day_of_week: number;
+  meal_label: string;
+  station_query: string;
+  error: string;
+};
+
+export type MealPlanDraft = {
+  entries: MealPlanEntry[];
+  unresolved: MealPlanUnresolved[];
 };
 
 async function parseApiError(response: Response): Promise<string> {
@@ -68,6 +97,26 @@ export async function fetchSearchResults(filters: SearchFilters): Promise<Search
   }
 
   const response = await fetch(`${API_BASE_URL}/search/results?${params.toString()}`);
+  if (!response.ok) {
+    throw new Error(await parseApiError(response));
+  }
+  return response.json();
+}
+
+export async function fetchMealPlanDraft(
+  days: MealPlanDayInput[],
+  weeklyBudgetCents: number | null,
+  dietaryTags: string[],
+): Promise<MealPlanDraft> {
+  const response = await fetch(`${API_BASE_URL}/meal-plan/draft`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      days,
+      weekly_budget_cents: weeklyBudgetCents,
+      dietary_tags: dietaryTags.length > 0 ? dietaryTags : null,
+    }),
+  });
   if (!response.ok) {
     throw new Error(await parseApiError(response));
   }
