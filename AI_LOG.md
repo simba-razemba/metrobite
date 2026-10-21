@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-10-20 — Backfill hand-checked prices (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** Unblock demoing budget filtering — every one of the 27,032 seeded spots had `price_source='unknown'`, so any budget-constrained search or meal plan returned zero priced candidates.
+- **Design decision, deviating from the literal "~20-50 spots" in HANDOFF.md:** rather than hand-picking 20-50 individual spots, queried the seeded data for the most common restaurant *names* and found it's dominated by national/regional chains (Dunkin' 326 locations, Starbucks 165, McDonald's 165, Subway 160, ...). A chain's menu price is standardized and publicly posted per location, not a per-address guess, so researching one representative "typical meal" price per chain (via web search against each chain's current menu/ordering pages) and applying it to every seeded location of that chain gets far more coverage per unit of research effort than hand-picking addresses one at a time.
+- **Honest about what this is and isn't:** this is real researched pricing, not fabricated, but it's not the same confidence as physically checking a specific address's posted menu — documented that caveat directly in `api/app/seed/hand_checked_prices.py` so it doesn't get silently treated as equivalent to the proposal's ~300 hand-checked independent spots later (those still don't exist and are a real gap for the final report).
+- **Outcome:** `api/app/seed/hand_checked_prices.py` (an upsert-by-name script, same pattern as the rest of the seed pipeline, rerunnable) backfilled 2,294 of 27,032 active spots (41 chain names matched) to `price_source='hand_checked'` with cents-denominated prices ($6.00 Carvel to $14.00 Sweetgreen/Le Pain Quotidien). Verified directly against the local Postgres instance, not just assumed from the script's print output.
+- 3 new pytest (sanity checks on the price table itself: positive values, uppercase names, no duplicates) + existing 38, all green. No Playwright changes — this is a data backfill, not a UI change — but re-running `/search` or `/plan` with a budget filter should now actually surface results.
+- **Still open:** independent (non-chain) spots are still 100% `unknown`; the ~300 hand-checked spots from the original proposal haven't been entered. Chain coverage (2,294 spots, ~8.5% of active rows) is enough to demo budget filtering credibly but isn't a substitute for that manual work before final submission.
+
 ## 2026-10-20 — Budget meal-plan assistant (weeks 7-9)
 
 - **Who:** Simbarashe, via Claude Code

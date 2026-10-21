@@ -34,7 +34,7 @@ Repo: `C:\Users\simba\repos\metrobite`, pushed to `https://github.com/simba-raze
 
 ## Open issues / known gaps
 
-1. **No seeded spot has real price data.** `price_source='unknown'` for all 27,032 rows — the proposal's ~300 hand-checked spots were never entered. Any budget filter currently returns zero priced candidates. **Blocks demoing the budget-filtering story.** This is manual data-entry work, not something to fabricate.
+1. **Only chain spots have price data.** `api/app/seed/hand_checked_prices.py` backfilled 2,294/27,032 active spots (41 chain names, e.g. Dunkin', Starbucks, McDonald's) to `price_source='hand_checked'` using researched chain menu pricing — enough to demo budget filtering, but every independent (non-chain) spot is still `price_source='unknown'`. The proposal's ~300 hand-checked independent spots still haven't been entered; that's still manual data-entry work for the final report, not something to fabricate.
 2. **`ANTHROPIC_API_KEY` is unset.** The AI code paths (structured-output parsing, meal-plan drafting) are only verified via their fallback logic, never against the real API. Get a key and smoke-test both before the final report.
 3. **No favorites or community-reports UI yet**, though the schema/RLS already support them (`favorites`, `community_reports` tables, policies in place). Both are must-haves per the proposal.
 4. **Station-name matching is literal substring (`ILIKE`)**, not fuzzy — "Union Square" doesn't match the MTA's actual "14 St-Union Sq". The AI search parser is meant to bridge this for free-text search, but the `/plan` page's manual station inputs have no such help.
@@ -42,7 +42,7 @@ Repo: `C:\Users\simba\repos\metrobite`, pushed to `https://github.com/simba-raze
 
 ## Next steps (weeks 10-12: polish, testing, docs, report)
 
-1. Hand-check ~20-50 real spot prices (even a subset unblocks demoing budget filtering) and backfill via a small script or direct SQL, setting `price_source='hand_checked'`.
+1. Hand-check a batch of real *independent* (non-chain) spot prices — chain coverage is now handled by `hand_checked_prices.py`, but that script can't help with the independent spots the proposal's ~300-spot list was meant to cover.
 2. Get a real `ANTHROPIC_API_KEY`, test both AI paths live, update `AI_LOG.md` with what worked / what needed prompt fixes.
 3. Build favorites (save/list spots, "my spots" page) — Ingrid's area per the proposal's team roles.
 4. Build community reports (flag a closed/wrong spot, one tap from search results) — Muziwandile's area.
