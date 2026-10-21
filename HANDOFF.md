@@ -1,52 +1,331 @@
 # MetroBite — Handoff
 
+Read this first in any new session on this project. It's meant to be
+self-contained: goal, stack, every key decision and why, exact current
+state, how to run everything, and what's left. `AI_LOG.md` has the
+prompt-by-prompt narrative (course deliverable — don't skip updating
+it); this file is the "pick up where we left off" summary.
+
 ## Project goal
 
-NYC subway-station-based food finder for budget-conscious students (course project, "Effective Coding with AI"). Three core features per `docs/PROPOSAL.md`: plain-English search, a map, and a budget meal-plan assistant, all backed by real NYC Open Data (MTA stations + DOHMH inspections) plus a to-be-entered hand-checked price list. Timeline: weeks 1-3 data model/seed, 4-6 search/map/auth, 7-9 AI assistants (done), 10-12 polish/testing/report.
+NYC subway-station-based food finder for budget-conscious students —
+course project for "Effective Coding with AI." Team of three (see
+`docs/PROPOSAL.md` for full roster/roles/rubric). Full proposal has
+the problem statement, architecture, tech stack and success criteria;
+the summary that matters day to day:
 
-Repo: `C:\Users\simba\repos\metrobite`, pushed to `https://github.com/simba-razemba/metrobite` (private). Full prompt-by-prompt history in `AI_LOG.md` — read it before writing the final report.
+Four must-have features: (1) find food by station + budget with a map,
+(2) plain-English search via an LLM that proposes filters the student
+reviews before anything runs, (3) a weekly budget meal-plan assistant
+that can only pick real spots from the database, (4) community
+recommendations (favorites + flagging closed/wrong spots).
+
+12-week timeline: weeks 1-3 data model/seed, 4-6 search/map/auth, 7-9
+the two AI assistants, 10-12 polish/testing/docs/report. **We are in
+weeks 10-12.**
+
+Repo: `C:\Users\simba\repos\metrobite`, pushed to
+`https://github.com/simba-razemba/metrobite` (private), branch
+`master`, no PR workflow in use so far — commits go straight to
+`master`.
 
 ## Stack & layout
 
-- `/web` — Next.js 16 (TypeScript, Tailwind, MapLibre), pnpm. Supabase auth via `@supabase/ssr`.
-- `/api` — FastAPI, uv. Calls Claude (`claude-opus-5`) for structured-output search parsing and meal-plan drafting.
-- `/supabase` — local Supabase stack (Postgres, Auth, REST) via `supabase start`. Migration in `supabase/migrations/`.
-- `/docs/DATA_MODEL.md` — schema rationale and deliberate refinements vs. the original proposal.
+- `/web` — Next.js 16 (TypeScript, Tailwind, MapLibre), pnpm. App
+  Router, client components (`"use client"`) throughout since every
+  page needs browser-side Supabase auth state. Supabase client via
+  `@supabase/ssr` (`web/src/lib/supabase/{client,server,middleware}.ts`,
+  `web/src/lib/supabase/database.types.ts` is codegen'd from the
+  schema — regenerate with `supabase gen types typescript --local`
+  after any migration, and re-patch the missing
+  `__InternalSupabase: { PostgrestVersion }` key by hand, see Known
+  gaps below).
+- `/api` — FastAPI, managed with `uv`. Calls Claude (model string
+  `claude-opus-5`, see `api/app/main.py`) for two things only:
+  structured-output search-filter parsing and meal-plan drafting. No
+  other AI usage. CORS locked to `WEB_ORIGIN` (defaults to
+  `http://localhost:3000`).
+- `/supabase` — local Supabase stack (Postgres, Auth, REST) via
+  `supabase start` (through `npx supabase`, no global install).
+  Schema lives in one migration: `supabase/migrations/20261012000000_init.sql`.
+  `[analytics]` is disabled in `supabase/config.toml` (the bundled
+  Logflare container fails its own health check locally and tears the
+  stack down otherwise — unrelated to our schema).
+- `/docs/PROPOSAL.md` — the original submitted proposal (team roles,
+  rubric, success criteria, risk plan). Treat as the spec to satisfy,
+  not as always-accurate-to-the-code.
+- `/docs/DATA_MODEL.md` — schema rationale and the two deliberate
+  refinements vs. the proposal's simplified model.
+- `AI_LOG.md` — one dated entry per work session, prompt-by-prompt:
+  what we asked, what came back, what we had to fix. This is itself a
+  course deliverable (the "where AI helped / where we had to fix it"
+  report draws directly from it) — append to it every session, don't
+  just edit this handoff.
 
 ## Key decisions (see DATA_MODEL.md and AI_LOG.md for full reasoning)
 
-- Distance is a `spot_station_distances` join table, not a `food_spots` column (a spot is near several stations).
-- No PostGIS — plain lat/lon + Haversine, fine at ~496 stations.
-- Price is nullable with a `price_source` enum (`hand_checked`/`community`/`unknown`); a budget filter excludes unknown-price spots rather than guessing.
-- AI features are resilient, not hard dependencies: `/search/parse` has a manual "search without AI" fallback in the UI; `/meal-plan/draft` falls back to the already-ranked top candidate per day if the key is missing or the call fails.
-- Meal-plan **drafting** is stateless, no auth needed (same shape as `/search/results`). **Saving** a plan goes straight from the browser to Supabase via RLS — the API never verifies a JWT.
-- AI picks (search filters, meal-plan spots) are always validated against real DB data before being trusted; hallucinated ids are dropped silently.
+- Distance is a `spot_station_distances` join table, not a
+  `food_spots` column — a spot is near several stations, each at a
+  different distance.
+- No PostGIS — plain `latitude`/`longitude` + Haversine, fine at ~496
+  stations; documented as the seam where PostGIS would go if a much
+  larger table ever needed real radius search.
+- Price is nullable with a `price_source` enum (`hand_checked` /
+  `community` / `unknown`); a budget filter *excludes* unknown-price
+  spots rather than guessing or treating unknown as free.
+- AI features are resilient, never hard dependencies:
+  `/search/parse` has a manual "search without AI" fallback in the
+  UI (triggered automatically on a 503); `/meal-plan/draft` falls
+  back to the already-ranked top candidate per day if the key is
+  missing or the call fails (`source: "fallback_top_ranked"` on the
+  returned entry, surfaced in the UI).
+- AI picks (search filters, meal-plan spots) are always validated
+  against real DB data before being trusted; a hallucinated or
+  cross-day id is silently dropped, never surfaced as if it were real.
+- Meal-plan **drafting** is stateless and needs no auth — same input
+  shape as `/search/results` (station/budget/day in, suggestions
+  out). **Saving** a plan goes straight from the browser to Supabase
+  via `supabase-js`, relying on RLS (`auth.uid() = user_id`) instead
+  of the API verifying a JWT. Saving a plan for a week that already
+  has one overwrites it (delete old entries, keep the `meal_plans`
+  row) rather than erroring or duplicating.
+- **Favorites follow the exact same split**: no API route at all.
+  `FavoriteButton` (`web/src/components/FavoriteButton.tsx`) does
+  insert/delete/status-check straight against Supabase, RLS-enforced.
+  Community reports (not yet built) should follow this same pattern —
+  see Next steps.
+- Chain-restaurant prices were backfilled by researching one price
+  per chain *name* (Dunkin', Starbucks, McDonald's, ...) rather than
+  hand-picking individual addresses — much broader coverage per unit
+  of research effort, since a chain's menu price is standardized and
+  publicly posted. This is explicitly **not** the same confidence as
+  physically checking one address's posted price — documented as a
+  caveat directly in the script's docstring so it never gets silently
+  treated as equivalent to the proposal's ~300 hand-checked
+  independent spots (those still don't exist).
 
-## Current state (all pushed, all green)
+## Current state (all pushed to `master`, all green)
 
-- Schema: `profiles`, `subway_stations`, `food_spots`, `spot_station_distances`, `favorites`, `community_reports`, `meal_plans`/`meal_plan_entries`, full RLS.
-- Seed pipeline (`api/app/seed/run.py`): 496 stations, 27,032 DOHMH restaurants, 248,687 spot-station links. Re-run with `uv run python -m app.seed.run` (needs `DATABASE_URL`).
-- Search: `/search/parse` (LLM → filters) + `/search/results` (station resolve + rank by distance/price/grade/popularity), web page at `/search` with map.
-- Auth: `/login`, `/signup`, session-aware header, profile row created on signup.
-- Meal plan: `/meal-plan/draft` (API) + `/plan` page (7-day station form, draft/review/remove/save, overwrite-on-resave for the same week).
-- Favorites: `FavoriteButton` (client-side straight to Supabase, no API route) on `/search` results + a `/favorites` "my spots" page. No API involvement, same draft/save split philosophy as meal plans.
-- Tests: 41 pytest (`api/`), 11 Playwright (`web/e2e/`), all passing. `cd api && uv run pytest`; `cd web && pnpm exec playwright test` (needs both dev servers + local Supabase running).
-- `AI_LOG.md` has one dated entry per work session — keep appending to it, it's a course deliverable.
+### Schema (`supabase/migrations/20261012000000_init.sql`)
+
+Tables: `profiles`, `subway_stations`, `food_spots`,
+`spot_station_distances`, `favorites`, `community_reports`,
+`meal_plans`, `meal_plan_entries`. Full RLS on every table —
+reference data (`subway_stations`, `food_spots`,
+`spot_station_distances`) is public-read; everything else is
+own-row-only via `auth.uid()`. **Note for the next feature:**
+`community_reports` currently has `select`/`insert` policies for the
+reporter only — **no `update` policy exists**, so a report's `status`
+(`open`/`resolved`/`rejected`) can't be changed by anyone through
+client RLS as the schema stands; moderation would need the service
+role (bypasses RLS) or a new policy. Decide this before building the
+community-reports UI.
+
+### Data (local Supabase, seeded)
+
+- 496 subway stations (MTA open dataset).
+- 27,032 DOHMH-inspected restaurants, deduped to most recent graded
+  inspection per `camis`. Re-run with
+  `cd api && uv run python -m app.seed.run` (needs `DATABASE_URL`;
+  re-running is safe, price fields are insert-only, never clobbered
+  by a re-seed — see `api/app/seed/db.py`).
+- 248,687 spot↔station walking-distance links (within ~1.2km).
+- **2,294 of those 27,032 spots have real prices** via
+  `api/app/seed/hand_checked_prices.py` (41 chain names,
+  `price_source='hand_checked'`). Re-run with
+  `cd api && uv run python -m app.seed.hand_checked_prices` — it's
+  idempotent and safe after any reseed. Every other spot is still
+  `price_source='unknown'`.
+
+### API endpoints (`api/app/main.py`)
+
+- `GET /health`
+- `POST /search/parse` — free text → `SearchFilters` via Claude
+  structured output. 503 if `ANTHROPIC_API_KEY` unset; 502 on a
+  Claude API error.
+- `GET /search/results` — `station_query` (+ optional
+  `max_price_cents`, `cuisine`, `dietary_tags[]`) → resolved station +
+  ranked spots (distance/price/grade/popularity). 404 if the station
+  query doesn't resolve.
+- `POST /meal-plan/draft` — `days[]` (day_of_week/meal_label/station_query)
+  + optional `weekly_budget_cents`/`dietary_tags` → `entries[]` +
+  `unresolved[]`. Never requires auth, never saves.
+
+### Web pages (`web/src/app/*`)
+
+- `/` — stock Next.js starter page, never replaced with real content.
+  Low priority but worth a look before final submission/demo.
+- `/login`, `/signup` — Supabase email/password auth, profile row
+  created on signup.
+- `/search` — plain-English box → AI-parsed filters (reviewable) or
+  manual fallback → ranked results + MapLibre map. Each result has a
+  `FavoriteButton` when signed in.
+- `/plan` — 7-day station-per-day form + weekly budget + dietary tags
+  → draft → remove unwanted days → save (upsert-by-week, RLS-enforced).
+- `/favorites` — "my spots" list for the signed-in user (embedded
+  Supabase select `favorites -> food_spots(...)`, no N+1 queries),
+  each with an unsave button via the same `FavoriteButton`.
+
+### Tests
+
+41 pytest (`api/tests/`, incl. `seed/`, `search/`, `mealplan/`), 7
+skipped (need live DB/env, not run by default). 11 Playwright
+(`web/e2e/`), all passing against the real local stack (not mocks) —
+`auth`, `homepage`, `plan`, `search`, `favorites`, `supabase`
+(RLS-boundary check with the anon client).
+
+```
+cd api && uv run pytest
+cd web && pnpm exec playwright test   # needs both dev servers + local Supabase running
+```
+
+Playwright's `webServer` config reuses an already-running dev server
+on :3000 (`reuseExistingServer: !process.env.CI`) rather than
+starting its own — so start `pnpm dev` yourself first if you want to
+watch it run, or just let Playwright launch one.
+
+Test accounts: no persistent seeded user. Every signed-in test (and
+every manual QA pass so far) signs up a fresh unique account
+(`` `test-${Date.now()}@example.com` ``-style email, password
+`testpassword123`). There is no "the test account" to reuse.
+
+## Environment setup
+
+### Local Supabase
+
+```
+npx supabase start     # first run pulls containers, can take a while
+npx supabase status    # prints DB_URL, API_URL, ANON_KEY, SERVICE_ROLE_KEY, etc.
+```
+
+Standard local values (also in both `.env.example` files):
+`DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres`,
+API at `http://127.0.0.1:54321`, Studio at `http://127.0.0.1:54323`.
+
+### `api/.env` (gitignored — not committed, create from `api/.env.example`)
+
+```
+ANTHROPIC_API_KEY=...
+SUPABASE_URL=http://127.0.0.1:54321
+SUPABASE_SERVICE_ROLE_KEY=...   # from `supabase status`
+DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+```
+
+**`ANTHROPIC_API_KEY` gotcha, hit this session:** a key copied from
+the Anthropic Console can be an **org-level key not scoped to a
+workspace** (format `sk-ant-usr-...`) — the API then rejects every
+request asking for an `anthropic-workspace-id` header, which the app
+doesn't send. Fix: in the Console, select a **specific workspace**
+(not "All workspaces") before creating the key — that key format and
+behavior should look standard. Separately, a correctly-scoped key can
+still fail with "credit balance too low" if that workspace has no
+billing set up — check Plans & Billing. A real key *is* saved in
+`api/.env` right now but **its workspace has no credits**, so the
+two AI code paths are still only verified via their fallback logic,
+never against a real completion. Billing needs to be added before
+that can change.
+
+### `web/.env.local` (gitignored, create from `web/.env.example`)
+
+Standard local Supabase URL/anon key, same as above.
+
+### Running everything locally
+
+```
+# terminal 1
+npx supabase start
+
+# terminal 2
+cd api && uv sync && uv run uvicorn app.main:app --reload   # :8000
+
+# terminal 3
+cd web && pnpm install && pnpm dev                          # :3000
+```
+
+**Windows gotcha, hit repeatedly across sessions:** background dev
+servers (and occasionally Docker) survive across sessions and squat
+on ports 3000/8000 even after the terminal that started them is gone.
+If a server won't start, or `/health` / the web app acts stale or
+unresponsive, check before assuming a code bug:
+
+```
+Get-NetTCPConnection -LocalPort 3000,8000 -State Listen
+Get-Process -Id <OwningProcess>   # confirm it's actually stale before killing
+Stop-Process -Id <pid> -Force
+```
 
 ## Open issues / known gaps
 
-1. **Only chain spots have price data.** `api/app/seed/hand_checked_prices.py` backfilled 2,294/27,032 active spots (41 chain names, e.g. Dunkin', Starbucks, McDonald's) to `price_source='hand_checked'` using researched chain menu pricing — enough to demo budget filtering, but every independent (non-chain) spot is still `price_source='unknown'`. The proposal's ~300 hand-checked independent spots still haven't been entered; that's still manual data-entry work for the final report, not something to fabricate.
-2. **`ANTHROPIC_API_KEY` is unset.** The AI code paths (structured-output parsing, meal-plan drafting) are only verified via their fallback logic, never against the real API. Get a key and smoke-test both before the final report.
-3. **No community-reports UI yet** (favorites UI is done — see above), though the schema/RLS already support it (`community_reports` table, policies in place). Must-have per the proposal.
-4. **Station-name matching is literal substring (`ILIKE`)**, not fuzzy — "Union Square" doesn't match the MTA's actual "14 St-Union Sq". The AI search parser is meant to bridge this for free-text search, but the `/plan` page's manual station inputs have no such help.
-5. Dev environment gotcha (Windows): background dev servers/Docker sometimes survive across sessions and squat on ports 3000/8000. If a server won't start or `/health` acts stale, check `Get-NetTCPConnection -LocalPort <port>` / `Get-Process` before assuming a code bug.
+1. **Only chain spots have price data** (2,294/27,032, see above).
+   Every independent spot is still `price_source='unknown'`. The
+   proposal's ~300 hand-checked independent spots still need to be
+   entered by hand — real manual work, not something to script or
+   fabricate.
+2. **`ANTHROPIC_API_KEY` is set but unusable** (workspace has no
+   credits — see Environment setup above). Add billing, then
+   smoke-test `/search/parse` and `/meal-plan/draft` live and update
+   `AI_LOG.md` with what worked / what needed prompt fixes. This is
+   the single biggest untested surface in the app — the AI paths have
+   only ever been exercised through their fallback logic.
+3. **No community-reports UI** (favorites UI is done). Schema exists
+   but `community_reports` has no `update` RLS policy — decide the
+   moderation story (service-role tooling? a mod role? reporter can
+   self-resolve?) before building the UI, not after.
+4. **Station-name matching is literal substring (`ILIKE`)**, not
+   fuzzy — "Union Square" doesn't match the MTA's actual
+   "14 St-Union Sq". The AI search parser is meant to bridge this for
+   free-text search (it resolves real names), but the `/plan` page's
+   manual day-by-day station inputs have no such help and will
+   confuse a student who doesn't know the MTA's exact station naming.
+5. **`web/src/lib/supabase/database.types.ts` needs manual patching
+   after codegen.** `supabase gen types typescript --local` omits
+   `__InternalSupabase: { PostgrestVersion }` from the generated
+   `Database` type (confirmed still true on CLI v2.121.0), which
+   `@supabase/supabase-js` needs to resolve the default schema —
+   without it every `.from("table")` call silently accepts a plain
+   `string`, losing all type safety, with unreadable generic errors
+   as the only symptom. Also redirect stderr away from the output
+   file when regenerating (`supabase gen types typescript --local 2>/dev/null > file.ts`)
+   or CLI log lines get mixed into the TypeScript.
+6. **The `/` homepage is still the stock Next.js starter page.**
+   Never replaced with real MetroBite content. Fine for dev, not fine
+   to demo or submit as-is.
+7. **Everything is local-only.** No real Supabase project, no Vercel
+   or Render deployment yet, despite being in the proposal's tech
+   stack. All testing so far (including the live browser QA pass in
+   this session) has been against `localhost`.
+8. **Windows dev-server port-squatting** — see Environment setup
+   above, it's bitten multiple sessions now.
 
 ## Next steps (weeks 10-12: polish, testing, docs, report)
 
-1. Hand-check a batch of real *independent* (non-chain) spot prices — chain coverage is now handled by `hand_checked_prices.py`, but that script can't help with the independent spots the proposal's ~300-spot list was meant to cover.
-2. Get a real `ANTHROPIC_API_KEY`, test both AI paths live, update `AI_LOG.md` with what worked / what needed prompt fixes.
-3. ~~Build favorites (save/list spots, "my spots" page)~~ — done.
-4. Build community reports (flag a closed/wrong spot, one tap from search results) — Muziwandile's area.
-5. Usability test with ~10 classmates per the proposal's success criteria; track pass/fail against the 5 stated success criteria (speed, search accuracy, no made-up places, reporting speed, test coverage).
-6. Decide on real hosting (Vercel + Render per proposal) and a real Supabase project before final submission — everything so far is local-only.
-7. Final report: pull directly from `AI_LOG.md` for the "where AI helped / where we had to fix it" section.
+Roughly in priority order, but AI-key billing (#2) is cheap to fix
+and should probably happen early since it's the single biggest
+unverified surface:
+
+1. Add billing to the workspace behind the `ANTHROPIC_API_KEY` in
+   `api/.env`, then live-test `/search/parse` and `/meal-plan/draft`
+   for real. Update `AI_LOG.md`.
+2. Build community reports (flag a closed/wrong spot, one tap from
+   search results) — Muziwandile's area per the proposal. Decide the
+   RLS/moderation story first (see Open issue #3). Likely the same
+   client-straight-to-Supabase pattern as favorites, unless moderation
+   needs a service-role endpoint.
+3. Hand-check a batch of real *independent* (non-chain) spot prices —
+   chain coverage is handled; this is the remaining manual work the
+   proposal's ~300-spot list was meant to cover.
+4. Replace the stock `/` homepage with real MetroBite content.
+5. Usability test with ~10 classmates per the proposal's success
+   criteria; track pass/fail against all 5 stated criteria (speed,
+   search accuracy ≥45/50, zero invented meal-plan places, report in
+   <15s, automated coverage of sign-up/search/favorite/meal-plan).
+6. Decide on and execute real hosting (Vercel for `/web`, Render for
+   `/api` per the proposal) and a real (non-local) Supabase project
+   before final submission.
+7. Final report: pull directly from `AI_LOG.md` for the "where AI
+   helped / where we had to fix it" section — don't reconstruct it
+   from memory, the log already has the specifics dated and sourced.
+
+Stretch goals from the proposal's risk plan (only after all must-haves
+above are solid): alerts for new spots/deals, photos, student
+discounts.
