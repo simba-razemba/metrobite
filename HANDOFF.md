@@ -29,14 +29,15 @@ Repo: `C:\Users\simba\repos\metrobite`, pushed to `https://github.com/simba-raze
 - Search: `/search/parse` (LLM → filters) + `/search/results` (station resolve + rank by distance/price/grade/popularity), web page at `/search` with map.
 - Auth: `/login`, `/signup`, session-aware header, profile row created on signup.
 - Meal plan: `/meal-plan/draft` (API) + `/plan` page (7-day station form, draft/review/remove/save, overwrite-on-resave for the same week).
-- Tests: 38 pytest (`api/`), 9 Playwright (`web/e2e/`), all passing. `cd api && uv run pytest`; `cd web && pnpm exec playwright test` (needs both dev servers + local Supabase running).
+- Favorites: `FavoriteButton` (client-side straight to Supabase, no API route) on `/search` results + a `/favorites` "my spots" page. No API involvement, same draft/save split philosophy as meal plans.
+- Tests: 41 pytest (`api/`), 11 Playwright (`web/e2e/`), all passing. `cd api && uv run pytest`; `cd web && pnpm exec playwright test` (needs both dev servers + local Supabase running).
 - `AI_LOG.md` has one dated entry per work session — keep appending to it, it's a course deliverable.
 
 ## Open issues / known gaps
 
 1. **Only chain spots have price data.** `api/app/seed/hand_checked_prices.py` backfilled 2,294/27,032 active spots (41 chain names, e.g. Dunkin', Starbucks, McDonald's) to `price_source='hand_checked'` using researched chain menu pricing — enough to demo budget filtering, but every independent (non-chain) spot is still `price_source='unknown'`. The proposal's ~300 hand-checked independent spots still haven't been entered; that's still manual data-entry work for the final report, not something to fabricate.
 2. **`ANTHROPIC_API_KEY` is unset.** The AI code paths (structured-output parsing, meal-plan drafting) are only verified via their fallback logic, never against the real API. Get a key and smoke-test both before the final report.
-3. **No favorites or community-reports UI yet**, though the schema/RLS already support them (`favorites`, `community_reports` tables, policies in place). Both are must-haves per the proposal.
+3. **No community-reports UI yet** (favorites UI is done — see above), though the schema/RLS already support it (`community_reports` table, policies in place). Must-have per the proposal.
 4. **Station-name matching is literal substring (`ILIKE`)**, not fuzzy — "Union Square" doesn't match the MTA's actual "14 St-Union Sq". The AI search parser is meant to bridge this for free-text search, but the `/plan` page's manual station inputs have no such help.
 5. Dev environment gotcha (Windows): background dev servers/Docker sometimes survive across sessions and squat on ports 3000/8000. If a server won't start or `/health` acts stale, check `Get-NetTCPConnection -LocalPort <port>` / `Get-Process` before assuming a code bug.
 
@@ -44,7 +45,7 @@ Repo: `C:\Users\simba\repos\metrobite`, pushed to `https://github.com/simba-raze
 
 1. Hand-check a batch of real *independent* (non-chain) spot prices — chain coverage is now handled by `hand_checked_prices.py`, but that script can't help with the independent spots the proposal's ~300-spot list was meant to cover.
 2. Get a real `ANTHROPIC_API_KEY`, test both AI paths live, update `AI_LOG.md` with what worked / what needed prompt fixes.
-3. Build favorites (save/list spots, "my spots" page) — Ingrid's area per the proposal's team roles.
+3. ~~Build favorites (save/list spots, "my spots" page)~~ — done.
 4. Build community reports (flag a closed/wrong spot, one tap from search results) — Muziwandile's area.
 5. Usability test with ~10 classmates per the proposal's success criteria; track pass/fail against the 5 stated success criteria (speed, search accuracy, no made-up places, reporting speed, test coverage).
 6. Decide on real hosting (Vercel + Render per proposal) and a real Supabase project before final submission — everything so far is local-only.

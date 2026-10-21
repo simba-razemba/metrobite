@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   fetchSearchResults,
   parseSearchQuery,
@@ -8,10 +8,13 @@ import {
   type SearchResults,
 } from "@/lib/api";
 import { SpotsMap } from "@/components/SpotsMap";
+import { FavoriteButton } from "@/components/FavoriteButton";
+import { createClient } from "@/lib/supabase/client";
 
 type Step = "typing" | "reviewing" | "results";
 
 export default function SearchPage() {
+  const [userId, setUserId] = useState<string | null>(null);
   const [queryText, setQueryText] = useState("");
   const [filters, setFilters] = useState<SearchFilters | null>(null);
   const [maxPriceDollars, setMaxPriceDollars] = useState("");
@@ -21,6 +24,14 @@ export default function SearchPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [filtersFromAi, setFiltersFromAi] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth
+      .getUser()
+      .then(({ data }) => setUserId(data.user?.id ?? null))
+      .catch((err) => console.error("SearchPage getUser failed:", err));
+  }, []);
 
   async function handleParse(event: FormEvent) {
     event.preventDefault();
@@ -195,11 +206,16 @@ export default function SearchPage() {
             )}
             {results.spots.map((spot, index) => (
               <li key={spot.id} className="rounded border border-gray-200 p-3">
-                <div className="flex items-baseline justify-between">
+                <div className="flex items-baseline justify-between gap-2">
                   <span className="font-medium">
                     {index + 1}. {spot.name}
                   </span>
-                  {spot.cuisine && <span className="text-xs text-gray-500">{spot.cuisine}</span>}
+                  <div className="flex items-center gap-2">
+                    {spot.cuisine && (
+                      <span className="text-xs text-gray-500">{spot.cuisine}</span>
+                    )}
+                    <FavoriteButton spotId={spot.id} userId={userId} />
+                  </div>
                 </div>
                 <p className="text-sm text-gray-600">{spot.reason}</p>
                 {spot.address && <p className="text-xs text-gray-400">{spot.address}</p>}

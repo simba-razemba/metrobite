@@ -37,6 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/plan" className="text-sm hover:underline">
               Plan
             </Link>
+            <Link href="/favorites" className="text-sm hover:underline">
+              Favorites
+            </Link>
             <AuthStatus />
           </nav>
         </header>
