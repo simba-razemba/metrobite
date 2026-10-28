@@ -9,6 +9,7 @@ import {
 } from "@/lib/api";
 import { SpotsMap } from "@/components/SpotsMap";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { ReportButton } from "@/components/ReportButton";
 import { createClient } from "@/lib/supabase/client";
 
 type Step = "typing" | "reviewing" | "results";
@@ -215,6 +216,7 @@ export default function SearchPage() {
                       <span className="text-xs text-gray-500">{spot.cuisine}</span>
                     )}
                     <FavoriteButton spotId={spot.id} userId={userId} />
+                    <ReportButton spotId={spot.id} userId={userId} />
                   </div>
                 </div>
                 <p className="text-sm text-gray-600">{spot.reason}</p>

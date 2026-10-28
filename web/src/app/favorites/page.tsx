@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { ReportButton } from "@/components/ReportButton";
 
 type AuthState = "loading" | "signed_out" | "signed_in";
 
@@ -112,14 +113,17 @@ export default function FavoritesPage() {
                 </p>
                 {spot.address && <p className="text-xs text-gray-400">{spot.address}</p>}
               </div>
-              <FavoriteButton
-                spotId={spot.id}
-                userId={userId}
-                initialFavorited
-                onChange={(favorited) => {
-                  if (!favorited) handleUnfavorited(spot.id);
-                }}
-              />
+              <div className="flex shrink-0 flex-col items-end gap-2">
+                <FavoriteButton
+                  spotId={spot.id}
+                  userId={userId}
+                  initialFavorited
+                  onChange={(favorited) => {
+                    if (!favorited) handleUnfavorited(spot.id);
+                  }}
+                />
+                <ReportButton spotId={spot.id} userId={userId} />
+              </div>
             </li>
           ))}
         </ul>
