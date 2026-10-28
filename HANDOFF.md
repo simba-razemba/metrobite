@@ -92,8 +92,11 @@ Repo: `C:\Users\simba\repos\metrobite`, pushed to
 - **Favorites follow the exact same split**: no API route at all.
   `FavoriteButton` (`web/src/components/FavoriteButton.tsx`) does
   insert/delete/status-check straight against Supabase, RLS-enforced.
-  Community reports (not yet built) should follow this same pattern —
-  see Next steps.
+- **Community reports follow the same split too**:
+  `ReportButton` (`web/src/components/ReportButton.tsx`) inserts
+  straight into `community_reports` via `supabase-js`, RLS-enforced,
+  no new API route. Deliberately kept to insert-only from the client —
+  see the schema note below and Open issues #3.
 - Chain-restaurant prices were backfilled by researching one price
   per chain *name* (Dunkin', Starbucks, McDonald's, ...) rather than
   hand-picking individual addresses — much broader coverage per unit
@@ -159,20 +162,22 @@ community-reports UI.
   created on signup.
 - `/search` — plain-English box → AI-parsed filters (reviewable) or
   manual fallback → ranked results + MapLibre map. Each result has a
-  `FavoriteButton` when signed in.
+  `FavoriteButton` and a `ReportButton` when signed in.
 - `/plan` — 7-day station-per-day form + weekly budget + dietary tags
   → draft → remove unwanted days → save (upsert-by-week, RLS-enforced).
 - `/favorites` — "my spots" list for the signed-in user (embedded
   Supabase select `favorites -> food_spots(...)`, no N+1 queries),
-  each with an unsave button via the same `FavoriteButton`.
+  each with an unsave button via the same `FavoriteButton`, plus a
+  `ReportButton`.
 
 ### Tests
 
 41 pytest (`api/tests/`, incl. `seed/`, `search/`, `mealplan/`), 7
-skipped (need live DB/env, not run by default). 11 Playwright
+skipped (need live DB/env, not run by default) — unaffected by this
+session's frontend-only change, not re-run. 12 Playwright
 (`web/e2e/`), all passing against the real local stack (not mocks) —
-`auth`, `homepage`, `plan`, `search`, `favorites`, `supabase`
-(RLS-boundary check with the anon client).
+`auth`, `homepage`, `plan`, `search`, `favorites`, `reports`,
+`supabase` (RLS-boundary check with the anon client).
 
 ```
 cd api && uv run pytest
@@ -267,10 +272,14 @@ Stop-Process -Id <pid> -Force
    `AI_LOG.md` with what worked / what needed prompt fixes. This is
    the single biggest untested surface in the app — the AI paths have
    only ever been exercised through their fallback logic.
-3. **No community-reports UI** (favorites UI is done). Schema exists
-   but `community_reports` has no `update` RLS policy — decide the
-   moderation story (service-role tooling? a mod role? reporter can
-   self-resolve?) before building the UI, not after.
+3. **Community-reports UI is built (flag from `/search` and
+   `/favorites`), but moderation is not.** `community_reports` still
+   has no `update` RLS policy by design — a report can be filed but
+   never resolved through the client. Decide the moderation story
+   (service-role tooling? a mod role? reporter can self-resolve?) and
+   build it, including whether a `closed` report should flip
+   `food_spots.status` to `closed`/`flagged` automatically or only
+   after a human reviews it.
 4. **Station-name matching is literal substring (`ILIKE`)**, not
    fuzzy — "Union Square" doesn't match the MTA's actual
    "14 St-Union Sq". The AI search parser is meant to bridge this for
@@ -306,23 +315,41 @@ unverified surface:
 1. Add billing to the workspace behind the `ANTHROPIC_API_KEY` in
    `api/.env`, then live-test `/search/parse` and `/meal-plan/draft`
    for real. Update `AI_LOG.md`.
-2. Build community reports (flag a closed/wrong spot, one tap from
-   search results) — Muziwandile's area per the proposal. Decide the
-   RLS/moderation story first (see Open issue #3). Likely the same
-   client-straight-to-Supabase pattern as favorites, unless moderation
-   needs a service-role endpoint.
-3. Hand-check a batch of real *independent* (non-chain) spot prices —
+2. ~~Build community reports~~ — done this session (`ReportButton`,
+   see Current state and Open issue #3). **Still open:** the
+   moderation side (resolving a report, deciding if/when it flips a
+   spot's status) — Muziwandile's area per the proposal.
+3. **Build a "submit a price" feature — professor-requested
+   (2026-10-27 progress-update feedback).** Let a signed-in student
+   who's visited a spot add what they actually paid. This isn't a new
+   idea grafted on: `price_source` already has a `'community'` value
+   and `docs/DATA_MODEL.md` already says food_spots is "enriched by
+   the hand-checked list and community edits" — it was designed for
+   from week 1-3, just never built. Recommended approach (not yet
+   decided as final, but reasoned through): a new `price_submissions`
+   table (`spot_id`, `user_id`, `price_cents`, `visited_at`,
+   `created_at`), RLS'd insert-own-rows-only like `favorites` and
+   `community_reports`; `food_spots.typical_meal_price_cents` gets
+   recomputed as the median of recent submissions and `price_source`
+   flips to `'community'` once enough exist. Rejected alternative:
+   letting a student's submission write `food_spots` directly — one
+   bad-faith or mistaken entry would corrupt the price with no audit
+   trail or recovery path, and there's no moderation layer to catch
+   it (same unresolved moderation question as community reports,
+   open issue #3). A median-of-submissions table sidesteps needing
+   moderation before this can ship.
+4. Hand-check a batch of real *independent* (non-chain) spot prices —
    chain coverage is handled; this is the remaining manual work the
    proposal's ~300-spot list was meant to cover.
-4. Replace the stock `/` homepage with real MetroBite content.
-5. Usability test with ~10 classmates per the proposal's success
+5. Replace the stock `/` homepage with real MetroBite content.
+6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,
    search accuracy ≥45/50, zero invented meal-plan places, report in
    <15s, automated coverage of sign-up/search/favorite/meal-plan).
-6. Decide on and execute real hosting (Vercel for `/web`, Render for
+7. Decide on and execute real hosting (Vercel for `/web`, Render for
    `/api` per the proposal) and a real (non-local) Supabase project
    before final submission.
-7. Final report: pull directly from `AI_LOG.md` for the "where AI
+8. Final report: pull directly from `AI_LOG.md` for the "where AI
    helped / where we had to fix it" section — don't reconstruct it
    from memory, the log already has the specifics dated and sourced.
 
