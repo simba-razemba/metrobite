@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-01 — Independent spot price research, batch 2 (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep hand-checking more independent spots" — straight continuation of batch 1, same session.
+- **Queried a different slice of the DB to avoid re-covering the same ground:** this time high-traffic outer-borough/diverse stations (Flushing-Main St, Jackson Hts-Roosevelt Av, Canal St, Delancey St-Essex St, 125 St, Coney Island-Stillwell Av, Myrtle-Wyckoff Avs, 161 St-Yankee Stadium) with the same non-budget exclusion filter, extended this round to also drop catering/food-hall/dorm rows noticed as noise in batch 1's broader net.
+- **Found three more generically-named dollar-pizza counters** (`99 CENTS FRESH SLICE PIZZA`, `99 CENTS MEGA PIZZA`, `99C PIZZA`) — same NYC naming-convention reasoning as batch 1, and the $2/slice figure for "99 Cent Mega Pizza" was already sourced in batch 1's own web search, so just reused it (2 slices, 400¢) rather than re-searching.
+- **Researched five more real independent/small-chain businesses individually:** 787 Coffee (Puerto Rican coffee mini-chain, latte $4.75), 85°C Bakery Cafe (Taiwanese bakery chain, two grab-and-go buns ~$6), All'Antico Vinaio (Florentine panini chain, cheapest panino $18), Ajisen Ramen (ramen chain, namesake bowl $16), Adobo Mexican Grill (halal fast-casual Mexican mini-chain, Adobo Burrito Bowl $10.99 — consistent across multiple locations' delivery menus, used over the pricier plain Burrito Bowl some locations list).
+- **Matching by name turned out to cover far more rows than the station-scoped query suggested:** the station filter surfaced 787 Coffee near 6 stations, but matching by name across the whole DB updated 18 rows (it has more locations than the sampled stations touched) — same for Adobo Mexican Grill (11) and All'Antico Vinaio (6). Net result this batch: 42 new spots (30→72 total), 8 new business names (16→24 total).
+- **Verified, not assumed:** spot-checked four rows directly in Postgres after running the updated script, full pytest suite re-run (44 passed, no regressions). Updated `HANDOFF.md` counts/next-step and this log entry.
+
 ## 2026-11-01 — Independent spot price research, batch 1 (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code

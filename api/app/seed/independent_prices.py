@@ -44,6 +44,9 @@ PRICES: dict[str, int] = {
     "1.50 PIZZA": 300,
     "1.50 PIZZA STORE": 300,
     "4 BOY 99 CENT PIZZA": 400,
+    "99 CENTS FRESH SLICE PIZZA": 400,
+    "99 CENTS MEGA PIZZA": 400,
+    "99C PIZZA": 400,
     "2 BROS PIZZA": 499,
     # Independent fried-chicken mini-chain; combo prices vary $14-23 across
     # locations, used the lowest advertised combo (Chick 'n Slider Combo).
@@ -57,6 +60,17 @@ PRICES: dict[str, int] = {
     "1915 LANZHOU HAND PULLED NOODLES & DUMPLINGS": 1895,
     # Iconic kosher deli; hot pastrami sandwich $28.95 (Nov 2026 menu).
     "2ND AVE DELI": 2895,
+    # Puerto Rican coffee mini-chain (6+ NYC locations); a latte.
+    "787 COFFEE": 475,
+    # Taiwanese bakery-cafe chain; two grab-and-go buns, ~$3 each.
+    "85°C BAKERY CAFE": 600,
+    # Florentine panini chain, several NYC outposts; cheapest panino (Caprese).
+    "ALL'ANTICO VINAIO": 1800,
+    # Ramen chain (Chinatown/Midtown/Queens); their namesake bowl.
+    "AJISEN RAMEN": 1600,
+    # Halal fast-casual Mexican mini-chain; Adobo Burrito Bowl, consistent
+    # across multiple locations' delivery menus.
+    "ADOBO MEXICAN GRILL": 1099,
 }
 
 
