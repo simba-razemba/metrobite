@@ -76,6 +76,17 @@ def test_search_near_station_excludes_spots_with_unknown_price_when_filtering(
         conn, station_id=station["id"], max_price_cents=1000
     )
 
-    # DOHMH-seeded spots have no price data, so a $10 filter must shrink
-    # the result set, not just pass everything through.
-    assert len(filtered) < len(unfiltered)
+    # Every filtered result is confirmed under the cap...
+    assert all(r["typical_meal_price_cents"] is not None for r in filtered)
+    assert all(r["typical_meal_price_cents"] <= 1000 for r in filtered)
+
+    # ...and at least one unknown-price spot that would otherwise rank
+    # near this station is excluded once a price filter is applied. (Not
+    # a raw length comparison: both lists are independently capped at
+    # MAX_RESULTS, so a station with >= MAX_RESULTS priced spots nearby
+    # can have equal-length filtered/unfiltered lists even though
+    # filtering is working correctly.)
+    unknown_price_ids = {r["id"] for r in unfiltered if r["typical_meal_price_cents"] is None}
+    assert unknown_price_ids, "fixture assumption: this station has unpriced spots nearby"
+    filtered_ids = {r["id"] for r in filtered}
+    assert not (unknown_price_ids & filtered_ids)

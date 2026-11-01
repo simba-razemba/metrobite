@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ReportButton } from "@/components/ReportButton";
+import { PriceSubmissionButton } from "@/components/PriceSubmissionButton";
 
 type AuthState = "loading" | "signed_out" | "signed_in";
 
@@ -123,6 +124,7 @@ export default function FavoritesPage() {
                   }}
                 />
                 <ReportButton spotId={spot.id} userId={userId} />
+                <PriceSubmissionButton spotId={spot.id} userId={userId} />
               </div>
             </li>
           ))}

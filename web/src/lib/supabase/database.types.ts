@@ -3,7 +3,7 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   __InternalSupabase: {
-    PostgrestVersion: "13.0.4"
+    PostgrestVersion: "13.0.5"
   }
   "graphql_public": {
           Tables: {
@@ -137,6 +137,32 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "meal_plans_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"price_submissions": {
+                  Row: {
+                    "created_at": string,"id": string,"price_cents": number,"spot_id": string,"user_id": string,"visited_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"price_cents": number,"spot_id": string,"user_id": string,"visited_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"price_cents"?: number,"spot_id"?: string,"user_id"?: string,"visited_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "price_submissions_spot_id_fkey"
+      columns: ["spot_id"]
+isOneToOne: false
+      referencedRelation: "food_spots"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "price_submissions_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
