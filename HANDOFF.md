@@ -97,6 +97,16 @@ Repo: `C:\Users\simba\repos\metrobite`, pushed to
   straight into `community_reports` via `supabase-js`, RLS-enforced,
   no new API route. Deliberately kept to insert-only from the client —
   see the schema note below and Open issues #3.
+- **Price submissions follow the same split, with one twist**: a
+  student's submission never writes `food_spots` directly. It inserts
+  into `price_submissions` (own-rows-only RLS, like favorites/reports),
+  and a `SECURITY DEFINER` trigger (`recompute_spot_price()`,
+  `supabase/migrations/20261101000000_price_submissions.sql`)
+  recomputes `food_spots.typical_meal_price_cents` as the median of all
+  submissions and flips `price_source` to `'community'` — unless the
+  spot is `'hand_checked'`, which a submission never overwrites. This
+  needed no new client-side RLS `update` policy on `food_spots` and
+  sidesteps the moderation question still open for community reports.
 - Chain-restaurant prices were backfilled by researching one price
   per chain *name* (Dunkin', Starbucks, McDonald's, ...) rather than
   hand-picking individual addresses — much broader coverage per unit
@@ -113,16 +123,17 @@ Repo: `C:\Users\simba\repos\metrobite`, pushed to
 
 Tables: `profiles`, `subway_stations`, `food_spots`,
 `spot_station_distances`, `favorites`, `community_reports`,
-`meal_plans`, `meal_plan_entries`. Full RLS on every table —
-reference data (`subway_stations`, `food_spots`,
+`meal_plans`, `meal_plan_entries`, `price_submissions`. Full RLS on
+every table — reference data (`subway_stations`, `food_spots`,
 `spot_station_distances`) is public-read; everything else is
-own-row-only via `auth.uid()`. **Note for the next feature:**
-`community_reports` currently has `select`/`insert` policies for the
-reporter only — **no `update` policy exists**, so a report's `status`
-(`open`/`resolved`/`rejected`) can't be changed by anyone through
-client RLS as the schema stands; moderation would need the service
-role (bypasses RLS) or a new policy. Decide this before building the
-community-reports UI.
+own-row-only via `auth.uid()`. **Still relevant for the next
+moderation feature:** `community_reports` currently has
+`select`/`insert` policies for the reporter only — **no `update`
+policy exists**, so a report's `status` (`open`/`resolved`/`rejected`)
+can't be changed by anyone through client RLS as the schema stands;
+moderation would need the service role (bypasses RLS) or a new
+policy. `price_submissions` deliberately works around the equivalent
+problem for prices via a trigger instead — see Key decisions.
 
 ### Data (local Supabase, seeded)
 
@@ -133,12 +144,14 @@ community-reports UI.
   re-running is safe, price fields are insert-only, never clobbered
   by a re-seed — see `api/app/seed/db.py`).
 - 248,687 spot↔station walking-distance links (within ~1.2km).
-- **2,294 of those 27,032 spots have real prices** via
+- **2,277 of those 26,844 spots have real prices** via
   `api/app/seed/hand_checked_prices.py` (41 chain names,
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed. Every other spot is still
-  `price_source='unknown'`.
+  `price_source='unknown'` until a student submits a price for it (see
+  `price_submissions` above) or it gets hand-checked. Exact counts
+  drift slightly between reseeds since NYC Open Data itself changes.
 
 ### API endpoints (`api/app/main.py`)
 
@@ -162,22 +175,26 @@ community-reports UI.
   created on signup.
 - `/search` — plain-English box → AI-parsed filters (reviewable) or
   manual fallback → ranked results + MapLibre map. Each result has a
-  `FavoriteButton` and a `ReportButton` when signed in.
+  `FavoriteButton`, a `ReportButton`, and a `PriceSubmissionButton`
+  when signed in.
 - `/plan` — 7-day station-per-day form + weekly budget + dietary tags
   → draft → remove unwanted days → save (upsert-by-week, RLS-enforced).
 - `/favorites` — "my spots" list for the signed-in user (embedded
   Supabase select `favorites -> food_spots(...)`, no N+1 queries),
   each with an unsave button via the same `FavoriteButton`, plus a
-  `ReportButton`.
+  `ReportButton` and `PriceSubmissionButton`.
 
 ### Tests
 
-41 pytest (`api/tests/`, incl. `seed/`, `search/`, `mealplan/`), 7
-skipped (need live DB/env, not run by default) — unaffected by this
-session's frontend-only change, not re-run. 12 Playwright
-(`web/e2e/`), all passing against the real local stack (not mocks) —
-`auth`, `homepage`, `plan`, `search`, `favorites`, `reports`,
-`supabase` (RLS-boundary check with the anon client).
+44 pytest (`api/tests/`, incl. `seed/`, `search/`, `mealplan/`, and a
+new top-level `test_price_submissions.py` testing the
+`price_submissions` trigger directly at the SQL level — there's no
+Python module wrapping it, students submit straight from the browser).
+Tests needing a live DB are skipped automatically if `DATABASE_URL`
+isn't set. 13 Playwright (`web/e2e/`), all passing against the real
+local stack (not mocks) — `auth`, `homepage`, `plan`, `search`,
+`favorites`, `reports`, `price-submissions`, `supabase` (RLS-boundary
+check with the anon client).
 
 ```
 cd api && uv run pytest
@@ -216,7 +233,16 @@ SUPABASE_SERVICE_ROLE_KEY=...   # from `supabase status`
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
 ```
 
-**`ANTHROPIC_API_KEY` gotcha, hit this session:** a key copied from
+**Dev/test convention, re-confirmed this session:** the whole test
+suite (pytest + Playwright) assumes `ANTHROPIC_API_KEY` is *absent*
+from the running API process, so `/search/parse` returns 503 and
+every signed-in Playwright test exercises the manual-fallback path.
+Sourcing the real key into the API process (e.g. to live-test the AI
+paths per open issue #2) breaks every one of those tests with a
+different error — restart the API with only `DATABASE_URL` set (not
+the key) before running the suite again.
+
+**`ANTHROPIC_API_KEY` gotcha, hit a prior session:** a key copied from
 the Anthropic Console can be an **org-level key not scoped to a
 workspace** (format `sk-ant-usr-...`) — the API then rejects every
 request asking for an `anthropic-workspace-id` header, which the app
@@ -261,11 +287,13 @@ Stop-Process -Id <pid> -Force
 
 ## Open issues / known gaps
 
-1. **Only chain spots have price data** (2,294/27,032, see above).
-   Every independent spot is still `price_source='unknown'`. The
-   proposal's ~300 hand-checked independent spots still need to be
-   entered by hand — real manual work, not something to script or
-   fabricate.
+1. **Most independent (non-chain) spots still have no price data.**
+   Chain spots are backfilled (2,277/26,844, see above) and students
+   can now submit real prices via `PriceSubmissionButton` (updates the
+   median live), but that only covers spots someone actually visits
+   and reports on — the proposal's ~300 hand-checked independent spots
+   still need to be entered by hand as a baseline, real manual work,
+   not something to script or fabricate.
 2. **`ANTHROPIC_API_KEY` is set but unusable** (workspace has no
    credits — see Environment setup above). Add billing, then
    smoke-test `/search/parse` and `/meal-plan/draft` live and update
@@ -305,6 +333,14 @@ Stop-Process -Id <pid> -Force
    this session) has been against `localhost`.
 8. **Windows dev-server port-squatting** — see Environment setup
    above, it's bitten multiple sessions now.
+9. **Applying a new migration locally currently means `supabase db
+   reset`, which wipes all data** (`supabase/seed.sql` is intentionally
+   empty — real data comes from `api/app/seed/run.py`, not it). After
+   any schema change, re-run `uv run python -m app.seed.run` then
+   `uv run python -m app.seed.hand_checked_prices`, in that order, or
+   the DB will look empty/unpriced. `supabase migration up` would
+   apply pending migrations without a full reset — worth switching to
+   once there's more than one or two migrations to replay.
 
 ## Next steps (weeks 10-12: polish, testing, docs, report)
 
@@ -319,28 +355,17 @@ unverified surface:
    see Current state and Open issue #3). **Still open:** the
    moderation side (resolving a report, deciding if/when it flips a
    spot's status) — Muziwandile's area per the proposal.
-3. **Build a "submit a price" feature — professor-requested
-   (2026-10-27 progress-update feedback).** Let a signed-in student
-   who's visited a spot add what they actually paid. This isn't a new
-   idea grafted on: `price_source` already has a `'community'` value
-   and `docs/DATA_MODEL.md` already says food_spots is "enriched by
-   the hand-checked list and community edits" — it was designed for
-   from week 1-3, just never built. Recommended approach (not yet
-   decided as final, but reasoned through): a new `price_submissions`
-   table (`spot_id`, `user_id`, `price_cents`, `visited_at`,
-   `created_at`), RLS'd insert-own-rows-only like `favorites` and
-   `community_reports`; `food_spots.typical_meal_price_cents` gets
-   recomputed as the median of recent submissions and `price_source`
-   flips to `'community'` once enough exist. Rejected alternative:
-   letting a student's submission write `food_spots` directly — one
-   bad-faith or mistaken entry would corrupt the price with no audit
-   trail or recovery path, and there's no moderation layer to catch
-   it (same unresolved moderation question as community reports,
-   open issue #3). A median-of-submissions table sidesteps needing
-   moderation before this can ship.
+3. ~~Build a "submit a price" feature — professor-requested
+   (2026-10-27 progress-update feedback)~~ — done (2026-11-01):
+   `price_submissions` table + `PriceSubmissionButton`, see Key
+   decisions and Current state above. Verified end-to-end live in a
+   browser (not just unit tests): submitted a real price for a
+   previously-unpriced seeded spot, confirmed the trigger updated
+   `food_spots` immediately, and confirmed a fresh search reflected it.
 4. Hand-check a batch of real *independent* (non-chain) spot prices —
-   chain coverage is handled; this is the remaining manual work the
-   proposal's ~300-spot list was meant to cover.
+   chain coverage is handled, and students can now contribute real
+   prices for spots they visit, but a hand-checked baseline for the
+   proposal's ~300-spot list is still real manual work no one's done.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,
