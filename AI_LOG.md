@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-01 — Independent spot price research, batch 3 (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep hand-checking more independent spots" — straight continuation of batches 1-2, same session.
+- **Queried a third slice of stations** (Bedford Av, Astor Pl, Court Sq, Jackson Hts-Roosevelt Av, Sunset Park, Wall St, Columbus Circle, 149 St-Grand Concourse) and sorted candidates by row count instead of alphabetically this time, surfacing several NYC-born fast-casual mini-chains with real coverage: `XI'AN FAMOUS FOODS` (13 near these stations alone), `CHOP'T` (9), `DOS TOROS` (8), `APOLLO BAGELS` (8), `BLACK SEED BAGELS` (6), `LITTLE ITALY PIZZA` (6), `TACOMBI` (6), `THINK COFFEE` (6), `WESTVILLE` (6).
+- **Noticed but deliberately did not grab a batch of actual national chains surfaced in the same query** (Five Guys, Panda Express, CAVA, Potbelly, Blue Bottle Coffee, Insomnia Cookies) — these aren't in `hand_checked_prices.py`'s 41-chain list either, so they're a real gap, but they belong in that script (one-standardized-menu national chains), not `independent_prices.py`. Left as a note for a future session rather than mixing scripts' purposes.
+- **Researched each of the 9 picks individually** via web search against current delivery-platform menus: Xi'an Famous Foods (cheapest regular noodle dish, Pork "Zha Jiang," $12.65), Chop't (base build-your-own salad, $12.19), Dos Toros (a burrito, $10.79), Apollo Bagels (bagel + cream cheese, $5.00), Black Seed Bagels (a breakfast sandwich, Plain Jane, $8.50), Little Italy Pizza (two cheese slices, $9.00), Tacombi (two tacos, $13.00), Think Coffee (a latte, $4.50), Westville (signature Lunch Market Plate, $13.00).
+- **Matching by name again covered more than the station-scoped sample suggested:** full-DB updates landed at Chop't 22, Xi'an Famous Foods 20, Little Italy Pizza 15, Think Coffee 11 — all higher than their station-local counts. Net result this batch: 116 new spots (72→188 total), 9 new business names (24→33 total).
+- **Verified, not assumed:** spot-checked four rows directly in Postgres, full pytest suite re-run (44 passed, no regressions). Updated `HANDOFF.md` counts/next-step and this log entry. 188/300 toward the proposal's independent-spot baseline.
+
 ## 2026-11-01 — Independent spot price research, batch 2 (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code

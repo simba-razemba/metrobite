@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **72 more spots across 24 independent (non-chain) businesses** have
+- **188 more spots across 33 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — the start of
   the proposal's ~300 hand-checked independent spots. Each price was
   researched individually (current menu/delivery listing or recent
@@ -298,14 +298,14 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 72 more are
-   covered by `independent_prices.py` (24 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 188 more are
+   covered by `independent_prices.py` (33 individually-researched
    independent businesses), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live), but that
    only covers spots someone actually visits and reports on — the
    proposal's ~300 hand-checked independent spots is still a work in
-   progress (72/300 so far), real manual work, not something to script
-   or fabricate.
+   progress (188/300 so far), real manual work, not something to
+   script or fabricate.
 2. **`ANTHROPIC_API_KEY` is set but unusable** (workspace has no
    credits — see Environment setup above). Add billing, then
    smoke-test `/search/parse` and `/meal-plan/draft` live and update
@@ -377,9 +377,9 @@ unverified surface:
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. Keep hand-checking real *independent* (non-chain) spot prices —
    chain coverage is handled, students can now contribute real prices
-   for spots they visit, and 24 independent businesses (72 spots) are
-   done via `independent_prices.py` (2026-11-01, two batches), but the
-   proposal's ~300-spot baseline is still mostly outstanding (72/300)
+   for spots they visit, and 33 independent businesses (188 spots) are
+   done via `independent_prices.py` (2026-11-01, three batches), but
+   the proposal's ~300-spot baseline is close but not done (188/300)
    — keep adding researched entries to that file.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success

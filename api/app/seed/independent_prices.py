@@ -71,6 +71,25 @@ PRICES: dict[str, int] = {
     # Halal fast-casual Mexican mini-chain; Adobo Burrito Bowl, consistent
     # across multiple locations' delivery menus.
     "ADOBO MEXICAN GRILL": 1099,
+    # NYC-born hand-pulled-noodle chain (13+ locations); cheapest regular
+    # noodle dish (Pork "Zha Jiang").
+    "XI'AN FAMOUS FOODS": 1265,
+    # NYC-born build-your-own salad chain; base Craft Your Own Salad.
+    "CHOP'T": 1219,
+    # NYC-born Mission-style taqueria chain; a burrito.
+    "DOS TOROS": 1079,
+    # NYC bagel mini-chain; bagel with cream cheese.
+    "APOLLO BAGELS": 500,
+    # NYC bagel mini-chain; a breakfast sandwich (Plain Jane).
+    "BLACK SEED BAGELS": 850,
+    # NYC counter-slice mini-chain; two cheese slices.
+    "LITTLE ITALY PIZZA": 900,
+    # NYC-born taqueria mini-chain; two tacos (Al Pastor).
+    "TACOMBI": 1300,
+    # NYC coffee mini-chain (11 locations); a latte.
+    "THINK COFFEE": 450,
+    # NYC restaurant group; signature Lunch Market Plate (3 vegetables).
+    "WESTVILLE": 1300,
 }
 
 
