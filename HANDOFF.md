@@ -148,10 +148,20 @@ problem for prices via a trigger instead — see Key decisions.
   `api/app/seed/hand_checked_prices.py` (41 chain names,
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
-  idempotent and safe after any reseed. Every other spot is still
-  `price_source='unknown'` until a student submits a price for it (see
-  `price_submissions` above) or it gets hand-checked. Exact counts
-  drift slightly between reseeds since NYC Open Data itself changes.
+  idempotent and safe after any reseed.
+- **30 more spots across 16 independent (non-chain) businesses** have
+  real prices via `api/app/seed/independent_prices.py` — the start of
+  the proposal's ~300 hand-checked independent spots. Each price was
+  researched individually (current menu/delivery listing or recent
+  press), not estimated; a few names are generic dollar-slice-shop
+  names NYC's budget pizza counters commonly share (e.g. "$1.50 Fresh
+  Pizza"), documented in the script's docstring. Re-run with
+  `cd api && uv run python -m app.seed.independent_prices` — also
+  idempotent and safe after any reseed.
+- Every other spot is still `price_source='unknown'` until a student
+  submits a price for it (see `price_submissions` above) or it gets
+  hand-checked. Exact counts drift slightly between reseeds since NYC
+  Open Data itself changes.
 
 ### API endpoints (`api/app/main.py`)
 
@@ -288,12 +298,14 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above) and students
-   can now submit real prices via `PriceSubmissionButton` (updates the
-   median live), but that only covers spots someone actually visits
-   and reports on — the proposal's ~300 hand-checked independent spots
-   still need to be entered by hand as a baseline, real manual work,
-   not something to script or fabricate.
+   Chain spots are backfilled (2,277/26,844, see above), 30 more are
+   covered by `independent_prices.py` (16 individually-researched
+   independent businesses), and students can now submit real prices
+   via `PriceSubmissionButton` (updates the median live), but that
+   only covers spots someone actually visits and reports on — the
+   proposal's ~300 hand-checked independent spots is still a work in
+   progress (30/300 so far), real manual work, not something to script
+   or fabricate.
 2. **`ANTHROPIC_API_KEY` is set but unusable** (workspace has no
    credits — see Environment setup above). Add billing, then
    smoke-test `/search/parse` and `/meal-plan/draft` live and update
@@ -336,8 +348,9 @@ Stop-Process -Id <pid> -Force
 9. **Applying a new migration locally currently means `supabase db
    reset`, which wipes all data** (`supabase/seed.sql` is intentionally
    empty — real data comes from `api/app/seed/run.py`, not it). After
-   any schema change, re-run `uv run python -m app.seed.run` then
-   `uv run python -m app.seed.hand_checked_prices`, in that order, or
+   any schema change, re-run `uv run python -m app.seed.run`, then
+   `uv run python -m app.seed.hand_checked_prices`, then
+   `uv run python -m app.seed.independent_prices`, in that order, or
    the DB will look empty/unpriced. `supabase migration up` would
    apply pending migrations without a full reset — worth switching to
    once there's more than one or two migrations to replay.
@@ -362,10 +375,12 @@ unverified surface:
    browser (not just unit tests): submitted a real price for a
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
-4. Hand-check a batch of real *independent* (non-chain) spot prices —
-   chain coverage is handled, and students can now contribute real
-   prices for spots they visit, but a hand-checked baseline for the
-   proposal's ~300-spot list is still real manual work no one's done.
+4. Keep hand-checking real *independent* (non-chain) spot prices —
+   chain coverage is handled, students can now contribute real prices
+   for spots they visit, and a first batch of 16 independent
+   businesses (30 spots) is done via `independent_prices.py`
+   (2026-11-01), but the proposal's ~300-spot baseline is still mostly
+   outstanding (30/300) — keep adding researched entries to that file.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

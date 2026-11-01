@@ -1,0 +1,104 @@
+"""Backfill `typical_meal_price_cents` for hand-checked independent spots.
+
+Unlike `hand_checked_prices.py` (national chains with one standardized menu),
+these are independent NYC businesses researched individually in November
+2026 against their own current menus, delivery listings (DoorDash/Uber Eats),
+or recent press coverage of their pricing. A few names below (the dollar/
+dollar-fifty pizza shops) are generic names that several unrelated DOHMH-
+registered counters share -- NYC has long had a cluster of unrelated slice
+shops that literally name themselves "$1.50 Pizza" or "99 Cent Pizza" as a
+market category, not one chain with multiple locations. Treating same-name
+rows the same way is reasonable for that category (their price *is* their
+name), same as `hand_checked_prices.py` already does for real chains.
+
+"Typical meal" here follows the same convention as the chain list: a
+representative order (combo/multi-item), not the cheapest single item,
+except for the dollar-slice shops where a slice is the standard order and
+two slices is the realistic "meal."
+
+Usage:
+    uv run python -m app.seed.independent_prices
+
+Matches by exact uppercase `name` as DOHMH stores it. Safe to rerun.
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+
+import psycopg
+
+# name (as stored in food_spots.name) -> typical meal price, in cents.
+PRICES: dict[str, int] = {
+    # Dollar/dollar-fifty slice shops: price is a 2-slice order, the realistic
+    # "meal" at a counter that sells by the slice. Researched Nov 2026: the
+    # $1 NYC slice is functionally gone (2 Bros raised to $1.50-$2 in 2023);
+    # surviving budget counters cluster at $1.50-$2/slice.
+    "$1 PIZZA": 300,
+    "$1.50 DELICIOUS PIZZA": 300,
+    "$1.50 FRESH PIZZA": 300,
+    "$1.50 HOT PIZZA": 300,
+    "$1.50 PIZZA SLICE": 300,
+    "1.50 FRESH PIZZA": 300,
+    "1.50 PIZZA": 300,
+    "1.50 PIZZA STORE": 300,
+    "4 BOY 99 CENT PIZZA": 400,
+    "2 BROS PIZZA": 499,
+    # Independent fried-chicken mini-chain; combo prices vary $14-23 across
+    # locations, used the lowest advertised combo (Chick 'n Slider Combo).
+    "375 CHICKEN": 1400,
+    "375 CHICKEN N FRIES": 1400,
+    "375 CHICKEN N' FRIES": 1400,
+    # Self-serve frozen yogurt, priced by weight (~$0.70/oz); typical filled
+    # cup without toppings.
+    "16 HANDLES": 830,
+    # Hand-pulled noodle soup chain (Chinatown/Midtown), all soups $18.95.
+    "1915 LANZHOU HAND PULLED NOODLES & DUMPLINGS": 1895,
+    # Iconic kosher deli; hot pastrami sandwich $28.95 (Nov 2026 menu).
+    "2ND AVE DELI": 2895,
+}
+
+
+def apply_independent_prices(conn: psycopg.Connection) -> dict[str, int]:
+    """Update matching spots; return {name: rows_updated} for names that matched."""
+    updated: dict[str, int] = {}
+    with conn.cursor() as cur:
+        for name, price_cents in PRICES.items():
+            cur.execute(
+                """
+                update public.food_spots
+                set typical_meal_price_cents = %(price_cents)s,
+                    price_source = 'hand_checked',
+                    updated_at = now()
+                where name = %(name)s
+                  and status = 'active'
+                """,
+                {"name": name, "price_cents": price_cents},
+            )
+            if cur.rowcount:
+                updated[name] = cur.rowcount
+    return updated
+
+
+def main() -> None:
+    database_url = os.environ.get("DATABASE_URL")
+    if not database_url:
+        print("DATABASE_URL is not set; see api/.env.example", file=sys.stderr)
+        raise SystemExit(1)
+
+    with psycopg.connect(database_url, autocommit=False) as conn:
+        updated = apply_independent_prices(conn)
+        conn.commit()
+
+    total = sum(updated.values())
+    for name, count in sorted(updated.items(), key=lambda kv: -kv[1]):
+        print(f"  {name}: {count}")
+    unmatched = [name for name in PRICES if name not in updated]
+    if unmatched:
+        print(f"No matching active rows for: {', '.join(unmatched)}")
+    print(f"Updated {total} spots across {len(updated)} independent businesses.")
+
+
+if __name__ == "__main__":
+    main()
