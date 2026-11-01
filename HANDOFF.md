@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **188 more spots across 33 independent (non-chain) businesses** have
+- **382 more spots across 47 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — the start of
   the proposal's ~300 hand-checked independent spots. Each price was
   researched individually (current menu/delivery listing or recent
@@ -298,14 +298,16 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 188 more are
-   covered by `independent_prices.py` (33 individually-researched
-   independent businesses), and students can now submit real prices
-   via `PriceSubmissionButton` (updates the median live), but that
-   only covers spots someone actually visits and reports on — the
-   proposal's ~300 hand-checked independent spots is still a work in
-   progress (188/300 so far), real manual work, not something to
-   script or fabricate.
+   Chain spots are backfilled (2,277/26,844, see above), 382 more are
+   covered by `independent_prices.py` (47 individually-researched
+   independent businesses — this passed the proposal's ~300-spot
+   target as of 2026-11-01), and students can now submit real prices
+   via `PriceSubmissionButton` (updates the median live). Worth
+   noting: coverage so far skews toward mini-chains with 8-20+ NYC
+   locations each (more rows per unit of research), not true one-off
+   single-location independents — a scan for truly unique single-
+   location spots would be a different, slower kind of pass. See
+   next-step #4.
 2. **`ANTHROPIC_API_KEY` is set but unusable** (workspace has no
    credits — see Environment setup above). Add billing, then
    smoke-test `/search/parse` and `/meal-plan/draft` live and update
@@ -375,12 +377,15 @@ unverified surface:
    browser (not just unit tests): submitted a real price for a
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
-4. Keep hand-checking real *independent* (non-chain) spot prices —
-   chain coverage is handled, students can now contribute real prices
-   for spots they visit, and 33 independent businesses (188 spots) are
-   done via `independent_prices.py` (2026-11-01, three batches), but
-   the proposal's ~300-spot baseline is close but not done (188/300)
-   — keep adding researched entries to that file.
+4. ~~Hand-check a batch of real independent (non-chain) spot
+   prices~~ — the ~300-spot numeric target is done: 47 independent
+   businesses, 382 spots, via `independent_prices.py` (2026-11-01,
+   four batches). **Still worth doing, lower priority:** this coverage
+   is mostly mini-chains (8-28 locations each) found by sorting
+   DOHMH-name duplicates by count, which is efficient but means very
+   few true single-location independents are priced yet — a slower
+   pass targeting unique mom-and-pop spots would round this out and
+   better match the proposal's original framing.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

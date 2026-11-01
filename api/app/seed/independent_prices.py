@@ -76,8 +76,10 @@ PRICES: dict[str, int] = {
     "XI'AN FAMOUS FOODS": 1265,
     # NYC-born build-your-own salad chain; base Craft Your Own Salad.
     "CHOP'T": 1219,
-    # NYC-born Mission-style taqueria chain; a burrito.
+    # NYC-born Mission-style taqueria chain; a burrito. Two DOHMH name
+    # variants for the same chain.
     "DOS TOROS": 1079,
+    "DOS TOROS TAQUERIA": 1079,
     # NYC bagel mini-chain; bagel with cream cheese.
     "APOLLO BAGELS": 500,
     # NYC bagel mini-chain; a breakfast sandwich (Plain Jane).
@@ -90,6 +92,33 @@ PRICES: dict[str, int] = {
     "THINK COFFEE": 450,
     # NYC restaurant group; signature Lunch Market Plate (3 vegetables).
     "WESTVILLE": 1300,
+    # NYC-born coffee mini-chain; an oat milk latte. Two DOHMH name variants.
+    "BLANK STREET COFFEE": 465,
+    "BLANK STREET": 465,
+    # NYC-born French cafe chain; breakfast sandwich (price consistent
+    # across multiple NYC locations).
+    "MAMAN": 1400,
+    # NYC-born juice/smoothie chain; cheapest smoothie (Smooth Strawberry).
+    "JUICE GENERATION": 1275,
+    # NYC-born coffee chain; a latte.
+    "GREGORY'S COFFEE": 660,
+    # NYC-born fast-casual grain-bowl chain; base build-your-own bowl.
+    "DIG INN": 1250,
+    # Coffee chain (Australian-style, many NYC locations); a flat white.
+    "BLUESTONE LANE": 605,
+    # NYC French cafe chain; a small latte.
+    "LE CAFE COFFEE": 575,
+    # NYC sandwich-shop chain; a representative hot sandwich (turkey).
+    "LENWICH": 979,
+    # NYC-born coffee chain; a latte.
+    "BIRCH COFFEE": 375,
+    # Iconic NYC bakery; a banana pudding cup.
+    "MAGNOLIA BAKERY": 575,
+    # NYC-born lobster-roll chain; the smallest (quarter-pound) roll.
+    "LUKE'S LOBSTER": 2600,
+    # NYC bagel chain ("#1 Bagel + Lox in NYC" per USA Today/Time Out);
+    # a plain bagel with cream cheese, not their premium lox sandwich.
+    "ZUCKER'S BAGELS & SMOKED FISH": 500,
 }
 
 

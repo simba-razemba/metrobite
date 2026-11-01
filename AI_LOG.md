@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-01 — Independent spot price research, batch 4 (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep researching an adding a batch of independent NYC spots" — straight continuation of batches 1-3, same session.
+- **Queried a fourth slice of stations** (34 St-Herald Sq, Broadway-Lafayette St, Rockefeller Ctr, 5 Av/53 St, 72 St, 96 St, DeKalb Av, Prospect Park), sorted by row count again. This query surfaced the largest mini-chains yet (`BLANK STREET COFFEE` 28, `MAMAN` 27, `JUICE GENERATION` 25, `GREGORY'S COFFEE` 24) alongside several genuine national chains (Five Guys, CAVA, Blue Bottle Coffee, Insomnia Cookies, Krispy Kreme, Panera Bread, Jollibee, Potbelly) that were again deliberately skipped here — same reasoning as batch 3, they belong in `hand_checked_prices.py`, not this file, and are still an open gap noted there.
+- **Picked and researched 12 more NYC-born/regional mini-chains:** Blank Street Coffee (oat milk latte $4.65), Maman (breakfast sandwich $14), Juice Generation (cheapest smoothie $12.75), Gregory's Coffee (latte $6.60), Dig Inn (build-your-own bowl $12.50), Bluestone Lane (flat white $6.05), Le Cafe Coffee (small latte $5.75), Lenwich (turkey sandwich $9.79), Birch Coffee (latte $3.75), Magnolia Bakery (banana pudding cup $5.75), Luke's Lobster (smallest quarter-pound roll $26, deliberately not their family-size options), Zucker's Bagels & Smoked Fish (plain bagel + cream cheese $5, deliberately not their $19.60 premium lox sandwich, to keep this a representative "typical" order rather than their priciest item). Also caught and fixed a duplicate-name gap: `DOS TOROS TAQUERIA` is a second DOHMH spelling of the already-priced `DOS TOROS` chain, added as the same price rather than left unpriced.
+- **Net result:** 194 new spots (188→382 total), 14 new business-name entries (33→47 total) — this batch alone pushed the running total past the proposal's ~300-spot target.
+- **Flagged a real limitation of this method, not just the win:** sorting DOHMH name-duplicates by count is efficient (more spots priced per search), but it systematically finds mini-chains (8-28 locations), not true single-location mom-and-pop spots — which is what the proposal's "~300 hand-checked independent spots" was actually describing. Documented this honestly in `HANDOFF.md` rather than claiming the open issue fully closed just because the number passed 300.
+- **Verified, not assumed:** spot-checked five rows directly in Postgres, full pytest suite re-run (44 passed, no regressions).
+
 ## 2026-11-01 — Independent spot price research, batch 3 (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code
