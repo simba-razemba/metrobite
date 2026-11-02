@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **514 more spots across 179 independent (non-chain) businesses** have
+- **518 more spots across 182 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,9 +157,12 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 134 of the 179 businesses (batches
-  5-29, 2026-11-01/02) are true single-location independents instead,
-  a slower but more representative pass. Batches 14-29 switched
+  since one price covers many rows); 146 of the 182 businesses (batches
+  5-30, 2026-11-01/02; this count was recomputed directly from the DB
+  during batch 30 after a small discrepancy turned up in the
+  batch-to-batch running tally — see AI_LOG.md's batch 30 entry) are
+  true single-location independents instead, a slower but more
+  representative pass. Batches 14-30 switched
   sourcing strategy from scanning the single-location candidate list
   alphabetically to targeting well-known, well-documented NYC
   restaurants directly (Keens Steakhouse, Lilia, Lucali, Lombardi's,
@@ -177,7 +180,8 @@ problem for prices via a trigger instead — see Key decisions.
   Bird, Daniel, Delmonico's, Dominique Ansel Bakery, The Dutch,
   Empire Diner, Ellen's Stardust Diner, Emily, El Quijote, Francie,
   Freemans, Fedora, Gramercy Tavern, Gabriel Kreuther, Grimaldi's
-  Pizzeria, Greywind). Re-run
+  Pizzeria, Greywind, Hearth, Hometown Bar-B-Que, Harlem Tavern).
+  Re-run
   with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
@@ -321,14 +325,14 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 514 more are
-   covered by `independent_prices.py` (179 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 518 more are
+   covered by `independent_prices.py` (182 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 134 of the 179 businesses (batches
-   5-29) are true single-location independents, via the
+   rows per unit of research); 146 of the 182 businesses (batches
+   5-30) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -402,9 +406,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 179 independent
-   businesses, 514 spots, via `independent_prices.py` (2026-11-01/02,
-   twenty-nine batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 182 independent
+   businesses, 518 spots, via `independent_prices.py` (2026-11-01/02,
+   thirty batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -416,10 +420,11 @@ unverified surface:
    candidates (the unfiltered K/L, M, N, O/P, S, T, U, V, and W-Z
    candidate lists ran 1,300-1,600+ rows each, too many to eyeball);
    batches 23-28 circled back to the A/B/C/D/E/F range not covered in the
-   prior session, and batch 29 jumped to targeting well-known G-named
-   restaurants directly once the G range's single-location list proved
-   to be almost entirely small/generic spots with no findable official
-   menus. 134 true single-location spots found so
+   prior session, and batches 29-30 jumped to targeting well-known
+   G- and H-named restaurants directly once each range's
+   single-location list proved to be almost entirely small/generic
+   spots with no findable official menus. 146 true single-location
+   spots found so
    far across many NYC neighborhoods and cuisines (Israeli, fish and
    chips, Japanese, Taiwanese, Fuzhounese, soul food (x2), famous
    pizzerias, Trinidadian, Thai, Ethiopian, halal, Chinese, Italian
@@ -571,7 +576,18 @@ unverified surface:
    market, not the restaurant), Gelso & Grand (403 Forbidden on its
    own site), Guastavino's (confirmed closed as a public restaurant,
    now a private event space), and Gotham Bar and Grill (not in the
-   `food_spots` table under any name variant).
+   `food_spots` table under any name variant). Batch 30 used the same
+   direct-targeting strategy for H-named restaurants: priced 3 of 9
+   candidates (Hearth, Hometown Bar-B-Que, Harlem Tavern), all
+   confirmed on their own current menus. Skipped Houseman (TLS
+   certificate mismatch on its own domain), Han Dynasty and Harlem
+   Shake (both render their official menus with dish names but no
+   price text), Hop Kee (cash-only, no official website), and Hanjan
+   and Hwa Yuan Szechuan (no reachable official domain, with Hanjan's
+   WebSearch results suggesting a possible rename to "Anto" too
+   ambiguous to guess). Also caught and fixed a bookkeeping drift in
+   the single-location running tally during this batch — see AI_LOG.md
+   batch 30 and next-step #4's business-count note above.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

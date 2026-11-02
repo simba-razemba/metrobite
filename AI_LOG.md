@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 30 — H range, SSL and JS-pricing skips
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-29.
+- **Found 9 candidates in the H range**, targeted directly by name again (same strategy as batch 29): Hearth, Houseman, Han Dynasty, Hometown Bar-B-Que, Hop Kee, Hanjan, Hwa Yuan Szechuan, Harlem Tavern, Harlem Shake.
+- **3 of 9 priced:** Hearth (Maccheroni, $32.00, confirmed on own current dinner menu), Hometown Bar-B-Que (half pound sliced brisket, $20.00, confirmed on own current menu), Harlem Tavern (Truffle Burger, $19.00, confirmed on own current menu).
+- **6 skipped:** Houseman's own domain (housemanrestaurant.com) failed TLS certificate validation (cert registered to Squarespace's shared infrastructure, not the vanity domain) so WebFetch refused the connection; Han Dynasty's own site (handynasty.net) renders menu items with no price text at all (neither lunch nor dinner pages); Hop Kee is cash-only with no official website found; Hanjan's own domain (nyhanjan.com) 404'd and WebSearch hits suggest it may have been renamed/replaced by "Anto," too ambiguous to guess; Hwa Yuan Szechuan has no reachable official domain (hwayuanszechuan.com doesn't resolve); Harlem Shake's own site (harlemshake.com, redirected from harlemshakenyc.com) renders its menu with no price text, same failure mode as Han Dynasty.
+- **Net result:** 4 new spots (514→518 total), 3 new business names (179→182 total) — 2 of the 3 (Hearth, Harlem Tavern) are true single-location independents; Hometown Bar-B-Que has 2 locations.
+- **Bookkeeping correction:** recomputed the single-location count directly from the DB (`select name, count(*) from food_spots where name = any(PRICES.keys()) group by name`, counting names with `count(*) = 1`) instead of carrying forward the running tally batch-to-batch, and found the true count is **146 of 182** businesses — not the 134 of 179 the running tally through batch 29 claimed. The two numbers had drifted apart over many batches (likely small arithmetic slips compounding), so this batch's totals below use the freshly recomputed, verified number rather than 134+2.
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres (price, price_source, and single-location count), full pytest suite re-run (44 passed), and the 146/182 single-location figure was computed by direct DB query rather than incremented by hand.
+
 ## 2026-11-02 — Independent spot price research, batch 29 — jumped to well-known G names
 
 - **Who:** Simbarashe, via Claude Code

@@ -588,6 +588,16 @@ PRICES: dict[str, int] = {
     # Hudson Yards New American restaurant; the Greywind Burger,
     # confirmed directly on the restaurant's own current menu.
     "GREYWIND": 3400,
+    # East Village Tuscan-American farm-to-table restaurant (Marco
+    # Canora); the Maccheroni (pork ragu, whipped ricotta, rosemary),
+    # confirmed directly on the restaurant's own current dinner menu.
+    "HEARTH": 3200,
+    # Red Hook Brooklyn barbecue restaurant; a half pound of sliced
+    # brisket, confirmed directly on the restaurant's own current menu.
+    "HOMETOWN BAR-B-QUE": 2000,
+    # Harlem gastropub; the Truffle Burger, confirmed directly on the
+    # restaurant's own current menu.
+    "HARLEM TAVERN": 1900,
 }
 
 
