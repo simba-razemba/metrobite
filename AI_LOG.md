@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-01 — Independent spot price research, batch 7 — outer-borough single-location spots (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "Keep going" — continuing batches 5-6's single-location query pattern, same session.
+- **Queried outer-borough stations this time** (Pelham Bay Park, Morris Park, Brighton Beach, Church Av, Kings Hwy, Rockaway Av, Woodside-61 St, Steinway St, 82 St-Jackson Hts, Parkchester) with the same name-count-one filter, further tightening the exclusion regex (`billiards|baths|ktv|post$`) after noticing an ancient-baths spa and a veterans' post slip through earlier rounds. This neighborhood mix surfaced mostly small immigrant-owned restaurants — closer to the proposal's actual target than the Manhattan-heavy mini-chain batches.
+- **One name needed a sanity check before pricing:** `ALI ROTI` in the DB turned out to match the `ALI'S ROTI SHOP` brand (multiple Brooklyn/Queens locations, consistent menu) once searched under its full name — priced it as that chain's chicken roti rather than treating the DOHMH abbreviation as a mystery business.
+- **Dropped one candidate rather than force a guess:** `ADDEO'S OF THE BRONX` returned conflicting info (a bakery called Addeo Bakers vs. a same-named restaurant on OpenTable, no reliable overlapping price data) — skipped it instead of picking a number that wasn't actually sourced, consistent with the project's standing rule to never fabricate NYC data.
+- **Researched 7 single/two-location independents individually:** Andrew Bellucci's Pizzeria (Astoria; two classic slices, $7), Ali Roti (chicken roti, $11), Annapurna Thakali Kitchen (Jackson Heights Nepali; cheapest entree, vegetable dhendo, $13), Arepas Cafe (Astoria Venezuelan; cheapest filled arepa, $11), Bangla Garden Restaurant (Bronx Bangladeshi, near Church Av; goat curry with rice, $8.99), Am Thai Bistro (Brooklyn, Church Ave; pad thai, $19), Akwaaba Restaurant (Ghanaian; cheapest dish, jollof rice with stew, $18.95).
+- **Net result:** 7 new spots (396→403 total), 7 new business names (61→68 total) — 21 of the 68 independent businesses are now true single/two-location spots rather than mini-chains.
+- **Verified, not assumed:** spot-checked five rows directly in Postgres, full pytest suite re-run (44 passed in 8s).
+
 ## 2026-11-01 — Independent spot price research, batch 6 — more single-location spots (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code

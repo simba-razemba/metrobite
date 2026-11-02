@@ -155,6 +155,22 @@ PRICES: dict[str, int] = {
     # Prospect Heights Chinese restaurant (357 Franklin Ave, address
     # confirms match); roast pork fried rice.
     "357 HONG KONG CAFE": 975,
+    # Astoria artisanal pizzeria; two classic NYC slices.
+    "ANDREW BELLUCCI'S PIZZERIA": 700,
+    # Caribbean roti chain, several Brooklyn/Queens locations under this
+    # name; chicken roti (consistent across locations' delivery menus).
+    "ALI ROTI": 1100,
+    # Jackson Heights Nepali/Thakali restaurant; cheapest full entree
+    # (vegetable dhendo), not their pricier thali sets.
+    "ANNAPURNA THAKALI KITCHEN": 1300,
+    # Astoria Venezuelan arepa spot; cheapest filled arepa (Carne Mechada).
+    "AREPAS CAFE": 1100,
+    # Bronx Bangladeshi restaurant (near Church Av); goat curry with rice.
+    "BANGLA GARDEN RESTAURANT": 899,
+    # Brooklyn Thai restaurant (Church Ave); pad thai.
+    "AM THAI BISTRO": 1900,
+    # Ghanaian restaurant; cheapest full dish (jollof rice with stew).
+    "AKWAABA RESTAURANT": 1895,
 }
 
 

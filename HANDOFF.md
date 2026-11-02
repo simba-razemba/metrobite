@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **396 more spots across 61 independent (non-chain) businesses** have
+- **403 more spots across 68 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,8 +157,8 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 14 of the 61 businesses (batches
-  5-6, 2026-11-01) are true single/two-location independents instead,
+  since one price covers many rows); 21 of the 68 businesses (batches
+  5-7, 2026-11-01) are true single/two-location independents instead,
   a slower but more representative pass. Re-run with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
@@ -382,21 +382,22 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 61 independent
-   businesses, 396 spots, via `independent_prices.py` (2026-11-01,
-   six batches). **Still worth doing, lower priority:** batches 1-4
+   prices~~ — the ~300-spot numeric target is done: 68 independent
+   businesses, 403 spots, via `independent_prices.py` (2026-11-01,
+   seven batches). **Still worth doing, lower priority:** batches 1-4
    mostly found mini-chains (8-28 locations each) by sorting DOHMH-
    name duplicates by count — efficient, but not single-location
-   independents. Batches 5-6 switched to querying for names appearing
+   independents. Batches 5-7 switched to querying for names appearing
    exactly once DB-wide (`name in (select name from food_spots group
-   by name having count(*) = 1)`), finding 14 true single/two-location
-   spots so far (12 Chairs Cafe, A Salt & Battery, Afuri Ramen &
-   Dumpling, 8090 Taiwan Cuisine, A Bite of Fuzhou, Akimoto Sushi, 456
-   New Shanghai, Amy Ruth's, Artichoke Basille's, A & A Bake and
-   Double Shop, 888 Hudson Thai, Addey Ababa Ethiopian Cuisine, Al
-   Aqsa Restaurant & Sweets, 357 Hong Kong Cafe). Keep going with that
-   query pattern for future rounds — slower per spot than the
-   mini-chain approach but closer to the proposal's actual framing.
+   by name having count(*) = 1)`), finding 21 true single/two-location
+   spots so far across many NYC neighborhoods and cuisines (Israeli,
+   fish and chips, Japanese, Taiwanese, Fuzhounese, soul food, famous
+   pizzerias, Trinidadian, Thai, Ethiopian, halal, Chinese, Italian,
+   Caribbean roti, Nepali, Venezuelan, Bangladeshi, Ghanaian — see the
+   script for the full list and each one's price source). Keep going
+   with that query pattern for future rounds — slower per spot than
+   the mini-chain approach but closer to the proposal's actual
+   framing.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,
