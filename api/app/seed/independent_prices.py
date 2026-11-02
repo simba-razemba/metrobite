@@ -188,6 +188,22 @@ PRICES: dict[str, int] = {
     # related name, "Asian Halal Kitchen Grilling" -- used its pricing as the
     # best available match rather than leaving this unpriced).
     "ASIAN HALAL KITCHEN": 1199,
+    # Crown Heights wood-fired Neapolitan pizzeria; cheapest personal pizza
+    # (Marinara), not a per-slice price (they serve whole pies).
+    "BARBONCINO PIZZA": 1200,
+    # Fort Greene Ethiopian restaurant; a vegetable main (tikil gomen).
+    "BATI ETHIOPIAN KITCHEN": 1900,
+    # Boerum Hill artisan bakery (also a Franklin Ave location); a croissant.
+    "BIEN CUIT": 685,
+    # Prospect Heights Mexican-Indian fusion restaurant; cheapest 2-taco
+    # order (Chicken Tinga).
+    "ALTA CALIDAD": 1600,
+    # Boerum Hill Middle Eastern restaurant; a falafel sandwich.
+    "BEDOUIN TENT": 1000,
+    # Crown Heights Nigerian suya restaurant; cheapest suya bowl.
+    "BROOKLYN SUYA": 2100,
+    # East New York Bangladeshi restaurant; chicken curry.
+    "BOITHAK KHANA KITCHEN & SWEETS": 800,
 }
 
 

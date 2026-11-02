@@ -2,6 +2,15 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-01 — Independent spot price research, batch 9 — Crown Heights/Fort Greene/Boerum Hill cluster (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going with more single-location spots" — continuing batches 5-8's query pattern, same session.
+- **Queried a Brooklyn-focused set of stations** (Broadway Junction, Euclid Av, Flatbush Av-Brooklyn College, Jay St-MetroTech, Hoyt-Schermerhorn Sts, Franklin Av, New Lots Av, Junius St, Rockaway Pkwy, East 105 St) with the same name-count-one filter. Several results clustered geographically near Franklin Ave even though the query was station-based, not neighborhood-based, confirmed by cross-checking two results' addresses (Barboncino at 781 Franklin Ave, Brooklyn Suya at 717 Franklin Ave) against the search results rather than assuming proximity.
+- **Researched 7 single/two-location independents individually:** Barboncino Pizza (Crown Heights wood-fired Neapolitan pizzeria; cheapest personal pie, Marinara, $12 — noted in the script that this chain sells whole pies, not slices, unlike most other pizza entries), Bati Ethiopian Kitchen (Fort Greene; a vegetable main, tikil gomen, $19), Bien Cuit (Boerum Hill artisan bakery; a plain croissant, $6.85), Alta Calidad (Prospect Heights Mexican-Indian fusion; cheapest 2-taco order, Chicken Tinga, $16), Bedouin Tent (Boerum Hill Middle Eastern; a falafel sandwich, $10), Brooklyn Suya (Crown Heights Nigerian; cheapest suya bowl, $21), Boithak Khana Kitchen & Sweets (East New York Bangladeshi; chicken curry, $8).
+- **Net result:** 7 new spots (410→417 total), 7 new business names (75→82 total) — 35 of the 82 independent businesses are now true single/two-location spots.
+- **Verified, not assumed:** spot-checked five rows directly in Postgres, full pytest suite re-run (44 passed in 8s).
+
 ## 2026-11-01 — Independent spot price research, batch 8 — more neighborhoods, two lower-confidence matches flagged (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code
