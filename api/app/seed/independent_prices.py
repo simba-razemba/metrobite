@@ -427,6 +427,24 @@ PRICES: dict[str, int] = {
     # the Yardbird Fried Chicken (2pc), corroborated across two
     # independent searches.
     "RED ROOSTER HARLEM / GINNY'S SUPPER CLUB": 3400,
+    # East Village Italian pizzeria/restaurant (build-your-own-pasta
+    # concept); the dinner prix-fixe (family-style appetizers, wine/beer/
+    # sangria, one main course), confirmed directly on the restaurant's
+    # own current site.
+    "SAN MARZANO": 5800,
+    # West Village omakase sushi restaurant (chef Daisuke Nakazawa, of
+    # "Jiro Dreams of Sushi"); the 21-course counter omakase, confirmed
+    # via a recent, reputable food-press review.
+    "SUSHI NAKAZAWA": 19000,
+    # Legendary Harlem soul food restaurant; Waffle with Harlem Style
+    # Fried Chicken, confirmed directly on the restaurant's own current
+    # menu page.
+    "SYLVIA'S": 2400,
+    # West Village Michelin-starred South Indian restaurant; Dindigul
+    # Biryani (goat), a representative mid-range main (menu mains range
+    # $36-$54, plus one $145 shared crab special), confirmed directly on
+    # the restaurant's own current menu.
+    "SEMMA": 4200,
 }
 
 

@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **475 more spots across 140 independent (non-chain) businesses** have
+- **479 more spots across 144 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,9 +157,9 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 93 of the 140 businesses (batches
-  5-18, 2026-11-01/02) are true single-location independents instead,
-  a slower but more representative pass. Batches 14-18 switched
+  since one price covers many rows); 97 of the 144 businesses (batches
+  5-19, 2026-11-01/02) are true single-location independents instead,
+  a slower but more representative pass. Batches 14-19 switched
   sourcing strategy from scanning the single-location candidate list
   alphabetically to targeting well-known, well-documented NYC
   restaurants directly (Keens Steakhouse, Lilia, Lucali, Lombardi's,
@@ -169,7 +169,8 @@ problem for prices via a trigger instead — see Key decisions.
   Noodle Pudding, Oiji Mi, Oxomoco, Okonomi/Yuji Ramen, Pastis,
   Patsy's, Pete's Tavern, Peter Luger, both Pies 'n' Thighs locations,
   Russian Tea Room, RedFarm, Raoul's, Rubirosa, River Cafe, Quality
-  Meats, Red Rooster Harlem). Re-run with
+  Meats, Red Rooster Harlem, San Marzano, Sushi Nakazawa, Sylvia's,
+  Semma). Re-run with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
 - Every other spot is still `price_source='unknown'` until a student
@@ -312,13 +313,13 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 475 more are
-   covered by `independent_prices.py` (140 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 479 more are
+   covered by `independent_prices.py` (144 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 93 of the 140 businesses (batches 5-18)
+   rows per unit of research); 97 of the 144 businesses (batches 5-19)
    are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
@@ -393,60 +394,71 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 133 independent
-   businesses, 475 spots, via `independent_prices.py` (2026-11-01/02,
-   eighteen batches). **Still worth doing, lower priority:** batches
+   prices~~ — the ~300-spot numeric target is done: 144 independent
+   businesses, 479 spots, via `independent_prices.py` (2026-11-01/02,
+   nineteen batches). **Still worth doing, lower priority:** batches
    1-4 mostly found mini-chains (8-28 locations each) by sorting
    DOHMH-name duplicates by count — efficient, but not single-location
    independents. Batches 5-13 switched to querying for names appearing
    exactly once DB-wide (`name in (select name from food_spots group
    by name having count(*) = 1)`), scanning first alphabetically then
-   by borough; batches 14-18 switched again to targeting recognizable,
+   by borough; batches 14-19 switched again to targeting recognizable,
    well-documented NYC institutions directly by name once the
    alphabetical scan stopped surfacing easy candidates (the unfiltered
-   K/L, M, N, and O/P candidate lists ran 1,300-1,600+ rows each, too
-   many to eyeball). 93 true single-location spots found so far across
-   many NYC neighborhoods and cuisines (Israeli, fish and chips,
-   Japanese, Taiwanese, Fuzhounese, soul food, famous pizzerias,
-   Trinidadian, Thai, Ethiopian, halal, Chinese, Italian, Caribbean
-   roti, Nepali, Venezuelan, Bangladeshi, Ghanaian, Turkish, Mexican,
-   vegan Chinese, Indian, Nigerian, Middle Eastern, upscale Manhattan
-   Italian/French fine dining, historic Greenwich Village cafe/bistro,
-   Michelin-starred Mexican (x2), Michelin-starred tasting menu (x5),
-   iconic bagel shop, Nolita small plates (x2), Brooklyn brunch,
-   historic Coney Island Italian, iconic hot dog stand, famous
-   Brooklyn pizzeria, Korean vegetarian, Lower East Side ramen (x2),
-   iconic UES burger bar, classic Theater District American, historic
-   Midtown steakhouse (x2), historic Nolita pizzeria, UES Italian
-   (x2), Central Park South upscale Italian/seafood, Chinatown pop-up
+   K/L, M, N, O/P, and S candidate lists ran 1,300-1,600+ rows each,
+   too many to eyeball). 97 true single-location spots found so far
+   across many NYC neighborhoods and cuisines (Israeli, fish and
+   chips, Japanese, Taiwanese, Fuzhounese, soul food (x2), famous
+   pizzerias, Trinidadian, Thai, Ethiopian, halal, Chinese, Italian,
+   Caribbean roti, Nepali, Venezuelan, Bangladeshi, Ghanaian, Turkish,
+   Mexican, vegan Chinese, Indian, Nigerian, Middle Eastern, upscale
+   Manhattan Italian/French fine dining, historic Greenwich Village
+   cafe/bistro, Michelin-starred Mexican (x2), Michelin-starred
+   tasting menu (x6), Michelin-starred South Indian, iconic bagel
+   shop, Nolita small plates (x2), Brooklyn brunch, historic Coney
+   Island Italian, iconic hot dog stand, famous Brooklyn pizzeria,
+   Korean vegetarian, Lower East Side ramen (x2), iconic UES burger
+   bar, classic Theater District American, historic Midtown
+   steakhouse (x2), historic Nolita pizzeria, UES Italian (x2),
+   Central Park South upscale Italian/seafood, Chinatown pop-up
    Chinese-American, Williamsburg oyster bar, Williamsburg pasta,
    Danny Meyer Roman trattoria, Park Slope Indian, upscale Japanese
-   chain (x2), East Village Hawaiian, LES omakase, LES contemporary,
-   famously no-website Brooklyn Heights Italian, Meatpacking French
-   bistro, historic Midtown Italian, historic Gramercy tavern,
-   world-famous steakhouse (x2), Brooklyn fried chicken (x2),
-   historic Midtown tea room, Upper West Side modern Chinese, SoHo
-   French bistro, DUMBO riverside fine dining, Midtown modern
-   steakhouse, Harlem soul food — see the script for the full list and
-   each one's price source). Ten candidates (Addeo's of the Bronx,
-   Empellon Al Pastor, Harry Cipriani, Il Buco, Indian Accent, Elias
-   Corner for Fish, Minca Ramen Factory, Margon Restaurant, Night of
-   Joy, Rao's) were deliberately skipped when pricing couldn't be
-   reliably sourced — Empellon's own current menu/operating status
-   couldn't be confirmed online, Harry Cipriani's only found price
-   came from a single diner review, Il Buco's search results kept
-   surfacing its separate sister restaurant (Il Buco Alimentari &
-   Vineria) instead, Indian Accent had conflicting tasting-menu
-   prices ($56-135) with no primary-source confirmation, Elias Corner
-   for Fish and Rao's both have no printed menu at all (diners are
-   told verbally what's available, prices quoted nowhere in writing)
-   so no figures could be sourced from an actual menu (only
-   secondhand diner reviews), Minca turned out to have permanently
-   closed in July 2025 (confirmed via EV Grieve neighborhood press),
-   Margon had a genuine, unresolved price conflict for its signature
-   Cuban sandwich ($10-$22 across different delivery platforms, no
-   single current source), and Night of Joy is a cocktail bar where
-   sources conflicted on whether it even serves food at all.
+   chain (x2), East Village Hawaiian, LES omakase (x2), LES
+   contemporary, famously no-website Brooklyn Heights Italian,
+   Meatpacking French bistro, historic Midtown Italian, historic
+   Gramercy tavern, world-famous steakhouse (x2), Brooklyn fried
+   chicken (x2), historic Midtown tea room, Upper West Side modern
+   Chinese, SoHo French bistro, DUMBO riverside fine dining, Midtown
+   modern steakhouse, East Village build-your-own pasta — see the
+   script for the full list and each one's price source). Fifteen
+   candidates (Addeo's of the Bronx, Empellon Al Pastor, Harry
+   Cipriani, Il Buco, Indian Accent, Elias Corner for Fish, Minca
+   Ramen Factory, Margon Restaurant, Night of Joy, Rao's, Sushi
+   Yasuda, Sahadi's (Pier 57 kiosk), Shuko, Sagaponack, Sushi Noz)
+   were deliberately skipped when pricing couldn't be reliably
+   sourced — Empellon's own current menu/operating status couldn't be
+   confirmed online, Harry Cipriani's only found price came from a
+   single diner review, Il Buco's search results kept surfacing its
+   separate sister restaurant (Il Buco Alimentari & Vineria) instead,
+   Indian Accent had conflicting tasting-menu prices ($56-135) with no
+   primary-source confirmation, Elias Corner for Fish and Rao's both
+   have no printed menu at all (diners are told verbally what's
+   available, prices quoted nowhere in writing) so no figures could be
+   sourced from an actual menu (only secondhand diner reviews), Minca
+   turned out to have permanently closed in July 2025 (confirmed via
+   EV Grieve neighborhood press), Margon had a genuine, unresolved
+   price conflict for its signature Cuban sandwich ($10-$22 across
+   different delivery platforms, no single current source), Night of
+   Joy is a cocktail bar where sources conflicted on whether it even
+   serves food at all, Sushi Yasuda genuinely prices its omakase by
+   market rate with no single confirmable figure, Sahadi's at the
+   address in the DB turned out to be a Pier 57 grab-and-go kiosk (not
+   a sit-down restaurant) with no price found anywhere, Shuko was
+   confirmed permanently closed (2026-02-13, verified directly against
+   a food-press review stating "Permanently Closed"), Sagaponack's own
+   domain now resolves to unrelated gambling content (a closure
+   signal that couldn't be independently confirmed), and Sushi Noz's
+   high-end omakase pricing isn't published anywhere accessible.
    Twenty-two others (Al Aqsa Restaurant & Sweets, Asian Halal
    Kitchen, Cafe Boulud, Eleven Madison Park, Grimaldi's Pizzeria, I
    Sodi, Lilia, Lucali, Lombardi's, Le Bernardin, Lusardi's
@@ -460,7 +472,12 @@ unverified surface:
    anywhere). Keep going with the query pattern (or direct-name
    targeting once the query runs dry) for future rounds — slower per
    spot than the mini-chain approach but closer to the proposal's
-   actual framing.
+   actual framing. **Note:** this session's WebSearch budget (200
+   calls) was exhausted partway through batch 19; WebFetch against
+   restaurants' own sites still worked and was used instead, but a
+   fresh session (or one with a raised
+   `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`) will have more
+   headroom for future batches.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

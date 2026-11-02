@@ -2,6 +2,20 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 19 — hit the session's WebSearch budget, fell back to WebFetch, caught a closed restaurant
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 18's direct-name-targeting approach, same session.
+- **Continued targeting well-known NYC institutions by name** into the S range: San Marzano, Sushi Yasuda, Sushi Nakazawa, Sahadi's, Sylvia's, Shuko, Sagaponack, Semma, Sushi Noz.
+- **Hardest batch yet to source:** the subagent hit a session-wide WebSearch quota exhaustion (200/200 calls) partway through, several official sites DNS-failed or 403'd for it, and it flagged most of the 9 as LOW confidence or unconfirmed. Rather than accept weak figures or give up, switched to WebFetch (unaffected by the search quota) directly against official sites and press reviews for every ambiguous entry.
+- **Caught a closed restaurant before pricing it:** WebFetch against a recent Infatuation review confirmed Shuko (Union Square omakase) is "Permanently Closed" — skipped rather than seed a defunct business, same as Minca in an earlier batch.
+- **Caught a likely-closed restaurant via a domain-squatting signal:** Sagaponack's own domain (sagaponacknyc.com) now resolves to an unrelated gambling/lottery site — a strong closure signal that couldn't be independently confirmed without more search budget, so skipped out of caution rather than risk pricing a defunct business.
+- **Upgraded three entries from the subagent's LOW confidence to HIGH via direct WebFetch of official sites:** Sylvia's (Waffle with Harlem Style Fried Chicken, $24, found directly on sylviasrestaurant.com/food-menu — the subagent's $24 guess turned out correct despite conflicting aggregator noise), San Marzano (dinner prix-fixe $58, found directly on the restaurant's own site — better and cleaner than the ambiguous $14 pasta figure the subagent had settled on), Semma (Dindigul Biryani $42, confirmed directly on semma.nyc with the full priced menu visible).
+- **Skipped four more for genuine, unresolvable ambiguity:** Sushi Yasuda (dinner is priced at "market rate" with no single confirmable figure — the one number found couldn't be re-verified), Sahadi's (the DB address turned out to be a Pier 57 grab-and-go kiosk, not a sit-down restaurant, with no price found anywhere for it), Sushi Noz (high-end omakase pricing isn't published anywhere accessible — official site has no prices, reservation platform blocked), and Sagaponack (see closure signal above).
+- **Four priced:** San Marzano ($58.00), Sushi Nakazawa (21-course counter omakase, $190.00, confirmed via recent food press), Sylvia's ($24.00), Semma ($42.00).
+- **Net result:** 4 new spots (475→479 total), 4 new business names (140→144 total) — 97 of the 144 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 18 — skipped Rao's for the same "no printed menu" reason as Elias Corner for Fish
 
 - **Who:** Simbarashe, via Claude Code
