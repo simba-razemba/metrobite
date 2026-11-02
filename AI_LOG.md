@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-01 — Independent spot price research, batch 5 — true single-location spots (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batches 1-4, same session, after the prior turn explicitly flagged that batches 1-4 were mini-chains, not true one-off independents.
+- **Changed the query method on purpose, not just the station list:** added `and fs.name in (select name from food_spots group by name having count(*) = 1)` to the candidate query — this filters to names that appear exactly once in the *entire* database, not just near the sampled stations, directly targeting genuine single/two-location independents instead of the efficient-but-wrong mini-chain pattern used in batches 1-4.
+- **Filtered out bars/lounges more aggressively than before:** the earlier exclusion regex let several literally-named "X Bar" rows slip through (`11TH ST BAR`, `69 BAR`, `7B BAR`, etc.) in the raw results — recognized and skipped them manually rather than tightening the regex mid-query, since this batch's real bottleneck was research time per spot, not candidate volume.
+- **Researched 7 true single/two-location independents individually:** 12 Chairs Cafe (Israeli cafe, 2 NYC locations; hummus $12), A Salt & Battery (West Village fish and chips; $13.95), Afuri Ramen & Dummpling (2 NYC locations; signature Yuzu Shio bowl $20.70), 8090 Taiwan Cuisine (Flushing food-court counter; rice dish $12), A Bite of Fuzhou (Flushing quick-bite spot; their own advertised $9.99 combo), Akimoto Sushi (Lower Manhattan; 2-roll lunch special $13.95), 456 New Shanghai (Chinatown, open since 1963; 8 soup dumplings $8.75).
+- **Net result:** only 7 new spots (382→389 total, each business is its own 1-2 locations) but 7 new business names (47→54 total) — much lower spots-per-search than batches 1-4, exactly the trade-off expected from targeting true independents instead of mini-chains. Updated `HANDOFF.md` to explain this distinction clearly rather than just reporting a bigger number, and left the query pattern documented there for future rounds.
+- **Verified, not assumed:** spot-checked five rows directly in Postgres, full pytest suite re-run (44 passed; took ~10 minutes this run instead of the usual ~15-30 seconds, likely system load from an unrelated low-memory event that killed some stale background dev-server processes earlier in the session — not caused by this change).
+
 ## 2026-11-01 — Independent spot price research, batch 4 (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code

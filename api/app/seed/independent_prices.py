@@ -119,6 +119,24 @@ PRICES: dict[str, int] = {
     # NYC bagel chain ("#1 Bagel + Lox in NYC" per USA Today/Time Out);
     # a plain bagel with cream cheese, not their premium lox sandwich.
     "ZUCKER'S BAGELS & SMOKED FISH": 500,
+    # True single/two-location independents (not mini-chains), researched
+    # individually against their own current menus -- a slower pass than
+    # the mini-chain batches above, but closer to what the proposal meant
+    # by "hand-checked independent spots."
+    # Israeli cafe, 2 NYC locations (Greenwich Village, Williamsburg); hummus.
+    "12 CHAIRS CAFE": 1200,
+    # West Village fish-and-chips shop; a fish order (usually with chips).
+    "A SALT & BATTERY": 1395,
+    # Japanese ramen restaurant, 2 NYC locations; signature Yuzu Shio bowl.
+    "AFURI RAMEN & DUMPLING": 2070,
+    # Flushing Taiwanese food-court counter; a rice dish (House Mixed Pork).
+    "8090 TAIWAN CUISINE": 1200,
+    # Flushing Fuzhounese quick-bite spot; their advertised $9.99 combo.
+    "A BITE OF FUZHOU": 999,
+    # Lower Manhattan sushi spot; 2-roll lunch special (with soup/salad).
+    "AKIMOTO SUSHI": 1395,
+    # Chinatown Shanghainese spot open since 1963; 8 soup dumplings.
+    "456 NEW SHANGHAI RESTAURANT": 875,
 }
 
 
