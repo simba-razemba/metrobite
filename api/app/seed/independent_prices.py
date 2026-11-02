@@ -465,6 +465,36 @@ PRICES: dict[str, int] = {
     # well-known Tanoreen restaurant); Mediterranean Grilled Chicken,
     # confirmed directly on the restaurant's own current menu.
     "TANOREEN CATERERS": 2800,
+    # Union Square Hospitality Group flagship (Danny Meyer's original
+    # restaurant); Chicken Paillard, a representative mid-range entree,
+    # confirmed directly on the restaurant's own current menu.
+    "UNION SQUARE CAFE/ DAILY PROVISIONS": 3400,
+    # Flatiron Italian-American restaurant; Rigatoni, a representative
+    # mid-range pasta, confirmed directly on the restaurant's own current
+    # menu.
+    "UPLAND": 2600,
+    # East Village craft beer and oyster bar/seafood restaurant;
+    # Cioppino, confirmed directly on the restaurant's own current menu
+    # (prices noted as subject to daily market change).
+    "UPSTATE CRAFT BEER & OYSTER BAR": 2300,
+    # West Village Italian restaurant; Tonnarelli Cacio e Pepe, confirmed
+    # directly on the restaurant's own current (plain-text) menu.
+    "VIA CAROTA": 2700,
+    # Vinegar Hill, Brooklyn American restaurant; Cast Iron Chicken, a
+    # signature dish, confirmed directly on the restaurant's own current
+    # dinner menu.
+    "VINEGAR HILL HOUSE": 3900,
+    # NoHo Italian restaurant; Spaghetti Cacio e Pepe, confirmed directly
+    # on the restaurant's own current PDF dinner menu.
+    "VIC'S": 2300,
+    # Historic Midtown Cuban restaurant; Ropa Vieja, their signature dish,
+    # confirmed directly on the restaurant's own current menu.
+    "VICTOR'S CAFE": 3900,
+    # Upper East Side location of a NYC sushi chain; Sushi Deluxe (9pcs +
+    # roll), a representative mid-range set (not the cheapest regular set
+    # or priciest $230 sashimi omakase), confirmed directly on the
+    # restaurant's own current menu for this specific location.
+    "SUSHI OF GARI, UPPER EAST SIDE": 6000,
 }
 
 

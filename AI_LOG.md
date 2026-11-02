@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 21 — clean sweep, all 8 candidates priced directly from official sites via WebFetch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 20's WebFetch-only approach (WebSearch still exhausted for the session), same session.
+- **Found 8 candidates in the U/V range by direct DB querying**, same pattern as batch 20: Union Square Cafe, Upland, Upstate Craft Beer & Oyster Bar, Via Carota, Vinegar Hill House, Vic's, Victor's Cafe, Sushi of Gari (Upper East Side location specifically).
+- **All 8 ended up priced with no skips** — every one had a reachable official site with actual prices, including one (Vic's) where the price list was a PDF menu that needed fetching and reading as a document rather than scraped HTML text. This is a notably cleaner batch than 19-20, suggesting WebFetch alone works well once a specific restaurant name/address is already identified — the bottleneck without WebSearch is finding new candidates, not pricing known ones.
+- **Eight priced:** Union Square Cafe (Chicken Paillard, $34.00), Upland (Rigatoni, $26.00), Upstate (Cioppino, $23.00), Via Carota (Tonnarelli Cacio e Pepe, $27.00), Vinegar Hill House (Cast Iron Chicken, $39.00), Vic's (Spaghetti Cacio e Pepe, $23.00 — confirmed via a PDF menu, address cross-checked against the DB), Victor's Cafe (Ropa Vieja, $39.00), Sushi of Gari Upper East Side (Sushi Deluxe set, $60.00 — confirmed for this specific location's own menu, distinct from the chain's other NYC locations).
+- **Net result:** 8 new spots (484→492 total), 8 new business names (149→157 total) — 110 of the 157 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 8 new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 20 — fully WebSearch-free batch, did the research directly instead of delegating
 
 - **Who:** Simbarashe, via Claude Code
