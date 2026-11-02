@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **495 more spots across 160 independent (non-chain) businesses** have
+- **497 more spots across 162 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,9 +157,9 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 113 of the 160 businesses (batches
-  5-22, 2026-11-01/02) are true single-location independents instead,
-  a slower but more representative pass. Batches 14-22 switched
+  since one price covers many rows); 115 of the 162 businesses (batches
+  5-23, 2026-11-01/02) are true single-location independents instead,
+  a slower but more representative pass. Batches 14-23 switched
   sourcing strategy from scanning the single-location candidate list
   alphabetically to targeting well-known, well-documented NYC
   restaurants directly (Keens Steakhouse, Lilia, Lucali, Lombardi's,
@@ -173,7 +173,7 @@ problem for prices via a trigger instead — see Key decisions.
   Semma, Tim Ho Wan, Torrisi, Torishin, Tamarind Tribeca, Tanoreen,
   Union Square Cafe, Upland, Upstate, Via Carota, Vinegar Hill House,
   Vic's, Victor's Cafe, Sushi of Gari UES, Yama, Yopparai, Zum
-  Stammtisch). Re-run with
+  Stammtisch, Amali, Babbo). Re-run with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
 - Every other spot is still `price_source='unknown'` until a student
@@ -316,14 +316,14 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 495 more are
-   covered by `independent_prices.py` (160 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 497 more are
+   covered by `independent_prices.py` (162 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 113 of the 160 businesses (batches
-   5-22) are true single-location independents, via the
+   rows per unit of research); 115 of the 162 businesses (batches
+   5-23) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -397,20 +397,21 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 160 independent
-   businesses, 495 spots, via `independent_prices.py` (2026-11-01/02,
-   twenty-two batches). **Still worth doing, lower priority:** batches
-   1-4 mostly found mini-chains (8-28 locations each) by sorting
-   DOHMH-name duplicates by count — efficient, but not single-location
-   independents. Batches 5-13 switched to querying for names appearing
-   exactly once DB-wide (`name in (select name from food_spots group
-   by name having count(*) = 1)`), scanning first alphabetically then
-   by borough; batches 14-22 switched again to targeting recognizable,
-   well-documented NYC institutions directly by name once the
-   alphabetical scan stopped surfacing easy candidates (the unfiltered
-   K/L, M, N, O/P, S, T, U, V, and W-Z candidate lists ran 1,300-1,600+
-   rows each, too many to eyeball). 113 true single-location spots
-   found so
+   prices~~ — the ~300-spot numeric target is done: 162 independent
+   businesses, 497 spots, via `independent_prices.py` (2026-11-01/02,
+   twenty-three batches). **Still worth doing, lower priority:**
+   batches 1-4 mostly found mini-chains (8-28 locations each) by
+   sorting DOHMH-name duplicates by count — efficient, but not
+   single-location independents. Batches 5-13 switched to querying for
+   names appearing exactly once DB-wide (`name in (select name from
+   food_spots group by name having count(*) = 1)`), scanning first
+   alphabetically then by borough; batches 14-23 switched again to
+   targeting recognizable, well-documented NYC institutions directly
+   by name once the alphabetical scan stopped surfacing easy
+   candidates (the unfiltered K/L, M, N, O/P, S, T, U, V, and W-Z
+   candidate lists ran 1,300-1,600+ rows each, too many to eyeball);
+   batch 23 circled back to the A/B range not covered in the prior
+   session. 115 true single-location spots found so
    far across many NYC neighborhoods and cuisines (Israeli, fish and
    chips, Japanese, Taiwanese, Fuzhounese, soul food (x2), famous
    pizzerias, Trinidadian, Thai, Ethiopian, halal, Chinese, Italian
@@ -439,7 +440,8 @@ unverified surface:
    Flatiron Italian-American, East Village oyster bar, West Village
    Italian (x2), Vinegar Hill American, historic Midtown Cuban, UES
    sushi chain, historic Union Square sushi, LES izakaya, historic
-   Queens German — see the script for the full list and
+   Queens German, UES Mediterranean, Greenwich Village Italian — see
+   the script for the full list and
    each one's price source). Fifteen candidates (Addeo's of the
    Bronx, Empellon Al Pastor, Harry Cipriani, Il Buco, Indian Accent,
    Elias Corner for Fish, Minca Ramen Factory, Margon Restaurant,
@@ -493,17 +495,27 @@ unverified surface:
    couldn't locate a working, current menu URL by guessing domains
    alone (Wallse's only found menu was additionally stale, dated
    2015-2016, and possibly for a different adjacent concept than the
-   "Next Door" DOHMH entry). **Note:** this session's WebSearch budget
-   (200 calls) was exhausted partway through batch 19; batches 20-22
-   were researched entirely via WebFetch against official restaurant
-   sites and known aggregator/PDF-menu URLs (no WebSearch at all) —
-   batch 21 found all 8 candidates fully priceable this way (every one
-   had a reachable official site with prices), while batches 20 and 22
-   each lost a few candidates to undiscoverable URLs, suggesting
-   WebFetch alone works well for well-known chains/restaurants with
-   predictable domains but is not a full substitute for WebSearch when
-   a domain can't be guessed. A fresh session (or one with a raised
-   `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`) will have more
+   "Next Door" DOHMH entry). Batch 23 had the lowest WebFetch hit rate
+   yet — 9 candidates attempted (Atoboy, Atomix, Aquavit, Au Cheval
+   Diner, Avra Madison Estiatorio, Balthazar, Bar Pitti, Blue Hill,
+   Blue Ribbon Sushi), only 2 priced (Amali, Babbo); the rest had
+   JS-rendered menu pages that return no usable text to WebFetch, or
+   no guessable PDF/sub-page URL. ABC Kitchen's domain now 301-redirects
+   to an unrelated UK site (ccskills.org.uk) — a closure/domain-lapse
+   signal similar to Sagaponack's in an earlier batch, not followed.
+   **Note:** this session's WebSearch budget (200 calls) was exhausted
+   partway through batch 19; batches 20-23 were researched entirely via
+   WebFetch against official restaurant sites and known aggregator/
+   PDF-menu URLs (no WebSearch at all) — batch 21 found all 8
+   candidates fully priceable this way (every one had a reachable
+   official site with prices), while batches 20, 22, and 23
+   increasingly lost candidates to undiscoverable or JS-rendered URLs,
+   confirming WebFetch alone works well for well-known chains/
+   restaurants with predictable domains and simple HTML menus, but is
+   not a full substitute for WebSearch — especially for restaurants
+   using JS-heavy sites (Resy-embedded menus, SPA frameworks) or
+   non-obvious domains. A fresh session (or one with a raised
+   `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`) will have much more
    headroom for finding new candidates in future batches.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success

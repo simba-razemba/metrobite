@@ -505,6 +505,14 @@ PRICES: dict[str, int] = {
     # Historic German restaurant in Glendale, Queens; the Wienerschnitzel,
     # confirmed directly on the restaurant's own current menu.
     "ZUM STAMMTISCH": 3100,
+    # Upper East Side Mediterranean restaurant; Roasted Chicken, a
+    # representative mid-range entree, confirmed directly on the
+    # restaurant's own current dinner menu.
+    "AMALI / SOPRA": 3900,
+    # Greenwich Village Italian restaurant (chef Mario Batali's former
+    # flagship); Pappardelle alla Bolognese, a representative mid-range
+    # pasta, confirmed directly on the restaurant's own current menu.
+    "BABBO": 3400,
 }
 
 

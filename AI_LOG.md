@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 23 — lowest hit rate yet without WebSearch, caught another domain-squatting closure signal
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing the WebFetch-only approach (WebSearch still exhausted for the session), same session.
+- **Circled back to the A/B range**, not covered by the prior session's earlier batches: Atoboy, Atomix, Aquavit, Au Cheval Diner, ABC Kitchen, Avra Madison Estiatorio, Balthazar, Bar Pitti, Blue Hill, Blue Ribbon Sushi.
+- **Lowest WebFetch success rate of the WebSearch-free run: 2 of 10 candidates priced.** Most of the misses were JS-rendered menu pages (Atomix, Resy-embedded pages, Balthazar, Bar Pitti, Blue Hill, Blue Ribbon Sushi all returned empty or navigation-only content to WebFetch) rather than pricing ambiguity — a different failure mode from earlier batches' sourcing conflicts.
+- **Caught another closure/domain-lapse signal:** ABC Kitchen's own domain (abckitchennyc.com) now 301-redirects to an unrelated UK site (ccskills.org.uk) — same pattern as Sagaponack in an earlier batch. Did not follow the redirect (unrelated third-party content); skipped rather than treat it as still-operating.
+- **Two priced:** Amali (Roasted Chicken, $39.00, confirmed on own current dinner menu), Babbo (Pappardelle alla Bolognese, $34.00, confirmed on own current menu).
+- **Net result:** 2 new spots (495→497 total), 2 new business names (160→162 total) — 115 of the 162 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked both new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 22 — reached the end of the alphabet (W-Z), still WebSearch-free
 
 - **Who:** Simbarashe, via Claude Code
