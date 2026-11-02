@@ -238,6 +238,23 @@ PRICES: dict[str, int] = {
     "ESTELA": 3200,
     # Greenpoint brunch/dinner restaurant; their burger.
     "FIVE LEAVES": 2300,
+    # Bryant Park Michelin-starred French restaurant; tasting-menu-only --
+    # dinner chef's tasting menu, sourced from the restaurant's own site.
+    "GABRIEL KREUTHER": 32500,
+    # Coney Island Italian restaurant (since 1907); chicken parmigiana.
+    "GARGIULO'S": 2600,
+    # Iconic UWS hot dog stand; their own long-advertised "Recession
+    # Special" combo (2 hot dogs + a tropical drink).
+    "GRAY'S PAPAYA 72 BROADWAY": 750,
+    # Famous DUMBO coal-fired pizzeria, whole pies only (no slices);
+    # a plain 16-18" pie. Price from a secondary aggregator, not
+    # Grimaldi's own site -- flagged as an estimate.
+    "GRIMALDI'S PIZZERIA": 2800,
+    # Greenpoint seafood restaurant/market; their lobster roll.
+    "GREENPOINT FISH & LOBSTER CO.": 2700,
+    # Koreatown Korean vegetarian restaurant (shoes-off, floor seating);
+    # a bibimbap.
+    "HANGAWI": 2600,
 }
 
 

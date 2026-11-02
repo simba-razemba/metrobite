@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 12 — one more skip, one flagged estimate (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 11's alphabetical-scan approach, same session.
+- **Continued the alphabetical scan into G-I names**, finding seven candidates: Gabriel Kreuther, Gargiulo's, Gray's Papaya, Grimaldi's Pizzeria, Greenpoint Fish & Lobster Co., Harry Cipriani, Hangawi.
+- **Six priced, one skipped:** Gabriel Kreuther (Bryant Park, Michelin-starred French; dinner tasting menu, $325, sourced from the restaurant's own site), Gargiulo's (Coney Island, Italian since 1907; chicken parmigiana, $26), Gray's Papaya (iconic UWS hot dog stand; their own long-advertised "Recession Special" combo, $7.50), Grimaldi's Pizzeria (famous DUMBO coal-fired pizzeria, whole pies only; a plain pie, $28, flagged in the script since the price came from a secondary aggregator rather than Grimaldi's own site), Greenpoint Fish & Lobster Co. (lobster roll, $27), Hangawi (Koreatown Korean vegetarian; a bibimbap, $26, confirmed via two delivery-app listings).
+- **One skipped after weak sourcing, same standard as prior batches:** Harry Cipriani — the only price found ($40, a baked tagliolini) came from a single diner review, not any menu, delivery listing, or the restaurant's own site (it doesn't appear on DoorDash/UberEats/Seamless at all), so there was nothing reliable enough to record.
+- **Net result:** 6 new spots (427→433 total), 6 new business names (92→98 total) — 51 of the 98 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres, full pytest suite re-run (44 passed in 11.6s).
+
 ## 2026-11-02 — Independent spot price research, batch 11 — Michelin/iconic spots, two sourcing skips (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code
