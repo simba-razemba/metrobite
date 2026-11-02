@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 16 — resolved a conflicting omakase price via Resy's own booking page
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 15's direct-name-targeting approach, same session.
+- **Continued targeting well-known NYC institutions by name** in the N range: both NYC Nobu locations (Nobu Fifty Seven, Nobu downtown/Tribeca), Night of Joy, Noreetuh, Nakamura, Nakaji, Maison Nur, Noodle Pudding.
+- **Subagent flagged Nakaji's omakase price as a wide, unresolved spread** ($165-365 across sources). Rather than skip, ran a direct follow-up search and found Resy's own venue booking page clearly stating $365/person for the current 14-course omakase — the lower figures were from an older, pre-rebrand menu structure. Resolved to HIGH confidence instead of skipping.
+- **Skipped Night of Joy:** it's a cocktail bar, and sources genuinely conflicted on whether it serves food at all (one said no food service, another mentioned limited crêpes) — no current food menu with prices exists to price against.
+- **Seven priced:** Nobu Fifty Seven (Black Cod with Miso, $52.00, confirmed on own menu PDF), Nobu [downtown] (same dish, $52.00, confirmed on own menu PDF), Noreetuh (Mochiko Fried Chicken half order, $30.00, confirmed on own site), Nakamura (standard ramen bowl, $20.00, confirmed on own site), Nakaji (14-course omakase, $365.00, confirmed via Resy), Maison Nur (Steak Au Poivre, $59.00, confirmed on own menu PDF), Noodle Pudding (Grilled Sliced Chicken Breast, $20.00, flagged — the restaurant has no website at all, aggregator-sourced but corroborated across multiple independent listings).
+- **Net result:** 7 new spots (452→459 total), 7 new business names (117→124 total) — 77 of the 124 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 7 new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 15 — caught a permanently-closed business before pricing it
 
 - **Who:** Simbarashe, via Claude Code

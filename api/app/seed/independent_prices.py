@@ -329,6 +329,35 @@ PRICES: dict[str, int] = {
     # location, not the East Village); Butter Chicken, from aggregator
     # listings.
     "MASALAWALA & SONS": 2300,
+    # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
+    # with Miso, the chain's signature dish, confirmed on the restaurant's
+    # own current menu PDF.
+    "NOBU FIFTY SEVEN": 5200,
+    # Tribeca/Downtown Nobu location (195 Broadway, the original NYC
+    # Nobu); same signature Black Cod with Miso, confirmed on the
+    # restaurant's own current menu PDF.
+    "NOBU": 5200,
+    # East Village Hawaiian-inspired restaurant; Mochiko Fried Chicken
+    # (half order), confirmed on the restaurant's own menu and
+    # corroborated by delivery listings.
+    "NOREETUH": 3000,
+    # Lower East Side ramen shop; a standard bowl (Jidori Chicken or XO
+    # Miso ramen, both the same price), confirmed on the restaurant's
+    # own current menu.
+    "NAKAMURA": 2000,
+    # Bowery/Chinatown omakase-only sushi counter; the seasonal edomae
+    # sushi omakase (14 courses, before tax/tip) -- confirmed via Resy's
+    # own booking page after an initial search turned up stale, lower
+    # figures from an older pre-rebrand menu structure.
+    "NAKAJI": 36500,
+    # Lower East Side restaurant (217 Bowery); Steak Au Poivre, a
+    # mid-range entree, confirmed on the restaurant's own current menu
+    # PDF.
+    "MAISON NUR": 5900,
+    # Famous Brooklyn Heights neighborhood Italian restaurant, cash-only
+    # with no website; Grilled Sliced Chicken Breast with garden salad,
+    # corroborated across multiple independent aggregator listings.
+    "NOODLE PUDDING": 2000,
 }
 
 
