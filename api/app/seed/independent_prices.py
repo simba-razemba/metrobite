@@ -137,6 +137,24 @@ PRICES: dict[str, int] = {
     "AKIMOTO SUSHI": 1395,
     # Chinatown Shanghainese spot open since 1963; 8 soup dumplings.
     "456 NEW SHANGHAI RESTAURANT": 875,
+    # Harlem soul-food institution (since 1998); a fried-chicken entree
+    # (The President Barack Obama), not the pricier chicken & waffles special.
+    "AMY RUTH'S": 1495,
+    # Famous NYC pizzeria; a regular slice + their signature artichoke slice.
+    "ARTICHOKE BASILLE'S": 1090,
+    # Bed-Stuy Trinidadian counter; bake with saltfish.
+    "A & A BAKE AND DOUBLE SHOP": 800,
+    # Washington Heights Thai restaurant; pad thai.
+    "888 HUDSON THAI": 1695,
+    # Washington Heights Ethiopian restaurant; cheapest full entree
+    # (spicy misir wot), not the pricier combo platters.
+    "ADDEY ABABA ETHIOPIAN CUISINE": 1900,
+    # Halal restaurant; a shawarma sandwich (menu/pricing varies somewhat
+    # by location under this name, used a representative sandwich price).
+    "AL AQSA RESTAURANT & SWEETS": 1099,
+    # Prospect Heights Chinese restaurant (357 Franklin Ave, address
+    # confirms match); roast pork fried rice.
+    "357 HONG KONG CAFE": 975,
 }
 
 

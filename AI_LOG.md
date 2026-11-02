@@ -2,6 +2,15 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-01 — Independent spot price research, batch 6 — more single-location spots (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going with more single-location spots" — continuing batch 5's corrected approach, same session.
+- **Reused batch 5's query pattern against a new set of stations** (125 St, Jamaica Center-Parsons/Archer, Bay Ridge-95 St, Bedford-Nostrand Avs, Crown Hts-Utica Av, Prince St, Avenue A, 181 St, Inwood-207 St, Kew Gardens-Union Tpke), tightening the noise-exclusion regex further after noticing literally-named bars (`21 BAR`, `310 BOWERY BAR`, `ACE BAR`) and venues (`AMC MAGIC JOHNSON HARLEM 9`, `AAA BILLIARDS`-style entries, `AAC AIRE ANCIENT BATHS`) still slipping through batch 5's filter — added `saloon|tavern|pub$|ale house|wine|cocktail|brewery|brewing` to the exclusion pattern.
+- **Researched 7 more true single/two-location independents individually:** Amy Ruth's (Harlem soul-food institution since 1998; a fried-chicken entree, not the pricier chicken-and-waffles special, $14.95), Artichoke Basille's (famous NYC pizzeria; a regular + signature artichoke slice, $10.90), A & A Bake and Double Shop (Bed-Stuy Trinidadian counter; bake with saltfish, $8), 888 Hudson Thai (Washington Heights; pad thai, $16.95), Addey Ababa Ethiopian Cuisine (Washington Heights; cheapest full entree, spicy misir wot, not the pricier combo platters, $19), Al Aqsa Restaurant & Sweets (halal restaurant; noted in the script that pricing varies somewhat across what may be unrelated businesses sharing this name, used a representative shawarma-sandwich price, $10.99), 357 Hong Kong Cafe (Prospect Heights Chinese spot; confirmed the DOHMH name's "357" prefix against the real street address, 357 Franklin Ave, before pricing it; roast pork fried rice, $9.75).
+- **Net result:** 7 new spots (389→396 total), 7 new business names (54→61 total) — same low per-search yield as batch 5, by design, since true independents don't multiply across many DOHMH rows the way mini-chains do.
+- **Verified, not assumed:** spot-checked five rows directly in Postgres, full pytest suite re-run (44 passed in 14s — back to normal speed after batch 5's ~10-minute outlier run, confirming that was transient system load and not caused by these changes).
+
 ## 2026-11-01 — Independent spot price research, batch 5 — true single-location spots (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code
