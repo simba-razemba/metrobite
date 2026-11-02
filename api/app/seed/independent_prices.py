@@ -296,6 +296,39 @@ PRICES: dict[str, int] = {
     # Vongole, from aggregator listings consistent with their other pasta
     # pricing.
     "LUSARDI'S RESTAURANT": 2900,
+    # Greenwich Village bistro; the famous Black Label Burger, confirmed
+    # on the restaurant's own current dinner menu.
+    "MINETTA TAVERN": 3800,
+    # Central Park South upscale Italian seafood (chef Michael White);
+    # Tagliatelle (maitake mushroom, rosemary, taleggio), a representative
+    # mid-range pasta main -- confirmed on the restaurant's own current
+    # menu (Primi range $23-$82, this is the mid-range choice, not an
+    # endpoint).
+    "MAREA RESTAURANT": 4100,
+    # Chinatown (45 Mott St, chef Danny Bowien); Mapo Tofu, a representative
+    # shareable main -- note this is the current pop-up-inside-Cha Kee
+    # incarnation of the restaurant (the original LES location closed
+    # years ago); price from a DoorDash delivery listing, not an official
+    # site menu.
+    "MISSION CHINESE FOOD / BASEMENT": 2200,
+    # Williamsburg oyster bar/cocktail den; a chef's-choice dozen oysters,
+    # the closest thing to a "typical meal" at a raw bar with no entrees --
+    # corroborated across two independent searches, but not confirmed
+    # against the restaurant's own (PDF-only) menu.
+    "MAISON PREMIERE": 4600,
+    # Williamsburg pasta restaurant (chef Missy Robbins' second spot);
+    # a representative handmade pasta main -- Misi publishes no prices on
+    # its own site, so this is an aggregator-sourced estimate within the
+    # consistently-reported $24-$32 pasta range.
+    "MISI": 2800,
+    # Danny Meyer's Roman trattoria (relocated from the Gramercy Park
+    # Hotel, which is closed for renovation); Tonnarelli a Cacio e Pepe,
+    # corroborated across two independent aggregator searches ($16-$17).
+    "MAIALINO / VICINO": 1700,
+    # Park Slope, Brooklyn Indian restaurant (DOHMH address confirms this
+    # location, not the East Village); Butter Chicken, from aggregator
+    # listings.
+    "MASALAWALA & SONS": 2300,
 }
 
 

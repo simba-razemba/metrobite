@@ -2,6 +2,18 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 15 — caught a permanently-closed business before pricing it
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 14's direct-name-targeting approach, same session.
+- **Continued targeting well-known NYC institutions by name** in the M range after the unfiltered M candidate list came back at 1,350 rows (too many to scan by eye): Minetta Tavern, Marea, Mission Chinese Food, Minca Ramen Factory, Margon, Maison Premiere, Misi, Maialino, Masalawala & Sons.
+- **Cross-checked the subagent's report against the DB's own address field** for every ambiguous case before deciding: the subagent flagged location discrepancies for Mission Chinese Food (moved from LES to a Chinatown pop-up), Maialino (relocated from the Gramercy Park Hotel), and Masalawala & Sons (Park Slope, not East Village as I'd assumed in the brief) — in all three cases the DOHMH address already on file matched the restaurant's *current* real location, so these were my brief's mistake, not a reason to skip.
+- **Caught a closed business before fabricating a price for it:** the subagent reported conflicting old/new ramen prices for Minca; a direct follow-up search found Minca permanently closed on 2025-07-14 (confirmed via EV Grieve neighborhood press) — its old space is being taken over by a different chef's yakitori concept. Skipped rather than price a defunct restaurant.
+- **Also skipped Margon** (Midtown Cuban lunch counter): its Cuban sandwich price genuinely conflicts across delivery platforms ($10-$22, including combo vs. plain sandwich confusion) with no single current source to anchor on.
+- **Seven priced:** Minetta Tavern (Black Label Burger, $38.00, confirmed on the restaurant's own current menu), Marea (Tagliatelle, $41.00, confirmed on the restaurant's own current menu — a mid-range pick within a $23-$82 Primi spread), Mission Chinese Food / Basement (Mapo Tofu, $22.00, DoorDash-sourced for the current Chinatown pop-up incarnation), Maison Premiere (chef's-choice dozen oysters, $46.00, corroborated across two independent searches), Misi (representative pasta main, $28.00, aggregator-sourced estimate — no prices on the restaurant's own site), Maialino / Vicino (Tonnarelli a Cacio e Pepe, $17.00, corroborated across two independent searches), Masalawala & Sons (Butter Chicken, $23.00, aggregator-sourced).
+- **Net result:** 7 new spots (445→452 total), 7 new business names (110→117 total) — 70 of the 117 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 7 new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 14 — pivoted from alphabetical scan to targeting famous NYC institutions by name
 
 - **Who:** Simbarashe, via Claude Code

@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **445 more spots across 110 independent (non-chain) businesses** have
+- **452 more spots across 117 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,13 +157,15 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 63 of the 110 businesses (batches
-  5-14, 2026-11-01/02) are true single-location independents instead,
-  a slower but more representative pass. Batch 14 switched sourcing
-  strategy from scanning the single-location candidate list
+  since one price covers many rows); 70 of the 117 businesses (batches
+  5-15, 2026-11-01/02) are true single-location independents instead,
+  a slower but more representative pass. Batches 14-15 switched
+  sourcing strategy from scanning the single-location candidate list
   alphabetically to targeting well-known, well-documented NYC
   restaurants directly (Keens Steakhouse, Lilia, Lucali, Lombardi's,
-  Le Bernardin, L'Artusi, Lusardi's). Re-run with
+  Le Bernardin, L'Artusi, Lusardi's, Minetta Tavern, Marea, Mission
+  Chinese Food, Maison Premiere, Misi, Maialino, Masalawala & Sons).
+  Re-run with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
 - Every other spot is still `price_source='unknown'` until a student
@@ -306,13 +308,13 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 445 more are
-   covered by `independent_prices.py` (110 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 452 more are
+   covered by `independent_prices.py` (117 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 63 of the 110 businesses (batches 5-14)
+   rows per unit of research); 70 of the 117 businesses (batches 5-15)
    are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
@@ -387,46 +389,56 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 110 independent
-   businesses, 445 spots, via `independent_prices.py` (2026-11-01/02,
-   fourteen batches). **Still worth doing, lower priority:** batches
+   prices~~ — the ~300-spot numeric target is done: 117 independent
+   businesses, 452 spots, via `independent_prices.py` (2026-11-01/02,
+   fifteen batches). **Still worth doing, lower priority:** batches
    1-4 mostly found mini-chains (8-28 locations each) by sorting
    DOHMH-name duplicates by count — efficient, but not single-location
    independents. Batches 5-13 switched to querying for names appearing
    exactly once DB-wide (`name in (select name from food_spots group
    by name having count(*) = 1)`), scanning first alphabetically then
-   by borough; batch 14 switched again to targeting recognizable,
+   by borough; batches 14-15 switched again to targeting recognizable,
    well-documented NYC institutions directly by name once the
-   alphabetical scan stopped surfacing easy candidates. 63 true
-   single-location spots found so far across many NYC neighborhoods
-   and cuisines (Israeli, fish and chips, Japanese, Taiwanese,
-   Fuzhounese, soul food, famous pizzerias, Trinidadian, Thai,
-   Ethiopian, halal, Chinese, Italian, Caribbean roti, Nepali,
+   alphabetical scan stopped surfacing easy candidates (the unfiltered
+   K/L and M candidate lists ran 1,300-1,600+ rows each, too many to
+   eyeball). 70 true single-location spots found so far across many
+   NYC neighborhoods and cuisines (Israeli, fish and chips, Japanese,
+   Taiwanese, Fuzhounese, soul food, famous pizzerias, Trinidadian,
+   Thai, Ethiopian, halal, Chinese, Italian, Caribbean roti, Nepali,
    Venezuelan, Bangladeshi, Ghanaian, Turkish, Mexican, vegan Chinese,
    Indian, Nigerian, Middle Eastern, upscale Manhattan Italian/French
-   fine dining, historic Greenwich Village cafe, Michelin-starred
+   fine dining, historic Greenwich Village cafe/bistro, Michelin-starred
    Mexican, Michelin-starred tasting menu (x3), iconic bagel shop,
    Nolita small plates, Brooklyn brunch, historic Coney Island
    Italian, iconic hot dog stand, famous Brooklyn pizzeria, Korean
    vegetarian, Lower East Side ramen, iconic UES burger bar, classic
    Theater District American, historic Midtown steakhouse, historic
-   Nolita pizzeria, UES Italian — see the script for the full list and
-   each one's price source). Six candidates (Addeo's of the Bronx,
-   Empellon Al Pastor, Harry Cipriani, Il Buco, Indian Accent, Elias
-   Corner for Fish) were deliberately skipped when pricing couldn't be
-   reliably sourced — Empellon's own current menu/operating status
-   couldn't be confirmed online, Harry Cipriani's only found price came
-   from a single diner review, Il Buco's search results kept surfacing
-   its separate sister restaurant (Il Buco Alimentari & Vineria)
-   instead, Indian Accent had conflicting tasting-menu prices
-   ($56-135) with no primary-source confirmation, and Elias Corner for
-   Fish has no printed menu (fish priced verbally by weight/market
-   rate), so no figures could be sourced from an actual menu, only
-   secondhand diner reviews. Eleven others (Al Aqsa Restaurant & Sweets,
-   Asian Halal Kitchen, Cafe Boulud, Eleven Madison Park, Grimaldi's
-   Pizzeria, I Sodi, Lilia, Lucali, Lombardi's, Le Bernardin, Lusardi's
-   Restaurant) are flagged in the script as lower-confidence matches
-   or estimates sourced from aggregators/press rather than the
+   Nolita pizzeria, UES Italian, Central Park South upscale
+   Italian/seafood, Chinatown pop-up Chinese-American, Williamsburg
+   oyster bar, Williamsburg pasta, Danny Meyer Roman trattoria, Park
+   Slope Indian — see the script for the full list and each one's
+   price source). Eight candidates (Addeo's of the Bronx, Empellon Al
+   Pastor, Harry Cipriani, Il Buco, Indian Accent, Elias Corner for
+   Fish, Minca Ramen Factory, Margon Restaurant) were deliberately
+   skipped when pricing couldn't be reliably sourced — Empellon's own
+   current menu/operating status couldn't be confirmed online, Harry
+   Cipriani's only found price came from a single diner review, Il
+   Buco's search results kept surfacing its separate sister restaurant
+   (Il Buco Alimentari & Vineria) instead, Indian Accent had
+   conflicting tasting-menu prices ($56-135) with no primary-source
+   confirmation, Elias Corner for Fish has no printed menu (fish
+   priced verbally by weight/market rate) so no figures could be
+   sourced from an actual menu (only secondhand diner reviews), Minca
+   turned out to have permanently closed in July 2025 (confirmed via
+   EV Grieve neighborhood press), and Margon had a genuine, unresolved
+   price conflict for its signature Cuban sandwich ($10-$22 across
+   different delivery platforms, no single current source). Sixteen
+   others (Al Aqsa Restaurant & Sweets, Asian Halal Kitchen, Cafe
+   Boulud, Eleven Madison Park, Grimaldi's Pizzeria, I Sodi, Lilia,
+   Lucali, Lombardi's, Le Bernardin, Lusardi's Restaurant, Mission
+   Chinese Food / Basement, Maison Premiere, Misi, Maialino / Vicino,
+   Masalawala & Sons) are flagged in the script as lower-confidence
+   matches or estimates sourced from aggregators/press rather than the
    restaurant's own current menu. Keep going with the query pattern
    (or direct-name targeting once the query runs dry) for future
    rounds — slower per spot than the mini-chain approach but closer to
