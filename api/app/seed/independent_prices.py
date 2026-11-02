@@ -521,6 +521,14 @@ PRICES: dict[str, int] = {
     # (half chicken), confirmed directly on the restaurant's own current
     # dinner menu.
     "BUBBY'S": 2600,
+    # West Village American bistro; a mid-range fish entree, confirmed
+    # directly on the restaurant's own current menu (entrees $24-$56
+    # across service periods).
+    "CAFE CLUNY": 3900,
+    # SoHo American/Italian restaurant; Tagliatelle with veal and pork,
+    # a representative mid-range pasta, confirmed directly on the
+    # restaurant's own current dinner menu.
+    "CHARLIE BIRD": 2800,
 }
 
 
