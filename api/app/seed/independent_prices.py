@@ -238,18 +238,11 @@ PRICES: dict[str, int] = {
     "ESTELA": 3200,
     # Greenpoint brunch/dinner restaurant; their burger.
     "FIVE LEAVES": 2300,
-    # Bryant Park Michelin-starred French restaurant; tasting-menu-only --
-    # dinner chef's tasting menu, sourced from the restaurant's own site.
-    "GABRIEL KREUTHER": 32500,
     # Coney Island Italian restaurant (since 1907); chicken parmigiana.
     "GARGIULO'S": 2600,
     # Iconic UWS hot dog stand; their own long-advertised "Recession
     # Special" combo (2 hot dogs + a tropical drink).
     "GRAY'S PAPAYA 72 BROADWAY": 750,
-    # Famous DUMBO coal-fired pizzeria, whole pies only (no slices);
-    # a plain 16-18" pie. Price from a secondary aggregator, not
-    # Grimaldi's own site -- flagged as an estimate.
-    "GRIMALDI'S PIZZERIA": 2800,
     # Greenpoint seafood restaurant/market; their lobster roll.
     "GREENPOINT FISH & LOBSTER CO.": 2700,
     # Koreatown Korean vegetarian restaurant (shoes-off, floor seating);
@@ -259,9 +252,29 @@ PRICES: dict[str, int] = {
     # Priced from third-party menu aggregators, not the restaurant's
     # own site -- flagged as an estimate.
     "I SODI": 3000,
-    # Lower East Side ramen shop (chef Ivan Orkin); a bowl of ramen,
-    # from delivery-platform listings.
-    "IVAN RAMEN": 1900,
+    # Lower East Side ramen shop (chef Ivan Orkin); the Tokyo Shio ramen,
+    # confirmed directly on the restaurant's own current menu (updated
+    # from an earlier delivery-platform estimate).
+    "IVAN RAMEN": 2000,
+    # Midtown Michelin-starred modern Indian restaurant; the two-course
+    # lunch prix fixe, confirmed directly on the restaurant's own
+    # current menu.
+    "INDIAN ACCENT": 4700,
+    # SoHo steakhouse (Il Mulino group); the lunch prix fixe, confirmed
+    # directly on the restaurant's own current menu.
+    "IL MULINO PRIME": 3900,
+    # Gowanus Brooklyn Korean BBQ and small-plates restaurant; the Insa
+    # Fried Chicken, confirmed directly on the restaurant's own current
+    # menu.
+    "INSA": 2500,
+    # Midtown Southern Italian fine dining restaurant (across from MoMA);
+    # a primi pasta course (ravioli with winter squash), confirmed
+    # directly on the restaurant's own current menu.
+    "IL GATTOPARDO": 4400,
+    # Times Square Japanese nama-donut shop; the NY BLT sandwich,
+    # confirmed directly on the restaurant's own current catering/menu
+    # PDF.
+    "I'M DONUT?": 1295,
     # Columbus Circle Michelin 3-star French restaurant (Jean-Georges
     # Vongerichten); prix-fixe-only -- the dinner tasting menu itself
     # is the "typical meal," not a single dish.

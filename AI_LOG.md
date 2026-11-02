@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 31 — I range, a duplicate-key bug fixed
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-30.
+- **Found the I range's single-location candidate list (308 names) was almost entirely generic/small spots** (delis, ice cream stands, pizzerias), same pattern as G and H, so went straight to targeting well-known I-named restaurants: I Sodi, Il Buco Alimentari & Vineria, Ivan Ramen, Indian Accent, Il Mulino Prime, Insa, Il Gattopardo, I'm Donut?.
+- **5 of 8 priced, plus 1 existing estimate upgraded:** Indian Accent (two-course lunch prix fixe, $47.00, confirmed on own current menu), Il Mulino Prime (lunch prix fixe, $39.00, confirmed on own current menu), Insa (Insa Fried Chicken, $25.00, confirmed on own current menu), Il Gattopardo (ravioli primi course, $44.00, confirmed on own current menu), I'm Donut? (NY BLT sandwich, $12.95, confirmed on the restaurant's own current catering/allergy-chart PDF, parsed directly with the Read tool after WebFetch's summarizer found no price text in it). Also re-priced Ivan Ramen, which was already in the dict from an earlier batch at a flagged $19.00 delivery-platform estimate — found and confirmed the real price ($20.00, Tokyo Shio ramen) directly on the restaurant's own site (ivanramen.com), so updated it in place rather than adding a duplicate.
+- **3 skipped:** I Sodi has no official menu page with prices (isodinyc.com doesn't publish one, and its existing $30.00 entry is already flagged as a third-party estimate — left as-is, no improvement found); Il Buco Alimentari & Vineria's own site (ilbuco.com/pages/alimentari) renders its menu pages client-side with no price text reaching WebFetch, same JS-rendering failure mode as Han Dynasty/Harlem Shake in batch 30.
+- **Bug found and fixed:** while researching Ivan Ramen, noticed `independent_prices.py` had two duplicate dict keys — `GABRIEL KREUTHER` and `GRIMALDI'S PIZZERIA` each appeared twice (an older entry from before batch 29, and a newer one added in batch 29 without checking for an existing entry). Python silently uses the last value in a dict literal, so `apply_independent_prices()` was already applying the correct (batch-29, officially-confirmed) prices — but the stale duplicate lines and their outdated "estimate" comments were dead, misleading clutter. Removed both stale entries; verified no other duplicate keys exist in the file.
+- **Net result:** 5 new spots (518→523 total), 5 new business names (182→187 total) — all 5 are true single-location independents (146→151 of 187).
+- **Verified, not assumed:** spot-checked all 6 touched rows (5 new + updated Ivan Ramen) directly in Postgres (price, price_source, and single-location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys remain via a `sort | uniq -d` check, and the 151/187 single-location figure was computed by direct DB query, continuing the verified-not-incremented methodology from batch 30.
+
 ## 2026-11-02 — Independent spot price research, batch 30 — H range, SSL and JS-pricing skips
 
 - **Who:** Simbarashe, via Claude Code
