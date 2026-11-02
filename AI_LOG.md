@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 22 — reached the end of the alphabet (W-Z), still WebSearch-free
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 21's WebFetch-only approach (WebSearch still exhausted for the session), same session.
+- **Found 7 candidates in the W-Z range** (the tail of the alphabet): Wolfgang's Steak House, Yama, Yopparai, Zum Stammtisch, Zaytinya & In Room Dining, The Waverly Inn, Wallse Next Door.
+- **Priced 3, skipped 4** — this batch had a lower WebFetch hit rate than batch 21: Wolfgang's Steak House's official site had no pricing and no guessable per-location menu URL (tried several patterns); Zaytinya's NYC-specific menu page 404'd on every guessed path; The Waverly Inn's domain resolved to an unrelated North Carolina bed & breakfast, and the correct NYC domain couldn't be found; Wallse Next Door's only locatable menu PDF was dated 2015-2016 and may represent a different, adjacent concept from the DOHMH "Next Door" entry — stale and possibly mismatched, so skipped rather than guess.
+- **Three priced:** Yama (Omakase Sushi, 10 pieces with soup, $68.00, confirmed on own site), Yopparai (Chirashi bowl, $35.00, confirmed on own site), Zum Stammtisch (Wienerschnitzel, $31.00, confirmed on own site).
+- **Net result:** 3 new spots (492→495 total), 3 new business names (157→160 total) — 113 of the 160 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 21 — clean sweep, all 8 candidates priced directly from official sites via WebFetch
 
 - **Who:** Simbarashe, via Claude Code

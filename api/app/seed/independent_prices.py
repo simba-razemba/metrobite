@@ -495,6 +495,16 @@ PRICES: dict[str, int] = {
     # or priciest $230 sashimi omakase), confirmed directly on the
     # restaurant's own current menu for this specific location.
     "SUSHI OF GARI, UPPER EAST SIDE": 6000,
+    # Historic Union Square sushi restaurant; the Omakase Sushi (10
+    # seasonal pieces with soup), confirmed directly on the restaurant's
+    # own current menu.
+    "YAMA": 6800,
+    # Lower East Side izakaya; a Chirashi bowl (lower end of the $35-$62
+    # range), confirmed directly on the restaurant's own current menu.
+    "YOPPARAI": 3500,
+    # Historic German restaurant in Glendale, Queens; the Wienerschnitzel,
+    # confirmed directly on the restaurant's own current menu.
+    "ZUM STAMMTISCH": 3100,
 }
 
 
