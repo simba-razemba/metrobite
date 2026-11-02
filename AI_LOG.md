@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 10 — Manhattan fine-dining/historic spots (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 9's single-location query pattern, new session (context compacted).
+- **Queried the full DB-wide single-location candidate set alphabetically** rather than by station this time (names starting `C`, then `D`), since the station-by-station queries in batches 5-9 had exhausted the easy-to-recognize candidates in their sampled stations. Scanned ~1,400 "C" names and ~1,900 "D" names by eye for businesses recognizable as real, well-documented independent restaurants (vs. generic/ambiguous small counters that would require per-name verification before pricing) — a different sourcing strategy than prior batches, trading breadth of neighborhoods for confidence in sourcing.
+- **Researched 6 single-location independents individually, all in Manhattan this time** (a deliberate departure from batches 5-9's outer-borough focus, simply following where recognizable names turned up): Cacio & Pepe (East Village; signature tableside cheese-wheel pasta, Tonnarelli Cacio e Pepe, $26), Cafe Boulud (UES, Daniel Boulud; menu is prix-fixe-dominant rather than priced per dish — used a mid-range entree price, $75, as a flagged estimate rather than the $95 dinner prix fixe or the full $60-80 entree range), Cafe Luxembourg (UWS French bistro; steak frites, $56), Caffe Reggio (Greenwich Village, open since 1927, claims to have introduced cappuccino to the US; priced by a cappuccino, $3.75, following the same convention as the dedicated coffee-shop entries), Carbone (Greenwich Village upscale Italian-American; their famous Spicy Rigatoni Vodka, $34), Casa Enrique (Long Island City, Michelin-starred Mexican; Mole de Piaxtla, $27).
+- **One deliberately left unpriced rather than guessed:** Cafe Habana (Nolita) — the only sourced price found was Mexican corn (elote) at $9.95, a shareable side rather than a representative meal, and a same-named Midtown satellite location prices the same item at $4.95, so there was no clean single "typical meal" figure to use without fabricating one. Consistent with the Addeo's of the Bronx skip in batch 7.
+- **Net result:** 6 new spots (417→423 total), 6 new business names (82→88 total) — 41 of the 88 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres, full pytest suite re-run (44 passed in 9.87s).
+
 ## 2026-11-01 — Independent spot price research, batch 9 — Crown Heights/Fort Greene/Boerum Hill cluster (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code

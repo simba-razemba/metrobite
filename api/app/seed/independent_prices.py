@@ -204,6 +204,25 @@ PRICES: dict[str, int] = {
     "BROOKLYN SUYA": 2100,
     # East New York Bangladeshi restaurant; chicken curry.
     "BOITHAK KHANA KITCHEN & SWEETS": 800,
+    # East Village Italian restaurant, famous for tableside cheese-wheel
+    # pasta; the signature Tonnarelli Cacio e Pepe.
+    "CACIO & PEPE": 2600,
+    # UES fine-dining French restaurant (Daniel Boulud); menu is
+    # prix-fixe-dominant rather than priced per dish -- used a mid-range
+    # entree price as the representative figure, not the $95 dinner
+    # prix fixe or the $60-80 full entree range (flagged as an estimate).
+    "CAFE BOULUD": 7500,
+    # UWS French bistro; steak frites.
+    "CAFE LUXEMBOURG": 5600,
+    # Greenwich Village historic cafe (since 1927, claims to have
+    # introduced cappuccino to the US); a cappuccino.
+    "CAFFE REGGIO": 375,
+    # Greenwich Village upscale Italian-American restaurant; their famous
+    # Spicy Rigatoni Vodka.
+    "CARBONE": 3400,
+    # Long Island City Michelin-starred Mexican restaurant; Mole de
+    # Piaxtla (chicken in traditional Puebla mole).
+    "CASA ENRIQUE": 2700,
 }
 
 
