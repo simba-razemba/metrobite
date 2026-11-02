@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **459 more spots across 124 independent (non-chain) businesses** have
+- **468 more spots across 133 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,16 +157,18 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 77 of the 124 businesses (batches
-  5-16, 2026-11-01/02) are true single-location independents instead,
-  a slower but more representative pass. Batches 14-16 switched
+  since one price covers many rows); 86 of the 133 businesses (batches
+  5-17, 2026-11-01/02) are true single-location independents instead,
+  a slower but more representative pass. Batches 14-17 switched
   sourcing strategy from scanning the single-location candidate list
   alphabetically to targeting well-known, well-documented NYC
   restaurants directly (Keens Steakhouse, Lilia, Lucali, Lombardi's,
   Le Bernardin, L'Artusi, Lusardi's, Minetta Tavern, Marea, Mission
   Chinese Food, Maison Premiere, Misi, Maialino, Masalawala & Sons,
   both NYC Nobu locations, Noreetuh, Nakamura, Nakaji, Maison Nur,
-  Noodle Pudding). Re-run with
+  Noodle Pudding, Oiji Mi, Oxomoco, Okonomi/Yuji Ramen, Pastis,
+  Patsy's, Pete's Tavern, Peter Luger, both Pies 'n' Thighs locations).
+  Re-run with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
 - Every other spot is still `price_source='unknown'` until a student
@@ -309,13 +311,13 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 459 more are
-   covered by `independent_prices.py` (124 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 468 more are
+   covered by `independent_prices.py` (133 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 77 of the 124 businesses (batches 5-16)
+   rows per unit of research); 86 of the 133 businesses (batches 5-17)
    are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
@@ -390,44 +392,47 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 124 independent
-   businesses, 459 spots, via `independent_prices.py` (2026-11-01/02,
-   sixteen batches). **Still worth doing, lower priority:** batches
+   prices~~ — the ~300-spot numeric target is done: 133 independent
+   businesses, 468 spots, via `independent_prices.py` (2026-11-01/02,
+   seventeen batches). **Still worth doing, lower priority:** batches
    1-4 mostly found mini-chains (8-28 locations each) by sorting
    DOHMH-name duplicates by count — efficient, but not single-location
    independents. Batches 5-13 switched to querying for names appearing
    exactly once DB-wide (`name in (select name from food_spots group
    by name having count(*) = 1)`), scanning first alphabetically then
-   by borough; batches 14-16 switched again to targeting recognizable,
+   by borough; batches 14-17 switched again to targeting recognizable,
    well-documented NYC institutions directly by name once the
    alphabetical scan stopped surfacing easy candidates (the unfiltered
-   K/L, M, and N candidate lists ran 1,300-1,600+ rows each, too many
-   to eyeball). 77 true single-location spots found so far across many
-   NYC neighborhoods and cuisines (Israeli, fish and chips, Japanese,
-   Taiwanese, Fuzhounese, soul food, famous pizzerias, Trinidadian,
-   Thai, Ethiopian, halal, Chinese, Italian, Caribbean roti, Nepali,
-   Venezuelan, Bangladeshi, Ghanaian, Turkish, Mexican, vegan Chinese,
-   Indian, Nigerian, Middle Eastern, upscale Manhattan Italian/French
-   fine dining, historic Greenwich Village cafe/bistro, Michelin-starred
-   Mexican, Michelin-starred tasting menu (x4), iconic bagel shop,
-   Nolita small plates, Brooklyn brunch, historic Coney Island
-   Italian, iconic hot dog stand, famous Brooklyn pizzeria, Korean
-   vegetarian, Lower East Side ramen (x2), iconic UES burger bar,
-   classic Theater District American, historic Midtown steakhouse,
-   historic Nolita pizzeria, UES Italian, Central Park South upscale
-   Italian/seafood, Chinatown pop-up Chinese-American, Williamsburg
-   oyster bar, Williamsburg pasta, Danny Meyer Roman trattoria, Park
-   Slope Indian, upscale Japanese chain (x2), East Village Hawaiian,
-   LES omakase, LES contemporary, famously no-website Brooklyn
-   Heights Italian — see the script for the full list and each one's
-   price source). Nine candidates (Addeo's of the Bronx, Empellon Al
-   Pastor, Harry Cipriani, Il Buco, Indian Accent, Elias Corner for
-   Fish, Minca Ramen Factory, Margon Restaurant, Night of Joy) were
-   deliberately skipped when pricing couldn't be reliably sourced —
-   Empellon's own current menu/operating status couldn't be confirmed
-   online, Harry Cipriani's only found price came from a single diner
-   review, Il Buco's search results kept surfacing its separate sister
-   restaurant (Il Buco Alimentari & Vineria) instead, Indian Accent had
+   K/L, M, N, and O/P candidate lists ran 1,300-1,600+ rows each, too
+   many to eyeball). 86 true single-location spots found so far across
+   many NYC neighborhoods and cuisines (Israeli, fish and chips,
+   Japanese, Taiwanese, Fuzhounese, soul food, famous pizzerias,
+   Trinidadian, Thai, Ethiopian, halal, Chinese, Italian, Caribbean
+   roti, Nepali, Venezuelan, Bangladeshi, Ghanaian, Turkish, Mexican,
+   vegan Chinese, Indian, Nigerian, Middle Eastern, upscale Manhattan
+   Italian/French fine dining, historic Greenwich Village cafe/bistro,
+   Michelin-starred Mexican (x2), Michelin-starred tasting menu (x5),
+   iconic bagel shop, Nolita small plates, Brooklyn brunch, historic
+   Coney Island Italian, iconic hot dog stand, famous Brooklyn
+   pizzeria, Korean vegetarian, Lower East Side ramen (x2), iconic UES
+   burger bar, classic Theater District American, historic Midtown
+   steakhouse (x2), historic Nolita pizzeria, UES Italian, Central
+   Park South upscale Italian/seafood, Chinatown pop-up
+   Chinese-American, Williamsburg oyster bar, Williamsburg pasta,
+   Danny Meyer Roman trattoria, Park Slope Indian, upscale Japanese
+   chain (x2), East Village Hawaiian, LES omakase, LES contemporary,
+   famously no-website Brooklyn Heights Italian, Meatpacking French
+   bistro, historic Midtown Italian, historic Gramercy tavern,
+   world-famous steakhouse, Brooklyn fried chicken (x2) — see the
+   script for the full list and each one's price source). Nine
+   candidates (Addeo's of the Bronx, Empellon Al Pastor, Harry
+   Cipriani, Il Buco, Indian Accent, Elias Corner for Fish, Minca
+   Ramen Factory, Margon Restaurant, Night of Joy) were deliberately
+   skipped when pricing couldn't be reliably sourced — Empellon's own
+   current menu/operating status couldn't be confirmed online, Harry
+   Cipriani's only found price came from a single diner review, Il
+   Buco's search results kept surfacing its separate sister restaurant
+   (Il Buco Alimentari & Vineria) instead, Indian Accent had
    conflicting tasting-menu prices ($56-135) with no primary-source
    confirmation, Elias Corner for Fish has no printed menu (fish
    priced verbally by weight/market rate) so no figures could be
@@ -437,17 +442,20 @@ unverified surface:
    price conflict for its signature Cuban sandwich ($10-$22 across
    different delivery platforms, no single current source), and Night
    of Joy is a cocktail bar where sources conflicted on whether it
-   even serves food at all. Seventeen others (Al Aqsa Restaurant &
+   even serves food at all. Twenty-two others (Al Aqsa Restaurant &
    Sweets, Asian Halal Kitchen, Cafe Boulud, Eleven Madison Park,
    Grimaldi's Pizzeria, I Sodi, Lilia, Lucali, Lombardi's, Le
    Bernardin, Lusardi's Restaurant, Mission Chinese Food / Basement,
    Maison Premiere, Misi, Maialino / Vicino, Masalawala & Sons, Noodle
-   Pudding) are flagged in the script as lower-confidence matches or
-   estimates sourced from aggregators/press rather than the
-   restaurant's own current menu. Keep going with the query pattern
-   (or direct-name targeting once the query runs dry) for future
-   rounds — slower per spot than the mini-chain approach but closer to
-   the proposal's actual framing.
+   Pudding, Oiji Mi, Oxomoco, Okonomi / Yuji Ramen, Patsy's Italian
+   Restaurant, Peter Luger Steakhouse) are flagged in the script as
+   lower-confidence matches or estimates sourced from aggregators/
+   press rather than the restaurant's own current menu (Peter Luger
+   notably because the restaurant itself has never published prices
+   anywhere). Keep going with the query pattern (or direct-name
+   targeting once the query runs dry) for future rounds — slower per
+   spot than the mini-chain approach but closer to the proposal's
+   actual framing.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

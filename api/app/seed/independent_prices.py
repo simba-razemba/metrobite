@@ -358,6 +358,45 @@ PRICES: dict[str, int] = {
     # with no website; Grilled Sliced Chicken Breast with garden salad,
     # corroborated across multiple independent aggregator listings.
     "NOODLE PUDDING": 2000,
+    # Flatiron Michelin-starred Korean tasting-menu restaurant; the
+    # 5-course dinner prix-fixe -- converging recent press/review sources
+    # cite $155, flagged since direct official-site confirmation wasn't
+    # possible and one account noted a recent increase from $150.
+    "OIJIMI": 15500,
+    # Greenpoint Michelin-starred Mexican restaurant; Pollo a las Brazas
+    # (grilled chicken), a representative single-entree main, confirmed
+    # on the restaurant's own current menu -- flagged only because many
+    # diners actually order shared tacos instead of a single main.
+    "OXOMOCO": 5900,
+    # Williamsburg two-concept space (Japanese breakfast by day, ramen by
+    # night); the Standard Ichiju Sansai breakfast set, the signature
+    # daytime offering -- aggregator-sourced, official site blocked
+    # direct fetch.
+    "OKONOMI / YUJI RAMEN": 3000,
+    # Meatpacking District French bistro; Bar Steak Frites, confirmed on
+    # the restaurant's own current menu.
+    "PASTIS": 4100,
+    # Historic Midtown Italian restaurant (Sinatra's favorite, NOT the
+    # Patsy's Pizzeria chain); Spaghetti and Meatballs, corroborated
+    # across two independent searches.
+    "PATSY'S ITALIAN RESTAURANT": 3200,
+    # Historic Gramercy tavern, one of NYC's oldest bars; the Gramercy
+    # Burger with fries, sourced from the restaurant's own online
+    # ordering platform.
+    "PETE'S TAVERN": 2500,
+    # World-famous Williamsburg steakhouse; the Steak for Two (Porterhouse),
+    # their signature order -- Peter Luger deliberately publishes no
+    # prices anywhere, so this is a flagged estimate from the
+    # most-consistently-cited current figure across aggregators.
+    "PETER LUGER STEAKHOUSE": 14790,
+    # Williamsburg fried chicken/biscuits restaurant; the Fried Chicken
+    # Box (3pc bone-in, biscuit, side), confirmed on the restaurant's own
+    # current menu.
+    "PIES-N-THIGHS": 2000,
+    # Park Slope/Prospect Heights second location of the same chicken/
+    # biscuits restaurant, sharing the same menu per the restaurant's own
+    # site.
+    "PIES 'N' THIGHS": 2000,
 }
 
 

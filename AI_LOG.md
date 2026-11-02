@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 17 — priced a restaurant that has never published a price
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 16's direct-name-targeting approach, same session.
+- **Continued targeting well-known NYC institutions by name** into the O/P range: Oiji Mi, Oxomoco, Okonomi / Yuji Ramen, Pastis, Patsy's Italian Restaurant, Pete's Tavern, Peter Luger Steakhouse, and both Pies 'n' Thighs locations (Williamsburg and Park Slope — confirmed as two genuinely separate, still-operating locations sharing one menu, not a duplicate).
+- **All 9 ended up priced — no skips this batch.** Two needed extra verification beyond the subagent's initial pass: Patsy's Italian Restaurant (subagent could only aggregate; a direct follow-up search corroborated $32 for Spaghetti and Meatballs from an independent source) and Peter Luger Steakhouse (famously never publishes prices anywhere, online or on a printed menu — a direct follow-up search converged on $147.90 for the Brooklyn location's Steak for Two specifically, distinct from the Las Vegas and Great Neck locations' different prices, so this is priced as a flagged best-available estimate rather than a confirmed menu figure).
+- **Nine priced:** Oiji Mi (5-course tasting menu, $155.00, flagged -- converging press sources, no direct official-site price fetch), Oxomoco (Pollo a las Brazas, $59.00, confirmed on own site), Okonomi / Yuji Ramen (Standard breakfast set, $30.00, flagged -- aggregator-sourced, official site blocked automated fetch), Pastis (Bar Steak Frites, $41.00, confirmed on own site), Patsy's Italian Restaurant (Spaghetti and Meatballs, $32.00, corroborated twice), Pete's Tavern (Gramercy Burger, $25.00, sourced from the restaurant's own ordering platform), Peter Luger Steakhouse (Steak for Two, $147.90, flagged -- restaurant publishes no prices anywhere), Pies-N-Thighs (Fried Chicken Box, $20.00, confirmed on own site), Pies 'N' Thighs (same dish/price, second location, confirmed on own site).
+- **Net result:** 9 new spots (459→468 total), 9 new business names (124→133 total) — 86 of the 133 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 9 new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 16 — resolved a conflicting omakase price via Resy's own booking page
 
 - **Who:** Simbarashe, via Claude Code
