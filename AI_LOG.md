@@ -2,6 +2,15 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 33 — K range, a clean sweep
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-32.
+- **Went straight to targeting well-known K-named restaurants** (the K range's single-location candidate list runs 550 names, same generic/small pattern as recent ranges): Katz's Delicatessen, Kanoyama, Kappo Masa, Kiki's, Kings County Imperial, Kochi, Kyma.
+- **7 of 7 priced** — every candidate confirmed directly on its own current menu: Katz's Delicatessen (Katz's Pastrami sandwich, $30.95), Kanoyama (Sushi Special, $55.00), Kappo Masa (Chef's Tasting Menu, $350.00), Kiki's (lamb chops, $31.25), Kings County Imperial (Dan Dan Mian, $13.00), Kochi (tasting menu, $145.00), Kyma (black sea bass, $44.00).
+- **Net result:** 9 new spots (528→537 total; Katz's and Kyma each have 2 NYC locations), 7 new business names (192→199 total) — 5 of the 7 (Kanoyama, Kappo Masa, Kiki's, Kings County Imperial, Kochi) are true single-location independents (156→161 of 199).
+- **Verified, not assumed:** spot-checked all 7 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 161/199 single-location figure was computed by direct DB query.
+
 ## 2026-11-02 — Independent spot price research, batch 32 — J range, an image-menu skip
 
 - **Who:** Simbarashe, via Claude Code

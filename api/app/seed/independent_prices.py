@@ -303,6 +303,31 @@ PRICES: dict[str, int] = {
     # Historic Midtown steakhouse (est. 1885); their signature mutton chop
     # dinner entree, confirmed directly on the restaurant's own menu page.
     "KEENS STEAKHOUSE": 7300,
+    # Lower East Side Jewish deli (est. 1888), NYC institution; the
+    # Katz's Pastrami sandwich, confirmed directly on the restaurant's
+    # own current menu. Two NYC locations.
+    "KATZ'S DELICATESSEN": 3095,
+    # East Village Michelin-starred sushi restaurant; the Sushi Special
+    # (8 pieces + a chef's roll), confirmed directly on the
+    # restaurant's own current menu.
+    "KANOYAMA": 5500,
+    # UES Japanese restaurant inside the Gagosian gallery space at the
+    # Guggenheim; the Chef's Tasting Menu, confirmed directly on the
+    # restaurant's own current menu.
+    "KAPPO MASA": 35000,
+    # Lower East Side Greek restaurant; the lamb chops, confirmed
+    # directly on the restaurant's own current menu.
+    "KIKI'S": 3125,
+    # Williamsburg/LES modern Chinese restaurant; the Dan Dan Mian,
+    # confirmed directly on the restaurant's own current menu.
+    "KINGS COUNTY IMPERIAL": 1300,
+    # Hell's Kitchen Michelin-starred Korean skewer restaurant; the
+    # tasting menu, confirmed directly on the restaurant's own current
+    # menu.
+    "KOCHI": 14500,
+    # Flatiron upscale Greek restaurant; the black sea bass, confirmed
+    # directly on the restaurant's own current menu. Two NYC locations.
+    "KYMA": 4400,
     # Williamsburg Italian (chef Missy Robbins); the mafaldini pasta, a
     # signature dish -- Lilia publishes no prices on its own site, so this
     # is from aggregator menu listings, corroborated across two sources.
