@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 14 — pivoted from alphabetical scan to targeting famous NYC institutions by name
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 13's approach, same session.
+- **Switched sourcing strategy:** the alphabetical single-location-candidate scan (batches 10-13) started past "K", and the K/L range returned 1,637 unfiltered candidates — too many to eyeball for recognizable names efficiently. Pivoted to targeting well-known, heavily-documented NYC restaurants directly by name: Keens Steakhouse, Lilia, Lucali, Lombardi's, Le Bernardin, L'Artusi, Lusardi's.
+- **Delegated initial research to a background subagent** (WebSearch per restaurant); it returned only 1 of 7 (Keens) at HIGH confidence — the other 6 had conflicting prices across sources or couldn't load the restaurant's own site. Rather than skip 6 of 7, ran targeted follow-up WebSearches myself on each ambiguous one and found corroborating independent sources agreeing with (or very close to) the subagent's figures for all six — enough to include them as flagged, lower-confidence entries per the project's "never fabricate, but transparently flag estimates" convention.
+- **All seven priced:** Keens Steakhouse (historic Midtown steakhouse; mutton chop, $73.00, confirmed on the restaurant's own current menu page — HIGH confidence), Lilia (Williamsburg, chef Missy Robbins; mafaldini pasta, $28.00, no prices on Lilia's own site, corroborated across two independent aggregator searches), Lucali (Carroll Gardens, cash-only/BYOB no-reservations pizzeria; large pizza, $32.00, corroborated across multiple aggregators), Lombardi's (Nolita, claims to be America's first pizzeria, est. 1905; Original Margherita large pizza, $24.50, consistent across sources), Le Bernardin (Midtown, Eric Ripert, Michelin 3-star; prix-fixe-only, four-course dinner is the "typical meal," $218.00, sourced from a Nov 2025 Resy press guide rather than the restaurant's own site), L'Artusi (West Village Italian; spaghetti, $27.00, confirmed via the restaurant's own current website), Lusardi's (UES Italian, open since 1982; Spaghetti Alle Vongole, $29.00, consistent with aggregator-listed pricing for their other pastas).
+- **Naming fix caught at seed-run time:** the DB stores Lusardi's as "LUSARDI'S RESTAURANT", not "LUSARDI'S" — the first seed run reported "No matching active rows," caught and fixed before verifying.
+- **Net result:** 7 new spots (438→445 total), 7 new business names (103→110 total) — 63 of the 110 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 7 new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 13 — two more skips on genuine ambiguity (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code

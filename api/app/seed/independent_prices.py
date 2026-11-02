@@ -271,6 +271,31 @@ PRICES: dict[str, int] = {
     # Classic Theater District American restaurant; a representative
     # mid-range entree (several cluster around this price).
     "JOE ALLEN": 2800,
+    # Historic Midtown steakhouse (est. 1885); their signature mutton chop
+    # dinner entree, confirmed directly on the restaurant's own menu page.
+    "KEENS STEAKHOUSE": 7300,
+    # Williamsburg Italian (chef Missy Robbins); the mafaldini pasta, a
+    # signature dish -- Lilia publishes no prices on its own site, so this
+    # is from aggregator menu listings, corroborated across two sources.
+    "LILIA": 2800,
+    # Carroll Gardens cash-only, no-reservations pizzeria; a large pie,
+    # corroborated across multiple aggregator listings.
+    "LUCALI": 3200,
+    # Nolita pizzeria claiming to be America's first (est. 1905); the
+    # Original Margherita, large 16" size -- consistent across sources.
+    "LOMBARDI'S": 2450,
+    # Midtown Michelin 3-star seafood restaurant (chef Eric Ripert);
+    # prix-fixe-only at dinner -- the four-course dinner is the "typical
+    # meal," sourced from recent (Nov 2025) press coverage, not the
+    # restaurant's own site.
+    "LE BERNARDIN": 21800,
+    # West Village Italian restaurant; the spaghetti, confirmed on the
+    # restaurant's own current menu.
+    "L'ARTUSI": 2700,
+    # Upper East Side Italian restaurant (open since 1982); Spaghetti Alle
+    # Vongole, from aggregator listings consistent with their other pasta
+    # pricing.
+    "LUSARDI'S RESTAURANT": 2900,
 }
 
 
