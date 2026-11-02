@@ -529,6 +529,22 @@ PRICES: dict[str, int] = {
     # a representative mid-range pasta, confirmed directly on the
     # restaurant's own current dinner menu.
     "CHARLIE BIRD": 2800,
+    # Two-Michelin-star Upper East Side French fine dining; three-course
+    # vegetarian prix fixe, confirmed directly on the restaurant's own
+    # current menu (also offered non-vegetarian at the same $195 price).
+    "DANIEL": 19500,
+    # Historic Financial District steakhouse (since 1837); the signature
+    # Delmonico Ribeye (18oz), confirmed directly on the restaurant's own
+    # current menu.
+    "DELMONICO'S": 9500,
+    # SoHo bakery famous for inventing the Cronut; one Cronut pastry at
+    # in-store pickup price (includes NYC sales tax), confirmed on the
+    # bakery's own official pre-order site.
+    "DOMINIQUE ANSEL BAKERY": 844,
+    # SoHo American restaurant; AC's Famous Hot Fried Chicken, the
+    # restaurant's signature dish, confirmed directly on its own current
+    # dinner menu.
+    "THE DUTCH": 3600,
 }
 
 

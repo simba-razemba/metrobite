@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 26 — fresh session, WebSearch budget restored
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — new session (resumed from a different directory, re-opened in `metrobite`); WebSearch worked again on the first try, unlike the exhausted budget from the end of the prior session.
+- **Found 6 candidates in the D range** (continuing the alphabetical sweep after batch 25's return to C): Daniel, Delmonico's, Dirty French, Dominique Ansel Bakery, Danji, The Dutch.
+- **4 of 6 priced** — the best hit rate since batch 21, consistent with WebSearch being available again to find the right page before confirming on the restaurant's own site: Daniel (three-course vegetarian prix fixe, $195, confirmed on own site — also offered non-vegetarian at the same price), Delmonico's (signature 18oz Delmonico Ribeye, $95, confirmed on own site after a domain redirect to theoriginaldelmonicos.com), Dominique Ansel Bakery (one Cronut, $8.44 tax-included, confirmed on the bakery's own official pre-order site, cronutpreorder.com), The Dutch (AC's Famous Hot Fried Chicken, $36, confirmed on own site).
+- **2 skipped:** Dirty French and Danji both had JS-rendered menu pages (dirtyfrench.com and danjinyc.com/menu, plus Danji's getsauce.com order page) with no usable price text, same failure mode as recent batches.
+- **Net result:** 4 new spots (501→505 total), 4 new business names (166→170 total) — all 4 are true single-location independents (119→123 of 170).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres (price and single-location count), full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 25 — tried and ruled out a search-engine workaround
 
 - **Who:** Simbarashe, via Claude Code

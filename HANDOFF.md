@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **501 more spots across 166 independent (non-chain) businesses** have
+- **505 more spots across 170 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,9 +157,9 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 119 of the 166 businesses (batches
-  5-25, 2026-11-01/02) are true single-location independents instead,
-  a slower but more representative pass. Batches 14-25 switched
+  since one price covers many rows); 123 of the 170 businesses (batches
+  5-26, 2026-11-01/02) are true single-location independents instead,
+  a slower but more representative pass. Batches 14-26 switched
   sourcing strategy from scanning the single-location candidate list
   alphabetically to targeting well-known, well-documented NYC
   restaurants directly (Keens Steakhouse, Lilia, Lucali, Lombardi's,
@@ -174,7 +174,8 @@ problem for prices via a trigger instead — see Key decisions.
   Union Square Cafe, Upland, Upstate, Via Carota, Vinegar Hill House,
   Vic's, Victor's Cafe, Sushi of Gari UES, Yama, Yopparai, Zum
   Stammtisch, Amali, Babbo, Buddakan, Bubby's, Cafe Cluny, Charlie
-  Bird). Re-run with
+  Bird, Daniel, Delmonico's, Dominique Ansel Bakery, The Dutch).
+  Re-run with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
 - Every other spot is still `price_source='unknown'` until a student
@@ -317,14 +318,14 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 501 more are
-   covered by `independent_prices.py` (166 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 505 more are
+   covered by `independent_prices.py` (170 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 119 of the 166 businesses (batches
-   5-25) are true single-location independents, via the
+   rows per unit of research); 123 of the 170 businesses (batches
+   5-26) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -398,9 +399,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 166 independent
-   businesses, 501 spots, via `independent_prices.py` (2026-11-01/02,
-   twenty-five batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 170 independent
+   businesses, 505 spots, via `independent_prices.py` (2026-11-01/02,
+   twenty-six batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -411,8 +412,8 @@ unverified surface:
    by name once the alphabetical scan stopped surfacing easy
    candidates (the unfiltered K/L, M, N, O/P, S, T, U, V, and W-Z
    candidate lists ran 1,300-1,600+ rows each, too many to eyeball);
-   batches 23-25 circled back to the A/B/C range not covered in the
-   prior session. 119 true single-location spots found so
+   batches 23-26 circled back to the A/B/C/D range not covered in the
+   prior session. 123 true single-location spots found so
    far across many NYC neighborhoods and cuisines (Israeli, fish and
    chips, Japanese, Taiwanese, Fuzhounese, soul food (x2), famous
    pizzerias, Trinidadian, Thai, Ethiopian, halal, Chinese, Italian
@@ -443,7 +444,9 @@ unverified surface:
    sushi chain, historic Union Square sushi, LES izakaya, historic
    Queens German, UES Mediterranean, Greenwich Village Italian,
    Chelsea Asian fusion, historic Tribeca American comfort food, West
-   Village American bistro, SoHo American/Italian — see the script
+   Village American bistro, SoHo American/Italian, two-Michelin-star
+   UES French fine dining, historic Financial District steakhouse,
+   SoHo bakery, SoHo American — see the script
    for the full list and
    each one's price source). Fifteen candidates (Addeo's of the
    Bronx, Empellon Al Pastor, Harry Cipriani, Il Buco, Indian Accent,
@@ -526,9 +529,13 @@ unverified surface:
    without the WebSearch tool, but it hit a CAPTCHA wall immediately —
    confirms there's no search-shaped workaround available; WebFetch
    against directly-guessed official sites remains the only option
-   until the budget resets. A fresh session (or one with a raised
-   `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`) will have much more
-   headroom for finding new candidates in future batches.
+   until the budget resets. Batch 26 ran in a fresh session with the
+   WebSearch budget restored and had the best hit rate since batch 21:
+   4 of 6 D-range candidates priced (Daniel, Delmonico's, Dominique
+   Ansel Bakery, The Dutch); Dirty French and Danji were skipped for
+   the now-familiar JS-rendered-menu failure mode. Confirms the
+   fresh-session WebSearch budget is the main lever on hit rate going
+   forward, not the underlying sourcing strategy.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,
