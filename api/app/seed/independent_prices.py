@@ -275,6 +275,22 @@ PRICES: dict[str, int] = {
     # confirmed directly on the restaurant's own current catering/menu
     # PDF.
     "I'M DONUT?": 1295,
+    # Flatiron Michelin-starred Indian fine dining restaurant; the
+    # 2-course lunch prestige menu, confirmed directly on the
+    # restaurant's own current menu.
+    "JUNOON": 4300,
+    # West Village seafood/American restaurant; the lobster roll,
+    # confirmed directly on the restaurant's own current dinner menu.
+    "JEFFREY'S GROCERY": 3900,
+    # UES French brasserie; the Prime Steak Frites, confirmed directly
+    # on the restaurant's own current menu.
+    "JACQUES BRASSERIE": 6200,
+    # West Village American bistro; the JL Burger, confirmed directly
+    # on the restaurant's own current dinner menu.
+    "JOSEPH LEONARD": 2800,
+    # Tribeca Michelin 3-star Korean restaurant; the Signature tasting
+    # menu, confirmed directly on the restaurant's own current menu.
+    "JUNGSIK": 33500,
     # Columbus Circle Michelin 3-star French restaurant (Jean-Georges
     # Vongerichten); prix-fixe-only -- the dinner tasting menu itself
     # is the "typical meal," not a single dish.

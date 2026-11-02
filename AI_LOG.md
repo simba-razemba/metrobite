@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 32 — J range, an image-menu skip
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-31.
+- **Found the J range's single-location candidate list (512 names) dominated by generic/small spots**, same pattern as recent ranges, so went straight to targeting well-known J-named restaurants: Junoon, Jing Fong, Jeffrey's Grocery, Joseph Leonard, Jacques Brasserie, Jungsik.
+- **5 of 6 priced:** Junoon (2-course lunch prestige menu, $43.00, confirmed on own current menu), Jeffrey's Grocery (lobster roll, $39.00, confirmed on own current dinner menu), Jacques Brasserie (Prime Steak Frites, $62.00, confirmed on own current menu), Joseph Leonard (JL Burger, $28.00, confirmed on own current dinner menu), Jungsik (Signature tasting menu, $335.00, confirmed on own current menu).
+- **1 skipped:** Jing Fong's own site (jingfongny.com) presents its menu as a set of scanned/photographed menu images with no extractable price text — a new variant of the "official page but no machine-readable prices" failure mode (image-based rather than JS-rendered or PDF).
+- **Net result:** 5 new spots (523→528 total), 5 new business names (187→192 total) — all 5 are true single-location independents (151→156 of 192).
+- **Verified, not assumed:** spot-checked all 5 new rows directly in Postgres (price, price_source, and single-location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 156/192 single-location figure was computed by direct DB query, continuing the verified methodology from batches 30-31.
+
 ## 2026-11-02 — Independent spot price research, batch 31 — I range, a duplicate-key bug fixed
 
 - **Who:** Simbarashe, via Claude Code
