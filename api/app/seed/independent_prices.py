@@ -545,6 +545,21 @@ PRICES: dict[str, int] = {
     # restaurant's signature dish, confirmed directly on its own current
     # dinner menu.
     "THE DUTCH": 3600,
+    # Historic Chelsea diner (since 1946); the Empire Special Blend
+    # Burger, confirmed directly on the restaurant's own current menu.
+    "EMPIRE DINER": 2400,
+    # Famous Times Square singing-waiter diner; Eggs Benedict, a
+    # representative mid-range classic, confirmed directly on the
+    # restaurant's own current breakfast menu (served all day).
+    "ELLEN'S STARDUST DINER": 2195,
+    # Clinton Hill pizzeria (chef Matt Hyland); the signature Emily
+    # pizza (white pizza with pistachio and truffle), confirmed directly
+    # on the restaurant's own current menu.
+    "EMILY": 2600,
+    # Nearly century-old Spanish restaurant/bar at the Hotel Chelsea;
+    # Paella de Mariscos, confirmed directly on the restaurant's own
+    # current menu.
+    "EL QUIJOTE / LOBBY BAR AT THE HOTEL CHELSEA": 5800,
 }
 
 

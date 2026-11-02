@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 27 — E range, two more JS-rendered-menu skips
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same fresh session as batch 26, WebSearch still available.
+- **Found 6 candidates in the D/E range**: retried Dirty French and Danji from batch 26 (both via delivery-platform listings this time, DoorDash/Uber Eats, rather than their own JS-heavy sites), plus Empire Diner, Ellen's Stardust Diner, Emily, El Quijote.
+- **4 of 6 priced:** Empire Diner (Empire Special Blend Burger, $24.00, confirmed on own current menu), Ellen's Stardust Diner (Eggs Benedict, $21.95, confirmed on own current all-day breakfast menu), Emily (the signature Emily pizza, $26.00, confirmed on own current menu), El Quijote (Paella de Mariscos, $58.00, confirmed on own current menu).
+- **2 skipped again:** Dirty French's DoorDash page and Danji's Uber Eats page both returned HTTP 403 Forbidden to WebFetch (platform-side bot blocking, not a menu problem); Danji's own site and getsauce.com order page remain JS-rendered with no price text, consistent with batch 26. Didn't substitute secondhand WebSearch snippet prices for either since neither could be independently fetched and confirmed.
+- **Net result:** 4 new spots (505→509 total), 4 new business names (170→174 total) — all 4 are true single-location independents (123→127 of 174).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres (price, price_source, and single-location count), full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 26 — fresh session, WebSearch budget restored
 
 - **Who:** Simbarashe, via Claude Code
