@@ -171,6 +171,23 @@ PRICES: dict[str, int] = {
     "AM THAI BISTRO": 1900,
     # Ghanaian restaurant; cheapest full dish (jollof rice with stew).
     "AKWAABA RESTAURANT": 1895,
+    # Sheepshead Bay Turkish restaurant; a lamb gyro.
+    "ANATOLIAN GYRO RESTAURANT": 1900,
+    # Jackson Heights Mexican (Pueblan) spot; two tacos.
+    "AQUI EN BELLA PUEBLA": 1000,
+    # Williamsburg vegan Chinese restaurant; a noodle soup (BBQ "roast pork").
+    "AMITUOFO": 1450,
+    # Jackson Heights North Indian restaurant; cheapest curry (channa masala).
+    "ANGEL INDIAN RESTAURANT": 1699,
+    # Bangladeshi sweets/restaurant, 2 locations (incl. Church Ave); chicken
+    # biryani.
+    "ABDULLAH SWEETS & RESTAURANT": 899,
+    # Bed-Stuy Chinese takeout counter; fried half chicken.
+    "A FEI CHINESE RESTAURANT": 500,
+    # Halal Indian/Chinese spot; a chowmein dish (menu found under a closely
+    # related name, "Asian Halal Kitchen Grilling" -- used its pricing as the
+    # best available match rather than leaving this unpriced).
+    "ASIAN HALAL KITCHEN": 1199,
 }
 
 

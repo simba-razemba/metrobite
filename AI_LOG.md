@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-01 — Independent spot price research, batch 8 — more neighborhoods, two lower-confidence matches flagged (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batches 5-7's single-location query pattern, same session.
+- **Queried another set of outer-borough stations** (Sutphin Blvd-Archer Av-JFK Airport, Elmhurst Av, Corona-Junction Blvd, Grand St, Myrtle-Willoughby Avs, Nostrand Av, Sheepshead Bay, Avenue U, Sutter Av, Van Siclen Av) with the same name-count-one filter, tightening the exclusion regex once more (`skate|bowling|museum|gallery`) after an all-night skate rink and a film museum slipped into an earlier raw list. Also noticed `APPLEBEE'S NEIGHBORHOOD GRILL & BAR` in the raw candidates — a genuine national chain, not independent — and deliberately left it out of this file for the same reason Five Guys/CAVA/etc. were left out of batches 3-4 (belongs in `hand_checked_prices.py` instead, still an open gap).
+- **Two matches handled with explicit lower confidence rather than silently treated as certain:** `AL AQSA RESTAURANT & SWEETS` (batch 6) and this batch's `ASIAN HALAL KITCHEN` both had multiple similarly-named businesses online with different menus/pricing (a common pattern for these name roots), so each was priced from the closest/most-representative match found and flagged in the script's own comment rather than presented as a confirmed single-location read, matching the honesty standard the project has held since the original chain-price script.
+- **Researched 7 single/two-location independents individually:** Anatolian Gyro Restaurant (Sheepshead Bay Turkish; lamb gyro, $19), Aqui en Bella Puebla (Jackson Heights Pueblan Mexican; two tacos, $10), Amituofo (Williamsburg vegan Chinese; noodle soup, $14.50), Angel Indian Restaurant (Jackson Heights; cheapest curry, channa masala, $16.99), Abdullah Sweets & Restaurant (Bangladeshi, 2 locations incl. Church Ave; chicken biryani, $8.99), A Fei Chinese Restaurant (Bed-Stuy takeout counter; fried half chicken, $5), Asian Halal Kitchen (halal Indian/Chinese; a chowmein dish, $11.99, lower-confidence match noted above).
+- **Net result:** 7 new spots (403→410 total), 7 new business names (68→75 total) — 28 of the 75 independent businesses are now true single/two-location spots.
+- **Verified, not assumed:** spot-checked five rows directly in Postgres, full pytest suite re-run (44 passed in 8s).
+
 ## 2026-11-01 — Independent spot price research, batch 7 — outer-borough single-location spots (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code
