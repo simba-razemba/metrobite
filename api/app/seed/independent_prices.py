@@ -255,6 +255,22 @@ PRICES: dict[str, int] = {
     # Koreatown Korean vegetarian restaurant (shoes-off, floor seating);
     # a bibimbap.
     "HANGAWI": 2600,
+    # West Village Italian restaurant; a pasta main (Pici con Pesto).
+    # Priced from third-party menu aggregators, not the restaurant's
+    # own site -- flagged as an estimate.
+    "I SODI": 3000,
+    # Lower East Side ramen shop (chef Ivan Orkin); a bowl of ramen,
+    # from delivery-platform listings.
+    "IVAN RAMEN": 1900,
+    # Columbus Circle Michelin 3-star French restaurant (Jean-Georges
+    # Vongerichten); prix-fixe-only -- the dinner tasting menu itself
+    # is the "typical meal," not a single dish.
+    "JEAN-GEORGES": 29800,
+    # Iconic UES burger bar; their famous cheeseburger.
+    "JG MELON": 1400,
+    # Classic Theater District American restaurant; a representative
+    # mid-range entree (several cluster around this price).
+    "JOE ALLEN": 2800,
 }
 
 

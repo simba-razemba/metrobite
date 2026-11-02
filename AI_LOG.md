@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 13 — two more skips on genuine ambiguity (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 12's alphabetical-scan approach, same session.
+- **Continued the alphabetical scan into I-J names**, finding seven candidates: I Sodi, Il Buco, Indian Accent, Ivan Ramen, Jean-Georges, JG Melon, Joe Allen.
+- **Five priced, two skipped on genuine ambiguity rather than picking a number anyway:** I Sodi (West Village Italian; a pasta main, Pici con Pesto, $30, flagged in the script since pricing came from third-party aggregators, not the restaurant's own site), Ivan Ramen (LES ramen shop, chef Ivan Orkin; a bowl of ramen, $19), Jean-Georges (Columbus Circle, Michelin 3-star, Jean-Georges Vongerichten; prix-fixe-only, the dinner tasting menu itself is the "typical meal," $298), JG Melon (iconic UES burger bar; their famous cheeseburger, $14, well-documented and unambiguous), Joe Allen (Theater District classic American; a representative mid-range entree, $28, several entrees cluster around this price).
+- **Il Buco skipped:** every search result kept surfacing its separate sister restaurant (Il Buco Alimentari & Vineria, a different, more casual business at a different address) instead of the actual Il Buco, so there was no reliable way to confirm the price found was for the right business.
+- **Indian Accent skipped:** conflicting tasting-menu prices across sources ($56, $95, $98, $135 all appeared) with no primary-source (restaurant site/Resy) confirmation of which was current — too inconsistent to trust any single figure.
+- **Net result:** 5 new spots (433→438 total), 5 new business names (98→103 total) — 56 of the 103 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 5 new rows directly in Postgres, full pytest suite re-run (44 passed in 7.8s).
+
 ## 2026-11-02 — Independent spot price research, batch 12 — one more skip, one flagged estimate (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code

@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **433 more spots across 98 independent (non-chain) businesses** have
+- **438 more spots across 103 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,8 +157,8 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 51 of the 98 businesses (batches
-  5-12, 2026-11-01/02) are true single-location independents instead,
+  since one price covers many rows); 56 of the 103 businesses (batches
+  5-13, 2026-11-01/02) are true single-location independents instead,
   a slower but more representative pass. Re-run with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
@@ -302,13 +302,13 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 433 more are
-   covered by `independent_prices.py` (98 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 438 more are
+   covered by `independent_prices.py` (103 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 51 of the 98 businesses (batches 5-12)
+   rows per unit of research); 56 of the 103 businesses (batches 5-13)
    are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
@@ -383,39 +383,44 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 98 independent
-   businesses, 433 spots, via `independent_prices.py` (2026-11-01/02,
-   twelve batches). **Still worth doing, lower priority:** batches 1-4
-   mostly found mini-chains (8-28 locations each) by sorting DOHMH-
-   name duplicates by count — efficient, but not single-location
-   independents. Batches 5-12 switched to querying for names appearing
+   prices~~ — the ~300-spot numeric target is done: 103 independent
+   businesses, 438 spots, via `independent_prices.py` (2026-11-01/02,
+   thirteen batches). **Still worth doing, lower priority:** batches
+   1-4 mostly found mini-chains (8-28 locations each) by sorting
+   DOHMH-name duplicates by count — efficient, but not single-location
+   independents. Batches 5-13 switched to querying for names appearing
    exactly once DB-wide (`name in (select name from food_spots group
-   by name having count(*) = 1)`), finding 51 true single-location
+   by name having count(*) = 1)`), finding 56 true single-location
    spots so far across many NYC neighborhoods and cuisines (Israeli,
    fish and chips, Japanese, Taiwanese, Fuzhounese, soul food, famous
    pizzerias, Trinidadian, Thai, Ethiopian, halal, Chinese, Italian,
    Caribbean roti, Nepali, Venezuelan, Bangladeshi, Ghanaian, Turkish,
    Mexican, vegan Chinese, Indian, Nigerian, Middle Eastern, upscale
    Manhattan Italian/French fine dining, historic Greenwich Village
-   cafe, Michelin-starred Mexican, Michelin-starred tasting menu,
-   iconic bagel shop, Nolita small plates, Brooklyn brunch, historic
-   Coney Island Italian, iconic hot dog stand, famous Brooklyn
-   pizzeria, Korean vegetarian — see the script for the full list and
-   each one's price source). Three candidates (Addeo's of the Bronx,
-   Empellon Al Pastor, Harry Cipriani) were deliberately skipped when
-   pricing couldn't be reliably sourced — Empellon's own current
-   menu/operating status couldn't be confirmed online, and Harry
-   Cipriani's only found price came from a single diner review, not
-   any menu or listing. Elias Corner for Fish was also skipped: it has
-   no printed menu (fish priced verbally by weight/market rate), so no
-   figures could be sourced from an actual menu, only secondhand diner
-   reviews. Five others (Al Aqsa Restaurant & Sweets, Asian Halal
-   Kitchen, Cafe Boulud, Eleven Madison Park, Grimaldi's Pizzeria) are
-   flagged in the script as lower-confidence matches or estimates
-   where the exact DOHMH name/menu didn't cleanly match one
-   unambiguous current price. Keep going with the query pattern for
-   future rounds — slower per spot than the mini-chain approach but
-   closer to the proposal's actual framing.
+   cafe, Michelin-starred Mexican, Michelin-starred tasting menu
+   (x2), iconic bagel shop, Nolita small plates, Brooklyn brunch,
+   historic Coney Island Italian, iconic hot dog stand, famous
+   Brooklyn pizzeria, Korean vegetarian, Lower East Side ramen,
+   iconic UES burger bar, classic Theater District American — see the
+   script for the full list and each one's price source). Four
+   candidates (Addeo's of the Bronx, Empellon Al Pastor, Harry
+   Cipriani, Il Buco) were deliberately skipped when pricing couldn't
+   be reliably sourced — Empellon's own current menu/operating status
+   couldn't be confirmed online, Harry Cipriani's only found price
+   came from a single diner review, and Il Buco's search results kept
+   surfacing its separate sister restaurant (Il Buco Alimentari &
+   Vineria) instead. Indian Accent was also skipped: conflicting
+   tasting-menu prices ($56-135) across sources with no primary-source
+   confirmation. Elias Corner for Fish was skipped for a similar
+   reason: no printed menu (fish priced verbally by weight/market
+   rate), so no figures could be sourced from an actual menu, only
+   secondhand diner reviews. Six others (Al Aqsa Restaurant & Sweets,
+   Asian Halal Kitchen, Cafe Boulud, Eleven Madison Park, Grimaldi's
+   Pizzeria, I Sodi) are flagged in the script as lower-confidence
+   matches or estimates where the exact DOHMH name/menu didn't cleanly
+   match one unambiguous current price. Keep going with the query
+   pattern for future rounds — slower per spot than the mini-chain
+   approach but closer to the proposal's actual framing.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,
