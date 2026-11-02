@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 20 — fully WebSearch-free batch, did the research directly instead of delegating
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 19's direct-name-targeting approach, same session.
+- **With the session's WebSearch budget fully exhausted** (confirmed in batch 19), didn't delegate this batch to a subagent (which would just retry WebSearch and fail) — instead found candidates in the T range by name (San Marzano-style direct querying) and researched each one myself via WebFetch directly against official restaurant sites, Yelp menu pages, and known review sites.
+- **Found 8 candidates, priced 5, skipped 3** for a reason specific to this constraint: Totonno's Pizzeria, Theodora, and The Franklin all had no discoverable official-site URL I could guess correctly without search, and no aggregator URL pattern I could guess either — not a pricing-ambiguity skip like earlier batches, but a pure "couldn't find the site at all without search" skip. Worth another pass once search is available again.
+- **Five priced:** Tim Ho Wan (Baked BBQ Pork Bun, $9.95, Yelp-sourced — flagged as a single dish, not a full dim sum order), Torrisi (Tortellini Pomodoro, $29.00, Yelp-sourced), Torishin (Chef's Omakase, $65.00, Yelp-sourced restaurant menu), Tamarind Tribeca (Chicken Tikka Masala, $35.00, confirmed directly on the restaurant's own a la carte menu page), Tanoreen Caterers (Mediterranean Grilled Chicken, $28.00, confirmed directly on the restaurant's own menu page — DOHMH lists this well-known Bay Ridge restaurant under its catering license name at the same address).
+- **Net result:** 5 new spots (479→484 total), 5 new business names (144→149 total) — 102 of the 149 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 5 new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 19 — hit the session's WebSearch budget, fell back to WebFetch, caught a closed restaurant
 
 - **Who:** Simbarashe, via Claude Code

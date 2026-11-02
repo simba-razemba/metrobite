@@ -445,6 +445,26 @@ PRICES: dict[str, int] = {
     # $36-$54, plus one $145 shared crab special), confirmed directly on
     # the restaurant's own current menu.
     "SEMMA": 4200,
+    # East Village location of the Michelin-starred Hong Kong dim sum
+    # chain; the Baked BBQ Pork Bun, a signature single dish (not a full
+    # multi-dish dim sum order) -- Yelp-sourced restaurant menu listing.
+    "TIM HO WAN": 995,
+    # Nolita Italian-American restaurant (chefs Rich Torrisi and Mario
+    # Carbone's namesake spot); Tortellini Pomodoro, a representative
+    # mid-range pasta, Yelp-sourced restaurant menu listing.
+    "TORRISI": 2900,
+    # Midtown yakitori restaurant; the Chef's Omakase, confirmed via a
+    # Yelp-hosted restaurant menu listing.
+    "TORISHIN": 6500,
+    # Tribeca upscale Indian restaurant; Chicken Tikka Masala, a
+    # representative mid-range main, confirmed directly on the
+    # restaurant's own current a la carte menu.
+    "TAMARIND TRIBECA": 3500,
+    # Bay Ridge, Brooklyn Middle Eastern/Palestinian restaurant (DOHMH
+    # lists it under its catering license, same address as the
+    # well-known Tanoreen restaurant); Mediterranean Grilled Chicken,
+    # confirmed directly on the restaurant's own current menu.
+    "TANOREEN CATERERS": 2800,
 }
 
 
