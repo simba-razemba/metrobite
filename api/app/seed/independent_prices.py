@@ -223,6 +223,21 @@ PRICES: dict[str, int] = {
     # Long Island City Michelin-starred Mexican restaurant; Mole de
     # Piaxtla (chicken in traditional Puebla mole).
     "CASA ENRIQUE": 2700,
+    # Flatiron Michelin 3-star restaurant (plant-based tasting menu);
+    # prix-fixe-only, no a la carte -- the tasting menu itself is the
+    # "typical meal." Corroborated across multiple menu-aggregator sites,
+    # not confirmed directly on the restaurant's own site.
+    "ELEVEN MADISON PARK": 38500,
+    # Iconic NYC bagel shop (1st Ave / Grand Central); a bagel with lox
+    # spread, not their pricier loaded signature sandwich or the cheapest
+    # plain bagel.
+    "ESS -A- BAGEL": 750,
+    # Nolita small-plates New American restaurant; their signature shared
+    # plate (ricotta dumplings) -- small-plates format has no single
+    # "entree" price, used the most-cited signature dish.
+    "ESTELA": 3200,
+    # Greenpoint brunch/dinner restaurant; their burger.
+    "FIVE LEAVES": 2300,
 }
 
 

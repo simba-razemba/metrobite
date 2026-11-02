@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 11 — Michelin/iconic spots, two sourcing skips (weeks 10-12)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" (x2) — continuing batch 10's alphabetical-scan approach, same session.
+- **Continued the alphabetical scan into E-G names**, finding six strong candidates: Eleven Madison Park, Ess-a-Bagel, Elias Corner for Fish, Estela, Empellon Al Pastor, Five Leaves.
+- **Two deliberately skipped after research came back weak, not fabricated:** Elias Corner for Fish (Astoria) has no printed menu — fish is priced verbally by weight/market rate, varies daily, and the only figures found were secondhand diner reviews, not a menu source, so there was no reliable "typical meal" number to record. Empellon Al Pastor came back with pricing only from ~2014-era sources and the research couldn't confirm the business is still operating under this name/concept in 2026 — too stale to trust. Both left unpriced, same standard as the Addeo's/Cafe Habana skips in batches 7 and 10.
+- **Four priced, one flagged as a corroborated-but-secondary-source estimate:** Eleven Madison Park (Flatiron, Michelin 3-star, prix-fixe-only tasting menu — $385, the price is well-corroborated across multiple menu-aggregator sites but not confirmed directly on the restaurant's own site, flagged in the script), Ess-a-Bagel (iconic bagel shop; a bagel with lox spread, $7.50, not their pricier loaded signature sandwich — consistent with how Zucker's Bagels was priced in batch 1), Estela (Nolita small-plates restaurant; their most-cited signature dish, ricotta dumplings, $32 — small-plates format has no single "entree" price), Five Leaves (Greenpoint brunch spot; their burger, $23, directly sourced from a DoorDash listing).
+- **Net result:** 4 new spots (423→427 total), 4 new business names (88→92 total) — 45 of the 92 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres, full pytest suite re-run (44 passed in 7.2s).
+
 ## 2026-11-02 — Independent spot price research, batch 10 — Manhattan fine-dining/historic spots (weeks 10-12)
 
 - **Who:** Simbarashe, via Claude Code
