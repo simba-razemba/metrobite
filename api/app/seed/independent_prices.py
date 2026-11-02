@@ -573,6 +573,21 @@ PRICES: dict[str, int] = {
     # directly on the restaurant's own current dated (November 2026)
     # dinner menu PDF.
     "FEDORA": 3800,
+    # Flatiron District New American restaurant (Danny Meyer); the Tavern
+    # Burger from the casual Tavern side, confirmed directly on the
+    # restaurant's own current menu.
+    "GRAMERCY TAVERN": 3600,
+    # Michelin-starred Midtown French/Alsatian fine dining (Bryant Park);
+    # the dinner 3-course prix fixe, confirmed directly on the
+    # restaurant's own current menu.
+    "GABRIEL KREUTHER": 20000,
+    # DUMBO coal brick-oven pizzeria, famous for its no-slices policy; a
+    # 16-inch Traditional pizza, confirmed directly on the restaurant's
+    # own current menu.
+    "GRIMALDI'S PIZZERIA": 2400,
+    # Hudson Yards New American restaurant; the Greywind Burger,
+    # confirmed directly on the restaurant's own current menu.
+    "GREYWIND": 3400,
 }
 
 

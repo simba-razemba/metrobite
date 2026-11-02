@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 29 — jumped to well-known G names
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-28.
+- **Approach change:** the G range's single-location independents are almost entirely small/generic spots (pizzerias, delis, Chinese takeout) with no findable official menus, so instead of sweeping the list in order, targeted well-known G-named restaurants directly by name and checked each against the DB for an exact single-location match.
+- **Found 8 candidates**: Gramercy Tavern, Gabriel Kreuther, Grimaldi's Pizzeria, Gage & Tollner, Greenpoint Fish & Lobster Co., Gelso & Grand, Guastavino's, Gottino, Greywind, Gotham Bar and Grill (the last not in the DB at all under any matching name, so dropped immediately).
+- **4 of 9 priced:** Gramercy Tavern (Tavern Burger from the casual Tavern side, $36.00, confirmed on own current menu), Gabriel Kreuther (dinner 3-course prix fixe, $200.00, confirmed on own current menu), Grimaldi's Pizzeria (16" Traditional pizza, $24.00, confirmed on own current menu), Greywind (Greywind Burger, $34.00, confirmed on own current menu).
+- **5 skipped:** Gage & Tollner's own site links its dinner menu only as a PDF behind a page that WebFetch couldn't resolve to an actual file URL (unlike Fedora's PDF in batch 28, no local save happened since the fetch 404'd before reaching the file); Greenpoint Fish & Lobster Co.'s own domain (greenpointfish.com) now serves a retail seafood-market site, not the restaurant menu; Gelso & Grand's own site (gelsoandgrand.com) returned 403 Forbidden to WebFetch; Guastavino's is confirmed closed as a public restaurant (now a private event space only); Gotham Bar and Grill isn't in the `food_spots` table under any name variant, so there was nothing to price.
+- **Net result:** 4 new spots (512→514 total), 4 new business names (177→179 total) — all 4 are true single-location independents (130→134 of 179).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres (price, price_source, and single-location count), full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 28 — F range, a PDF-menu dish of luck
 
 - **Who:** Simbarashe, via Claude Code
