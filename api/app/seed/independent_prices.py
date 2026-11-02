@@ -397,6 +397,36 @@ PRICES: dict[str, int] = {
     # biscuits restaurant, sharing the same menu per the restaurant's own
     # site.
     "PIES 'N' THIGHS": 2000,
+    # Historic Midtown restaurant next to Carnegie Hall; Chicken Kiev,
+    # their classic signature dish, corroborated across two independent
+    # searches.
+    "THE RUSSIAN TEA ROOM": 3800,
+    # Upper West Side modern Chinese/dim sum restaurant; "Pac Man" Shrimp
+    # Dumplings (4pcs), confirmed on the restaurant's own online ordering
+    # menu for this specific (2170 Broadway) location -- other RedFarm
+    # locations price the same dish differently.
+    "REDFARM": 2100,
+    # SoHo classic French bistro, open since 1975; Steak Prime Naturel au
+    # Poivre with hand-cut pommes frites, confirmed on the restaurant's
+    # own current dinner menu.
+    "RAOUL'S": 6400,
+    # Nolita Italian-American pizzeria/restaurant; the trademarked
+    # Tie-Dye pizza (small), corroborated across multiple independent
+    # searches referencing the restaurant's own site.
+    "RUBIROSA": 3300,
+    # Upscale DUMBO/Brooklyn Bridge riverside restaurant, prix-fixe only
+    # at dinner; the three-course fixed-price dinner, confirmed on the
+    # restaurant's own current menu.
+    "THE RIVER CAFE": 21500,
+    # Midtown modern steakhouse; 8oz Filet Mignon, a representative
+    # mid-range steak (not the cheapest or priciest on the menu),
+    # confirmed on the restaurant's own current dinner menu.
+    "QUALITY MEATS": 6200,
+    # Marcus Samuelsson's Harlem restaurant (shares its building/name
+    # with the separate Ginny's Supper Club nightlife venue downstairs);
+    # the Yardbird Fried Chicken (2pc), corroborated across two
+    # independent searches.
+    "RED ROOSTER HARLEM / GINNY'S SUPPER CLUB": 3400,
 }
 
 

@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 18 — skipped Rao's for the same "no printed menu" reason as Elias Corner for Fish
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing batch 17's direct-name-targeting approach, same session.
+- **Continued targeting well-known NYC institutions by name** into the Q/R range: Rao's, The Russian Tea Room, RedFarm, Raoul's, Rubirosa, The River Cafe, Quality Meats, Red Rooster Harlem / Ginny's Supper Club.
+- **Skipped Rao's:** like Elias Corner for Fish in an earlier batch, Rao's has no printed menu at all — regulars are told verbally what's available that night, and the only dollar figure found anywhere ($20, for meatballs) was an appetizer from a single aggregator, not a representative meal price. No reliable "typical meal" figure exists to seed.
+- **Verified three lower-confidence subagent findings myself** with direct follow-up searches rather than skipping or guessing: Russian Tea Room's Chicken Kiev ($38, corroborated independently), Rubirosa's Tie-Dye pizza ($33, corroborated and traced to the restaurant's own site), and Red Rooster's Yardbird Fried Chicken ($34, corroborated independently). All three went from flagged-estimate to solidly corroborated.
+- **Seven priced:** The Russian Tea Room (Chicken Kiev, $38.00), RedFarm ("Pac Man" Shrimp Dumplings, $21.00, confirmed on own ordering site for this specific location), Raoul's (Steak Prime Naturel au Poivre, $64.00, confirmed on own current menu), Rubirosa (Tie-Dye pizza small, $33.00), The River Cafe (three-course prix-fixe dinner, $215.00, confirmed on own menu — prix-fixe only), Quality Meats (8oz Filet Mignon, $62.00, confirmed on own menu), Red Rooster Harlem / Ginny's Supper Club (Yardbird Fried Chicken, $34.00).
+- **Net result:** 7 new spots (468→475 total), 7 new business names (133→140 total) — 93 of the 140 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked all 7 new rows directly in Postgres, full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 17 — priced a restaurant that has never published a price
 
 - **Who:** Simbarashe, via Claude Code
