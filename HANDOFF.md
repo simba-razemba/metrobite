@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **509 more spots across 174 independent (non-chain) businesses** have
+- **512 more spots across 177 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,9 +157,9 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 127 of the 174 businesses (batches
-  5-27, 2026-11-01/02) are true single-location independents instead,
-  a slower but more representative pass. Batches 14-27 switched
+  since one price covers many rows); 130 of the 177 businesses (batches
+  5-28, 2026-11-01/02) are true single-location independents instead,
+  a slower but more representative pass. Batches 14-28 switched
   sourcing strategy from scanning the single-location candidate list
   alphabetically to targeting well-known, well-documented NYC
   restaurants directly (Keens Steakhouse, Lilia, Lucali, Lombardi's,
@@ -175,7 +175,8 @@ problem for prices via a trigger instead — see Key decisions.
   Vic's, Victor's Cafe, Sushi of Gari UES, Yama, Yopparai, Zum
   Stammtisch, Amali, Babbo, Buddakan, Bubby's, Cafe Cluny, Charlie
   Bird, Daniel, Delmonico's, Dominique Ansel Bakery, The Dutch,
-  Empire Diner, Ellen's Stardust Diner, Emily, El Quijote). Re-run
+  Empire Diner, Ellen's Stardust Diner, Emily, El Quijote, Francie,
+  Freemans, Fedora). Re-run
   with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
@@ -319,14 +320,14 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 509 more are
-   covered by `independent_prices.py` (174 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 512 more are
+   covered by `independent_prices.py` (177 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 127 of the 174 businesses (batches
-   5-27) are true single-location independents, via the
+   rows per unit of research); 130 of the 177 businesses (batches
+   5-28) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -400,9 +401,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 174 independent
-   businesses, 509 spots, via `independent_prices.py` (2026-11-01/02,
-   twenty-seven batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 177 independent
+   businesses, 512 spots, via `independent_prices.py` (2026-11-01/02,
+   twenty-eight batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -413,8 +414,8 @@ unverified surface:
    by name once the alphabetical scan stopped surfacing easy
    candidates (the unfiltered K/L, M, N, O/P, S, T, U, V, and W-Z
    candidate lists ran 1,300-1,600+ rows each, too many to eyeball);
-   batches 23-27 circled back to the A/B/C/D/E range not covered in the
-   prior session. 127 true single-location spots found so
+   batches 23-28 circled back to the A/B/C/D/E/F range not covered in the
+   prior session. 130 true single-location spots found so
    far across many NYC neighborhoods and cuisines (Israeli, fish and
    chips, Japanese, Taiwanese, Fuzhounese, soul food (x2), famous
    pizzerias, Trinidadian, Thai, Ethiopian, halal, Chinese, Italian
@@ -449,7 +450,9 @@ unverified surface:
    UES French fine dining, historic Financial District steakhouse,
    SoHo bakery, SoHo American, historic Chelsea diner, Times Square
    singing-waiter diner, Clinton Hill pizzeria, historic Hotel
-   Chelsea Spanish restaurant — see the script
+   Chelsea Spanish restaurant, Michelin-starred Williamsburg French/
+   Italian brasserie, historic Lower East Side American tavern, West
+   Village American bistro (x2) — see the script
    for the full list and
    each one's price source). Fifteen candidates (Addeo's of the
    Bronx, Empellon Al Pastor, Harry Cipriani, Il Buco, Indian Accent,
@@ -545,6 +548,14 @@ unverified surface:
    JS-rendering issue, equally unfixable this way. Priced 4 of 6 new
    E-range candidates instead (Empire Diner, Ellen's Stardust Diner,
    Emily, El Quijote), all confirmed on their own current menus.
+   Batch 28 priced 3 of 6 F-range candidates (Francie, Freemans,
+   Fedora); Fedora's menu was a PDF WebFetch's summarizer couldn't
+   read as text, but the fetch still saved the PDF locally and the
+   Read tool parsed it directly — worth trying on future PDF-menu
+   sites before giving up on one. The Four Horsemen, Ferrara's, and
+   Fausto were skipped for unreachable/ambiguous menu pages (404s, a
+   500 on the bakery's own domain, and uncertainty over whether
+   DOHMH's "FERRARA'S" is the same entity as "Ferrara Bakery & Cafe").
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

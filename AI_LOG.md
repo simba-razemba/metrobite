@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 28 — F range, a PDF-menu dish of luck
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-27, WebSearch still available.
+- **Found 6 candidates in the F range**: The Four Horsemen, Francie, Freemans, Ferrara's, Fedora, Fausto.
+- **3 of 6 priced:** Francie (Ocean Trout, $44.00, confirmed on own current dinner menu), Freemans (Heritage Pork Chop, $47.00, confirmed on own current menu), Fedora (Grilled Chicken with Cabbage and Anchovy Dressing, $38.00) — Fedora's own menu is a dated PDF (fedoranewyork.com's own "11.1-web-DINNER.pdf", labeled "NOVEMBER 2026"), which WebFetch's summarizer couldn't read as text, but the PDF was still saved locally by the fetch and read directly with the Read tool — a useful fallback worth remembering for other PDF-menu sites.
+- **3 skipped:** The Four Horsemen's site (fourhorsemenbk.com) had no reachable menu page (404 on a guessed `/food` path, nothing else findable); Ferrara's WebSearch hits were all third-party delivery/listing pages (DoorDash 403'd, the bakery's own ferraranyc.com returned a 500 error) and there was real ambiguity about whether DOHMH's "FERRARA'S" is the same entity as "Ferrara Bakery & Cafe," so skipped rather than guess; Fausto's own site (faustobrooklyn.com) linked to a dinner menu but the guessed `/menus/dinner` sub-path 404'd and no other reachable menu URL was found.
+- **Net result:** 3 new spots (509→512 total), 3 new business names (174→177 total) — all 3 are true single-location independents (127→130 of 177).
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres (price, price_source, and single-location count), full pytest suite re-run (44 passed).
+
 ## 2026-11-02 — Independent spot price research, batch 27 — E range, two more JS-rendered-menu skips
 
 - **Who:** Simbarashe, via Claude Code

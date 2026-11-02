@@ -560,6 +560,19 @@ PRICES: dict[str, int] = {
     # Paella de Mariscos, confirmed directly on the restaurant's own
     # current menu.
     "EL QUIJOTE / LOBBY BAR AT THE HOTEL CHELSEA": 5800,
+    # Michelin-starred Williamsburg French/Italian brasserie; Ocean
+    # Trout, a representative mid-range main, confirmed directly on the
+    # restaurant's own current dinner menu.
+    "FRANCIE": 4400,
+    # Historic Lower East Side American tavern (in Freeman Alley);
+    # Heritage Pork Chop, confirmed directly on the restaurant's own
+    # current menu.
+    "FREEMANS": 4700,
+    # West Village American bistro; Grilled Chicken with Cabbage and
+    # Anchovy Dressing, a representative mid-range main, confirmed
+    # directly on the restaurant's own current dated (November 2026)
+    # dinner menu PDF.
+    "FEDORA": 3800,
 }
 
 
