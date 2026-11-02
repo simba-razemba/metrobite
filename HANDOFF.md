@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **497 more spots across 162 independent (non-chain) businesses** have
+- **499 more spots across 164 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,9 +157,9 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 115 of the 162 businesses (batches
-  5-23, 2026-11-01/02) are true single-location independents instead,
-  a slower but more representative pass. Batches 14-23 switched
+  since one price covers many rows); 117 of the 164 businesses (batches
+  5-24, 2026-11-01/02) are true single-location independents instead,
+  a slower but more representative pass. Batches 14-24 switched
   sourcing strategy from scanning the single-location candidate list
   alphabetically to targeting well-known, well-documented NYC
   restaurants directly (Keens Steakhouse, Lilia, Lucali, Lombardi's,
@@ -173,7 +173,7 @@ problem for prices via a trigger instead — see Key decisions.
   Semma, Tim Ho Wan, Torrisi, Torishin, Tamarind Tribeca, Tanoreen,
   Union Square Cafe, Upland, Upstate, Via Carota, Vinegar Hill House,
   Vic's, Victor's Cafe, Sushi of Gari UES, Yama, Yopparai, Zum
-  Stammtisch, Amali, Babbo). Re-run with
+  Stammtisch, Amali, Babbo, Buddakan, Bubby's). Re-run with
   `cd api && uv run python -m app.seed.independent_prices` — also
   idempotent and safe after any reseed.
 - Every other spot is still `price_source='unknown'` until a student
@@ -316,14 +316,14 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 497 more are
-   covered by `independent_prices.py` (162 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 499 more are
+   covered by `independent_prices.py` (164 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 115 of the 162 businesses (batches
-   5-23) are true single-location independents, via the
+   rows per unit of research); 117 of the 164 businesses (batches
+   5-24) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -397,20 +397,20 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 162 independent
-   businesses, 497 spots, via `independent_prices.py` (2026-11-01/02,
-   twenty-three batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 164 independent
+   businesses, 499 spots, via `independent_prices.py` (2026-11-01/02,
+   twenty-four batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
    names appearing exactly once DB-wide (`name in (select name from
    food_spots group by name having count(*) = 1)`), scanning first
-   alphabetically then by borough; batches 14-23 switched again to
+   alphabetically then by borough; batches 14-24 switched again to
    targeting recognizable, well-documented NYC institutions directly
    by name once the alphabetical scan stopped surfacing easy
    candidates (the unfiltered K/L, M, N, O/P, S, T, U, V, and W-Z
    candidate lists ran 1,300-1,600+ rows each, too many to eyeball);
-   batch 23 circled back to the A/B range not covered in the prior
+   batches 23-24 circled back to the A/B range not covered in the prior
    session. 115 true single-location spots found so
    far across many NYC neighborhoods and cuisines (Israeli, fish and
    chips, Japanese, Taiwanese, Fuzhounese, soul food (x2), famous
@@ -440,7 +440,8 @@ unverified surface:
    Flatiron Italian-American, East Village oyster bar, West Village
    Italian (x2), Vinegar Hill American, historic Midtown Cuban, UES
    sushi chain, historic Union Square sushi, LES izakaya, historic
-   Queens German, UES Mediterranean, Greenwich Village Italian — see
+   Queens German, UES Mediterranean, Greenwich Village Italian,
+   Chelsea Asian fusion, historic Tribeca American comfort food — see
    the script for the full list and
    each one's price source). Fifteen candidates (Addeo's of the
    Bronx, Empellon Al Pastor, Harry Cipriani, Il Buco, Indian Accent,
@@ -514,7 +515,11 @@ unverified surface:
    restaurants with predictable domains and simple HTML menus, but is
    not a full substitute for WebSearch — especially for restaurants
    using JS-heavy sites (Resy-embedded menus, SPA frameworks) or
-   non-obvious domains. A fresh session (or one with a raised
+   non-obvious domains. Batch 24 continued the same pattern: only 2 of
+   6 candidates priced (Buddakan, Bubby's); Barbounia, Bunna Cafe,
+   Buvette, and Benoit Bistro were skipped for JS-rendered/
+   unreachable menu pages (same failure mode as batch 23, not pricing
+   ambiguity). A fresh session (or one with a raised
    `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`) will have much more
    headroom for finding new candidates in future batches.
 5. Replace the stock `/` homepage with real MetroBite content.

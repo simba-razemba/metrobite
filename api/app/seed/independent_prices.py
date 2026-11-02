@@ -513,6 +513,14 @@ PRICES: dict[str, int] = {
     # flagship); Pappardelle alla Bolognese, a representative mid-range
     # pasta, confirmed directly on the restaurant's own current menu.
     "BABBO": 3400,
+    # Chelsea Asian fusion restaurant (Stephen Starr); Tangerine Chicken,
+    # a representative shareable main at the lower end of the $36-$80
+    # range, confirmed directly on the restaurant's own current menu.
+    "BUDDAKAN": 3600,
+    # Historic Tribeca American comfort food restaurant; Fried Chicken
+    # (half chicken), confirmed directly on the restaurant's own current
+    # dinner menu.
+    "BUBBY'S": 2600,
 }
 
 

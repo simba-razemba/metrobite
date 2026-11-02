@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-02 — Independent spot price research, batch 24 — confirms diminishing returns without WebSearch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — continuing the WebFetch-only approach (WebSearch still exhausted for the session), same session.
+- **Found 6 more candidates in the B range**: Buddakan, Bubby's, Barbounia, Bunna Cafe, Buvette, Benoit Bistro.
+- **Same low hit rate as batch 23: 2 of 6 priced.** Barbounia and Benoit Bistro both had menu-link navigation but no actual priced content reachable (JS-rendered), Bunna Cafe's site threw a raw SSL handshake error, and Buvette's menu page required authentication (401). This continues to confirm the pattern from batch 23: the blocker now is site architecture (JS/SPA rendering), not pricing ambiguity.
+- **Two priced:** Buddakan (Tangerine Chicken, $36.00, confirmed on own current menu), Bubby's (Fried Chicken, half chicken, $26.00, confirmed on own current dinner menu).
+- **Net result:** 2 new spots (497→499 total), 2 new business names (162→164 total) — 117 of the 164 independent businesses are now true single-location spots.
+- **Verified, not assumed:** spot-checked both new rows directly in Postgres, full pytest suite re-run (44 passed).
+- **Assessment for next session:** four consecutive batches (21-24) without WebSearch show a clear trend — batch 21 (all WebFetch, well-known domains) hit 8/8, but batches 22-24 have each hit roughly 2-3 out of 6-9 attempted as candidates get less universally famous and their sites more often use JS rendering. A fresh session with restored WebSearch budget would be meaningfully more efficient going forward.
+
 ## 2026-11-02 — Independent spot price research, batch 23 — lowest hit rate yet without WebSearch, caught another domain-squatting closure signal
 
 - **Who:** Simbarashe, via Claude Code
