@@ -2,6 +2,15 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 38 — P range, a clean sweep
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-37.
+- **Found the P range's single-location candidate list dominated by generic/small businesses** again, with several already priced in earlier batches (Pastis, Patsy's Italian Restaurant, Pete's Tavern, Peter Luger Steakhouse, Pies-N-Thighs), so went straight to targeting well-known P-named restaurants not yet covered: Palma, Pasquale Jones, Pastrami Queen, Per Se, Pylos, The Polo Bar, Paola's.
+- **7 of 7 priced** — every candidate confirmed: Palma (Pollo alla Milanese, $41.00, confirmed on own current dinner menu PDF), Pasquale Jones (Margherita pizza, $25.00, confirmed on own current menu), Pastrami Queen (pastrami sandwich, $29.95, corroborated across multiple sources since the official site has no itemized prices), Per Se (nine-course tasting menu, $425.00, corroborated across multiple sources since the official site's menu page is currently in transition with no price shown), Pylos (poached salmon, $34.00, confirmed on own current dinner menu), The Polo Bar (the signature burger, $38.00, confirmed on own current dinner menu PDF), Paola's (Petto di Pollo Milanese, $38.00, confirmed on own current menu).
+- **Net result:** 7 new spots (564→571 total), 7 new business names (226→233 total) — all 7 are true single-location independents (188→195 of 233).
+- **Verified, not assumed:** spot-checked all 7 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 195/233 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 37 — O range, three JS-rendered-menu skips
 
 - **Who:** Simbarashe, via Claude Code

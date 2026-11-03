@@ -544,6 +544,34 @@ PRICES: dict[str, int] = {
     # biscuits restaurant, sharing the same menu per the restaurant's own
     # site.
     "PIES 'N' THIGHS": 2000,
+    # West Village Italian restaurant; the pan-fried organic chicken
+    # breast (Pollo alla Milanese), confirmed directly on the
+    # restaurant's own current dinner menu PDF.
+    "PALMA": 4100,
+    # Nolita wood-fired pizza/Italian restaurant; the Margherita pizza,
+    # confirmed directly on the restaurant's own current menu.
+    "PASQUALE JONES": 2500,
+    # Upper East Side kosher deli (since 1956); the pastrami sandwich,
+    # corroborated across multiple independent sources since the
+    # official site publishes no itemized prices.
+    "PASTRAMI QUEEN": 2995,
+    # Columbus Circle Michelin 3-star restaurant (chef Thomas Keller);
+    # the nine-course tasting menu, corroborated across multiple
+    # independent sources since the official site's menu page is
+    # currently in transition with no price shown.
+    "PER SE": 42500,
+    # East Village Greek restaurant; poached salmon over spinach-rice
+    # pilaf, confirmed directly on the restaurant's own current dinner
+    # menu.
+    "PYLOS": 3400,
+    # Ralph Lauren's Upper East Side restaurant; the signature Polo Bar
+    # Burger, confirmed directly on the restaurant's own current dinner
+    # menu PDF.
+    "THE POLO BAR": 3800,
+    # Upper East Side/Carnegie Hill Italian restaurant; breaded chicken
+    # breast with arugula and tomato salad (Petto di Pollo Milanese),
+    # confirmed directly on the restaurant's own current menu.
+    "PAOLA'S": 3800,
     # Historic Midtown restaurant next to Carnegie Hall; Chicken Kiev,
     # their classic signature dish, corroborated across two independent
     # searches.
