@@ -350,6 +350,40 @@ PRICES: dict[str, int] = {
     # Vongole, from aggregator listings consistent with their other pasta
     # pricing.
     "LUSARDI'S RESTAURANT": 2900,
+    # SoHo French restaurant; the Halibut Beurre Blanc, a representative
+    # a la carte entree -- the restaurant's own site shows no price-bearing
+    # menu page, so this is corroborated across multiple independent
+    # sources (menu also offers a $220-240 prix fixe at dinner).
+    "LE COUCOU": 5100,
+    # Hudson Yards/Hell's Kitchen New American restaurant; the Heritage
+    # Chicken, confirmed directly on the restaurant's own current dinner
+    # menu.
+    "LEGACY RECORDS": 4200,
+    # Rockefeller Center French brasserie; Steak Frites (NY strip),
+    # confirmed directly on the restaurant's own current dinner menu.
+    "LE ROCK": 6000,
+    # West Village American bistro; the daily grilled & filleted fish, a
+    # representative dinner entree, from the restaurant's own posted
+    # menu.
+    "THE LITTLE OWL": 3900,
+    # NoHo French brasserie & bakery (Lafayette Grand Cafe & Bakery);
+    # Skirt Steak Au Poivre, confirmed directly on the restaurant's own
+    # current dinner menu.
+    "LAFAYETTE": 4500,
+    # East Village Italian restaurant; Steak Lavagna (marinated beef
+    # tenderloin), confirmed directly on the restaurant's own current
+    # dinner menu.
+    "LAVAGNA": 4900,
+    # Midtown East Australian-style cafe; the Buttermilk Pancakes,
+    # confirmed directly on the restaurant's own current menu.
+    "LITTLE COLLINS": 2100,
+    # Midtown Michelin-starred French restaurant (chef Daniel Boulud),
+    # near Grand Central; dinner is prix-fixe only -- the three-course
+    # prix fixe, confirmed directly on the restaurant's own current menu.
+    "LE PAVILLON": 14500,
+    # NoLita Thai restaurant; the Pad Thai, confirmed directly on the
+    # restaurant's own current menu.
+    "LOVELY DAY": 1500,
     # Greenwich Village bistro; the famous Black Label Burger, confirmed
     # on the restaurant's own current dinner menu.
     "MINETTA TAVERN": 3800,

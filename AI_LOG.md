@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 34 — L range, one unverifiable skip
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-33.
+- **Found the L range's single-location candidate list dominated by generic/small businesses** (delis, bakeries, pizzerias — many with corrupted/mis-encoded names from character-set issues), same pattern as recent ranges, so went straight to targeting well-known L-named restaurants: Le Coucou, Legacy Records, Le Rock, The Little Owl, Lafayette, Lavagna, Lucien, Little Collins, Le Pavillon, Lovely Day. (Lilia, Lucali, Le Bernardin, and L'Artusi were already priced in earlier batches.)
+- **9 of 10 priced:** Legacy Records (Heritage Chicken, $42.00, confirmed on own current dinner menu), Le Rock (Steak Frites, $60.00, confirmed on own current dinner menu), The Little Owl (daily grilled & filleted fish, $39.00, from the restaurant's own posted menu), Lafayette (Skirt Steak Au Poivre, $45.00, confirmed on own current dinner menu), Lavagna (Steak Lavagna, $49.00, confirmed on own current dinner menu), Little Collins (Buttermilk Pancakes, $21.00, confirmed on own current menu), Le Pavillon (three-course prix fixe dinner, $145.00, confirmed on own current menu — dinner is prix-fixe only), Lovely Day (Pad Thai, $15.00, confirmed on own current menu). Also priced Le Coucou (Halibut Beurre Blanc, $51.00) from multiple corroborated independent sources, since the restaurant's own site publishes no price-bearing menu page (same exception precedent as the existing Lilia entry).
+- **1 skipped:** Lucien's own site (luciennyc.com) 404s on its menu subpages, and aggregator sources disagree on price ($32 vs $42) with no way to confirm which is current.
+- **Net result:** 9 new spots (537→546 total), 9 new business names (199→208 total) — all 9 are true single-location independents (161→170 of 208).
+- **Verified, not assumed:** spot-checked all 9 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 170/208 single-location figure was computed by direct DB query.
+
 ## 2026-11-02 — Independent spot price research, batch 33 — K range, a clean sweep
 
 - **Who:** Simbarashe, via Claude Code
