@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **606 more spots across 268 independent (non-chain) businesses** have
+- **609 more spots across 271 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,8 +157,8 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 230 of the 268 businesses (batches
-  5-46, 2026-11-01/02/03; this count is recomputed directly from the DB
+  since one price covers many rows); 233 of the 271 businesses (batches
+  5-47, 2026-11-01/02/03; this count is recomputed directly from the DB
   each batch since a small discrepancy turned up in the batch-to-batch
   running tally at batch 30 — see AI_LOG.md's batch 30 entry) are
   true single-location independents instead, a slower but more
@@ -199,7 +199,9 @@ problem for prices via a trigger instead — see Key decisions.
   Door, Wayla, Wildair, Wilfie & Nell, Win Son, Wolfgang's Steak
   House, Xixa, Yonah Shimmel's Knish Bakery, Yuca Bar & Restaurant,
   Zero Otto Nove Trattoria, Zuma New York, Zaytinya & In Room Dining
-  — this completes a full A-Z sweep of single-location candidates).
+  — this completes a full A-Z sweep of single-location candidates;
+  Di Fara Pizzeria, The Halal Guys, Russ & Daughters Cafe — first
+  batch under the budget-first strategy shift, see next-step #4).
   Re-run
   with
   `cd api && uv run python -m app.seed.independent_prices` — also
@@ -344,15 +346,17 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 606 more are
-   covered by `independent_prices.py` (268 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 609 more are
+   covered by `independent_prices.py` (271 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research), and single-location coverage itself
-   skews toward mid/high-end spots (see next-step #4 note); 230 of the
-   268 businesses (batches 5-46) are true single-location independents, via the
+   rows per unit of research), and single-location coverage up
+   through batch 46 skewed toward mid/high-end spots; batch 47
+   onward shifted to a budget-first strategy (see next-step #4
+   note); 233 of the
+   271 businesses (batches 5-47) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -426,9 +430,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 268 independent
-   businesses, 606 spots, via `independent_prices.py` (2026-11-01/02/03,
-   forty-six batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 271 independent
+   businesses, 609 spots, via `independent_prices.py` (2026-11-01/02/03,
+   forty-seven batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -451,9 +455,13 @@ unverified surface:
    strategy (batches 14+) was adopted purely for research
    feasibility, but it skewed single-location coverage toward
    mid/high-end spots (steakhouses, fine dining) rather than the
-   budget-student focus the app is for. Starting with batch 47, any
-   further single-location research should prioritize well-known but
-   cheap/budget-friendly independents over fine dining. 230
+   budget-student focus the app is for. **Batch 47 shifted to a
+   budget-first strategy**, targeting well-known but genuinely cheap
+   single-location independents (Di Fara Pizzeria, The Halal Guys,
+   Russ & Daughters Cafe priced; Superiority Burger, Sahadi's, Nom
+   Wah Restaurant, and El Rey de los Tacos skipped — see AI_LOG.md's
+   batch 47 entry) — this is now the default approach for further
+   batches. 233
    true single-location
    spots found so
    far across many NYC neighborhoods and cuisines (Israeli, fish and
@@ -741,6 +749,14 @@ unverified surface:
    toward mid/high-end spots rather than the app's budget-student
    focus — batch 47 onward will prioritize cheap/budget-friendly
    well-known independents instead. See AI_LOG.md's batch 46 entry.
+   Batch 47 made the switch, targeting Di Fara Pizzeria, Superiority
+   Burger, The Halal Guys, Sahadi's, Russ & Daughters Cafe, Nom Wah
+   Restaurant, and El Rey de los Tacos. 3 of 7 priced (Di Fara
+   Pizzeria, The Halal Guys, Russ & Daughters Cafe); Superiority
+   Burger and Nom Wah Restaurant each had conflicting secondhand
+   prices with no official resolution, Sahadi's had no confirmable
+   exact item price, and El Rey de los Tacos didn't resolve to a
+   real restaurant. See AI_LOG.md's batch 47 entry.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

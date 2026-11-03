@@ -589,6 +589,11 @@ PRICES: dict[str, int] = {
     # Tie-Dye pizza (small), corroborated across multiple independent
     # searches referencing the restaurant's own site.
     "RUBIROSA": 3300,
+    # Lower East Side bagels-and-appetizing sit-down cafe (sister
+    # location of the historic Houston St. shop); Bagel & Schmear
+    # (bagel with cream cheese), confirmed directly on the
+    # restaurant's own current menu.
+    "RUSS & DAUGHTERS CAFE": 550,
     # Upscale DUMBO/Brooklyn Bridge riverside restaurant, prix-fixe only
     # at dinner; the three-course fixed-price dinner, confirmed on the
     # restaurant's own current menu.
@@ -865,6 +870,11 @@ PRICES: dict[str, int] = {
     # Delmonico Ribeye (18oz), confirmed directly on the restaurant's own
     # current menu.
     "DELMONICO'S": 9500,
+    # Midwood, Brooklyn legendary cheap slice pizzeria (operating
+    # since 1965); regular cheese slice, corroborated across multiple
+    # independent secondhand menu listings since the official site
+    # has no pricing.
+    "DI FARA PIZZERIA": 600,
     # SoHo bakery famous for inventing the Cronut; one Cronut pastry at
     # in-store pickup price (includes NYC sales tax), confirmed on the
     # bakery's own official pre-order site.
@@ -916,6 +926,11 @@ PRICES: dict[str, int] = {
     # Hudson Yards New American restaurant; the Greywind Burger,
     # confirmed directly on the restaurant's own current menu.
     "GREYWIND": 3400,
+    # Flagship Midtown halal cart-turned-restaurant; Chicken Platter
+    # (regular size), corroborated across multiple independent
+    # secondhand delivery-platform listings since the official site
+    # displays no prices.
+    "THE HALAL GUYS": 1300,
     # East Village Tuscan-American farm-to-table restaurant (Marco
     # Canora); the Maccheroni (pork ragu, whipped ricotta, rosemary),
     # confirmed directly on the restaurant's own current dinner menu.

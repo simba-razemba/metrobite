@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 47 — budget-first strategy shift
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-46.
+- **First batch under the new budget-first strategy** (flagged by the user during batch 46): targeted well-known but genuinely cheap/budget-friendly single-location independents instead of fine dining — Di Fara Pizzeria, Superiority Burger, The Halal Guys, Sahadi's, Russ & Daughters Cafe, Nom Wah Restaurant, El Rey de los Tacos.
+- **3 of 7 priced:** Di Fara Pizzeria (regular cheese slice, $6.00, corroborated across multiple independent secondhand menu listings since the official site has no pricing), The Halal Guys (Chicken Platter regular, $13.00, corroborated across multiple independent delivery-platform listings since the official site displays no prices — platform prices varied $12.99-$14.99), Russ & Daughters Cafe (Bagel & Schmear, $5.50, confirmed on own current menu page).
+- **4 skipped:** Superiority Burger had conflicting secondhand prices ($7.00 vs $18.00) with no official site to resolve it, and even the lower figure couldn't be confirmed as current/accurate; Sahadi's had no confirmable exact item price (only vague review mentions); Nom Wah Restaurant confirmed to be the real, famous Nom Wah Tea Parlor but its menu is an unparsable PDF and secondhand dumpling prices conflicted ($5.50 vs $4.00/$4.50); El Rey de los Tacos does not resolve to a confirmable real restaurant in Sunset Park.
+- **Net result:** 3 new spots (606→609 total), 3 new business names (268→271 total) — all 3 are true single-location independents (230→233 of 271).
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 233/271 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 46 — X/Y/Z range, finishing the alphabet (note: budget-skew course correction needed)
 
 - **Who:** Simbarashe, via Claude Code
