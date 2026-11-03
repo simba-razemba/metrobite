@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 44 — V range
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-43.
+- **Found the V range's single-location candidate list** (239 candidates total, mostly generic/small businesses), with a few already priced in earlier batches (Via Carota, Vinegar Hill House, Vic's, Victor's Cafe), so targeted the remaining well-known V-named restaurants directly: Veniero's Bakery, Vatan, Villa Berulia, Via Quadronno, Vesta Trattoria & Wine Bar, Vinateria, Via Toscana.
+- **4 of 7 priced:** Veniero's Bakery (New York Cheesecake plain slice, $8.00, corroborated across multiple independent secondhand delivery-menu listings since the official site only sells whole cakes online), Villa Berulia (Tortellini alla Berulia, $29.00, confirmed on own current menu page), Via Quadronno (Lo Spazzino panino, $16.00, confirmed on own current menu page), Vesta Trattoria & Wine Bar (Wild Boar Lasagna, $26.00, confirmed on own current menu page).
+- **3 skipped:** Vatan has conflicting secondhand prices for its all-you-can-eat thali ranging $32-$60 with no official resolution and no price listed on its own site; Vinateria's official site has no pricing and its menu subpages 404; Via Toscana does not resolve to a confirmable restaurant in Forest Hills, Queens (searches surface only an unrelated restaurant, Tuscan Hills).
+- **Net result:** 4 new spots (590→594 total), 4 new business names (252→256 total) — all 4 are true single-location independents (214→218 of 256).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 218/256 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 43 — U range, a sparse letter
 
 - **Who:** Simbarashe, via Claude Code

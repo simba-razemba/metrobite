@@ -744,6 +744,25 @@ PRICES: dict[str, int] = {
     # Historic Midtown Cuban restaurant; Ropa Vieja, their signature dish,
     # confirmed directly on the restaurant's own current menu.
     "VICTOR'S CAFE": 3900,
+    # East Village historic Italian bakery/pasticceria (operating since
+    # 1894); New York Cheesecake plain slice, corroborated across
+    # multiple independent secondhand delivery-menu listings since the
+    # official site only sells whole cakes online.
+    "VENIERO'S BAKERY": 800,
+    # Astoria, Queens Italian trattoria; Wild Boar Lasagna (boar & beef
+    # bolognese, ricotta, mozzarella, grana padano), confirmed directly
+    # on the restaurant's own current menu.
+    "VESTA TRATTORIA & WINE BAR": 2600,
+    # Upper East Side Italian cafe; Lo Spazzino panino (roast pork,
+    # arugula, provolone, caper sauce), a representative mid-range
+    # specialty panino, confirmed directly on the restaurant's own
+    # current menu.
+    "VIA QUADRONNO": 1600,
+    # Murray Hill Italian-Croatian restaurant; Tortellini alla Berulia
+    # (ring-shaped cheese-filled pasta in light cream bolognese with
+    # mushrooms), confirmed directly on the restaurant's own current
+    # menu.
+    "VILLA BERULIA": 2900,
     # Upper East Side location of a NYC sushi chain; Sushi Deluxe (9pcs +
     # roll), a representative mid-range set (not the cheapest regular set
     # or priciest $230 sashimi omakase), confirmed directly on the
