@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 40 — R range, two conflicting-price skips
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-39.
+- **Found the R range's single-location candidate list dominated by generic/small businesses** again, with several already priced in earlier batches (Redfarm, Raoul's, Rubirosa, The River Cafe, The Russian Tea Room, Red Rooster Harlem), so went straight to targeting well-known R-named restaurants not yet covered: Rao's Bar & Grill, Rezdora, Riverpark, Russian Samovar, Rucola, Runner & Stone, Roscioli NYC.
+- **4 of 7 priced:** Rezdora (Tortello di Zucca, $28.00, confirmed on own current dinner menu), Roscioli NYC (Cacio e Pepe/Tagliolini, $29.00, confirmed on own current a la carte menu PDF), Rucola (Whole Roasted Brook Trout, $32.00, confirmed on own current dinner menu PDF), Runner & Stone (Fried Chicken sandwich, $15.50, confirmed on own current menu page).
+- **3 skipped:** Rao's Bar & Grill has no written/priced menu anywhere (dishes are recited at table; official site confirms no pricing is published); Riverpark has conflicting secondhand pricing with no official resolution (e.g. its pork chop listed as both $24 and $32 across sources); Russian Samovar likewise has conflicting secondhand pricing (Siberian Pelmeni listed as both $14 and $20) and no price-bearing official menu page.
+- **Net result:** 4 new spots (575→579 total), 4 new business names (237→241 total) — all 4 are true single-location independents (199→203 of 241).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 203/241 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 39 — Q range, a closed spot and a priceless menu
 
 - **Who:** Simbarashe, via Claude Code

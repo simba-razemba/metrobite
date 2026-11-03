@@ -617,6 +617,23 @@ PRICES: dict[str, int] = {
     # the Yardbird Fried Chicken (2pc), corroborated across two
     # independent searches.
     "RED ROOSTER HARLEM / GINNY'S SUPPER CLUB": 3400,
+    # Flatiron District Northern Italian restaurant (Emilia-Romagna
+    # cuisine); Tortello di Zucca (honeynut squash, amaretti & sage),
+    # confirmed directly on the restaurant's own current dinner menu.
+    "REZDORA": 2800,
+    # SoHo outpost of the famous Rome deli/restaurant (Roscioli); Cacio
+    # e Pepe (Tagliolini with Pecorino Romano DOP), confirmed directly
+    # on the restaurant's own current a la carte menu PDF.
+    "ROSCIOLI NYC": 2900,
+    # Boerum Hill, Brooklyn farm-to-table Northern Italian restaurant;
+    # Whole Roasted Brook Trout with lemon, olives, chili flake,
+    # confirmed directly on the restaurant's own current dinner menu
+    # PDF.
+    "RUCOLA": 3200,
+    # Gowanus, Brooklyn bakery/restaurant; the Fried Chicken sandwich
+    # (all-day menu), confirmed directly on the restaurant's own
+    # current menu page.
+    "RUNNER & STONE": 1550,
     # East Village Italian pizzeria/restaurant (build-your-own-pasta
     # concept); the dinner prix-fixe (family-style appetizers, wine/beer/
     # sangria, one main course), confirmed directly on the restaurant's
