@@ -597,6 +597,21 @@ PRICES: dict[str, int] = {
     # mid-range steak (not the cheapest or priciest on the menu),
     # confirmed on the restaurant's own current dinner menu.
     "QUALITY MEATS": 6200,
+    # Midtown Italian steakhouse (Quality Branded group, same team as
+    # Quality Meats); the Black Truffle Cacio e Pepe pasta, confirmed
+    # directly on the restaurant's own current menu.
+    "QUALITY ITALIAN STEAKHOUSE": 4500,
+    # Midtown brasserie (Quality Branded group); the 12 oz Filet
+    # Mignon, confirmed directly on the restaurant's own current
+    # dinner menu.
+    "QUALITY BISTRO": 7200,
+    # Upper East Side classic French bistro; the Boeuf Bourguignon,
+    # confirmed directly on the restaurant's own current menu.
+    "QUATORZE": 4500,
+    # Hudson Yards New American restaurant; the Pan Seared Salmon,
+    # confirmed directly on the restaurant's own current dinner menu
+    # PDF.
+    "QUEENSYARD": 4000,
     # Marcus Samuelsson's Harlem restaurant (shares its building/name
     # with the separate Ginny's Supper Club nightlife venue downstairs);
     # the Yardbird Fried Chicken (2pc), corroborated across two

@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 39 — Q range, a closed spot and a priceless menu
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-38.
+- **Found the Q range sparse** (only 77 single-location candidates total, far fewer than other letters), with Quality Meats already priced in an earlier batch, so targeted the remaining well-known Q-named restaurants directly: Queen, Quality Italian Steakhouse, Quality Bistro, Quatorze, Queensyard, Quique Crudo.
+- **4 of 6 priced:** Quality Italian Steakhouse (Black Truffle Cacio e Pepe, $45.00, confirmed on own current menu — same Quality Branded group as Quality Meats), Quality Bistro (12 oz Filet Mignon, $72.00, confirmed on own current dinner menu — same group), Quatorze (Boeuf Bourguignon, $45.00, confirmed on own current menu), Queensyard (Pan Seared Salmon, $40.00, confirmed on own current dinner menu PDF).
+- **2 skipped:** Queen, the iconic Brooklyn Heights Italian restaurant (open since 1958), appears to have permanently closed — multiple directories list it as closed with no current official site found; Quique Crudo's own site lists dishes but no prices anywhere, and no other reachable source has them.
+- **Net result:** 4 new spots (571→575 total), 4 new business names (233→237 total) — all 4 are true single-location independents (195→199 of 237).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 199/237 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 38 — P range, a clean sweep
 
 - **Who:** Simbarashe, via Claude Code
