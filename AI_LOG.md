@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 49 — budget-first strategy, third batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-48.
+- **Third batch under the budget-first strategy:** targeted well-known cheap Chinatown institutions and other budget NYC spots via DB `ILIKE` searches — Great N.Y. Noodletown, Hop Kee, Deluxe Green Bo, Peter Pan Donut & Pastry Shop, Kossar's Bagels & Bialys, Super Taste, Court Pastry Shop.
+- **4 of 7 priced:** Great N.Y. Noodletown (Roast Pork on Rice, $9.50, confirmed directly on the restaurant's own current menu page), Hop Kee (Young Chow Fried Rice, $8.25, corroborated across multiple independent secondhand menu listings that agree on this price), Deluxe Green Bo (8-piece Steamed Pork Tiny Buns, $4.25, corroborated across multiple independent secondhand delivery/menu listings), Kossar's Bagels & Bialys (plain bialy, $1.95, confirmed directly on the restaurant's own current menu page).
+- **3 skipped:** Peter Pan Donut & Pastry Shop had conflicting secondhand pricing for a basic donut ($1 vs $1.25 vs $3.58) with no official site to resolve it; Super Taste had sharply conflicting secondhand noodle prices ($5.50-5.75 vs $12.95-16.95) with no official site to resolve the large discrepancy; Court Pastry Shop had conflicting cannoli prices across sources ($2.25-3.50) with no official site to confirm the current price.
+- **Net result:** 4 new spots (615→619 total), 4 new business names (277→281 total) — all 4 are true single-location independents (239→243 of 281).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 243/281 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 48 — budget-first strategy, second batch
 
 - **Who:** Simbarashe, via Claude Code

@@ -253,6 +253,10 @@ PRICES: dict[str, int] = {
     # Greenpoint brunch/dinner restaurant; their burger.
     "FIVE LEAVES": 2300,
     # Coney Island Italian restaurant (since 1907); chicken parmigiana.
+    # Chinatown, Manhattan Cantonese roast-meats institution (Bourdain
+    # favorite); Roast Pork on Rice, confirmed directly on the
+    # restaurant's own current menu page.
+    "GREAT N.Y. NOODLETOWN": 950,
     "GARGIULO'S": 2600,
     # Iconic UWS hot dog stand; their own long-advertised "Recession
     # Special" combo (2 hot dogs + a tropical drink).
@@ -262,6 +266,11 @@ PRICES: dict[str, int] = {
     # Koreatown Korean vegetarian restaurant (shoes-off, floor seating);
     # a bibimbap.
     "HANGAWI": 2600,
+    # Chinatown, Manhattan old-school cheap Cantonese restaurant (since
+    # 1968, cash-only, no official site); Young Chow Fried Rice,
+    # corroborated across multiple independent secondhand menu
+    # listings that agree on this price.
+    "HOP KEE": 825,
     # West Village Italian restaurant; a pasta main (Pici con Pesto).
     # Priced from third-party menu aggregators, not the restaurant's
     # own site -- flagged as an estimate.
@@ -342,6 +351,10 @@ PRICES: dict[str, int] = {
     # Flatiron upscale Greek restaurant; the black sea bass, confirmed
     # directly on the restaurant's own current menu. Two NYC locations.
     "KYMA": 4400,
+    # Lower East Side bialy bakery (over 100 years old); single plain
+    # bialy, confirmed directly on the restaurant's own current menu
+    # page.
+    "KOSSAR'S BAGELS & BIALYS": 195,
     # Williamsburg Italian (chef Missy Robbins); the mafaldini pasta, a
     # signature dish -- Lilia publishes no prices on its own site, so this
     # is from aggregator menu listings, corroborated across two sources.
@@ -894,6 +907,11 @@ PRICES: dict[str, int] = {
     # Two-Michelin-star Upper East Side French fine dining; three-course
     # vegetarian prix fixe, confirmed directly on the restaurant's own
     # current menu (also offered non-vegetarian at the same $195 price).
+    # Chinatown, Manhattan Shanghainese soup-dumpling institution
+    # (cash-only, no official site); 8-piece Steamed Pork Tiny Buns,
+    # corroborated across multiple independent secondhand
+    # delivery/menu listings.
+    "DELUXE GREEN BO": 425,
     "DANIEL": 19500,
     # Historic Financial District steakhouse (since 1837); the signature
     # Delmonico Ribeye (18oz), confirmed directly on the restaurant's own
