@@ -438,6 +438,25 @@ PRICES: dict[str, int] = {
     # own booking page after an initial search turned up stale, lower
     # figures from an older pre-rebrand menu structure.
     "NAKAJI": 36500,
+    # Midtown East Greek seafood restaurant; the pan-seared Faroe Island
+    # salmon, confirmed directly on the restaurant's own current menu.
+    "NERAI": 4000,
+    # Koreatown Korean BBQ restaurant (33 years, NYC's oldest); the Gal
+    # Bi Tang (short rib soup), confirmed directly on the restaurant's
+    # own current menu.
+    "NEW WONJO": 2995,
+    # Upper West Side French-Mediterranean bistro; a mid-range dinner
+    # entree, confirmed directly on the restaurant's own current menu.
+    "NICE MATIN": 3400,
+    # Hell's Kitchen Italian trattoria; the Paccherri pasta, confirmed
+    # directly on the restaurant's own current menu.
+    "NIZZA": 2600,
+    # Upper West Side cocktail bar/restaurant; the Spicy Chicken
+    # Sandwich, confirmed directly on the restaurant's own current menu.
+    "NOBODY TOLD ME": 2100,
+    # Gramercy/Rose Hill Italian restaurant; the Roasted Chicken,
+    # confirmed directly on the restaurant's own current menu.
+    "NOVITA": 3200,
     # Lower East Side restaurant (217 Bowery); Steak Au Poivre, a
     # mid-range entree, confirmed on the restaurant's own current menu
     # PDF.

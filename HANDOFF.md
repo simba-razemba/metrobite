@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **552 more spots across 214 independent (non-chain) businesses** have
+- **558 more spots across 220 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,8 +157,8 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 176 of the 214 businesses (batches
-  5-35, 2026-11-01/02/03; this count is recomputed directly from the DB
+  since one price covers many rows); 182 of the 220 businesses (batches
+  5-36, 2026-11-01/02/03; this count is recomputed directly from the DB
   each batch since a small discrepancy turned up in the batch-to-batch
   running tally at batch 30 — see AI_LOG.md's batch 30 entry) are
   true single-location independents instead, a slower but more
@@ -187,7 +187,8 @@ problem for prices via a trigger instead — see Key decisions.
   County Imperial, Kochi, Kyma, Le Coucou, Legacy Records, Le Rock,
   The Little Owl, Lafayette, Lavagna, Little Collins, Le Pavillon,
   Lovely Day, Morandi, Meadowsweet, Mister Dips, Maiella, Miss Ada,
-  Macao Trading Company).
+  Macao Trading Company, Nerai, New Wonjo, Nice Matin, Nizza, Nobody
+  Told Me, Novita).
   Re-run
   with
   `cd api && uv run python -m app.seed.independent_prices` — also
@@ -332,14 +333,14 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 552 more are
-   covered by `independent_prices.py` (214 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 558 more are
+   covered by `independent_prices.py` (220 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 176 of the 214 businesses (batches
-   5-35) are true single-location independents, via the
+   rows per unit of research); 182 of the 220 businesses (batches
+   5-36) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -413,9 +414,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 214 independent
-   businesses, 552 spots, via `independent_prices.py` (2026-11-01/02/03,
-   thirty-five batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 220 independent
+   businesses, 558 spots, via `independent_prices.py` (2026-11-01/02/03,
+   thirty-six batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -427,10 +428,10 @@ unverified surface:
    candidates (the unfiltered K/L, M, N, O/P, S, T, U, V, and W-Z
    candidate lists ran 1,300-1,600+ rows each, too many to eyeball);
    batches 23-28 circled back to the A/B/C/D/E/F range not covered in the
-   prior session, and batches 29-35 jumped to targeting well-known
-   G-, H-, I-, J-, K-, L-, and M-named restaurants directly once each
+   prior session, and batches 29-36 jumped to targeting well-known
+   G-, H-, I-, J-, K-, L-, M-, and N-named restaurants directly once each
    range's single-location list proved to be almost entirely small/generic
-   spots with no findable official menus. 176 true single-location
+   spots with no findable official menus. 182 true single-location
    spots found so
    far across many NYC neighborhoods and cuisines (Israeli, fish and
    chips, Japanese, Taiwanese, Fuzhounese, soul food (x2), famous
@@ -636,6 +637,14 @@ unverified surface:
    Marc Forgione and Mark Joseph Steakhouse were skipped: both post
    official menus with every main listed at market price ("M/P"),
    no fixed dollar amounts. See AI_LOG.md's batch 35 entry.
+   Batch 36 moved into the N range and priced 6 of 9 candidates
+   targeted (Nerai, New Wonjo, Nice Matin, Nizza, Nobody Told Me,
+   Novita), each confirmed on its own current menu. Night of Joy was
+   skipped as a cocktail bar with no food menu; Nocello was skipped
+   for wildly inconsistent aggregator pricing with no official site to
+   resolve it; Nyonya was skipped since its official site gives only
+   a per-person price range, not itemized dish prices. See AI_LOG.md's
+   batch 36 entry.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

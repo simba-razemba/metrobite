@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 36 — N range, a food-less bar and inconsistent pricing
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-35.
+- **Found the N range's single-location candidate list dominated by generic/small businesses** again, with a few already priced in earlier batches (Nobu, Nobu Fifty Seven, Noreetuh, Nakamura, Nakaji, Noodle Pudding), so went straight to targeting well-known N-named restaurants not yet covered: Nerai, New Wonjo, Nice Matin, Night of Joy, Nizza, Nobody Told Me, Nocello, Novita, Nyonya.
+- **6 of 9 priced:** Nerai (pan-seared Faroe Island salmon, $40.00, confirmed on own current menu), New Wonjo (Gal Bi Tang short rib soup, $29.95, confirmed on own current menu — NYC's oldest KBBQ, 33 years), Nice Matin (a mid-range dinner entree, $34.00, confirmed on own current dinner menu), Nizza (Paccherri pasta, $26.00, confirmed on own current menu), Nobody Told Me (Spicy Chicken Sandwich, $21.00, confirmed on own current menu), Novita (Roasted Chicken, $32.00, confirmed on own current dinner menu).
+- **3 skipped:** Night of Joy is a cocktail bar with no food menu, so it isn't a "meal" business; Nocello's prices are wildly inconsistent across aggregators ($17.95-$30.95) with no official site to resolve which is current; Nyonya's own site (nyonya.org) gives only a per-person price range ($20-30), not itemized dish prices.
+- **Net result:** 6 new spots (552→558 total), 6 new business names (214→220 total) — all 6 are true single-location independents (176→182 of 220).
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 182/220 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 35 — M range, two market-price skips
 
 - **Who:** Simbarashe, via Claude Code
