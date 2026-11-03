@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 48 — budget-first strategy, second batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-47.
+- **Second batch under the budget-first strategy:** targeted more well-known but genuinely cheap single-location independents via DB `ILIKE` searches — Totonno's Pizzeria, Paulie Gee's Slice Shop, B&H Dairy, La Bonbonniere, Crif Dogs / Please Don't Tell, Barney Greengrass (cheapest item, not the pricier smoked fish), Tacombi at Fonda Nolita.
+- **6 of 7 priced:** Paulie Gee's Slice Shop (plain cheese slice, $3.50, corroborated across multiple independent secondhand sources since there's no official pricing page), B&H Dairy (12 oz bowl of soup, $5.00, corroborated across multiple independent secondhand menu listings since the restaurant has no official pricing site), La Bonbonniere (Fried Egg sandwich, $4.25, corroborated across multiple independent secondhand menu listings since there's no official site), Crif Dogs / Please Don't Tell (basic Crif Dog, $4.75, confirmed directly on the restaurant's own current menu), Barney Greengrass (plain Bagel & Butter — their cheapest item rather than the pricier smoked fish they're famous for, $3.50, corroborated across multiple independent secondhand menu listings since the official site only shows retail/shipping prices), Tacombi at Fonda Nolita (basic Al Pastor Taco, $6.49, corroborated across multiple independent secondhand delivery-platform listings for this exact address since the official site shows no location-specific pricing).
+- **1 skipped:** Totonno's Pizzeria had conflicting secondhand pricing across sources ($17.50 small vs $19.50-21 large vs $25 "Traditional Pizza" single size on Slice), with a pies-only menu and no official site pricing to resolve the conflict.
+- **Net result:** 6 new spots (609→615 total), 6 new business names (271→277 total) — all 6 are true single-location independents (233→239 of 277).
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 239/277 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 47 — budget-first strategy shift
 
 - **Who:** Simbarashe, via Claude Code

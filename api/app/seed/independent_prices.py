@@ -204,6 +204,16 @@ PRICES: dict[str, int] = {
     "BROOKLYN SUYA": 2100,
     # East New York Bangladeshi restaurant; chicken curry.
     "BOITHAK KHANA KITCHEN & SWEETS": 800,
+    # Upper West Side Jewish appetizing-store institution (famous for
+    # pricier smoked fish); cheapest menu item, a plain Bagel & Butter,
+    # corroborated across multiple independent secondhand menu listings
+    # since the official site only shows retail/shipping prices, not
+    # dine-in menu prices.
+    "BARNEY GREENGRASS": 350,
+    # East Village kosher-dairy diner/soup counter (since 1938); 12 oz
+    # bowl of soup, corroborated across multiple independent secondhand
+    # menu listings since the restaurant has no official pricing site.
+    "B&H DAIRY": 500,
     # East Village Italian restaurant, famous for tableside cheese-wheel
     # pasta; the signature Tonnarelli Cacio e Pepe.
     "CACIO & PEPE": 2600,
@@ -223,6 +233,10 @@ PRICES: dict[str, int] = {
     # Long Island City Michelin-starred Mexican restaurant; Mole de
     # Piaxtla (chicken in traditional Puebla mole).
     "CASA ENRIQUE": 2700,
+    # East Village cheap hot dog stand (hidden speakeasy behind it); a
+    # basic Crif Dog, confirmed directly on the restaurant's own
+    # current menu.
+    "CRIF DOGS / PLEASE DON'T TELL": 475,
     # Flatiron Michelin 3-star restaurant (plant-based tasting menu);
     # prix-fixe-only, no a la carte -- the tasting menu itself is the
     # "typical meal." Corroborated across multiple menu-aggregator sites,
@@ -384,6 +398,10 @@ PRICES: dict[str, int] = {
     # NoLita Thai restaurant; the Pad Thai, confirmed directly on the
     # restaurant's own current menu.
     "LOVELY DAY": 1500,
+    # West Village cash-only diner institution; basic Fried Egg
+    # sandwich, corroborated across multiple independent secondhand
+    # menu listings since there's no official site.
+    "LA BONBONNIERE": 425,
     # Greenwich Village bistro; the famous Black Label Burger, confirmed
     # on the restaurant's own current dinner menu.
     "MINETTA TAVERN": 3800,
@@ -572,6 +590,11 @@ PRICES: dict[str, int] = {
     # breast with arugula and tomato salad (Petto di Pollo Milanese),
     # confirmed directly on the restaurant's own current menu.
     "PAOLA'S": 3800,
+    # Greenpoint, Brooklyn cheap NY-style slice shop (spinoff of Paulie
+    # Gee's); plain cheese slice, corroborated across multiple
+    # independent secondhand sources since there's no official pricing
+    # page.
+    "PAULIE GEE'S SLICE SHOP": 350,
     # Historic Midtown restaurant next to Carnegie Hall; Chicken Kiev,
     # their classic signature dish, corroborated across two independent
     # searches.
@@ -673,6 +696,12 @@ PRICES: dict[str, int] = {
     # East Village location of the Michelin-starred Hong Kong dim sum
     # chain; the Baked BBQ Pork Bun, a signature single dish (not a full
     # multi-dish dim sum order) -- Yelp-sourced restaurant menu listing.
+    # Nolita taco restaurant (this specific location's delivery
+    # listings, distinct from the general chain-wide menu); basic Al
+    # Pastor Taco, corroborated across multiple independent secondhand
+    # delivery-platform listings for this exact address since the
+    # official site shows no location-specific pricing.
+    "TACOMBI AT FONDA NOLITA": 649,
     "TIM HO WAN": 995,
     # Nolita Italian-American restaurant (chefs Rich Torrisi and Mario
     # Carbone's namesake spot); Tortellini Pomodoro, a representative
