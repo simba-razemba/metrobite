@@ -652,6 +652,19 @@ PRICES: dict[str, int] = {
     # $36-$54, plus one $145 shared crab special), confirmed directly on
     # the restaurant's own current menu.
     "SEMMA": 4200,
+    # Unmarked NoHo/Greenwich Village Japanese omakase restaurant; the
+    # standard Sushi Omakase (~18 courses, excludes tax/gratuity),
+    # corroborated across multiple independent food-press sources
+    # since the restaurant's own site publishes no price.
+    "SHUKO": 27000,
+    # Upscale Midtown East Chinese restaurant; Hunan Filet Mignon,
+    # confirmed directly on the restaurant's own current dinner menu.
+    "SHUN LEE PALACE": 4200,
+    # Historic Midtown East steakhouse (opened 1966, site of the 1985
+    # Gotti assassination); Filet Mignon, corroborated across multiple
+    # independent delivery-platform listings since the restaurant's
+    # own menu is PDF-only with no extractable price text.
+    "SPARKS STEAKHOUSE": 7995,
     # East Village location of the Michelin-starred Hong Kong dim sum
     # chain; the Baked BBQ Pork Bun, a signature single dish (not a full
     # multi-dish dim sum order) -- Yelp-sourced restaurant menu listing.

@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 41 — S range, a closed icon and an unpublished omakase
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-40.
+- **Found the S range's single-location candidate list far too large to eyeball** (1,660 candidates), with a few already priced in earlier batches (San Marzano, Sushi Nakazawa, Sylvia's, Semma), so went straight to targeting well-known S-named restaurants not yet covered: Sardi's Restaurant, Sushi Yasuda, San Pietro, Sparks Steakhouse, Shun Lee Palace, Scalinatella, Shuko.
+- **3 of 7 priced:** Sparks Steakhouse (Filet Mignon, $79.95, corroborated across multiple independent delivery-platform listings since the restaurant's own menu is PDF-only with no extractable price text), Shun Lee Palace (Hunan Filet Mignon, $42.00, confirmed on own current dinner menu), Shuko (Sushi Omakase, ~18 courses, $270.00, corroborated across multiple independent food-press sources since the restaurant's own site publishes no price).
+- **4 skipped:** Sardi's is temporarily closed ("Intermission," reopening planned fall 2026, confirmed on own site); Sushi Yasuda has no fixed/public omakase price (varies $150-$250+ per person with no single confirmable figure); San Pietro's own site lists dishes with zero prices and no other reachable source has numeric prices; Scalinatella only had one usable numeric source (the second match under the name was a different, unrelated restaurant with wildly different prices), not meeting the two-independent-source corroboration bar.
+- **Net result:** 3 new spots (579→582 total), 3 new business names (241→244 total) — all 3 are true single-location independents (203→206 of 244).
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 206/244 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 40 — R range, two conflicting-price skips
 
 - **Who:** Simbarashe, via Claude Code
