@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 46 — X/Y/Z range, finishing the alphabet (note: budget-skew course correction needed)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-45.
+- **Found X, Y, and Z's single-location candidate lists** (71, 216, and 119 candidates respectively, mostly generic/small businesses), so targeted the well-known names across all three remaining letters directly: Xixa, Yonah Shimmel's Knish Bakery, Yuca Bar & Restaurant, Zero Otto Nove Trattoria, Zuma New York, Zaytinya & In Room Dining. This completes a full alphabetical sweep (A-Z) of single-location candidates.
+- **6 of 6 priced, 0 skipped:** Xixa (Chef's Tasting Menu, $55.00, corroborated across multiple independent secondhand sources since the official site is unreachable), Yonah Shimmel's Knish Bakery (Potato Knish, $5.50, corroborated across multiple independent secondhand delivery/menu listings since the official site has no prices), Yuca Bar & Restaurant (Churrasco, $41.00, confirmed on own current dinner menu), Zero Otto Nove Trattoria (Pasta al Forno, $29.95, confirmed on own current menu), Zuma New York (Grilled Scallops, $28.00, confirmed on own current menu), Zaytinya & In Room Dining (Falafel, $14.00, confirmed on own current lunch menu).
+- **Net result:** 6 new spots (600→606 total), 6 new business names (262→268 total) — all 6 are true single-location independents (224→230 of 268).
+- **Important course correction flagged by the user:** mid-batch, the user pointed out that MetroBite is explicitly a budget-conscious-student food finder, and that the well-known-name targeting strategy (used since batch 14) has skewed heavily toward mid/high-end spots (steakhouses, fine dining, $20-$80 entrees) rather than cheap eats, even though it was adopted purely for research-feasibility reasons (generic/small-business names have no findable official menus). **Starting with batch 47, the targeting strategy shifts to prioritize well-known but inexpensive/budget-friendly independents** (counter-service, cheap ethnic eats, bakeries, dollar-slice-tier spots) over fine dining, even where fine dining is easier to verify.
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 230/268 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 45 — W range
 
 - **Who:** Simbarashe, via Claude Code

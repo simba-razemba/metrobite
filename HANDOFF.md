@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **600 more spots across 262 independent (non-chain) businesses** have
+- **606 more spots across 268 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,8 +157,8 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 224 of the 262 businesses (batches
-  5-45, 2026-11-01/02/03; this count is recomputed directly from the DB
+  since one price covers many rows); 230 of the 268 businesses (batches
+  5-46, 2026-11-01/02/03; this count is recomputed directly from the DB
   each batch since a small discrepancy turned up in the batch-to-batch
   running tally at batch 30 — see AI_LOG.md's batch 30 entry) are
   true single-location independents instead, a slower but more
@@ -197,7 +197,9 @@ problem for prices via a trigger instead — see Key decisions.
   Clam House, Una Pizza Napoletana, Up Thai, Veniero's Bakery, Villa
   Berulia, Via Quadronno, Vesta Trattoria & Wine Bar, Wallsé Next
   Door, Wayla, Wildair, Wilfie & Nell, Win Son, Wolfgang's Steak
-  House).
+  House, Xixa, Yonah Shimmel's Knish Bakery, Yuca Bar & Restaurant,
+  Zero Otto Nove Trattoria, Zuma New York, Zaytinya & In Room Dining
+  — this completes a full A-Z sweep of single-location candidates).
   Re-run
   with
   `cd api && uv run python -m app.seed.independent_prices` — also
@@ -342,14 +344,15 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 600 more are
-   covered by `independent_prices.py` (262 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 606 more are
+   covered by `independent_prices.py` (268 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
    still skews toward mini-chains with 8-20+ NYC locations each (more
-   rows per unit of research); 224 of the 262 businesses (batches
-   5-45) are true single-location independents, via the
+   rows per unit of research), and single-location coverage itself
+   skews toward mid/high-end spots (see next-step #4 note); 230 of the
+   268 businesses (batches 5-46) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -423,9 +426,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 262 independent
-   businesses, 600 spots, via `independent_prices.py` (2026-11-01/02/03,
-   forty-five batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 268 independent
+   businesses, 606 spots, via `independent_prices.py` (2026-11-01/02/03,
+   forty-six batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -437,12 +440,20 @@ unverified surface:
    candidates (the unfiltered K/L, M, N, O/P, S, T, U, V, and W-Z
    candidate lists ran 1,300-1,600+ rows each, too many to eyeball);
    batches 23-28 circled back to the A/B/C/D/E/F range not covered in the
-   prior session, and batches 29-45 jumped to targeting well-known
-   G- through W-named restaurants directly once each range's
+   prior session, and batches 29-46 jumped to targeting well-known
+   G- through Z-named restaurants directly once each range's
    single-location list proved to be almost entirely small/generic
    spots with no findable official menus (Q and U were unusually
    sparse, 77 and 168 single-location candidates total respectively,
-   while S and T each had 1,600-1,800+ — too many to eyeball). 224
+   while S and T each had 1,600-1,800+ — too many to eyeball),
+   completing a full A-Z alphabetical sweep as of batch 46. **Budget
+   skew flagged by the user mid-batch-46:** the well-known-name
+   strategy (batches 14+) was adopted purely for research
+   feasibility, but it skewed single-location coverage toward
+   mid/high-end spots (steakhouses, fine dining) rather than the
+   budget-student focus the app is for. Starting with batch 47, any
+   further single-location research should prioritize well-known but
+   cheap/budget-friendly independents over fine dining. 230
    true single-location
    spots found so
    far across many NYC neighborhoods and cuisines (Israeli, fish and
@@ -720,6 +731,16 @@ unverified surface:
    pizza at all, another listed one at $13.00) with no official site
    menu page reachable to resolve the conflict. See AI_LOG.md's batch
    45 entry.
+   Batch 46 finished the X/Y/Z range (71/216/119 single-location
+   candidates respectively) and priced all 6 candidates targeted with
+   0 skips (Xixa, Yonah Shimmel's Knish Bakery, Yuca Bar & Restaurant,
+   Zero Otto Nove Trattoria, Zuma New York, Zaytinya & In Room
+   Dining), completing a full A-Z alphabetical sweep of
+   single-location candidates. Mid-batch the user flagged that this
+   well-known-name strategy has skewed single-location coverage
+   toward mid/high-end spots rather than the app's budget-student
+   focus — batch 47 onward will prioritize cheap/budget-friendly
+   well-known independents instead. See AI_LOG.md's batch 46 entry.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

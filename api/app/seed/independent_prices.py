@@ -795,13 +795,44 @@ PRICES: dict[str, int] = {
     # Historic Union Square sushi restaurant; the Omakase Sushi (10
     # seasonal pieces with soup), confirmed directly on the restaurant's
     # own current menu.
+    # Williamsburg, Brooklyn upscale Mexican restaurant; Chef's Tasting
+    # Menu ($55/person, 9 savory dishes + 2 desserts), corroborated
+    # across multiple independent secondhand sources since the official
+    # site is unreachable (expired certificate) and individual a-la-
+    # carte item prices conflicted across delivery platforms.
+    "XIXA": 5500,
     "YAMA": 6800,
     # Lower East Side izakaya; a Chirashi bowl (lower end of the $35-$62
     # range), confirmed directly on the restaurant's own current menu.
+    # Historic Lower East Side knish bakery (current Houston St.
+    # location since 1910); Potato Knish, corroborated across multiple
+    # independent secondhand delivery/menu listings since the official
+    # site publishes no prices.
+    "YONAH SHIMMEL'S KNISH BAKERY": 550,
     "YOPPARAI": 3500,
+    # East Village Latin American restaurant and bar; Churrasco, a
+    # 12oz grilled skirt steak with chimichurri and mashed potatoes,
+    # confirmed directly on the restaurant's own current dinner menu.
+    "YUCA BAR & RESTAURANT": 4100,
+    # José Andrés' Eastern Mediterranean mezze restaurant at The Ritz-
+    # Carlton New York, NoMad (whose menu also serves the hotel's
+    # in-room dining); Falafel (crispy chickpea fritters, turmeric
+    # pickles, cherry tomato, tahini), confirmed directly on the
+    # restaurant's own current lunch menu.
+    "ZAYTINYA & IN ROOM DINING": 1400,
+    # Arthur Avenue, Bronx Italian trattoria (chef Roberto Paciullo);
+    # Pasta al Forno (baked rigatoni with meatballs, sopressata,
+    # ricotta, mozzarella, egg, tomato sauce), confirmed directly on
+    # the restaurant's own current menu.
+    "ZERO OTTO NOVE TRATTORIA": 2995,
     # Historic German restaurant in Glendale, Queens; the Wienerschnitzel,
     # confirmed directly on the restaurant's own current menu.
     "ZUM STAMMTISCH": 3100,
+    # Murray Hill upscale Japanese izakaya restaurant (international
+    # group, sole NYC location); Grilled Scallops with pickled plum,
+    # shiso, and mentaiko butter, a representative mid-range robata
+    # dish, confirmed directly on the restaurant's own current menu.
+    "ZUMA NEW YORK": 2800,
     # Upper East Side Mediterranean restaurant; Roasted Chicken, a
     # representative mid-range entree, confirmed directly on the
     # restaurant's own current dinner menu.
