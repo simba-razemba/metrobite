@@ -323,6 +323,17 @@ PRICES: dict[str, int] = {
     # Classic Theater District American restaurant; a representative
     # mid-range entree (several cluster around this price).
     "JOE ALLEN": 2800,
+    # Chinatown, Manhattan Shanghainese soup-dumpling institution
+    # (world-famous for popularizing xiao long bao in NYC); 8-piece
+    # Pork Meat Soup Dumplings, corroborated across multiple
+    # independent secondhand delivery/menu listings since no official
+    # pricing page was found.
+    "JOE'S SHANGHAI RESTAURANT": 1595,
+    # DUMBO, Brooklyn coal-fired pizzeria (Patsy Grimaldi's namesake
+    # spot); individual-size Margherita pizza -- they sell whole pies
+    # only, no slices -- corroborated across multiple independent
+    # secondhand sources since there's no official pricing page.
+    "JULIANA'S PIZZA": 1200,
     # Historic Midtown steakhouse (est. 1885); their signature mutton chop
     # dinner entree, confirmed directly on the restaurant's own menu page.
     "KEENS STEAKHOUSE": 7300,
@@ -630,6 +641,11 @@ PRICES: dict[str, int] = {
     # (bagel with cream cheese), confirmed directly on the
     # restaurant's own current menu.
     "RUSS & DAUGHTERS CAFE": 550,
+    # Grand Central Terminal (Vanderbilt Hall) location of the
+    # historic Jewish appetizing counter; Bagel & Schmear (butter or
+    # cream cheese), confirmed on the restaurant's own current
+    # company-wide ordering menu.
+    "RUSS & DAUGHTERS 34TH ST.": 550,
     # Upscale DUMBO/Brooklyn Bridge riverside restaurant, prix-fixe only
     # at dinner; the three-course fixed-price dinner, confirmed on the
     # restaurant's own current menu.
@@ -701,6 +717,15 @@ PRICES: dict[str, int] = {
     # Upscale Midtown East Chinese restaurant; Hunan Filet Mignon,
     # confirmed directly on the restaurant's own current dinner menu.
     "SHUN LEE PALACE": 4200,
+    # Lower East Side cheap slice shop (house-milled flour); the
+    # Original cheese slice, confirmed directly on the restaurant's
+    # own current dine-in menu.
+    "SCARR'S PIZZA": 450,
+    # East Village (83 St Marks Place) neighborhood pizzeria; regular
+    # cheese slice, corroborated across multiple independent
+    # secondhand delivery/ordering-platform listings since no
+    # standalone official restaurant site with menu pricing was found.
+    "STROMBOLI PIZZA": 425,
     # Historic Midtown East steakhouse (opened 1966, site of the 1985
     # Gotti assassination); Filet Mignon, corroborated across multiple
     # independent delivery-platform listings since the restaurant's
@@ -830,6 +855,11 @@ PRICES: dict[str, int] = {
     # (braised pork rice), confirmed directly on the restaurant's own
     # current dinner menu.
     "WIN SON": 1700,
+    # Lower East Side/Chinatown Cantonese wonton-noodle institution;
+    # Shrimp & Pork Wonton Noodle (lunch), corroborated across
+    # multiple independent secondhand menu listings since no official
+    # pricing page was found.
+    "WU'S WONTON KING": 1049,
     # Park Avenue steakhouse (Wolfgang Zwiener); Filet Mignon,
     # confirmed directly on the restaurant's own current dinner menu
     # for this NYC location.

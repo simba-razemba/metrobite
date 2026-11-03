@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 50 — budget-first strategy, fourth batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-49.
+- **Fourth batch under the budget-first strategy:** targeted well-known cheap institutions via DB `ILIKE` searches — Joe's Shanghai Restaurant, Grandma's Dumpling House, Juliana's Pizza, Scarr's Pizza, Wu's Wonton King, Russ & Daughters 34th St. (Grand Central location), Stromboli Pizza.
+- **6 of 7 priced:** Joe's Shanghai Restaurant (8-piece Pork Meat Soup Dumplings, $15.95, corroborated across multiple independent secondhand delivery/menu listings since no official pricing page was found), Juliana's Pizza (individual-size Margherita pizza, $12.00, corroborated across multiple independent secondhand sources since they sell whole pies only and have no official pricing page), Scarr's Pizza (Original cheese slice, $4.50, confirmed directly on the restaurant's own current dine-in menu), Wu's Wonton King (Shrimp & Pork Wonton Noodle lunch, $10.49, corroborated across multiple independent secondhand menu listings since no official pricing page was found), Russ & Daughters 34th St. (Bagel & Schmear, $5.50, confirmed on the restaurant's own current company-wide ordering menu), Stromboli Pizza (regular cheese slice, $4.25, corroborated across multiple independent secondhand delivery/ordering-platform listings since no standalone official site was found — a follow-up research pass was needed after the research agent initially flagged a false mismatch on the business's neighborhood, which the DB's own address field resolved).
+- **1 skipped:** Grandma's Dumpling House had current delivery-platform listings ($15.99-17.99 for 12pc dumplings) that conflict sharply with its longstanding reputation as an ultra-cheap ($1-5) dumpling counter, likely inflated delivery markup rather than actual in-store pricing, with no official site to resolve which figure is accurate.
+- **Net result:** 6 new spots (619→625 total), 6 new business names (281→287 total) — all 6 are true single-location independents (243→249 of 287).
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 249/287 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 49 — budget-first strategy, third batch
 
 - **Who:** Simbarashe, via Claude Code

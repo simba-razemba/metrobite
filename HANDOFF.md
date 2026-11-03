@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **619 more spots across 281 independent (non-chain) businesses** have
+- **625 more spots across 287 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,8 +157,8 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 243 of the 281 businesses (batches
-  5-49, 2026-11-01/02/03; this count is recomputed directly from the DB
+  since one price covers many rows); 249 of the 287 businesses (batches
+  5-50, 2026-11-01/02/03; this count is recomputed directly from the DB
   each batch since a small discrepancy turned up in the batch-to-batch
   running tally at batch 30 — see AI_LOG.md's batch 30 entry) are
   true single-location independents instead, a slower but more
@@ -204,7 +204,9 @@ problem for prices via a trigger instead — see Key decisions.
   Gee's Slice Shop, B&H Dairy, La Bonbonniere, Crif Dogs / Please
   Don't Tell, Barney Greengrass, Tacombi at Fonda Nolita, Deluxe
   Green Bo, Great N.Y. Noodletown, Hop Kee, Kossar's Bagels &
-  Bialys — budget-first strategy, see next-step #4).
+  Bialys, Joe's Shanghai Restaurant, Juliana's Pizza, Scarr's Pizza,
+  Wu's Wonton King, Russ & Daughters 34th St., Stromboli Pizza —
+  budget-first strategy, see next-step #4).
   Re-run
   with
   `cd api && uv run python -m app.seed.independent_prices` — also
@@ -349,8 +351,8 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 619 more are
-   covered by `independent_prices.py` (281 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 625 more are
+   covered by `independent_prices.py` (287 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
@@ -358,8 +360,8 @@ Stop-Process -Id <pid> -Force
    rows per unit of research), and single-location coverage up
    through batch 46 skewed toward mid/high-end spots; batch 47
    onward shifted to a budget-first strategy (see next-step #4
-   note); 243 of the
-   281 businesses (batches 5-49) are true single-location independents, via the
+   note); 249 of the
+   287 businesses (batches 5-50) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -433,9 +435,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 281 independent
-   businesses, 619 spots, via `independent_prices.py` (2026-11-01/02/03,
-   forty-nine batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 287 independent
+   businesses, 625 spots, via `independent_prices.py` (2026-11-01/02/03,
+   fifty batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -475,7 +477,13 @@ unverified surface:
    Bo, and Kossar's Bagels & Bialys; skipped Peter Pan Donut & Pastry
    Shop, Super Taste, and Court Pastry Shop (each had conflicting
    secondhand prices with no official site to resolve them) — see
-   AI_LOG.md's batch 49 entry. 243
+   AI_LOG.md's batch 49 entry. Batch 50 priced Joe's Shanghai
+   Restaurant, Juliana's Pizza, Scarr's Pizza, Wu's Wonton King,
+   Russ & Daughters 34th St. (Grand Central location), and Stromboli
+   Pizza; skipped Grandma's Dumpling House (delivery-platform prices
+   conflicted sharply with its cheap-eats reputation, no official
+   site to resolve which figure was current) — see AI_LOG.md's
+   batch 50 entry. 249
    true single-location
    spots found so
    far across many NYC neighborhoods and cuisines (Israeli, fish and
@@ -784,6 +792,12 @@ unverified surface:
    Pastry Shop, Super Taste, and Court Pastry Shop each had conflicting
    secondhand prices with no official site to resolve them. See
    AI_LOG.md's batch 49 entry.
+   Batch 50 pricing 6 of 7 candidates (Joe's Shanghai Restaurant,
+   Juliana's Pizza, Scarr's Pizza, Wu's Wonton King, Russ &
+   Daughters 34th St., Stromboli Pizza). Grandma's Dumpling House had
+   delivery-platform prices that conflicted sharply with its
+   longstanding cheap-eats reputation, with no official site to
+   resolve which figure was current. See AI_LOG.md's batch 50 entry.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,
