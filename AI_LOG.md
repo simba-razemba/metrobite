@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 43 — U range, a sparse letter
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-42.
+- **Found the U range's single-location candidate list unusually sparse** (only 168 candidates total, almost all generic/small businesses), with a few already priced in earlier batches (Union Square Cafe, Upland, Upstate Craft Beer & Oyster Bar), so targeted the remaining well-known U-named restaurants directly: Umberto's Clam House, Una Pizza Napoletana, Up Thai, Uva, Union Hall.
+- **3 of 5 priced:** Umberto's Clam House (Linguine and Clam Sauce, $28.00, confirmed on own current food menu page), Una Pizza Napoletana (Margherita pizza, $40.00, confirmed on own current menu page), Up Thai (Pad Thai, $19.00, corroborated across multiple independent delivery-platform listings since the restaurant's own site has an expired SSL certificate).
+- **2 skipped:** Uva has conflicting secondhand pricing with no official resolution (its Gnocchi Di Ricotta listed as $27/$30/$31 across three sources, and the official site's menu is an unparsable image-based PDF); Union Hall's official menu is only readable as images, and secondhand aggregator snapshots are wildly inconsistent/stale with no current overlap.
+- **Net result:** 3 new spots (587→590 total), 3 new business names (249→252 total) — all 3 are true single-location independents (211→214 of 252).
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 214/252 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 42 — T range, a clean majority
 
 - **Who:** Simbarashe, via Claude Code

@@ -706,10 +706,23 @@ PRICES: dict[str, int] = {
     # pizza (burrata mozzarella, pomodoro, basil), confirmed directly
     # on the restaurant's own current dinner menu page.
     "TRATTORIA DELL'ARTE": 2800,
+    # Iconic Little Italy seafood/Italian-American restaurant (site of
+    # the 1972 Joey Gallo mob hit); Linguine and Clam Sauce, confirmed
+    # directly on the restaurant's own current food menu page.
+    "UMBERTO'S CLAM HOUSE": 2800,
+    # East Village/Lower East Side Neapolitan pizzeria (chef Anthony
+    # Mangieri); Margherita pizza, confirmed directly on the
+    # restaurant's own current menu page.
+    "UNA PIZZA NAPOLETANA": 4000,
     # Union Square Hospitality Group flagship (Danny Meyer's original
     # restaurant); Chicken Paillard, a representative mid-range entree,
     # confirmed directly on the restaurant's own current menu.
     "UNION SQUARE CAFE/ DAILY PROVISIONS": 3400,
+    # Upper East Side Thai restaurant; Pad Thai, corroborated across
+    # multiple independent delivery-platform listings since the
+    # restaurant's own site has an expired SSL certificate and cannot
+    # be fetched.
+    "UP THAI": 1900,
     # Flatiron Italian-American restaurant; Rigatoni, a representative
     # mid-range pasta, confirmed directly on the restaurant's own current
     # menu.
