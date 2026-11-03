@@ -500,6 +500,26 @@ PRICES: dict[str, int] = {
     # daytime offering -- aggregator-sourced, official site blocked
     # direct fetch.
     "OKONOMI / YUJI RAMEN": 3000,
+    # Midtown seafood restaurant; the Seared Halibut, confirmed directly
+    # on the restaurant's own current dinner menu.
+    "OCEANA": 5400,
+    # Fort Greene Mediterranean tavern; the Orecchiette Pasta, priced via
+    # the restaurant's own linked Toast ordering page, corroborated by a
+    # second independent source.
+    "OLEA": 2300,
+    # Upper East Side French brasserie; Herb-roasted Heritage Chicken,
+    # confirmed directly on the restaurant's own current dinner menu.
+    "ORSAY": 3800,
+    # Theater District Italian restaurant (since 1983); Pappardelle
+    # Bolognese, confirmed directly on the restaurant's own current
+    # menu.
+    "ORSO": 3000,
+    # Tribeca French-American bistro (since 1980); the Odeon Burger,
+    # confirmed directly on the restaurant's own current dinner menu.
+    "THE ODEON": 2900,
+    # Tribeca New American restaurant in a townhouse; the tasting menu,
+    # confirmed directly on the restaurant's own current menu.
+    "ONE WHITE STREET": 12500,
     # Meatpacking District French bistro; Bar Steak Frites, confirmed on
     # the restaurant's own current menu.
     "PASTIS": 4100,

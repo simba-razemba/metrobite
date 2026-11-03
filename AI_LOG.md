@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 37 — O range, three JS-rendered-menu skips
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-36.
+- **Found the O range's single-location candidate list dominated by generic/small businesses** again, with a few already priced in earlier batches (Oijimi, Oxomoco, Okonomi / Yuji Ramen), so went straight to targeting well-known O-named restaurants not yet covered: Obica Mozzarella Bar, Oceana, Olea, Orsay, Orso, Otway, The Odeon, One White Street, Osteria 57.
+- **6 of 9 priced:** Oceana (Seared Halibut, $54.00, confirmed on own current dinner menu), Olea (Orecchiette Pasta, $23.00, priced via the restaurant's own linked Toast ordering page, corroborated by a second independent source), Orsay (Herb-roasted Heritage Chicken, $38.00, confirmed on own current dinner menu), Orso (Pappardelle Bolognese, $30.00, confirmed on own current menu — open since 1983), The Odeon (Odeon Burger, $29.00, confirmed on own current dinner menu — open since 1980), One White Street (tasting menu, $125.00, confirmed on own current menu).
+- **3 skipped, all for the same JS-rendered-menu failure mode:** Obica Mozzarella Bar's official menu and its own Square ordering page both render client-side with no price text reaching WebFetch; Otway's official site (otwaynyc.com) renders its menu client-side the same way (note: Otway is actually in Fort Greene/Clinton Hill, Brooklyn, not the assumed West Village, but it matches the single DOHMH record); Osteria 57's official site (osteria57.com) does the same.
+- **Net result:** 6 new spots (558→564 total), 6 new business names (220→226 total) — all 6 are true single-location independents (182→188 of 226).
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 188/226 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 36 — N range, a food-less bar and inconsistent pricing
 
 - **Who:** Simbarashe, via Claude Code
