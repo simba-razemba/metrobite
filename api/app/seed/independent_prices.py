@@ -685,6 +685,27 @@ PRICES: dict[str, int] = {
     # well-known Tanoreen restaurant); Mediterranean Grilled Chicken,
     # confirmed directly on the restaurant's own current menu.
     "TANOREEN CATERERS": 2800,
+    # East Village Japanese restaurant/sushi bar; Black Cod (broiled,
+    # miso-infused), confirmed directly on the restaurant's own
+    # current menu page.
+    "TAKAHACHI": 1700,
+    # Tribeca location of the Takahachi restaurant group (separate
+    # DOHMH listing from the East Village location); Black Cod
+    # appetizer (grilled, saikyo miso-marinated), confirmed directly
+    # on the restaurant's own current menu page.
+    "TAKAHACHI TRIBECA": 1800,
+    # Midtown East large-format Asian fusion restaurant/nightclub;
+    # Crispy Orange Chicken, confirmed directly on the restaurant's
+    # own current menu page.
+    "TAO UPTOWN": 4300,
+    # West Village New American restaurant, former speakeasy/celebrity
+    # hangout; Waverly Chicken Pot Pie, confirmed directly on the
+    # restaurant's own current menu PDF.
+    "THE WAVERLY INN": 2900,
+    # Midtown Italian restaurant across from Carnegie Hall; Margherita
+    # pizza (burrata mozzarella, pomodoro, basil), confirmed directly
+    # on the restaurant's own current dinner menu page.
+    "TRATTORIA DELL'ARTE": 2800,
     # Union Square Hospitality Group flagship (Danny Meyer's original
     # restaurant); Chicken Paillard, a representative mid-range entree,
     # confirmed directly on the restaurant's own current menu.

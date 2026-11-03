@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 42 — T range, a clean majority
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-41.
+- **Found the T range's single-location candidate list far too large to eyeball** (1,824 candidates), with a few already priced in earlier batches (Tacombi, Think Coffee, Tim Ho Wan, Torrisi, Torishin, Tamarind Tribeca, Tanoreen Caterers), so went straight to targeting well-known T-named restaurants not yet covered: The Waverly Inn, Tao Uptown, The Four Horsemen, Tatiana by Kwame Onwuachi, Trattoria Dell'Arte, Takahachi, Takahachi Tribeca.
+- **5 of 7 priced:** The Waverly Inn (Waverly Chicken Pot Pie, $29.00, confirmed on own current menu PDF), Tao Uptown (Crispy Orange Chicken, $43.00, confirmed on own current menu page), Trattoria Dell'Arte (Margherita pizza, $28.00, confirmed on own current dinner menu page), Takahachi (Black Cod, $17.00, confirmed on own current menu page), Takahachi Tribeca (Black Cod appetizer, $18.00, confirmed on own current menu page — a separate DOHMH listing from the East Village location, priced independently since it's a distinct single-location record).
+- **2 skipped:** The Four Horsemen had only one usable priced source (a Yelp sample menu) with no second independent source to corroborate it; Tatiana by Kwame Onwuachi's own site publishes no prices and only one food-press source had a specific dish price, also short of the two-source bar.
+- **Net result:** 5 new spots (582→587 total), 5 new business names (244→249 total) — all 5 are true single-location independents (206→211 of 249).
+- **Verified, not assumed:** spot-checked all 5 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 211/249 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 41 — S range, a closed icon and an unpublished omakase
 
 - **Who:** Simbarashe, via Claude Code
