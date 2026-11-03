@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 35 — M range, two market-price skips
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-34.
+- **Found the M range's single-location candidate list (1,350+ names) overwhelmingly generic/small businesses**, same pattern as recent ranges (and several already priced in earlier batches: Minetta Tavern, Marea, Mission Chinese, Maison Premiere, Misi, Maialino, Masalawala & Sons, Maison Nur), so went straight to targeting well-known M-named restaurants not yet covered: Marc Forgione, Morandi, Meadowsweet, Mister Dips, Mark Joseph Steakhouse, Maiella, Miss Ada, Macao Trading Company.
+- **6 of 8 priced:** Morandi (Tagliatelle alla Bolognese, $25.00, confirmed on own current menu), Meadowsweet (Faroe Island Salmon, $38.00, confirmed on own current menu), Mister Dips (Single Dip burger, $9.95, confirmed on own current menu — Seaport location, not East Village as initially assumed, but matches the single DOHMH record), Maiella (Spaghetti and Wagyu Meatballs, $36.00, confirmed on own current menu), Miss Ada (Hanger Steak, $33.00, confirmed on own current menu), Macao Trading Company (Grilled Skirt Steak, $39.00, confirmed on own current menu).
+- **2 skipped — both market-price menus:** Marc Forgione's own site lists its menu as fully "market-driven" with no dollar amounts; Mark Joseph Steakhouse's official dinner menu lists every steak/main as "M/P" (market price) with no fixed figures.
+- **Net result:** 6 new spots (546→552 total), 6 new business names (208→214 total) — all 6 are true single-location independents (170→176 of 214).
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 176/214 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 34 — L range, one unverifiable skip
 
 - **Who:** Simbarashe, via Claude Code

@@ -442,6 +442,26 @@ PRICES: dict[str, int] = {
     # mid-range entree, confirmed on the restaurant's own current menu
     # PDF.
     "MAISON NUR": 5900,
+    # West Village Italian trattoria (Keith McNally); Tagliatelle alla
+    # Bolognese, confirmed directly on the restaurant's own current menu.
+    "MORANDI": 2500,
+    # Williamsburg French-American restaurant; Faroe Island Salmon,
+    # confirmed directly on the restaurant's own current menu.
+    "MEADOWSWEET": 3800,
+    # Seaport smash-burger spot; the Single Dip burger, confirmed
+    # directly on the restaurant's own current menu.
+    "MISTER DIPS": 995,
+    # Long Island City waterfront Italian restaurant (Michelin-starred);
+    # Spaghetti and Wagyu Meatballs, confirmed directly on the
+    # restaurant's own current menu.
+    "MAIELLA": 3600,
+    # Fort Greene/Clinton Hill Israeli-Mediterranean restaurant; the
+    # Hanger Steak, confirmed directly on the restaurant's own current
+    # menu.
+    "MISS ADA": 3300,
+    # Tribeca Portuguese-Chinese restaurant/bar; the Grilled Skirt
+    # Steak, confirmed directly on the restaurant's own current menu.
+    "MACAO TRADING COMPANY": 3900,
     # Famous Brooklyn Heights neighborhood Italian restaurant, cash-only
     # with no website; Grilled Sliced Chicken Breast with garden salad,
     # corroborated across multiple independent aggregator listings.
