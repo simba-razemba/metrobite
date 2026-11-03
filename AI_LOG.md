@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 45 — W range
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-44.
+- **Found the W range's single-location candidate list** (340 candidates total, mostly generic/small businesses), with Westville already priced in an earlier batch (mini-chain section), so targeted well-known W-named restaurants directly: Wallsé Next Door, Wildair, Wolfgang's Steak House, Win Son, Wayla, Wheated, Wilfie & Nell.
+- **6 of 7 priced:** Wallsé Next Door (Mushroom Spätzle, $20.00, confirmed on own current menu page), Wayla (Pad Thai, $22.00, corroborated across multiple independent secondhand sources since the official site has no accessible menu content), Wildair (Beef Tartare, $23.00, confirmed on own current menu page), Wilfie & Nell (Fried Chicken Sandwich, $19.00, confirmed on own current dinner menu), Win Son (Lu Rou Fan, $17.00, confirmed on own current dinner menu), Wolfgang's Steak House (Filet Mignon, $79.95, confirmed on own current dinner menu for this NYC location).
+- **1 skipped:** Wheated had conflicting menu data across sources (one aggregator showed no matching pizza at all, another listed one at $13.00) with no official site menu page reachable to resolve the conflict.
+- **Net result:** 6 new spots (594→600 total), 6 new business names (256→262 total) — all 6 are true single-location independents (218→224 of 262).
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 224/262 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 44 — V range
 
 - **Who:** Simbarashe, via Claude Code

@@ -763,6 +763,30 @@ PRICES: dict[str, int] = {
     # mushrooms), confirmed directly on the restaurant's own current
     # menu.
     "VILLA BERULIA": 2900,
+    # West Village Viennese-inspired wine bar and cocktail bar, Wallsé's
+    # casual sister location; Mushroom Spätzle (corn, peas, chives),
+    # confirmed directly on the restaurant's own current menu.
+    "WALLSE NEXT DOOR": 2000,
+    # Lower East Side Thai restaurant focused on Bangkok street
+    # cuisine; Pad Thai, corroborated across multiple independent
+    # secondhand menu listings since the official site has no
+    # accessible menu.
+    "WAYLA": 2200,
+    # Lower East Side natural-wine bar and small-plates restaurant;
+    # Beef Tartare (umeboshi, walnut pesto, potato crisp), confirmed
+    # directly on the restaurant's own current menu page.
+    "WILDAIR": 2300,
+    # West Village gastropub; Fried Chicken Sandwich, confirmed
+    # directly on the restaurant's own current dinner menu.
+    "WILFIE & NELL": 1900,
+    # East Williamsburg Taiwanese-American restaurant; Lu Rou Fan
+    # (braised pork rice), confirmed directly on the restaurant's own
+    # current dinner menu.
+    "WIN SON": 1700,
+    # Park Avenue steakhouse (Wolfgang Zwiener); Filet Mignon,
+    # confirmed directly on the restaurant's own current dinner menu
+    # for this NYC location.
+    "WOLFGANG'S STEAK HOUSE": 7995,
     # Upper East Side location of a NYC sushi chain; Sushi Deluxe (9pcs +
     # roll), a representative mid-range set (not the cheapest regular set
     # or priciest $230 sashimi omakase), confirmed directly on the
