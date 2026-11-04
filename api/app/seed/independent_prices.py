@@ -218,6 +218,11 @@ PRICES: dict[str, int] = {
     # bowl of soup, corroborated across multiple independent secondhand
     # menu listings since the restaurant has no official pricing site.
     "B&H DAIRY": 500,
+    # Chinatown/Lower East Side Vietnamese bakery/sandwich shop (198
+    # Grand Street); the classic BBQ pork banh mi, corroborated across
+    # multiple independent secondhand sources (Yelp, Allmenus,
+    # Tripadvisor).
+    "BANH MI SAIGON BAKERY": 450,
     # Midtown East generic slice shop (1038 1st Ave, Manhattan); a
     # regular cheese slice, confirmed via Yelp's posted menu.
     "BEST PIZZA ON 1ST.": 400,
@@ -366,6 +371,11 @@ PRICES: dict[str, int] = {
     # Lower East Side Greek restaurant; the lamb chops, confirmed
     # directly on the restaurant's own current menu.
     "KIKI'S": 3125,
+    # Greek grill/rotisserie spot, Lower East Side (121 Division Street,
+    # distinct business from "Kiki's" above); a pork or chicken
+    # souvlaki stick, corroborated across two independent secondhand
+    # sources.
+    "KIKI'S GRILL & ROTISSERIE (#2)": 300,
     # Williamsburg/LES modern Chinese restaurant; the Dan Dan Mian,
     # confirmed directly on the restaurant's own current menu.
     "KINGS COUNTY IMPERIAL": 1300,
@@ -544,6 +554,11 @@ PRICES: dict[str, int] = {
     # Tai (basic/cheapest beef pho), corroborated on the restaurant's
     # own site and a menu-aggregator listing.
     "NHA TRANG ONE": 1195,
+    # Historic Chinatown dim sum parlor (13 Doyers Street) -- same
+    # business as "Nom Wah Tea Parlor," America's oldest dim sum parlor
+    # since 1920; the Original Egg Roll, confirmed via Yelp's menu
+    # listing and corroborated by delivery-platform aggregator pricing.
+    "NOM WAH RESTAURANT": 850,
     # Lower East Side restaurant (217 Bowery); Steak Au Poivre, a
     # mid-range entree, confirmed on the restaurant's own current menu
     # PDF.
@@ -762,6 +777,11 @@ PRICES: dict[str, int] = {
     # $36-$54, plus one $145 shared crab special), confirmed directly on
     # the restaurant's own current menu.
     "SEMMA": 4200,
+    # Famous quirky diner inside Essex Market, Lower East Side; Gumbo
+    # (vegetarian okra soup), the cheapest confirmable food item
+    # (excluding drinks) on its large, idiosyncratic menu, corroborated
+    # across two independent secondhand sources.
+    "SHOPSIN'S": 900,
     # Unmarked NoHo/Greenwich Village Japanese omakase restaurant; the
     # standard Sushi Omakase (~18 courses, excludes tax/gratuity),
     # corroborated across multiple independent food-press sources
@@ -914,6 +934,10 @@ PRICES: dict[str, int] = {
     # mushrooms), confirmed directly on the restaurant's own current
     # menu.
     "VILLA BERULIA": 2900,
+    # Chinatown cart-style roast-meats-over-rice institution (79
+    # Chrystie Street); small Roast Pork Rice, the official site's own
+    # listed starting price.
+    "WAH FUNG 1 FAST FOOD": 550,
     # West Village Viennese-inspired wine bar and cocktail bar, Wallsé's
     # casual sister location; Mushroom Spätzle (corn, peas, chives),
     # confirmed directly on the restaurant's own current menu.

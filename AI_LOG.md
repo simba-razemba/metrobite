@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 57 — Manhattan-focused, budget-first strategy, eleventh batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going, focus more on manhattan. that's where prices are a bit crazy" — same session as batches 26-56.
+- **Eleventh batch, explicitly refocused on Manhattan** per the user's request (to document real affordable options against Manhattan's generally high prices): targeted well-known cheap Manhattan institutions via DB `ILIKE` searches, pre-screened against the `PRICES` dict — Wah Fung 1 Fast Food, 99 Favor Taste, Van Da, Kiki's Grill & Rotisserie (#2), Shopsin's, Nom Wah Restaurant, Banh Mi Saigon Bakery.
+- **5 of 7 priced:** Nom Wah Restaurant (Original Egg Roll, $8.50, confirmed via Yelp's menu listing and corroborated by delivery-platform pricing — confirmed to be the same business as the famous "Nom Wah Tea Parlor," America's oldest dim sum parlor), Wah Fung 1 Fast Food (small Roast Pork Rice, $5.50, confirmed directly on the restaurant's own official menu site), Kiki's Grill & Rotisserie (#2) (pork or chicken souvlaki stick, $3.00, corroborated across two independent secondhand sources — turned out to be a Greek grill, not Dominican as initially assumed), Shopsin's (Gumbo/vegetarian okra soup, $9.00, corroborated across two independent secondhand sources — the cheapest confirmable food item on its unusually large, idiosyncratic menu), Banh Mi Saigon Bakery (classic BBQ pork banh mi, $4.50, corroborated across multiple independent secondhand sources).
+- **2 skipped:** 99 Favor Taste (turned out to be an all-you-can-eat Chinese hot pot/Korean BBQ restaurant at $25.99-$34.99/person, not a quick-service spot with any cheap single item — doesn't fit the budget-first criterion at all), Van Da (confirmed to be upscale Vietnamese fine dining, $50-100/person per Michelin Guide with $45-53 tasting menus, despite being a single-location East Village independent — explicitly skipped for failing the budget-first bar, not for data-quality reasons).
+- **Net result:** 5 new spots (648→653 total), 5 new business names (310→315 total) — all 5 are true single-location independents (272→277 of 315).
+- **Verified, not assumed:** spot-checked all 5 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 277/315 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 56 — budget-first strategy, tenth batch
 
 - **Who:** Simbarashe, via Claude Code
