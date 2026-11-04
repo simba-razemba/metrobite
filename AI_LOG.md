@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-04 — Independent spot price research, batch 60 — first batch after Manhattan-only pivot
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as the Manhattan-only scope pivot and reseed.
+- **First batch since the pivot, Manhattan is now the only scope (no separate "focus on Manhattan" framing needed):** targeted well-known cheap Manhattan institutions via DB `ILIKE` searches, pre-screened against the `PRICES` dict and checked for single-location status — Superiority Burger, Wo Hop 17, Big Wong, Prince Street Pizza, Famous Joe's Pizza, Veselka, Murray's Bagels.
+- **5 of 7 priced:** Wo Hop 17 (small Roast Pork Wonton Soup, $4.50, confirmed directly on the restaurant's own official site, wohop17.com — distinct DOHMH listing from "Wo Hop Next Door" at 15 Mott St), Big Wong (Roast Pork rice plate, $10.95, corroborated across two independent secondhand menu listings both confirming this exact address), Prince Street Pizza (regular square slice, $5.00, corroborated across two independent secondhand sources since official ordering platforms sell only whole pies), Veselka (six-pierogi vegetarian bowl, $12.00, corroborated across two independent secondhand menu listings since the restaurant's own site only shows frozen-shipping prices), Murray's Bagels (plain bagel with cream cheese, $5.25, confirmed directly on the restaurant's own current menu for the exact 500 Avenue of the Americas location page).
+- **2 skipped:** Superiority Burger (price sources conflict irreconcilably by era — a pre-2023-move Allmenus listing shows $6-7, multiple 2026 reviews of the current Avenue A location cite $17-18 for the same burger; no official price-bearing menu page to resolve which is current), Famous Joe's Pizza (conflicting cheese-slice prices, $2.75 vs. $4.75, with the restaurant's own menu page existing only as an unreadable image, no way to resolve the conflict).
+- **Net result:** 5 new spots (513→518 total hand-checked independent spots), 5 new business names (238→243 total) — all 5 are true single-location independents (205→210 of 243).
+- **Verified, not assumed:** spot-checked all 5 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (36 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 210/243 single-location figure was computed by direct DB query.
+
 ## 2026-11-04 — Manhattan-only scope pivot
 
 - **Who:** Simbarashe, via Claude Code

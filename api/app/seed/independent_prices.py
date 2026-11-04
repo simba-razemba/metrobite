@@ -146,6 +146,10 @@ PRICES: dict[str, int] = {
     # multiple independent secondhand sources (Yelp, Allmenus,
     # Tripadvisor).
     "BANH MI SAIGON BAKERY": 450,
+    # Old-school cheap Cantonese restaurant, Chinatown (67 Mott Street);
+    # a Roast Pork rice plate, corroborated across two independent
+    # secondhand menu listings confirming this address.
+    "BIG WONG": 1095,
     # Harlem bagel shop (235 West 116th Street); a plain bagel, the
     # cheapest menu item, confirmed on the restaurant's own current
     # Toast ordering platform.
@@ -380,6 +384,10 @@ PRICES: dict[str, int] = {
     # Upper East Side pizzeria (965 Lexington Ave, Manhattan); a regular
     # cheese slice, confirmed on two corroborating ordering platforms.
     "MARIELLA PIZZA": 599,
+    # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
+    # bagel with cream cheese, confirmed directly on the restaurant's
+    # own current menu for this exact location.
+    "MURRAY'S BAGELS": 525,
     # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
     # with Miso, the chain's signature dish, confirmed on the restaurant's
     # own current menu PDF.
@@ -470,6 +478,11 @@ PRICES: dict[str, int] = {
     # Patsy's Pizzeria chain); Spaghetti and Meatballs, corroborated
     # across two independent searches.
     "PATSY'S ITALIAN RESTAURANT": 3200,
+    # Nolita pizzeria famous for its Spicy Spring square; a regular
+    # square slice, corroborated across two independent secondhand
+    # sources since the official site and delivery platforms sell only
+    # whole pies.
+    "PRINCE STREET PIZZA": 500,
     # Historic Gramercy tavern, one of NYC's oldest bars; the Gramercy
     # Burger with fries, sourced from the restaurant's own online
     # ordering platform.
@@ -703,6 +716,11 @@ PRICES: dict[str, int] = {
     # multiple independent secondhand delivery-menu listings since the
     # official site only sells whole cakes online.
     "VENIERO'S BAKERY": 800,
+    # East Village Ukrainian diner institution (since 1954); a
+    # six-pierogi vegetarian bowl, corroborated across two independent
+    # secondhand menu listings since the restaurant's own site only
+    # shows frozen-shipping prices, not dine-in prices.
+    "VESELKA": 1200,
     # Upper East Side Italian cafe; Lo Spazzino panino (roast pork,
     # arugula, provolone, caper sauce), a representative mid-range
     # specialty panino, confirmed directly on the restaurant's own
@@ -717,6 +735,11 @@ PRICES: dict[str, int] = {
     # Chrystie Street); small Roast Pork Rice, the official site's own
     # listed starting price.
     "WAH FUNG 1 FAST FOOD": 550,
+    # Old-school Cantonese restaurant, Chinatown (17 Mott Street,
+    # distinct DOHMH listing from "Wo Hop Next Door" at 15 Mott); the
+    # small wonton soup, confirmed directly on the restaurant's own
+    # current menu.
+    "WO HOP 17": 450,
     # West Village Viennese-inspired wine bar and cocktail bar, Wallsé's
     # casual sister location; Mushroom Spätzle (corn, peas, chives),
     # confirmed directly on the restaurant's own current menu.

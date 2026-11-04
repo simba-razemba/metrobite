@@ -172,19 +172,19 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,344 spots have real prices**, `price_source='hand_checked'`:
+- **1,349 spots have real prices**, `price_source='hand_checked'`:
   - 831 via `api/app/seed/hand_checked_prices.py` (40 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 513 more across **238 independent (non-chain) Manhattan
+  - 518 more across **243 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 205 of
-    the 238 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 210 of
+    the 243 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each). Re-run with
     `cd api && uv run python -m app.seed.independent_prices` — also
@@ -341,18 +341,20 @@ Stop-Process -Id <pid> -Force
 
 1. **Most independent (non-chain) spots still have no price data.**
    Chain spots are backfilled (831/10,556 Manhattan spots, see above),
-   513 more are covered by `independent_prices.py` (238
+   518 more are covered by `independent_prices.py` (243
    individually-researched independent Manhattan businesses — this
    passed the proposal's ~300-spot target before the 2026-11-04
-   Manhattan-only pivot removed 84 non-Manhattan ones; still close to
-   target), and students can now submit real prices via
-   `PriceSubmissionButton` (updates the median live). Coverage still
-   skews toward mini-chains with several Manhattan locations each (more
-   rows per unit of research), and single-location coverage up through
-   batch 46 skewed toward mid/high-end spots; batch 47 onward shifted
-   to a budget-first strategy, and batch 57 onward additionally
-   focused specifically on Manhattan (see next-step #4 note); 205 of
-   the 238 businesses are true single-location independents, via the
+   Manhattan-only pivot removed 84 non-Manhattan ones; now back past
+   target after batch 60 added 5 more), and students can now submit
+   real prices via `PriceSubmissionButton` (updates the median live).
+   Coverage still skews toward mini-chains with several Manhattan
+   locations each (more rows per unit of research), and single-location
+   coverage up through batch 46 skewed toward mid/high-end spots; batch
+   47 onward shifted to a budget-first strategy, batch 57 onward
+   additionally focused specifically on Manhattan, and batch 60 (the
+   first batch after the pivot) continued budget-first with Manhattan
+   now the only scope (see next-step #4 note); 210 of the 243
+   businesses are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -426,11 +428,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 238 independent
-   Manhattan businesses, 512 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-04, fifty-nine-plus
-   batches). **Still worth doing, lower priority:** only 205 of the
-   238 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 243 independent
+   Manhattan businesses, 518 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-04, sixty-plus
+   batches). **Still worth doing, lower priority:** only 210 of the
+   243 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains. The full batch-by-batch research narrative — including
    the strategy shifts (alphabetical scan -> targeting well-known
