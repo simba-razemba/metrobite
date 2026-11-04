@@ -223,6 +223,10 @@ PRICES: dict[str, int] = {
     # multiple independent secondhand sources (Yelp, Allmenus,
     # Tripadvisor).
     "BANH MI SAIGON BAKERY": 450,
+    # Harlem bagel shop (235 West 116th Street); a plain bagel, the
+    # cheapest menu item, confirmed on the restaurant's own current
+    # Toast ordering platform.
+    "BO'S BAGELS": 203,
     # Midtown East generic slice shop (1038 1st Ave, Manhattan); a
     # regular cheese slice, confirmed via Yelp's posted menu.
     "BEST PIZZA ON 1ST.": 400,
@@ -277,6 +281,10 @@ PRICES: dict[str, int] = {
     # restaurant's own current menu page.
     "GREAT N.Y. NOODLETOWN": 950,
     "GARGIULO'S": 2600,
+    # Chinatown dim sum restaurant (18 East Broadway); the cheapest
+    # tier of steamed/fried dim sum items, confirmed directly on the
+    # restaurant's own current menu.
+    "GOLDEN UNICORN GOURMET": 589,
     # Iconic UWS hot dog stand; their own long-advertised "Recession
     # Special" combo (2 hot dogs + a tropical drink).
     "GRAY'S PAPAYA 72 BROADWAY": 750,
@@ -1060,6 +1068,15 @@ PRICES: dict[str, int] = {
     # independent secondhand menu listings since the official site
     # has no pricing.
     "DI FARA PIZZERIA": 600,
+    # Chinatown Bib Gourmand dim sum restaurant (5 East Broadway); pork
+    # spring rolls (3pcs), the cheapest dim sum item, corroborated
+    # across two independent secondhand menu listings.
+    "DIM SUM GO GO": 650,
+    # East Village dumpling counter (100 St Marks Place); a basic
+    # 6-piece pork, veggie, or chicken dumpling order, confirmed on the
+    # restaurant's own official site and corroborated by secondhand
+    # delivery-platform listings.
+    "DUMPLING MAN": 825,
     # SoHo bakery famous for inventing the Cronut; one Cronut pastry at
     # in-store pickup price (includes NYC sales tax), confirmed on the
     # bakery's own official pre-order site.

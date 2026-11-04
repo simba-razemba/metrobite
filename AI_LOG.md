@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 58 — Manhattan-focused, budget-first strategy, twelfth batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" (x2) — same session as batches 26-57, continuing the Manhattan focus requested before batch 57.
+- **Twelfth batch, continuing the Manhattan focus:** targeted well-known cheap Manhattan institutions via DB `ILIKE` searches, pre-screened against the `PRICES` dict — Golden Unicorn Gourmet, Dim Sum Go Go, Bo's Bagels, La Lanterna di Vittorio, Dumpling Man, Cheeky Sandwiches, Sushi Damo/Damo Ramen.
+- **4 of 7 priced:** Golden Unicorn Gourmet (cheapest tier of steamed/fried dim sum, $5.89, confirmed directly on the restaurant's own current menu), Dim Sum Go Go (pork spring rolls, 3pcs, $6.50, corroborated across two independent secondhand menu listings), Bo's Bagels (plain bagel, $2.03, confirmed on the restaurant's own current Toast ordering platform), Dumpling Man (6-piece pork/veggie/chicken dumpling order, $8.25, confirmed on the restaurant's own site and corroborated by secondhand delivery-platform listings).
+- **3 skipped:** La Lanterna di Vittorio (no confirmable price for a genuinely cheap item — only a non-cheap $8.75 tiramisu surfaced with any corroboration, and the official site lists no beverage prices at all), Cheeky Sandwiches (conflicting claims on which item is cheapest and at what price — $4.00 biscuit w/ jam from one unverified secondhand aggregate vs. $6.00 sausage-egg-cheese sandwich from a directly-fetched source — doesn't meet the 2-source bar), Sushi Damo/Damo Ramen (confirmed upscale despite its casual counter appearance — ramen $23.92, rolls $11.50-$13.52+, nothing under $9.80 — fails the budget-first criterion entirely).
+- **Net result:** 4 new spots (653→657 total), 4 new business names (315→319 total) — all 4 are true single-location independents (277→281 of 319).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 281/319 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 57 — Manhattan-focused, budget-first strategy, eleventh batch
 
 - **Who:** Simbarashe, via Claude Code
