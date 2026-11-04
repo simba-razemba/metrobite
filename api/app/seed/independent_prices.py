@@ -230,9 +230,16 @@ PRICES: dict[str, int] = {
     # Greenwich Village upscale Italian-American restaurant; their famous
     # Spicy Rigatoni Vodka.
     "CARBONE": 3400,
+    # Loisaida/East Village cheap Puerto Rican comfort-food institution;
+    # arroz y habichuelas (rice and beans), corroborated across two
+    # secondhand menu listings since the restaurant has no official site.
+    "CASA ADELA": 650,
     # Long Island City Michelin-starred Mexican restaurant; Mole de
     # Piaxtla (chicken in traditional Puebla mole).
     "CASA ENRIQUE": 2700,
+    # Lower East Side brunch institution; wild Maine blueberry pancakes,
+    # confirmed directly on the restaurant's own current menu.
+    "CLINTON ST. BAKING COMPANY": 2000,
     # East Village cheap hot dog stand (hidden speakeasy behind it); a
     # basic Crif Dog, confirmed directly on the restaurant's own
     # current menu.
@@ -455,6 +462,10 @@ PRICES: dict[str, int] = {
     # Hotel, which is closed for renovation); Tonnarelli a Cacio e Pepe,
     # corroborated across two independent aggregator searches ($16-$17).
     "MAIALINO / VICINO": 1700,
+    # West Village cheap no-frills Italian trattoria; spaghetti alla
+    # chitarra, corroborated across two independent menu-aggregator
+    # listings since the restaurant has no official pricing site.
+    "MALATESTA TRATTORIA": 1400,
     # Park Slope, Brooklyn Indian restaurant (DOHMH address confirms this
     # location, not the East Village); Butter Chicken, from aggregator
     # listings.

@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 51 — budget-first strategy, fifth batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-50.
+- **Fifth batch under the budget-first strategy:** targeted well-known cheap institutions via DB `ILIKE` searches — Veniero's Bakery (already hand-checked, discarded as a duplicate), Clinton St. Baking Company, Malatesta Trattoria, Casa Adela, Superiority Burger, Rao's (the famous East Harlem original), Brennan & Carr.
+- **3 of 6 new candidates priced:** Clinton St. Baking Company (wild Maine blueberry pancakes, $20.00, confirmed directly on the restaurant's own current menu), Malatesta Trattoria (spaghetti alla chitarra, $14.00, corroborated across two independent menu-aggregator listings since the restaurant has no official pricing site), Casa Adela (arroz y habichuelas, $6.50, corroborated across two independent secondhand menu listings since the restaurant has no official site).
+- **3 skipped:** Superiority Burger (sharply conflicting prices across time — an old $7 figure vs. $16-18 in recent reviews — with no official current menu to resolve which is accurate), Rao's (no written menu exists — orders are verbal — so there is no per-dish price to confirm), Brennan & Carr (roast beef sandwich price conflicts sharply across sources, $5.50 on a stale Yelp listing vs. $8.50-$11 in 2026 reviews, with no official site to resolve the current price).
+- **Net result:** 3 new spots (625→628 total), 3 new business names (287→290 total) — all 3 are true single-location independents (249→252 of 290).
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 252/290 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 50 — budget-first strategy, fourth batch
 
 - **Who:** Simbarashe, via Claude Code
