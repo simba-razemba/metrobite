@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 55 — budget-first strategy, ninth batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-54.
+- **Ninth batch under the budget-first strategy:** targeted well-known cheap institutions via DB `ILIKE` searches — Gray's Papaya 72 Broadway, The Halal Guys, La Taqueria, Scarr's Pizza, Paulie Gee's Slice Shop, Fan Fan Doughnuts, La Flor de Broadway.
+- **4 of 7 were already hand-checked (discarded as duplicates):** Gray's Papaya 72 Broadway, The Halal Guys, Scarr's Pizza, and Paulie Gee's Slice Shop were all already present in `PRICES` from earlier batches, caught by grepping the file before inserting — a repeat of the Veniero's Bakery lesson from batch 51, this time across four candidates at once since the pre-dispatch DB search only confirmed single-location status, not whether the name was already in the dict.
+- **3 of 7 priced:** La Taqueria (standard taco with onions/cilantro/guacamole, $6.00, corroborated across Yelp and delivery-platform listings), Fan Fan Doughnuts (Classic Glaze doughnut, $4.25, confirmed directly on the shop's own official menu), La Flor de Broadway (trio de pastelitos — cheese, chicken, beef — the cheapest confirmable item, $6.95, confirmed via the restaurant's own delivery-platform ordering pages since there's no standalone official site with prices).
+- **Net result:** 3 new spots (643→646 total), 3 new business names (305→308 total) — all 3 are true single-location independents (267→270 of 308).
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 270/308 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 54 — budget-first strategy, eighth batch
 
 - **Who:** Simbarashe, via Claude Code

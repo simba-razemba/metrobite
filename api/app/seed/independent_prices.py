@@ -440,6 +440,14 @@ PRICES: dict[str, int] = {
     # sandwich, corroborated across multiple independent secondhand
     # menu listings since there's no official site.
     "LA BONBONNIERE": 425,
+    # Williamsburg, Brooklyn independent taqueria; a standard taco
+    # (onions, cilantro, guacamole), corroborated across Yelp and
+    # delivery-platform listings.
+    "LA TAQUERIA": 600,
+    # Washington Heights, Manhattan Dominican bakery/diner; the cheapest
+    # confirmable item is the trio de pastelitos (cheese, chicken, beef),
+    # confirmed via the restaurant's own delivery-platform ordering pages.
+    "LA FLOR DE BROADWAY": 695,
     # Greenwich Village bistro; the famous Black Label Burger, confirmed
     # on the restaurant's own current dinner menu.
     "MINETTA TAVERN": 3800,
@@ -1062,6 +1070,9 @@ PRICES: dict[str, int] = {
     # the basic Spicy Fried Chicken Sandwich (not a meal/combo),
     # corroborated across two independent secondhand sources.
     "FUKU": 800,
+    # Fort Greene/Clinton Hill, Brooklyn doughnut shop; the Classic Glaze
+    # doughnut, confirmed directly on the shop's own official menu.
+    "FAN FAN DOUGHNUTS": 425,
     # Flatiron District New American restaurant (Danny Meyer); the Tavern
     # Burger from the casual Tavern side, confirmed directly on the
     # restaurant's own current menu.
