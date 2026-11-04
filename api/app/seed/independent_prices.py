@@ -377,6 +377,9 @@ PRICES: dict[str, int] = {
     # bialy, confirmed directly on the restaurant's own current menu
     # page.
     "KOSSAR'S BAGELS & BIALYS": 195,
+    # Astoria, Queens famous cheap halal food spot; a basic Falafel
+    # Sandwich, corroborated across two independent secondhand sources.
+    "KING OF FALAFEL & SHAWARMA": 1039,
     # Williamsburg Italian (chef Missy Robbins); the mafaldini pasta, a
     # signature dish -- Lilia publishes no prices on its own site, so this
     # is from aggregator menu listings, corroborated across two sources.
@@ -518,6 +521,11 @@ PRICES: dict[str, int] = {
     # Gramercy/Rose Hill Italian restaurant; the Roasted Chicken,
     # confirmed directly on the restaurant's own current menu.
     "NOVITA": 3200,
+    # Woodhaven, Queens historic dive bar (since 1829, claims to be
+    # NYC's oldest continuously operating bar); a basic burger,
+    # corroborated across two independent secondhand sources quoting a
+    # tight $6.95-$8.00 band despite varying menu-name wording.
+    "NEIR'S TAVERN": 700,
     # Lower East Side restaurant (217 Bowery); Steak Au Poivre, a
     # mid-range entree, confirmed on the restaurant's own current menu
     # PDF.
@@ -665,6 +673,14 @@ PRICES: dict[str, int] = {
     # cream cheese), confirmed on the restaurant's own current
     # company-wide ordering menu.
     "RUSS & DAUGHTERS 34TH ST.": 550,
+    # Sheepshead Bay, Brooklyn no-frills seafood/clam bar institution;
+    # Little Necks (half dozen), the cheapest raw clam item, confirmed
+    # directly on the restaurant's own current menu.
+    "RANDAZZO'S CLAM BAR": 1250,
+    # Ditmas Ave, Brooklyn pizzeria (a distinct business from Randazzo's
+    # Clam Bar); a regular cheese slice, corroborated across two
+    # independent secondhand sources since no official site was found.
+    "RANDAZZO'S PIZZA": 400,
     # Upscale DUMBO/Brooklyn Bridge riverside restaurant, prix-fixe only
     # at dinner; the three-course fixed-price dinner, confirmed on the
     # restaurant's own current menu.
@@ -763,6 +779,11 @@ PRICES: dict[str, int] = {
     # delivery-platform listings for this exact address since the
     # official site shows no location-specific pricing.
     "TACOMBI AT FONDA NOLITA": 649,
+    # Sunset Park, Brooklyn cheap Mexican taqueria; a basic single taco
+    # (steak/chicken/pork), corroborated across two independent
+    # secondhand sources (a conflicting $3.50 Yelp listing was outvoted
+    # 2-to-1).
+    "TACOS EL BRONCO": 250,
     "TIM HO WAN": 995,
     # Nolita Italian-American restaurant (chefs Rich Torrisi and Mario
     # Carbone's namesake spot); Tortellini Pomodoro, a representative
@@ -1016,6 +1037,10 @@ PRICES: dict[str, int] = {
     # directly on the restaurant's own current dated (November 2026)
     # dinner menu PDF.
     "FEDORA": 3800,
+    # Momofuku's (David Chang) fried chicken sandwich fast-casual spot;
+    # the basic Spicy Fried Chicken Sandwich (not a meal/combo),
+    # corroborated across two independent secondhand sources.
+    "FUKU": 800,
     # Flatiron District New American restaurant (Danny Meyer); the Tavern
     # Burger from the casual Tavern side, confirmed directly on the
     # restaurant's own current menu.

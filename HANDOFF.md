@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **632 more spots across 294 independent (non-chain) businesses** have
+- **638 more spots across 300 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,8 +157,8 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 256 of the 294 businesses (batches
-  5-52, 2026-11-01/02/03; this count is recomputed directly from the DB
+  since one price covers many rows); 262 of the 300 businesses (batches
+  5-53, 2026-11-01/02/03; this count is recomputed directly from the DB
   each batch since a small discrepancy turned up in the batch-to-batch
   running tally at batch 30 — see AI_LOG.md's batch 30 entry) are
   true single-location independents instead, a slower but more
@@ -208,7 +208,9 @@ problem for prices via a trigger instead — see Key decisions.
   Wu's Wonton King, Russ & Daughters 34th St., Stromboli Pizza,
   Clinton St. Baking Company, Malatesta Trattoria, Casa Adela,
   Defonte's Sandwich Shop, Souvlaki GR, Mile End Delicatessen,
-  Antojitos Mexicanos Deli — budget-first strategy, see next-step #4).
+  Antojitos Mexicanos Deli, Tacos El Bronco, Randazzo's Clam Bar,
+  Randazzo's Pizza, King of Falafel & Shawarma, Fuku, Neir's Tavern —
+  budget-first strategy, see next-step #4).
   Re-run
   with
   `cd api && uv run python -m app.seed.independent_prices` — also
@@ -353,8 +355,8 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 632 more are
-   covered by `independent_prices.py` (294 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 638 more are
+   covered by `independent_prices.py` (300 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
@@ -362,8 +364,8 @@ Stop-Process -Id <pid> -Force
    rows per unit of research), and single-location coverage up
    through batch 46 skewed toward mid/high-end spots; batch 47
    onward shifted to a budget-first strategy (see next-step #4
-   note); 256 of the
-   294 businesses (batches 5-52) are true single-location independents, via the
+   note); 262 of the
+   300 businesses (batches 5-53) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -437,9 +439,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 294 independent
-   businesses, 632 spots, via `independent_prices.py` (2026-11-01/02/03,
-   fifty-two batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 300 independent
+   businesses, 638 spots, via `independent_prices.py` (2026-11-01/02/03,
+   fifty-three batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -819,6 +821,12 @@ unverified surface:
    sources), and Sottocasa Pizzeria (conflicting Margherita price plus
    two NYC locations, unclear which matches the DB entry) were
    skipped. See AI_LOG.md's batch 52 entry.
+   Batch 53 targeted Tacos El Bronco, Randazzo's Clam Bar, Randazzo's
+   Pizza, King of Falafel & Shawarma, Fuku, Chomp Chomp, and Neir's
+   Tavern, pricing 6 of 7 (all but Chomp Chomp, which the research
+   agent flagged as apparently permanently closed per Yelp with only
+   thin/stale price corroboration). This crossed the 300-business
+   milestone. See AI_LOG.md's batch 53 entry.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

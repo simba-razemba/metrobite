@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 53 — budget-first strategy, seventh batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-52.
+- **Seventh batch under the budget-first strategy:** targeted well-known cheap institutions via DB `ILIKE` searches — Tacos El Bronco, Randazzo's Clam Bar, Randazzo's Pizza, King of Falafel & Shawarma, Fuku, Chomp Chomp, Neir's Tavern.
+- **6 of 7 priced:** Tacos El Bronco (basic taco, $2.50, corroborated across two independent secondhand sources, a conflicting $3.50 Yelp listing was outvoted 2-to-1), Randazzo's Clam Bar (Little Necks half dozen, the cheapest raw clam item, $12.50, confirmed directly on the restaurant's own current menu), Randazzo's Pizza (regular cheese slice, $4.00, corroborated across two independent secondhand sources, confirmed as a distinct business from Randazzo's Clam Bar), King of Falafel & Shawarma (basic Falafel Sandwich, $10.39, corroborated across two independent secondhand sources), Fuku (basic Spicy Fried Chicken Sandwich, not a meal/combo, $8.00, corroborated across two independent secondhand sources), Neir's Tavern (basic burger, $7.00, corroborated across two independent secondhand sources quoting a tight $6.95-$8.00 band despite varying menu-name wording).
+- **1 skipped:** Chomp Chomp — the research agent flagged this West Village (not East Village as originally assumed) location as showing permanently closed on Yelp, with only one current aggregator price and one stale 2017 food-blog figure to corroborate it; too thin and too likely stale to hand-check with confidence, even though the DB entry is still marked active.
+- **Net result:** 6 new spots (632→638 total), 6 new business names (294→300 total) — all 6 are true single-location independents (256→262 of 300). This crosses the 300-business milestone.
+- **Verified, not assumed:** spot-checked all 6 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 262/300 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 52 — budget-first strategy, sixth batch
 
 - **Who:** Simbarashe, via Claude Code
