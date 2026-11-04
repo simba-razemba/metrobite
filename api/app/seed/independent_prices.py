@@ -526,6 +526,10 @@ PRICES: dict[str, int] = {
     # corroborated across two independent secondhand sources quoting a
     # tight $6.95-$8.00 band despite varying menu-name wording.
     "NEIR'S TAVERN": 700,
+    # Chinatown, Manhattan well-known cheap Vietnamese restaurant; Pho
+    # Tai (basic/cheapest beef pho), corroborated on the restaurant's
+    # own site and a menu-aggregator listing.
+    "NHA TRANG ONE": 1195,
     # Lower East Side restaurant (217 Bowery); Steak Au Poivre, a
     # mid-range entree, confirmed on the restaurant's own current menu
     # PDF.
@@ -765,6 +769,14 @@ PRICES: dict[str, int] = {
     # institution; a basic chicken or pork souvlaki pita, confirmed
     # directly on the restaurant's own current menu.
     "SOUVLAKI GR": 875,
+    # Woodside, Queens famous cheap/authentic Thai restaurant; Pad
+    # Thai, corroborated across two independent delivery-platform
+    # listings (a stale Yelp listing of $15.25 was outvoted).
+    "SRIPRAPHAI": 1675,
+    # Greenwich Village (NYU area) well-known cheap Vietnamese spot;
+    # the S.S. Classic banh mi, confirmed directly on the restaurant's
+    # own current menu.
+    "SAIGON SHACK": 1095,
     # Historic Midtown East steakhouse (opened 1966, site of the 1985
     # Gotti assassination); Filet Mignon, corroborated across multiple
     # independent delivery-platform listings since the restaurant's
@@ -784,6 +796,15 @@ PRICES: dict[str, int] = {
     # secondhand sources (a conflicting $3.50 Yelp listing was outvoted
     # 2-to-1).
     "TACOS EL BRONCO": 250,
+    # Sunset Park, Brooklyn cheap taqueria; a basic grilled chicken
+    # taco, corroborated across two independent secondhand sources
+    # (an older 2017 blog figure of $1.50-$2.50 reflects price
+    # inflation over time, not a true conflict).
+    "TACOS MATAMOROS": 300,
+    # Midtown West cheap taqueria; a basic taco (chicken/al pastor/
+    # carnitas), corroborated across two independent secondhand
+    # sources (a close but distinct Yelp figure of $3.68 was not used).
+    "TAQUERIA DIANA": 400,
     "TIM HO WAN": 995,
     # Nolita Italian-American restaurant (chefs Rich Torrisi and Mario
     # Carbone's namesake spot); Tortellini Pomodoro, a representative

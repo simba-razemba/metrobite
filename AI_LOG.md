@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 54 — budget-first strategy, eighth batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-53.
+- **Eighth batch under the budget-first strategy:** targeted well-known cheap institutions via DB `ILIKE` searches — Bo Ky, Nha Trang One, Saigon Shack, Sriprapai, Joe's Little Italy Pizza, Tacos Matamoros, Taqueria Diana.
+- **5 of 7 priced:** Nha Trang One (basic/cheapest beef pho, $11.95, corroborated on the restaurant's own site and a menu-aggregator listing), Saigon Shack (S.S. Classic banh mi, $10.95, confirmed directly on the restaurant's own current menu), Sriprapai (Pad Thai, $16.75, corroborated across two independent delivery-platform listings, a stale Yelp listing of $15.25 was outvoted), Tacos Matamoros (basic grilled chicken taco, $3.00, corroborated across two independent secondhand sources, an older 2017 blog figure of $1.50-$2.50 reflects price inflation over time rather than a true conflict), Taqueria Diana (basic taco, $4.00, corroborated across two independent secondhand sources, a close but distinct Yelp figure of $3.68 was not used).
+- **2 skipped:** Bo Ky (sharply conflicting price data — "all under $10" per one source vs. $15.10-$15.50 in more recent pricing — with no official site reachable to resolve which figure is current), Joe's Little Italy Pizza (no confirmable per-slice price; the business's own ordering page lists only whole-pie pricing, and secondhand slice-price claims were vague and unsourced).
+- **Net result:** 5 new spots (638→643 total), 5 new business names (300→305 total) — all 5 are true single-location independents (262→267 of 305).
+- **Verified, not assumed:** spot-checked all 5 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 267/305 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 53 — budget-first strategy, seventh batch
 
 - **Who:** Simbarashe, via Claude Code
