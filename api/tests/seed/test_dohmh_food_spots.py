@@ -41,3 +41,11 @@ def test_transform_spot_rejects_missing_name() -> None:
     raw = dict(RAW_VALID)
     del raw["dba"]
     assert transform_spot(raw) is None
+
+
+def test_transform_spot_rejects_coordinates_outside_manhattan() -> None:
+    # Jackson Heights, Queens -- well east of the tight Manhattan
+    # bounding box, even though boro-filtering happens server-side via
+    # $where too.
+    raw = dict(RAW_VALID, latitude="40.7526", longitude="-73.8820")
+    assert transform_spot(raw) is None

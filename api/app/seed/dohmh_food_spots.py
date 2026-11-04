@@ -5,6 +5,10 @@ has one row per violation per inspection (~297k rows for ~27k distinct
 restaurants), so we page through rows ordered by camis + inspection_date
 descending and keep only the first (most recent) row per camis.
 
+MetroBite is Manhattan-only (team decision), so we filter to boro =
+'Manhattan' server-side via the Socrata $where clause rather than pulling
+all five boroughs and discarding most of them client-side.
+
 DOHMH carries no price information, so every transformed spot starts with
 price_source="unknown"; prices are filled in later from the hand-checked
 spot list.
@@ -20,13 +24,16 @@ INSPECTIONS_URL = "https://data.cityofnewyork.us/resource/43nn-pn8j.json"
 
 PAGE_SIZE = 50000
 
-# Rows with a grade and non-zero coordinates still occasionally carry
-# addresses outside the five boroughs (e.g. a commissary kitchen in NJ).
-# Restrict to a bounding box that comfortably covers NYC.
-NYC_LAT_RANGE = (40.45, 40.95)
-NYC_LON_RANGE = (-74.30, -73.60)
+# A bounding box tight around Manhattan, as a sanity check on top of the
+# boro filter below -- catches the rare bad geocode that has boro =
+# 'Manhattan' but coordinates nowhere near it.
+NYC_LAT_RANGE = (40.68, 40.88)
+NYC_LON_RANGE = (-74.03, -73.90)
 
-_WHERE = "grade IS NOT NULL AND latitude IS NOT NULL AND latitude != '0'"
+_WHERE = (
+    "grade IS NOT NULL AND latitude IS NOT NULL AND latitude != '0' "
+    "AND boro = 'Manhattan'"
+)
 _ORDER = "camis, inspection_date DESC"
 
 

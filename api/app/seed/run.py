@@ -1,5 +1,12 @@
 """Seed pipeline entrypoint: NYC Open Data -> MetroBite database.
 
+MetroBite is Manhattan-only: both source fetchers already filter to
+Manhattan (see app/seed/dohmh_food_spots.py, app/seed/mta_stations.py),
+so nothing non-Manhattan should reach the database from a fresh run. Rows
+seeded before the Manhattan-only decision are cleaned up separately (see
+HANDOFF.md) -- this pipeline only upserts, it never deletes stale rows
+that have since dropped out of the source data.
+
 Usage:
     uv run python -m app.seed.run
 

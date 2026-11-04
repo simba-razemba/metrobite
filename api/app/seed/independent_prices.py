@@ -38,7 +38,6 @@ PRICES: dict[str, int] = {
     "$1 PIZZA": 300,
     "$1.50 DELICIOUS PIZZA": 300,
     "$1.50 FRESH PIZZA": 300,
-    "$1.50 HOT PIZZA": 300,
     "$1.50 PIZZA SLICE": 300,
     "1.50 FRESH PIZZA": 300,
     "1.50 PIZZA": 300,
@@ -50,7 +49,6 @@ PRICES: dict[str, int] = {
     "2 BROS PIZZA": 499,
     # Independent fried-chicken mini-chain; combo prices vary $14-23 across
     # locations, used the lowest advertised combo (Chick 'n Slider Combo).
-    "375 CHICKEN": 1400,
     "375 CHICKEN N FRIES": 1400,
     "375 CHICKEN N' FRIES": 1400,
     # Self-serve frozen yogurt, priced by weight (~$0.70/oz); typical filled
@@ -62,8 +60,6 @@ PRICES: dict[str, int] = {
     "2ND AVE DELI": 2895,
     # Puerto Rican coffee mini-chain (6+ NYC locations); a latte.
     "787 COFFEE": 475,
-    # Taiwanese bakery-cafe chain; two grab-and-go buns, ~$3 each.
-    "85°C BAKERY CAFE": 600,
     # Florentine panini chain, several NYC outposts; cheapest panino (Caprese).
     "ALL'ANTICO VINAIO": 1800,
     # Ramen chain (Chinatown/Midtown/Queens); their namesake bowl.
@@ -119,20 +115,8 @@ PRICES: dict[str, int] = {
     # NYC bagel chain ("#1 Bagel + Lox in NYC" per USA Today/Time Out);
     # a plain bagel with cream cheese, not their premium lox sandwich.
     "ZUCKER'S BAGELS & SMOKED FISH": 500,
-    # True single/two-location independents (not mini-chains), researched
-    # individually against their own current menus -- a slower pass than
-    # the mini-chain batches above, but closer to what the proposal meant
-    # by "hand-checked independent spots."
-    # Israeli cafe, 2 NYC locations (Greenwich Village, Williamsburg); hummus.
-    "12 CHAIRS CAFE": 1200,
     # West Village fish-and-chips shop; a fish order (usually with chips).
     "A SALT & BATTERY": 1395,
-    # Japanese ramen restaurant, 2 NYC locations; signature Yuzu Shio bowl.
-    "AFURI RAMEN & DUMPLING": 2070,
-    # Flushing Taiwanese food-court counter; a rice dish (House Mixed Pork).
-    "8090 TAIWAN CUISINE": 1200,
-    # Flushing Fuzhounese quick-bite spot; their advertised $9.99 combo.
-    "A BITE OF FUZHOU": 999,
     # Lower Manhattan sushi spot; 2-roll lunch special (with soup/salad).
     "AKIMOTO SUSHI": 1395,
     # Chinatown Shanghainese spot open since 1963; 8 soup dumplings.
@@ -142,72 +126,11 @@ PRICES: dict[str, int] = {
     "AMY RUTH'S": 1495,
     # Famous NYC pizzeria; a regular slice + their signature artichoke slice.
     "ARTICHOKE BASILLE'S": 1090,
-    # Bed-Stuy Trinidadian counter; bake with saltfish.
-    "A & A BAKE AND DOUBLE SHOP": 800,
     # Washington Heights Thai restaurant; pad thai.
     "888 HUDSON THAI": 1695,
     # Washington Heights Ethiopian restaurant; cheapest full entree
     # (spicy misir wot), not the pricier combo platters.
     "ADDEY ABABA ETHIOPIAN CUISINE": 1900,
-    # Halal restaurant; a shawarma sandwich (menu/pricing varies somewhat
-    # by location under this name, used a representative sandwich price).
-    "AL AQSA RESTAURANT & SWEETS": 1099,
-    # Prospect Heights Chinese restaurant (357 Franklin Ave, address
-    # confirms match); roast pork fried rice.
-    "357 HONG KONG CAFE": 975,
-    # Astoria artisanal pizzeria; two classic NYC slices.
-    "ANDREW BELLUCCI'S PIZZERIA": 700,
-    # Caribbean roti chain, several Brooklyn/Queens locations under this
-    # name; chicken roti (consistent across locations' delivery menus).
-    "ALI ROTI": 1100,
-    # Jackson Heights Nepali/Thakali restaurant; cheapest full entree
-    # (vegetable dhendo), not their pricier thali sets.
-    "ANNAPURNA THAKALI KITCHEN": 1300,
-    # Astoria Venezuelan arepa spot; cheapest filled arepa (Carne Mechada).
-    "AREPAS CAFE": 1100,
-    # Bronx Bangladeshi restaurant (near Church Av); goat curry with rice.
-    "BANGLA GARDEN RESTAURANT": 899,
-    # Brooklyn Thai restaurant (Church Ave); pad thai.
-    "AM THAI BISTRO": 1900,
-    # Ghanaian restaurant; cheapest full dish (jollof rice with stew).
-    "AKWAABA RESTAURANT": 1895,
-    # Sheepshead Bay Turkish restaurant; a lamb gyro.
-    "ANATOLIAN GYRO RESTAURANT": 1900,
-    # Jackson Heights Mexican (Pueblan) spot; two tacos.
-    "AQUI EN BELLA PUEBLA": 1000,
-    # Williamsburg vegan Chinese restaurant; a noodle soup (BBQ "roast pork").
-    "AMITUOFO": 1450,
-    # Jackson Heights North Indian restaurant; cheapest curry (channa masala).
-    "ANGEL INDIAN RESTAURANT": 1699,
-    # Bangladeshi sweets/restaurant, 2 locations (incl. Church Ave); chicken
-    # biryani.
-    "ABDULLAH SWEETS & RESTAURANT": 899,
-    # Bed-Stuy Chinese takeout counter; fried half chicken.
-    "A FEI CHINESE RESTAURANT": 500,
-    # Halal Indian/Chinese spot; a chowmein dish (menu found under a closely
-    # related name, "Asian Halal Kitchen Grilling" -- used its pricing as the
-    # best available match rather than leaving this unpriced).
-    "ASIAN HALAL KITCHEN": 1199,
-    # Cheap Mexican deli/taqueria; a basic single taco (chorizo/chicken/
-    # bistec/al pastor), corroborated across two independent delivery-
-    # platform listings since the business has no official site.
-    "ANTOJITOS MEXICANOS DELI": 400,
-    # Crown Heights wood-fired Neapolitan pizzeria; cheapest personal pizza
-    # (Marinara), not a per-slice price (they serve whole pies).
-    "BARBONCINO PIZZA": 1200,
-    # Fort Greene Ethiopian restaurant; a vegetable main (tikil gomen).
-    "BATI ETHIOPIAN KITCHEN": 1900,
-    # Boerum Hill artisan bakery (also a Franklin Ave location); a croissant.
-    "BIEN CUIT": 685,
-    # Prospect Heights Mexican-Indian fusion restaurant; cheapest 2-taco
-    # order (Chicken Tinga).
-    "ALTA CALIDAD": 1600,
-    # Boerum Hill Middle Eastern restaurant; a falafel sandwich.
-    "BEDOUIN TENT": 1000,
-    # Crown Heights Nigerian suya restaurant; cheapest suya bowl.
-    "BROOKLYN SUYA": 2100,
-    # East New York Bangladeshi restaurant; chicken curry.
-    "BOITHAK KHANA KITCHEN & SWEETS": 800,
     # Upper West Side Jewish appetizing-store institution (famous for
     # pricier smoked fish); cheapest menu item, a plain Bagel & Butter,
     # corroborated across multiple independent secondhand menu listings
@@ -254,12 +177,6 @@ PRICES: dict[str, int] = {
     # arroz y habichuelas (rice and beans), corroborated across two
     # secondhand menu listings since the restaurant has no official site.
     "CASA ADELA": 650,
-    # Long Island City Michelin-starred Mexican restaurant; Mole de
-    # Piaxtla (chicken in traditional Puebla mole).
-    "CASA ENRIQUE": 2700,
-    # Lower East Side brunch institution; wild Maine blueberry pancakes,
-    # confirmed directly on the restaurant's own current menu.
-    "CLINTON ST. BAKING COMPANY": 2000,
     # East Village cheap hot dog stand (hidden speakeasy behind it); a
     # basic Crif Dog, confirmed directly on the restaurant's own
     # current menu.
@@ -269,22 +186,14 @@ PRICES: dict[str, int] = {
     # "typical meal." Corroborated across multiple menu-aggregator sites,
     # not confirmed directly on the restaurant's own site.
     "ELEVEN MADISON PARK": 38500,
-    # Iconic NYC bagel shop (1st Ave / Grand Central); a bagel with lox
-    # spread, not their pricier loaded signature sandwich or the cheapest
-    # plain bagel.
-    "ESS -A- BAGEL": 750,
     # Nolita small-plates New American restaurant; their signature shared
     # plate (ricotta dumplings) -- small-plates format has no single
     # "entree" price, used the most-cited signature dish.
     "ESTELA": 3200,
-    # Greenpoint brunch/dinner restaurant; their burger.
-    "FIVE LEAVES": 2300,
-    # Coney Island Italian restaurant (since 1907); chicken parmigiana.
     # Chinatown, Manhattan Cantonese roast-meats institution (Bourdain
     # favorite); Roast Pork on Rice, confirmed directly on the
     # restaurant's own current menu page.
     "GREAT N.Y. NOODLETOWN": 950,
-    "GARGIULO'S": 2600,
     # Chinatown dim sum restaurant (18 East Broadway); the cheapest
     # tier of steamed/fried dim sum items, confirmed directly on the
     # restaurant's own current menu.
@@ -292,8 +201,6 @@ PRICES: dict[str, int] = {
     # Iconic UWS hot dog stand; their own long-advertised "Recession
     # Special" combo (2 hot dogs + a tropical drink).
     "GRAY'S PAPAYA 72 BROADWAY": 750,
-    # Greenpoint seafood restaurant/market; their lobster roll.
-    "GREENPOINT FISH & LOBSTER CO.": 2700,
     # Koreatown Korean vegetarian restaurant (shoes-off, floor seating);
     # a bibimbap.
     "HANGAWI": 2600,
@@ -317,10 +224,6 @@ PRICES: dict[str, int] = {
     # SoHo steakhouse (Il Mulino group); the lunch prix fixe, confirmed
     # directly on the restaurant's own current menu.
     "IL MULINO PRIME": 3900,
-    # Gowanus Brooklyn Korean BBQ and small-plates restaurant; the Insa
-    # Fried Chicken, confirmed directly on the restaurant's own current
-    # menu.
-    "INSA": 2500,
     # Midtown Southern Italian fine dining restaurant (across from MoMA);
     # a primi pasta course (ravioli with winter squash), confirmed
     # directly on the restaurant's own current menu.
@@ -360,11 +263,6 @@ PRICES: dict[str, int] = {
     # independent secondhand delivery/menu listings since no official
     # pricing page was found.
     "JOE'S SHANGHAI RESTAURANT": 1595,
-    # DUMBO, Brooklyn coal-fired pizzeria (Patsy Grimaldi's namesake
-    # spot); individual-size Margherita pizza -- they sell whole pies
-    # only, no slices -- corroborated across multiple independent
-    # secondhand sources since there's no official pricing page.
-    "JULIANA'S PIZZA": 1200,
     # Historic Midtown steakhouse (est. 1885); their signature mutton chop
     # dinner entree, confirmed directly on the restaurant's own menu page.
     "KEENS STEAKHOUSE": 7300,
@@ -388,9 +286,6 @@ PRICES: dict[str, int] = {
     # souvlaki stick, corroborated across two independent secondhand
     # sources.
     "KIKI'S GRILL & ROTISSERIE (#2)": 300,
-    # Williamsburg/LES modern Chinese restaurant; the Dan Dan Mian,
-    # confirmed directly on the restaurant's own current menu.
-    "KINGS COUNTY IMPERIAL": 1300,
     # Hell's Kitchen Michelin-starred Korean skewer restaurant; the
     # tasting menu, confirmed directly on the restaurant's own current
     # menu.
@@ -402,16 +297,6 @@ PRICES: dict[str, int] = {
     # bialy, confirmed directly on the restaurant's own current menu
     # page.
     "KOSSAR'S BAGELS & BIALYS": 195,
-    # Astoria, Queens famous cheap halal food spot; a basic Falafel
-    # Sandwich, corroborated across two independent secondhand sources.
-    "KING OF FALAFEL & SHAWARMA": 1039,
-    # Williamsburg Italian (chef Missy Robbins); the mafaldini pasta, a
-    # signature dish -- Lilia publishes no prices on its own site, so this
-    # is from aggregator menu listings, corroborated across two sources.
-    "LILIA": 2800,
-    # Carroll Gardens cash-only, no-reservations pizzeria; a large pie,
-    # corroborated across multiple aggregator listings.
-    "LUCALI": 3200,
     # Nolita pizzeria claiming to be America's first (est. 1905); the
     # Original Margherita, large 16" size -- consistent across sources.
     "LOMBARDI'S": 2450,
@@ -465,10 +350,6 @@ PRICES: dict[str, int] = {
     # sandwich, corroborated across multiple independent secondhand
     # menu listings since there's no official site.
     "LA BONBONNIERE": 425,
-    # Williamsburg, Brooklyn independent taqueria; a standard taco
-    # (onions, cilantro, guacamole), corroborated across Yelp and
-    # delivery-platform listings.
-    "LA TAQUERIA": 600,
     # Washington Heights, Manhattan Dominican bakery/diner; the cheapest
     # confirmable item is the trio de pastelitos (cheese, chicken, beef),
     # confirmed via the restaurant's own delivery-platform ordering pages.
@@ -488,16 +369,6 @@ PRICES: dict[str, int] = {
     # years ago); price from a DoorDash delivery listing, not an official
     # site menu.
     "MISSION CHINESE FOOD / BASEMENT": 2200,
-    # Williamsburg oyster bar/cocktail den; a chef's-choice dozen oysters,
-    # the closest thing to a "typical meal" at a raw bar with no entrees --
-    # corroborated across two independent searches, but not confirmed
-    # against the restaurant's own (PDF-only) menu.
-    "MAISON PREMIERE": 4600,
-    # Williamsburg pasta restaurant (chef Missy Robbins' second spot);
-    # a representative handmade pasta main -- Misi publishes no prices on
-    # its own site, so this is an aggregator-sourced estimate within the
-    # consistently-reported $24-$32 pasta range.
-    "MISI": 2800,
     # Danny Meyer's Roman trattoria (relocated from the Gramercy Park
     # Hotel, which is closed for renovation); Tonnarelli a Cacio e Pepe,
     # corroborated across two independent aggregator searches ($16-$17).
@@ -506,17 +377,9 @@ PRICES: dict[str, int] = {
     # chitarra, corroborated across two independent menu-aggregator
     # listings since the restaurant has no official pricing site.
     "MALATESTA TRATTORIA": 1400,
-    # Boerum Hill, Brooklyn Montreal-style smoked meat deli; the basic
-    # regular Smoked Meat sandwich, confirmed directly on the
-    # restaurant's own current menu.
-    "MILE END DELICATESSEN": 2100,
     # Upper East Side pizzeria (965 Lexington Ave, Manhattan); a regular
     # cheese slice, confirmed on two corroborating ordering platforms.
     "MARIELLA PIZZA": 599,
-    # Park Slope, Brooklyn Indian restaurant (DOHMH address confirms this
-    # location, not the East Village); Butter Chicken, from aggregator
-    # listings.
-    "MASALAWALA & SONS": 2300,
     # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
     # with Miso, the chain's signature dish, confirmed on the restaurant's
     # own current menu PDF.
@@ -557,11 +420,6 @@ PRICES: dict[str, int] = {
     # Gramercy/Rose Hill Italian restaurant; the Roasted Chicken,
     # confirmed directly on the restaurant's own current menu.
     "NOVITA": 3200,
-    # Woodhaven, Queens historic dive bar (since 1829, claims to be
-    # NYC's oldest continuously operating bar); a basic burger,
-    # corroborated across two independent secondhand sources quoting a
-    # tight $6.95-$8.00 band despite varying menu-name wording.
-    "NEIR'S TAVERN": 700,
     # Chinatown, Manhattan well-known cheap Vietnamese restaurant; Pho
     # Tai (basic/cheapest beef pho), corroborated on the restaurant's
     # own site and a menu-aggregator listing.
@@ -578,49 +436,20 @@ PRICES: dict[str, int] = {
     # West Village Italian trattoria (Keith McNally); Tagliatelle alla
     # Bolognese, confirmed directly on the restaurant's own current menu.
     "MORANDI": 2500,
-    # Williamsburg French-American restaurant; Faroe Island Salmon,
-    # confirmed directly on the restaurant's own current menu.
-    "MEADOWSWEET": 3800,
     # Seaport smash-burger spot; the Single Dip burger, confirmed
     # directly on the restaurant's own current menu.
     "MISTER DIPS": 995,
-    # Long Island City waterfront Italian restaurant (Michelin-starred);
-    # Spaghetti and Wagyu Meatballs, confirmed directly on the
-    # restaurant's own current menu.
-    "MAIELLA": 3600,
-    # Fort Greene/Clinton Hill Israeli-Mediterranean restaurant; the
-    # Hanger Steak, confirmed directly on the restaurant's own current
-    # menu.
-    "MISS ADA": 3300,
     # Tribeca Portuguese-Chinese restaurant/bar; the Grilled Skirt
     # Steak, confirmed directly on the restaurant's own current menu.
     "MACAO TRADING COMPANY": 3900,
-    # Famous Brooklyn Heights neighborhood Italian restaurant, cash-only
-    # with no website; Grilled Sliced Chicken Breast with garden salad,
-    # corroborated across multiple independent aggregator listings.
-    "NOODLE PUDDING": 2000,
     # Flatiron Michelin-starred Korean tasting-menu restaurant; the
     # 5-course dinner prix-fixe -- converging recent press/review sources
     # cite $155, flagged since direct official-site confirmation wasn't
     # possible and one account noted a recent increase from $150.
     "OIJIMI": 15500,
-    # Greenpoint Michelin-starred Mexican restaurant; Pollo a las Brazas
-    # (grilled chicken), a representative single-entree main, confirmed
-    # on the restaurant's own current menu -- flagged only because many
-    # diners actually order shared tacos instead of a single main.
-    "OXOMOCO": 5900,
-    # Williamsburg two-concept space (Japanese breakfast by day, ramen by
-    # night); the Standard Ichiju Sansai breakfast set, the signature
-    # daytime offering -- aggregator-sourced, official site blocked
-    # direct fetch.
-    "OKONOMI / YUJI RAMEN": 3000,
     # Midtown seafood restaurant; the Seared Halibut, confirmed directly
     # on the restaurant's own current dinner menu.
     "OCEANA": 5400,
-    # Fort Greene Mediterranean tavern; the Orecchiette Pasta, priced via
-    # the restaurant's own linked Toast ordering page, corroborated by a
-    # second independent source.
-    "OLEA": 2300,
     # Upper East Side French brasserie; Herb-roasted Heritage Chicken,
     # confirmed directly on the restaurant's own current dinner menu.
     "ORSAY": 3800,
@@ -645,19 +474,6 @@ PRICES: dict[str, int] = {
     # Burger with fries, sourced from the restaurant's own online
     # ordering platform.
     "PETE'S TAVERN": 2500,
-    # World-famous Williamsburg steakhouse; the Steak for Two (Porterhouse),
-    # their signature order -- Peter Luger deliberately publishes no
-    # prices anywhere, so this is a flagged estimate from the
-    # most-consistently-cited current figure across aggregators.
-    "PETER LUGER STEAKHOUSE": 14790,
-    # Williamsburg fried chicken/biscuits restaurant; the Fried Chicken
-    # Box (3pc bone-in, biscuit, side), confirmed on the restaurant's own
-    # current menu.
-    "PIES-N-THIGHS": 2000,
-    # Park Slope/Prospect Heights second location of the same chicken/
-    # biscuits restaurant, sharing the same menu per the restaurant's own
-    # site.
-    "PIES 'N' THIGHS": 2000,
     # West Village Italian restaurant; the pan-fried organic chicken
     # breast (Pollo alla Milanese), confirmed directly on the
     # restaurant's own current dinner menu PDF.
@@ -686,11 +502,6 @@ PRICES: dict[str, int] = {
     # breast with arugula and tomato salad (Petto di Pollo Milanese),
     # confirmed directly on the restaurant's own current menu.
     "PAOLA'S": 3800,
-    # Greenpoint, Brooklyn cheap NY-style slice shop (spinoff of Paulie
-    # Gee's); plain cheese slice, corroborated across multiple
-    # independent secondhand sources since there's no official pricing
-    # page.
-    "PAULIE GEE'S SLICE SHOP": 350,
     # Historic Midtown restaurant next to Carnegie Hall; Chicken Kiev,
     # their classic signature dish, corroborated across two independent
     # searches.
@@ -718,22 +529,10 @@ PRICES: dict[str, int] = {
     # cream cheese), confirmed on the restaurant's own current
     # company-wide ordering menu.
     "RUSS & DAUGHTERS 34TH ST.": 550,
-    # Sheepshead Bay, Brooklyn no-frills seafood/clam bar institution;
-    # Little Necks (half dozen), the cheapest raw clam item, confirmed
-    # directly on the restaurant's own current menu.
-    "RANDAZZO'S CLAM BAR": 1250,
-    # Ditmas Ave, Brooklyn pizzeria (a distinct business from Randazzo's
-    # Clam Bar); a regular cheese slice, corroborated across two
-    # independent secondhand sources since no official site was found.
-    "RANDAZZO'S PIZZA": 400,
     # Famous 24-hour East Village candy store/counter (since 1974), 113
     # Avenue A; the classic egg cream, corroborated across multiple
     # delivery-platform listings.
     "RAY'S CANDY STORE": 400,
-    # Upscale DUMBO/Brooklyn Bridge riverside restaurant, prix-fixe only
-    # at dinner; the three-course fixed-price dinner, confirmed on the
-    # restaurant's own current menu.
-    "THE RIVER CAFE": 21500,
     # Midtown modern steakhouse; 8oz Filet Mignon, a representative
     # mid-range steak (not the cheapest or priciest on the menu),
     # confirmed on the restaurant's own current dinner menu.
@@ -766,15 +565,6 @@ PRICES: dict[str, int] = {
     # e Pepe (Tagliolini with Pecorino Romano DOP), confirmed directly
     # on the restaurant's own current a la carte menu PDF.
     "ROSCIOLI NYC": 2900,
-    # Boerum Hill, Brooklyn farm-to-table Northern Italian restaurant;
-    # Whole Roasted Brook Trout with lemon, olives, chili flake,
-    # confirmed directly on the restaurant's own current dinner menu
-    # PDF.
-    "RUCOLA": 3200,
-    # Gowanus, Brooklyn bakery/restaurant; the Fried Chicken sandwich
-    # (all-day menu), confirmed directly on the restaurant's own
-    # current menu page.
-    "RUNNER & STONE": 1550,
     # East Village Italian pizzeria/restaurant (build-your-own-pasta
     # concept); the dinner prix-fixe (family-style appetizers, wine/beer/
     # sangria, one main course), confirmed directly on the restaurant's
@@ -819,10 +609,6 @@ PRICES: dict[str, int] = {
     # institution; a basic chicken or pork souvlaki pita, confirmed
     # directly on the restaurant's own current menu.
     "SOUVLAKI GR": 875,
-    # Woodside, Queens famous cheap/authentic Thai restaurant; Pad
-    # Thai, corroborated across two independent delivery-platform
-    # listings (a stale Yelp listing of $15.25 was outvoted).
-    "SRIPRAPHAI": 1675,
     # Greenwich Village (NYU area) well-known cheap Vietnamese spot;
     # the S.S. Classic banh mi, confirmed directly on the restaurant's
     # own current menu.
@@ -841,16 +627,6 @@ PRICES: dict[str, int] = {
     # delivery-platform listings for this exact address since the
     # official site shows no location-specific pricing.
     "TACOMBI AT FONDA NOLITA": 649,
-    # Sunset Park, Brooklyn cheap Mexican taqueria; a basic single taco
-    # (steak/chicken/pork), corroborated across two independent
-    # secondhand sources (a conflicting $3.50 Yelp listing was outvoted
-    # 2-to-1).
-    "TACOS EL BRONCO": 250,
-    # Sunset Park, Brooklyn cheap taqueria; a basic grilled chicken
-    # taco, corroborated across two independent secondhand sources
-    # (an older 2017 blog figure of $1.50-$2.50 reflects price
-    # inflation over time, not a true conflict).
-    "TACOS MATAMOROS": 300,
     # Midtown West cheap taqueria; a basic taco (chicken/al pastor/
     # carnitas), corroborated across two independent secondhand
     # sources (a close but distinct Yelp figure of $3.68 was not used).
@@ -867,11 +643,6 @@ PRICES: dict[str, int] = {
     # representative mid-range main, confirmed directly on the
     # restaurant's own current a la carte menu.
     "TAMARIND TRIBECA": 3500,
-    # Bay Ridge, Brooklyn Middle Eastern/Palestinian restaurant (DOHMH
-    # lists it under its catering license, same address as the
-    # well-known Tanoreen restaurant); Mediterranean Grilled Chicken,
-    # confirmed directly on the restaurant's own current menu.
-    "TANOREEN CATERERS": 2800,
     # East Village Japanese restaurant/sushi bar; Black Cod (broiled,
     # miso-infused), confirmed directly on the restaurant's own
     # current menu page.
@@ -921,10 +692,6 @@ PRICES: dict[str, int] = {
     # West Village Italian restaurant; Tonnarelli Cacio e Pepe, confirmed
     # directly on the restaurant's own current (plain-text) menu.
     "VIA CAROTA": 2700,
-    # Vinegar Hill, Brooklyn American restaurant; Cast Iron Chicken, a
-    # signature dish, confirmed directly on the restaurant's own current
-    # dinner menu.
-    "VINEGAR HILL HOUSE": 3900,
     # NoHo Italian restaurant; Spaghetti Cacio e Pepe, confirmed directly
     # on the restaurant's own current PDF dinner menu.
     "VIC'S": 2300,
@@ -936,10 +703,6 @@ PRICES: dict[str, int] = {
     # multiple independent secondhand delivery-menu listings since the
     # official site only sells whole cakes online.
     "VENIERO'S BAKERY": 800,
-    # Astoria, Queens Italian trattoria; Wild Boar Lasagna (boar & beef
-    # bolognese, ricotta, mozzarella, grana padano), confirmed directly
-    # on the restaurant's own current menu.
-    "VESTA TRATTORIA & WINE BAR": 2600,
     # Upper East Side Italian cafe; Lo Spazzino panino (roast pork,
     # arugula, provolone, caper sauce), a representative mid-range
     # specialty panino, confirmed directly on the restaurant's own
@@ -958,11 +721,6 @@ PRICES: dict[str, int] = {
     # casual sister location; Mushroom Spätzle (corn, peas, chives),
     # confirmed directly on the restaurant's own current menu.
     "WALLSE NEXT DOOR": 2000,
-    # Lower East Side Thai restaurant focused on Bangkok street
-    # cuisine; Pad Thai, corroborated across multiple independent
-    # secondhand menu listings since the official site has no
-    # accessible menu.
-    "WAYLA": 2200,
     # Lower East Side natural-wine bar and small-plates restaurant;
     # Beef Tartare (umeboshi, walnut pesto, potato crisp), confirmed
     # directly on the restaurant's own current menu page.
@@ -970,10 +728,6 @@ PRICES: dict[str, int] = {
     # West Village gastropub; Fried Chicken Sandwich, confirmed
     # directly on the restaurant's own current dinner menu.
     "WILFIE & NELL": 1900,
-    # East Williamsburg Taiwanese-American restaurant; Lu Rou Fan
-    # (braised pork rice), confirmed directly on the restaurant's own
-    # current dinner menu.
-    "WIN SON": 1700,
     # Lower East Side/Chinatown Cantonese wonton-noodle institution;
     # Shrimp & Pork Wonton Noodle (lunch), corroborated across
     # multiple independent secondhand menu listings since no official
@@ -996,7 +750,6 @@ PRICES: dict[str, int] = {
     # across multiple independent secondhand sources since the official
     # site is unreachable (expired certificate) and individual a-la-
     # carte item prices conflicted across delivery platforms.
-    "XIXA": 5500,
     "YAMA": 6800,
     # Lower East Side izakaya; a Chirashi bowl (lower end of the $35-$62
     # range), confirmed directly on the restaurant's own current menu.
@@ -1016,14 +769,6 @@ PRICES: dict[str, int] = {
     # pickles, cherry tomato, tahini), confirmed directly on the
     # restaurant's own current lunch menu.
     "ZAYTINYA & IN ROOM DINING": 1400,
-    # Arthur Avenue, Bronx Italian trattoria (chef Roberto Paciullo);
-    # Pasta al Forno (baked rigatoni with meatballs, sopressata,
-    # ricotta, mozzarella, egg, tomato sauce), confirmed directly on
-    # the restaurant's own current menu.
-    "ZERO OTTO NOVE TRATTORIA": 2995,
-    # Historic German restaurant in Glendale, Queens; the Wienerschnitzel,
-    # confirmed directly on the restaurant's own current menu.
-    "ZUM STAMMTISCH": 3100,
     # Murray Hill upscale Japanese izakaya restaurant (international
     # group, sole NYC location); Grilled Scallops with pickled plum,
     # shiso, and mentaiko butter, a representative mid-range robata
@@ -1062,20 +807,10 @@ PRICES: dict[str, int] = {
     # delivery/menu listings.
     "DELUXE GREEN BO": 425,
     "DANIEL": 19500,
-    # Red Hook, Brooklyn Italian hero/sandwich shop institution (since
-    # 1922); the Vinnie Barbarino hot hero (sausage & peppers), the
-    # cheapest hot hero, confirmed directly on the restaurant's own
-    # current menu.
-    "DEFONTE'S SANDWICH SHOP": 895,
     # Historic Financial District steakhouse (since 1837); the signature
     # Delmonico Ribeye (18oz), confirmed directly on the restaurant's own
     # current menu.
     "DELMONICO'S": 9500,
-    # Midwood, Brooklyn legendary cheap slice pizzeria (operating
-    # since 1965); regular cheese slice, corroborated across multiple
-    # independent secondhand menu listings since the official site
-    # has no pricing.
-    "DI FARA PIZZERIA": 600,
     # Chinatown Bib Gourmand dim sum restaurant (5 East Broadway); pork
     # spring rolls (3pcs), the cheapest dim sum item, corroborated
     # across two independent secondhand menu listings.
@@ -1108,10 +843,6 @@ PRICES: dict[str, int] = {
     # Paella de Mariscos, confirmed directly on the restaurant's own
     # current menu.
     "EL QUIJOTE / LOBBY BAR AT THE HOTEL CHELSEA": 5800,
-    # Michelin-starred Williamsburg French/Italian brasserie; Ocean
-    # Trout, a representative mid-range main, confirmed directly on the
-    # restaurant's own current dinner menu.
-    "FRANCIE": 4400,
     # Historic Lower East Side American tavern (in Freeman Alley);
     # Heritage Pork Chop, confirmed directly on the restaurant's own
     # current menu.
@@ -1126,13 +857,6 @@ PRICES: dict[str, int] = {
     # directly on the restaurant's own current dated (November 2026)
     # dinner menu PDF.
     "FEDORA": 3800,
-    # Momofuku's (David Chang) fried chicken sandwich fast-casual spot;
-    # the basic Spicy Fried Chicken Sandwich (not a meal/combo),
-    # corroborated across two independent secondhand sources.
-    "FUKU": 800,
-    # Fort Greene/Clinton Hill, Brooklyn doughnut shop; the Classic Glaze
-    # doughnut, confirmed directly on the shop's own official menu.
-    "FAN FAN DOUGHNUTS": 425,
     # Flatiron District New American restaurant (Danny Meyer); the Tavern
     # Burger from the casual Tavern side, confirmed directly on the
     # restaurant's own current menu.
@@ -1141,10 +865,6 @@ PRICES: dict[str, int] = {
     # the dinner 3-course prix fixe, confirmed directly on the
     # restaurant's own current menu.
     "GABRIEL KREUTHER": 20000,
-    # DUMBO coal brick-oven pizzeria, famous for its no-slices policy; a
-    # 16-inch Traditional pizza, confirmed directly on the restaurant's
-    # own current menu.
-    "GRIMALDI'S PIZZERIA": 2400,
     # Hudson Yards New American restaurant; the Greywind Burger,
     # confirmed directly on the restaurant's own current menu.
     "GREYWIND": 3400,
@@ -1157,9 +877,6 @@ PRICES: dict[str, int] = {
     # Canora); the Maccheroni (pork ragu, whipped ricotta, rosemary),
     # confirmed directly on the restaurant's own current dinner menu.
     "HEARTH": 3200,
-    # Red Hook Brooklyn barbecue restaurant; a half pound of sliced
-    # brisket, confirmed directly on the restaurant's own current menu.
-    "HOMETOWN BAR-B-QUE": 2000,
     # Harlem gastropub; the Truffle Burger, confirmed directly on the
     # restaurant's own current menu.
     "HARLEM TAVERN": 1900,
