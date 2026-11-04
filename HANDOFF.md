@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **646 more spots across 308 independent (non-chain) businesses** have
+- **648 more spots across 310 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,8 +157,8 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 270 of the 308 businesses (batches
-  5-55, 2026-11-01/02/03; this count is recomputed directly from the DB
+  since one price covers many rows); 272 of the 310 businesses (batches
+  5-56, 2026-11-01/02/03; this count is recomputed directly from the DB
   each batch since a small discrepancy turned up in the batch-to-batch
   running tally at batch 30 — see AI_LOG.md's batch 30 entry) are
   true single-location independents instead, a slower but more
@@ -211,8 +211,9 @@ problem for prices via a trigger instead — see Key decisions.
   Antojitos Mexicanos Deli, Tacos El Bronco, Randazzo's Clam Bar,
   Randazzo's Pizza, King of Falafel & Shawarma, Fuku, Neir's Tavern,
   Nha Trang One, Saigon Shack, Sriprapai, Tacos Matamoros, Taqueria
-  Diana, La Taqueria, Fan Fan Doughnuts, La Flor de Broadway —
-  budget-first strategy, see next-step #4).
+  Diana, La Taqueria, Fan Fan Doughnuts, La Flor de Broadway, Mariella
+  Pizza, Best Pizza on 1st. — budget-first strategy, see next-step
+  #4).
   Re-run
   with
   `cd api && uv run python -m app.seed.independent_prices` — also
@@ -357,8 +358,8 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 646 more are
-   covered by `independent_prices.py` (308 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 648 more are
+   covered by `independent_prices.py` (310 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
@@ -366,8 +367,8 @@ Stop-Process -Id <pid> -Force
    rows per unit of research), and single-location coverage up
    through batch 46 skewed toward mid/high-end spots; batch 47
    onward shifted to a budget-first strategy (see next-step #4
-   note); 270 of the
-   308 businesses (batches 5-55) are true single-location independents, via the
+   note); 272 of the
+   310 businesses (batches 5-56) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -441,9 +442,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 308 independent
-   businesses, 646 spots, via `independent_prices.py` (2026-11-01/02/03,
-   fifty-five batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 310 independent
+   businesses, 648 spots, via `independent_prices.py` (2026-11-01/02/03,
+   fifty-six batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -845,6 +846,18 @@ unverified surface:
    batches and were discarded as duplicates before any edit; the
    other 3 (La Taqueria, Fan Fan Doughnuts, La Flor de Broadway) were
    priced. See AI_LOG.md's batch 55 entry.
+   Batch 56 targeted Super Taco, Super Tacos El Rey, Mariella Pizza,
+   Denino's, Goodfella's, Best Pizza on 1st., and Rego Park Best
+   Pizza & Fried Chicken, pricing 2 of 7 (Mariella Pizza, Best Pizza
+   on 1st.). Super Taco (generic name shared by multiple distinct NYC
+   locations with sharply conflicting prices, no address to
+   disambiguate), Super Tacos El Rey (confirmed business, no price
+   found anywhere), Denino's and Goodfella's (both famous Staten
+   Island pizzerias with only whole-pie pricing available, no
+   confirmable per-slice price), and Rego Park Best Pizza & Fried
+   Chicken (only one uncorroborated aggregator slice price, didn't
+   meet the 2-source bar) were skipped. See AI_LOG.md's batch 56
+   entry.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

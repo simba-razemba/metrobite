@@ -218,6 +218,9 @@ PRICES: dict[str, int] = {
     # bowl of soup, corroborated across multiple independent secondhand
     # menu listings since the restaurant has no official pricing site.
     "B&H DAIRY": 500,
+    # Midtown East generic slice shop (1038 1st Ave, Manhattan); a
+    # regular cheese slice, confirmed via Yelp's posted menu.
+    "BEST PIZZA ON 1ST.": 400,
     # East Village Italian restaurant, famous for tableside cheese-wheel
     # pasta; the signature Tonnarelli Cacio e Pepe.
     "CACIO & PEPE": 2600,
@@ -485,6 +488,9 @@ PRICES: dict[str, int] = {
     # regular Smoked Meat sandwich, confirmed directly on the
     # restaurant's own current menu.
     "MILE END DELICATESSEN": 2100,
+    # Upper East Side pizzeria (965 Lexington Ave, Manhattan); a regular
+    # cheese slice, confirmed on two corroborating ordering platforms.
+    "MARIELLA PIZZA": 599,
     # Park Slope, Brooklyn Indian restaurant (DOHMH address confirms this
     # location, not the East Village); Butter Chicken, from aggregator
     # listings.

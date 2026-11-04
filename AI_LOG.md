@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 56 — budget-first strategy, tenth batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-55.
+- **Tenth batch under the budget-first strategy:** targeted well-known cheap institutions via DB `ILIKE` searches, pre-screened against the `PRICES` dict to avoid the batch-55 duplicate problem — Super Taco, Super Tacos El Rey, Mariella Pizza, Denino's, Goodfella's, Best Pizza on 1st., Rego Park Best Pizza & Fried Chicken.
+- **2 of 7 priced:** Mariella Pizza (regular cheese slice, $5.99, confirmed on two corroborating ordering platforms — the restaurant's own ordering site and a Slice.com listing), Best Pizza on 1st. (regular slice, $4.00, confirmed via Yelp's posted menu for the Midtown East, Manhattan location).
+- **5 skipped:** Super Taco (multiple distinct NYC locations share this generic name with sharply conflicting taco prices, $6.00-$17.60, and no address in the DB entry to disambiguate), Super Tacos El Rey (confirmed as a distinct Bronx taco cart but no per-taco price found anywhere), Denino's (famous Staten Island pizzeria, but only whole-pie pricing found, no confirmable per-slice price), Goodfella's (same issue — famous Staten Island pizzeria, whole-pie pricing only), Rego Park Best Pizza & Fried Chicken (official site only lists whole-pizza pricing; a single uncorroborated aggregator slice price didn't meet the 2-source bar).
+- **Net result:** 2 new spots (646→648 total), 2 new business names (308→310 total) — both are true single-location independents (270→272 of 310).
+- **Verified, not assumed:** spot-checked both new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 272/310 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 55 — budget-first strategy, ninth batch
 
 - **Who:** Simbarashe, via Claude Code
