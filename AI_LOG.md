@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 59 — Manhattan-focused, budget-first strategy, thirteenth batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-58, continuing the Manhattan focus.
+- **Thirteenth batch, continuing the Manhattan focus:** targeted well-known cheap Manhattan institutions via DB `ILIKE` searches, pre-screened against the `PRICES` dict — Ray's Candy Store, Abraço, Golden Diner, Balthazar Bakery, and three distinct, unrelated businesses sharing a "Ray's Pizza"-style name after the historic trademark dispute (Famous Ray's Pizza at 736 7th Ave, Original Ray's Pizza at 811 Lexington Ave, Ray's Pizza at 829 7th Ave).
+- **3 of 7 priced:** Ray's Candy Store (classic egg cream, $4.00, corroborated across multiple delivery-platform listings converging on the same price), Balthazar Bakery (plain butter croissant, $5.50, confirmed directly on the bakery's own official menu site), Famous Ray's Pizza at 736 7th Ave (basic cheese slice, $3.50, corroborated across two independent review sources).
+- **4 skipped:** Abraço (conflicting espresso price across sources, $2.00 vs. $4.50-5.50, no official site to resolve which is current), Golden Diner (overall positioned at $20-30/person with mains $16-20; the one cheap item found had only a single source, not meeting the 2-source bar, and didn't clearly fit the budget-first criterion anyway), Original Ray's Pizza at 811 Lexington Ave (conflicting cheese-slice prices, $3.60-3.70 vs. $6.00, no official site to resolve), Ray's Pizza at 829 7th Ave (no source distinctly covering this exact address — search results kept conflating it with the unrelated 736 7th Ave location).
+- **Net result:** 3 new spots (657→660 total), 3 new business names (319→322 total) — all 3 are true single-location independents (281→284 of 322).
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 284/322 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 58 — Manhattan-focused, budget-first strategy, twelfth batch
 
 - **Who:** Simbarashe, via Claude Code

@@ -230,6 +230,10 @@ PRICES: dict[str, int] = {
     # Midtown East generic slice shop (1038 1st Ave, Manhattan); a
     # regular cheese slice, confirmed via Yelp's posted menu.
     "BEST PIZZA ON 1ST.": 400,
+    # SoHo French bakery counter (80 Spring Street, sister to the
+    # Balthazar restaurant); a plain butter croissant, confirmed
+    # directly on the bakery's own official menu site.
+    "BALTHAZAR BAKERY": 550,
     # East Village Italian restaurant, famous for tableside cheese-wheel
     # pasta; the signature Tonnarelli Cacio e Pepe.
     "CACIO & PEPE": 2600,
@@ -722,6 +726,10 @@ PRICES: dict[str, int] = {
     # Clam Bar); a regular cheese slice, corroborated across two
     # independent secondhand sources since no official site was found.
     "RANDAZZO'S PIZZA": 400,
+    # Famous 24-hour East Village candy store/counter (since 1974), 113
+    # Avenue A; the classic egg cream, corroborated across multiple
+    # delivery-platform listings.
+    "RAY'S CANDY STORE": 400,
     # Upscale DUMBO/Brooklyn Bridge riverside restaurant, prix-fixe only
     # at dinner; the three-course fixed-price dinner, confirmed on the
     # restaurant's own current menu.
@@ -1108,6 +1116,11 @@ PRICES: dict[str, int] = {
     # Heritage Pork Chop, confirmed directly on the restaurant's own
     # current menu.
     "FREEMANS": 4700,
+    # Midtown/Times Square pizzeria (736 7th Avenue) -- one of several
+    # unrelated businesses using the "Ray's" name after the historic
+    # trademark dispute; a basic cheese slice, corroborated across two
+    # independent review sources.
+    "FAMOUS RAY'S PIZZA": 350,
     # West Village American bistro; Grilled Chicken with Cabbage and
     # Anchovy Dressing, a representative mid-range main, confirmed
     # directly on the restaurant's own current dated (November 2026)

@@ -149,7 +149,7 @@ problem for prices via a trigger instead — see Key decisions.
   `price_source='hand_checked'`). Re-run with
   `cd api && uv run python -m app.seed.hand_checked_prices` — it's
   idempotent and safe after any reseed.
-- **657 more spots across 319 independent (non-chain) businesses** have
+- **660 more spots across 322 independent (non-chain) businesses** have
   real prices via `api/app/seed/independent_prices.py` — past the
   proposal's ~300 hand-checked independent spots target. Each price
   was researched individually (current menu/delivery listing or
@@ -157,8 +157,8 @@ problem for prices via a trigger instead — see Key decisions.
   shop names NYC's budget pizza counters commonly share (e.g. "$1.50
   Fresh Pizza"), documented in the script's docstring. Most of this
   coverage is mini-chains (8-28 locations each, efficient to research
-  since one price covers many rows); 281 of the 319 businesses (batches
-  5-58, 2026-11-01/02/03; this count is recomputed directly from the DB
+  since one price covers many rows); 284 of the 322 businesses (batches
+  5-59, 2026-11-01/02/03; this count is recomputed directly from the DB
   each batch since a small discrepancy turned up in the batch-to-batch
   running tally at batch 30 — see AI_LOG.md's batch 30 entry) are
   true single-location independents instead, a slower but more
@@ -214,8 +214,9 @@ problem for prices via a trigger instead — see Key decisions.
   Diana, La Taqueria, Fan Fan Doughnuts, La Flor de Broadway, Mariella
   Pizza, Best Pizza on 1st., Nom Wah Restaurant, Wah Fung 1 Fast Food,
   Kiki's Grill & Rotisserie (#2), Shopsin's, Banh Mi Saigon Bakery,
-  Golden Unicorn Gourmet, Dim Sum Go Go, Bo's Bagels, Dumpling Man —
-  budget-first strategy, see next-step #4).
+  Golden Unicorn Gourmet, Dim Sum Go Go, Bo's Bagels, Dumpling Man,
+  Ray's Candy Store, Balthazar Bakery, Famous Ray's Pizza — budget-
+  first strategy, see next-step #4).
   Re-run
   with
   `cd api && uv run python -m app.seed.independent_prices` — also
@@ -360,8 +361,8 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (2,277/26,844, see above), 657 more are
-   covered by `independent_prices.py` (319 individually-researched
+   Chain spots are backfilled (2,277/26,844, see above), 660 more are
+   covered by `independent_prices.py` (322 individually-researched
    independent businesses — this passed the proposal's ~300-spot
    target as of 2026-11-01), and students can now submit real prices
    via `PriceSubmissionButton` (updates the median live). Coverage
@@ -369,8 +370,8 @@ Stop-Process -Id <pid> -Force
    rows per unit of research), and single-location coverage up
    through batch 46 skewed toward mid/high-end spots; batch 47
    onward shifted to a budget-first strategy (see next-step #4
-   note); 281 of the
-   319 businesses (batches 5-58) are true single-location independents, via the
+   note); 284 of the
+   322 businesses (batches 5-59) are true single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -444,9 +445,9 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 319 independent
-   businesses, 657 spots, via `independent_prices.py` (2026-11-01/02/03,
-   fifty-eight batches). **Still worth doing, lower priority:**
+   prices~~ — the ~300-spot numeric target is done: 322 independent
+   businesses, 660 spots, via `independent_prices.py` (2026-11-01/02/03,
+   fifty-nine batches). **Still worth doing, lower priority:**
    batches 1-4 mostly found mini-chains (8-28 locations each) by
    sorting DOHMH-name duplicates by count — efficient, but not
    single-location independents. Batches 5-13 switched to querying for
@@ -878,6 +879,16 @@ unverified surface:
    cheapest-item price claims across sources), and Sushi Damo/Damo
    Ramen (confirmed upscale despite its casual counter appearance, no
    item under $9.80) were skipped. See AI_LOG.md's batch 58 entry.
+   Batch 59 continued the Manhattan focus, targeting Ray's Candy
+   Store, Abraço, Golden Diner, Balthazar Bakery, and three distinct,
+   unrelated businesses sharing a "Ray's Pizza"-style name after the
+   historic trademark dispute, pricing 3 of 7 (Ray's Candy Store,
+   Balthazar Bakery, Famous Ray's Pizza at 736 7th Ave). Abraço
+   (conflicting espresso price across sources), Golden Diner (not
+   genuinely budget-friendly and the one cheap item found had only
+   one source), and the other two Ray's Pizza variants (conflicting
+   or unconfirmable per-address pricing) were skipped. See AI_LOG.md's
+   batch 59 entry.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,
