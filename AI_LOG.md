@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-03 — Independent spot price research, batch 52 — budget-first strategy, sixth batch
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — same session as batches 26-51.
+- **Sixth batch under the budget-first strategy:** targeted well-known cheap institutions via DB `ILIKE` searches — Defonte's Sandwich Shop, Tacos Morelos, Souvlaki GR, Antojitos Mexicanos Deli, Mile End Delicatessen, Pastrami Queen, Sottocasa Pizzeria.
+- **4 of 7 priced:** Defonte's Sandwich Shop (Vinnie Barbarino hot hero, the cheapest hot hero, $8.95, confirmed directly on the restaurant's own current menu), Souvlaki GR (basic chicken or pork souvlaki pita, $8.75, confirmed directly on the restaurant's own current menu), Mile End Delicatessen (regular Smoked Meat sandwich, $21.00, confirmed directly on the restaurant's own current menu), Antojitos Mexicanos Deli (basic single taco, $4.00, corroborated across two independent delivery-platform listings since the business has no official site).
+- **3 skipped:** Tacos Morelos (multiple distinct NYC entities share this name with per-taco prices ranging $3-$5 across them, and no way to confirm which one matches the single DB entry without its address), Pastrami Queen (pastrami sandwich price conflicts sharply across sources — $29.95 vs $27.00 vs $18.50 — with no single official source to resolve which figure is current), Sottocasa Pizzeria (Margherita price conflicts across sources and two NYC locations exist, making it unclear which matches the single DB entry, with no official site menu reachable to resolve either issue).
+- **Net result:** 4 new spots (628→632 total), 4 new business names (290→294 total) — all 4 are true single-location independents (252→256 of 294).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres (price, price_source, and location count), full pytest suite re-run (34 passed, 10 skipped), confirmed no duplicate dict keys via the `sort | uniq -d` check before committing, and the 256/294 single-location figure was computed by direct DB query.
+
 ## 2026-11-03 — Independent spot price research, batch 51 — budget-first strategy, fifth batch
 
 - **Who:** Simbarashe, via Claude Code

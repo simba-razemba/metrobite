@@ -188,6 +188,10 @@ PRICES: dict[str, int] = {
     # related name, "Asian Halal Kitchen Grilling" -- used its pricing as the
     # best available match rather than leaving this unpriced).
     "ASIAN HALAL KITCHEN": 1199,
+    # Cheap Mexican deli/taqueria; a basic single taco (chorizo/chicken/
+    # bistec/al pastor), corroborated across two independent delivery-
+    # platform listings since the business has no official site.
+    "ANTOJITOS MEXICANOS DELI": 400,
     # Crown Heights wood-fired Neapolitan pizzeria; cheapest personal pizza
     # (Marinara), not a per-slice price (they serve whole pies).
     "BARBONCINO PIZZA": 1200,
@@ -466,6 +470,10 @@ PRICES: dict[str, int] = {
     # chitarra, corroborated across two independent menu-aggregator
     # listings since the restaurant has no official pricing site.
     "MALATESTA TRATTORIA": 1400,
+    # Boerum Hill, Brooklyn Montreal-style smoked meat deli; the basic
+    # regular Smoked Meat sandwich, confirmed directly on the
+    # restaurant's own current menu.
+    "MILE END DELICATESSEN": 2100,
     # Park Slope, Brooklyn Indian restaurant (DOHMH address confirms this
     # location, not the East Village); Butter Chicken, from aggregator
     # listings.
@@ -737,6 +745,10 @@ PRICES: dict[str, int] = {
     # secondhand delivery/ordering-platform listings since no
     # standalone official restaurant site with menu pricing was found.
     "STROMBOLI PIZZA": 425,
+    # East Village/Lower East Side (116 Stanton St) Greek fast-casual
+    # institution; a basic chicken or pork souvlaki pita, confirmed
+    # directly on the restaurant's own current menu.
+    "SOUVLAKI GR": 875,
     # Historic Midtown East steakhouse (opened 1966, site of the 1985
     # Gotti assassination); Filet Mignon, corroborated across multiple
     # independent delivery-platform listings since the restaurant's
@@ -954,6 +966,11 @@ PRICES: dict[str, int] = {
     # delivery/menu listings.
     "DELUXE GREEN BO": 425,
     "DANIEL": 19500,
+    # Red Hook, Brooklyn Italian hero/sandwich shop institution (since
+    # 1922); the Vinnie Barbarino hot hero (sausage & peppers), the
+    # cheapest hot hero, confirmed directly on the restaurant's own
+    # current menu.
+    "DEFONTE'S SANDWICH SHOP": 895,
     # Historic Financial District steakhouse (since 1837); the signature
     # Delmonico Ribeye (18oz), confirmed directly on the restaurant's own
     # current menu.
