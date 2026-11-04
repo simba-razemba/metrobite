@@ -155,27 +155,29 @@ problem for prices via a trigger instead — see Key decisions.
   `borough = "M"`). Before the 2026-11-04 Manhattan-only pivot this was
   496 (all five boroughs); the other 343 rows were deleted from the
   local DB, not just excluded from new seeds.
-- **~10,540 DOHMH-inspected restaurants** in Manhattan, deduped to most
+- **10,556 DOHMH-inspected restaurants** in Manhattan, deduped to most
   recent graded inspection per `camis` (filtered to `boro = 'Manhattan'`
   server-side in the Socrata query). Before the pivot this was 26,844
   across all five boroughs; the non-Manhattan rows were deleted (see
   AI_LOG.md's 2026-11-04 entry for the cleanup method — DOHMH's `boro`
   field was re-fetched per `camis` to decide what to delete, since
-  `food_spots` itself has no borough column). Re-run with
-  `cd api && uv run python -m app.seed.run` (needs `DATABASE_URL`;
-  re-running is safe, price fields are insert-only, never clobbered
-  by a re-seed, and both source fetchers now only ever return
-  Manhattan rows — see `api/app/seed/db.py`,
+  `food_spots` itself has no borough column). A full re-seed
+  (`cd api && uv run python -m app.seed.run`) was run again after the
+  Manhattan-only source filters landed, confirming 153/496 stations and
+  10,556/10,556 restaurants usable straight from the two sources — safe
+  to re-run any time (needs `DATABASE_URL`; price fields are
+  insert-only, never clobbered by a re-seed, and both source fetchers
+  now only ever return Manhattan rows — see `api/app/seed/db.py`,
   `api/app/seed/dohmh_food_spots.py`, `api/app/seed/mta_stations.py`).
-- **~172,300 spot↔station walking-distance links** (within ~1.2km),
+- **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,343 spots have real prices**, `price_source='hand_checked'`:
+- **1,344 spots have real prices**, `price_source='hand_checked'`:
   - 831 via `api/app/seed/hand_checked_prices.py` (40 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 512 more across **238 independent (non-chain) Manhattan
+  - 513 more across **238 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
@@ -338,8 +340,8 @@ Stop-Process -Id <pid> -Force
 ## Open issues / known gaps
 
 1. **Most independent (non-chain) spots still have no price data.**
-   Chain spots are backfilled (831/~10,540 Manhattan spots, see above),
-   512 more are covered by `independent_prices.py` (238
+   Chain spots are backfilled (831/10,556 Manhattan spots, see above),
+   513 more are covered by `independent_prices.py` (238
    individually-researched independent Manhattan businesses — this
    passed the proposal's ~300-spot target before the 2026-11-04
    Manhattan-only pivot removed 84 non-Manhattan ones; still close to
