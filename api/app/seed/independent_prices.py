@@ -169,6 +169,10 @@ PRICES: dict[str, int] = {
     # entree price as the representative figure, not the $95 dinner
     # prix fixe or the $60-80 full entree range (flagged as an estimate).
     "CAFE BOULUD": 7500,
+    # Nolita Cuban-Mexican cafe (17 Prince Street), famous for its
+    # street-style grilled corn with chipotle mayo and cotija,
+    # confirmed on the restaurant's own current menu.
+    "CAFE HABANA": 695,
     # UWS French bistro; steak frites.
     "CAFE LUXEMBOURG": 5600,
     # East Village Moroccan restaurant (101 St Marks Place); a Hummus
@@ -385,6 +389,10 @@ PRICES: dict[str, int] = {
     # years ago); price from a DoorDash delivery listing, not an official
     # site menu.
     "MISSION CHINESE FOOD / BASEMENT": 2200,
+    # East Village Jamaican/Caribbean cafe (109 Avenue A); a Fresh Roti
+    # Bread brunch side, confirmed on the restaurant's own current
+    # menu as its cheapest item.
+    "MISS LILY'S 7A CAFE": 400,
     # Danny Meyer's Roman trattoria (relocated from the Gramercy Park
     # Hotel, which is closed for renovation); Tonnarelli a Cacio e Pepe,
     # corroborated across two independent aggregator searches ($16-$17).
@@ -514,6 +522,10 @@ PRICES: dict[str, int] = {
     # breast (Pollo alla Milanese), confirmed directly on the
     # restaurant's own current dinner menu PDF.
     "PALMA": 4100,
+    # Upper West Side Italian restaurant (316 Columbus Avenue); a hot
+    # chocolate with whipped cream, confirmed on the restaurant's own
+    # current menu as the cheapest clearly-priced item.
+    "PAPPARDELLA": 700,
     # Nolita wood-fired pizza/Italian restaurant; the Margherita pizza,
     # confirmed directly on the restaurant's own current menu.
     "PASQUALE JONES": 2500,

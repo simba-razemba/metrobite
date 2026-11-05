@@ -2,6 +2,18 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-04 — Independent spot price research, batch 63
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — a fresh attempt at the 16 names skipped in batches 61-62 purely for shared web-search-budget exhaustion, not genuine price conflicts.
+- **16 carryover candidates re-researched** with a fresh research-agent session (own full search budget, told explicitly to use WebSearch normally instead of guessed-URL-only WebFetch): Cafe Habana, Lazzara's, Oddfellows, Roberta's, Parm Restaurant, Pappardella, La Parisienne, Dinosaur Bar-B-Que, Hill Country Barbecue Market, Curry House, Melt Shop, Rai Rai Ken, Ippudo NY, Jin Ramen UWS, Miss Lily's 7A Cafe, Punjabi Spice.
+- **Still budget-constrained:** despite a fresh fork, the shared session-wide web-search budget was reported as already exhausted again, so this batch also fell back to direct `WebFetch` on official/known ordering sites with no `WebSearch` fallback. Even so, 3 more resolved this time since several had straightforward official menu pages: Cafe Habana (grilled corn/elote, $6.95, official menu), Pappardella (hot chocolate, $7.00, official menu, cheapest item), Miss Lily's 7A Cafe (Fresh Roti Bread brunch side, $4.00, official menu, cheapest item).
+- **12 skipped**, all for access/no-price-shown reasons (403s, PDF-only menus, no prices in page content, unreachable domains), not genuine conflicts: Lazzara's, Oddfellows, Roberta's, Parm Restaurant, La Parisienne, Dinosaur Bar-B-Que, Hill Country Barbecue Market, Curry House, Melt Shop, Rai Rai Ken, Jin Ramen UWS, Punjabi Spice.
+- **Data-quality flag (not acted on):** researching Ippudo NY surfaced that the restaurant's own site states the West 51st Street ("Ippudo Westside") location closed and won't reopen until Spring 2027 — checked the DB and the `food_spots` row at 321 West 51st Street still shows `status='active'` (DOHMH inspection data is the source of truth for status in this project, so left as-is; noted here for visibility, not changed).
+- **Net result:** 3 new spots (524→527 total hand-checked independent spots), 3 new business names (249→252 total); all 3 are true single-location independents (216→219 of 252).
+- **Verified, not assumed:** spot-checked all 3 new rows directly in Postgres, full pytest suite re-run (36 passed, 10 skipped), confirmed no duplicate dict keys before committing, 219/252 single-location figure computed by direct DB query.
+- **Outstanding learning:** the research-agent web-search budget constraint identified in batches 61-62 persisted into batch 63 even with a brand-new fork — it appears to be tied to something broader than a single fork/batch (possibly the whole Claude Code session). Future batches should expect this and lean on official-site WebFetch guesses as the primary method rather than assuming a reset.
+
 ## 2026-11-04 — Independent spot price research, batch 62
 
 - **Who:** Simbarashe, via Claude Code
