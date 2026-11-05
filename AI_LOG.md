@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-04 — Independent spot price research, batch 62
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going and increase the number" — explicit request to raise batch size further after batch 61's partial budget exhaustion.
+- **20 candidates this round** (more than double the usual size): the 6 budget-skipped carryovers from batch 61 (John's of 12th Street, Cafe Habana, Lazzara's, Oddfellows, Roberta's, Parm Restaurant) plus 14 new single-location Manhattan names found via DB `ILIKE` searches — Pappardella, La Parisienne, Dinosaur Bar-B-Que, Hill Country Barbecue Market, Pongal, Curry House, Melt Shop, Keste, Rai Rai Ken, Ippudo NY, Jin Ramen UWS, Margon Restaurant, Miss Lily's 7A Cafe, Punjabi Spice. Told the research agent to favor direct official-site fetches over broad web search to conserve search budget, after batch 61 exhausted its 200-search allowance mid-task.
+- **Only 4 of 20 priced** — the shared web-search budget for the session was reported as already fully exhausted (200/200) before this batch's research even started, so every lookup had to be a direct `WebFetch` to a guessed official-site URL with no `WebSearch` fallback. The 4 that worked all had straightforward, guessable official domains with visible menu prices: John's of 12th Street (Butter Sauce pasta, $11.95, official menu), Pongal (Papadam appetizer, $2.95, official menu), Keste (Montanarine fried-dough starter, $9.00, official menu, cheapest item), Margon Restaurant (empanada, $3.00, official site, cheapest item).
+- **16 skipped, overwhelmingly for access failures, not price conflicts:** DNS failures (Cafe Habana, Hill Country, Curry House, Rai Rai Ken, Jin Ramen UWS, Punjabi Spice), no working site/aggregator found (Lazzara's, Pappardella), site reachable but no prices shown (Oddfellows, Roberta's, Parm Restaurant, Melt Shop), ordering-platform 403s (La Parisienne), expired SSL cert (Ippudo NY), reachable-but-blocked (Dinosaur Bar-B-Que), connection refused (Miss Lily's 7A Cafe).
+- **Learning for next batch:** the research-agent web-search budget appears to be a shared per-conversation-session allowance (200 searches total), not reset per fork/batch — this is why batch 61 and batch 62 both ran dry. Bigger candidate counts don't help if the search budget is already spent; a batch run early after a budget reset (or with WebSearch used sparingly throughout) would do much better. Noted in HANDOFF.md next-step #4.
+- **Net result:** 4 new spots (520→524 total hand-checked independent spots), 4 new business names (245→249 total); all 4 are true single-location independents (212→216 of 249).
+- **Verified, not assumed:** spot-checked all 4 new rows directly in Postgres, full pytest suite re-run (36 passed, 10 skipped), confirmed no duplicate dict keys before committing, 216/249 single-location figure computed by direct DB query.
+
 ## 2026-11-04 — Independent spot price research, batch 61
 
 - **Who:** Simbarashe, via Claude Code

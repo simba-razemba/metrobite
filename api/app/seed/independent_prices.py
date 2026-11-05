@@ -271,6 +271,10 @@ PRICES: dict[str, int] = {
     # independent secondhand delivery/menu listings since no official
     # pricing page was found.
     "JOE'S SHANGHAI RESTAURANT": 1595,
+    # East Village Italian restaurant (302 East 12th Street); the
+    # Butter Sauce pasta, confirmed on the restaurant's own current
+    # menu.
+    "JOHN'S OF 12TH STREET": 1195,
     # Historic Midtown steakhouse (est. 1885); their signature mutton chop
     # dinner entree, confirmed directly on the restaurant's own menu page.
     "KEENS STEAKHOUSE": 7300,
@@ -305,6 +309,10 @@ PRICES: dict[str, int] = {
     # bialy, confirmed directly on the restaurant's own current menu
     # page.
     "KOSSAR'S BAGELS & BIALYS": 195,
+    # Financial District Neapolitan pizzeria (77 Fulton Street); the
+    # Montanarine fried-dough starter, confirmed on the restaurant's
+    # own current menu as its cheapest item.
+    "KESTE": 900,
     # Nolita pizzeria claiming to be America's first (est. 1905); the
     # Original Margherita, large 16" size -- consistent across sources.
     "LOMBARDI'S": 2450,
@@ -385,6 +393,10 @@ PRICES: dict[str, int] = {
     # chitarra, corroborated across two independent menu-aggregator
     # listings since the restaurant has no official pricing site.
     "MALATESTA TRATTORIA": 1400,
+    # Midtown cheap Cuban-Dominican lunch counter (136 West 46th
+    # Street); an empanada (cheese, chicken, or beef), confirmed on
+    # the restaurant's own site as its cheapest item.
+    "MARGON RESTAURANT": 300,
     # Upper East Side pizzeria (965 Lexington Ave, Manhattan); a regular
     # cheese slice, confirmed on two corroborating ordering platforms.
     "MARIELLA PIZZA": 599,
@@ -475,6 +487,10 @@ PRICES: dict[str, int] = {
     # Tribeca New American restaurant in a townhouse; the tasting menu,
     # confirmed directly on the restaurant's own current menu.
     "ONE WHITE STREET": 12500,
+    # Curry Hill South Indian vegetarian restaurant (103 Lexington
+    # Avenue); a Papadam appetizer, confirmed on the restaurant's own
+    # current menu.
+    "PONGAL": 295,
     # Meatpacking District French bistro; Bar Steak Frites, confirmed on
     # the restaurant's own current menu.
     "PASTIS": 4100,
