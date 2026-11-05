@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-04 — Independent spot price research, batch 61
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going," following a question about whether batch size could be increased (answered: yes, candidate pool and research-agent batch size can both grow; agreed to try larger batches starting next round).
+- **Candidates:** 9 single-location Manhattan independents identified via DB `ILIKE` searches, pre-screened against `PRICES` and verified single-location by exact-name count — Pommes Frites, John's of 12th Street, Cafe Mogador, Lazzara's Pizza Cafe & Restaurant, Nom Wah, Cafe Habana, Oddfellows Ice Cream Co., Roberta's (1 Penn Plaza), Parm Restaurant.
+- **Only 2 of 9 priced** — the research agent's web-search budget (200 searches) was exhausted after only 4 of 9 lookups, so most remaining items fell back to direct official-site fetches that returned 404s, DNS failures, or HTTP 403s, leaving most unconfirmable this round: Pommes Frites (Regular Frites, $9.00, confirmed on the official menu page, pommesfritesnyc.com/ourmenu), Cafe Mogador (Hummus mezze appetizer, $9.50, confirmed on the restaurant's own online ordering page).
+- **7 skipped, but most for budget reasons, not genuine conflicts:** Nom Wah (genuine price conflict — a cited range and several era-inconsistent item prices with no official menu reached); John's of 12th Street, Cafe Habana, Lazzara's, Oddfellows, Roberta's, Parm Restaurant (all skipped only because the search budget ran out or an official site was temporarily unreachable — good candidates to revisit in a future batch with a fresh search budget).
+- **Net result:** 2 new spots (518→520 total hand-checked independent spots), 2 new business names (243→245 total); both new entries are true single-location independents (210→212 of 245).
+- **Verified, not assumed:** spot-checked both new rows directly in Postgres (price, price_source, location count), full pytest suite re-run (36 passed, 10 skipped), confirmed no duplicate dict keys before committing, 212/245 single-location figure computed by direct DB query.
+
 ## 2026-11-04 — Independent spot price research, batch 60 — first batch after Manhattan-only pivot
 
 - **Who:** Simbarashe, via Claude Code

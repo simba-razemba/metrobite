@@ -171,6 +171,10 @@ PRICES: dict[str, int] = {
     "CAFE BOULUD": 7500,
     # UWS French bistro; steak frites.
     "CAFE LUXEMBOURG": 5600,
+    # East Village Moroccan restaurant (101 St Marks Place); a Hummus
+    # mezze appetizer, confirmed on the restaurant's own online ordering
+    # page.
+    "CAFE MOGADOR": 950,
     # Greenwich Village historic cafe (since 1927, claims to have
     # introduced cappuccino to the US); a cappuccino.
     "CAFFE REGGIO": 375,
@@ -478,6 +482,9 @@ PRICES: dict[str, int] = {
     # Patsy's Pizzeria chain); Spaghetti and Meatballs, corroborated
     # across two independent searches.
     "PATSY'S ITALIAN RESTAURANT": 3200,
+    # Greenwich Village Belgian fries shop (128 MacDougal Street); the
+    # Regular Frites, confirmed on the restaurant's own official menu.
+    "POMMES FRITES": 900,
     # Nolita pizzeria famous for its Spicy Spring square; a regular
     # square slice, corroborated across two independent secondhand
     # sources since the official site and delivery platforms sell only
