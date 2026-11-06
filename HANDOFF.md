@@ -172,23 +172,26 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,358 spots have real prices**, `price_source='hand_checked'`:
+- **1,368 spots have real prices**, `price_source='hand_checked'`:
   - 831 via `api/app/seed/hand_checked_prices.py` (40 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 527 more across **252 independent (non-chain) Manhattan
+  - 537 more across **262 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 219 of
-    the 252 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 229 of
+    the 262 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
-    are mini-chains (8-28 Manhattan locations each). Re-run with
-    `cd api && uv run python -m app.seed.independent_prices` — also
-    idempotent and safe after any reseed.
+    are mini-chains (8-28 Manhattan locations each) — plus two cases
+    (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
+    the real world but happen to have only one DOHMH-registered
+    Manhattan row in this seed data, noted in their docstring comments.
+    Re-run with `cd api && uv run python -m app.seed.independent_prices`
+    — also idempotent and safe after any reseed.
   - **84 formerly-hand-checked independent businesses were removed
     from `independent_prices.py` on 2026-11-04** because they were
     outside Manhattan (Di Fara Pizzeria, Peter Luger, Lucali, Lilia,
@@ -345,19 +348,20 @@ Stop-Process -Id <pid> -Force
    individually-researched independent Manhattan businesses — this
    passed the proposal's ~300-spot target before the 2026-11-04
    Manhattan-only pivot removed 84 non-Manhattan ones; now back past
-   target after batches 60-63 added 14 more), and students can now
+   target after batches 60-65 added 24 more), and students can now
    submit real prices via `PriceSubmissionButton` (updates the median
    live). Coverage still skews toward mini-chains with several
    Manhattan locations each (more rows per unit of research), and
    single-location coverage up through batch 46 skewed toward
    mid/high-end spots; batch 47 onward shifted to a budget-first
    strategy, batch 57 onward additionally focused specifically on
-   Manhattan, and batches 60-63 (post-pivot, with Manhattan now the
-   only scope) continued budget-first, batches 61-63 running into a
+   Manhattan, and batches 60-65 (post-pivot, with Manhattan now the
+   only scope) continued budget-first, batches 61-64 running into a
    persistent shared web-search-budget constraint that capped
-   per-batch yield regardless of candidate count (see next-step #4
-   note); 219 of the 252 businesses are true single-location
-   independents, via the
+   per-batch yield regardless of candidate count until batch 65 ran in
+   a fresh session and confirmed the budget resets per-session (see
+   next-step #4 note); 229 of the 262 businesses are true
+   single-location independents, via the
    `count(*) = 1` query pattern documented in next-step #4. That slow
    pass is ongoing, not exhaustive — plenty of true independents
    remain unpriced.
@@ -431,41 +435,42 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 252 independent
-   Manhattan businesses, 527 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-04, sixty-plus
-   batches). **Still worth doing, lower priority:** only 219 of the
-   252 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 262 independent
+   Manhattan businesses, 537 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-06, sixty-five
+   batches). **Still worth doing, lower priority:** only 229 of the
+   262 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
-   mini-chains. **Important constraint discovered in batches 61-63:**
-   the research agent's web-search budget (200 searches) is a shared
-   allowance that stayed exhausted across three separate batches/forks
-   in this same Claude Code session (not just one fork) — batch 61 (9
-   candidates) exhausted it mid-batch (2/9 priced), batch 62 (20
-   candidates) started already at zero (4/20 priced), and batch 63 (a
-   brand-new fork, told explicitly to use WebSearch normally) *still*
-   hit the same wall (3/16 priced) — so this is evidently a
-   session-wide limit, not a per-fork one, and won't reset until a new
-   session. 12 genuinely-still-unpriced carryovers remain good
-   candidates for a future *new session*: Lazzara's, Oddfellows,
-   Roberta's, Parm Restaurant, La Parisienne, Dinosaur Bar-B-Que, Hill
-   Country Barbecue Market, Curry House, Melt Shop, Rai Rai Ken, Jin
-   Ramen UWS, Punjabi Spice. Separately, researching Ippudo NY (321
-   West 51st Street) surfaced that the restaurant's own site says that
-   location closed and won't reopen until Spring 2027 — the
-   `food_spots` row there still shows `status='active'` per DOHMH data;
-   left as-is (DOHMH is the status source of truth here) but worth a
-   look if this comes up again. Bigger candidate pools only help when
-   the search budget isn't already spent — don't assume more
-   candidates means more priced. The full
-   batch-by-batch research narrative — including the strategy shifts
-   (alphabetical scan -> targeting well-known names -> a budget-first
-   strategy from batch 47 -> an additional Manhattan-only focus from
-   batch 57, ahead of the 2026-11-04 Manhattan-only pivot that then
-   removed the 84 non-Manhattan businesses found in batches 1-56/58/59)
-   and every skip/no-price reason researchers hit along the way — lives
-   entirely in
-   `AI_LOG.md` now (one dated entry per batch), not duplicated here.
+   mini-chains (plus two edge cases — Roberta's, Dinosaur Bar-B-Que —
+   that are multi-location chains in the real world but have only one
+   DOHMH-registered Manhattan row in this seed data; noted in their
+   docstring comments, not hidden). **Constraint from batches 61-64,
+   confirmed resolved in batch 65:** the research agent's web-search
+   budget (`CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`, 200) is a shared
+   allowance tied to the whole Claude Code *session*, not a per-fork
+   one — it stayed exhausted across batches 61-64 regardless of
+   starting a new fork each time, and batch 64 got an explicit tool
+   error confirming the gate is hard, not soft. Batch 65 ran in a
+   genuinely new session and confirmed the fix: `WebSearch` worked
+   normally throughout with no budget errors, and 10 of that batch's 22
+   carryover candidates were priced (the other 12 skipped for real
+   data-quality reasons — conflicting prices, multi-location, or
+   insufficient corroboration — not budget). **Lesson for future
+   batches:** if a batch runs into search-budget exhaustion, don't just
+   retry with a new fork — start a genuinely new Claude Code session.
+   Separately, researching Ippudo NY (321 West 51st Street) surfaced
+   back in batch 63 that the restaurant's own site says that location
+   closed and won't reopen until Spring 2027 — the `food_spots` row
+   there still shows `status='active'` per DOHMH data; left as-is
+   (DOHMH is the status source of truth here) but worth a look if this
+   comes up again. The full batch-by-batch research narrative —
+   including the strategy shifts (alphabetical scan -> targeting
+   well-known names -> a budget-first strategy from batch 47 -> an
+   additional Manhattan-only focus from batch 57, ahead of the
+   2026-11-04 Manhattan-only pivot that then removed the 84
+   non-Manhattan businesses found in batches 1-56/58/59) and every
+   skip/no-price reason researchers hit along the way — lives entirely
+   in `AI_LOG.md` now (one dated entry per batch), not duplicated here.
 5. Replace the stock `/` homepage with real MetroBite content.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,

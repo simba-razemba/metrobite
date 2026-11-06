@@ -193,6 +193,14 @@ PRICES: dict[str, int] = {
     # basic Crif Dog, confirmed directly on the restaurant's own
     # current menu.
     "CRIF DOGS / PLEASE DON'T TELL": 475,
+    # Harlem outpost of the upstate BBQ chain (also Brooklyn, Syracuse,
+    # Rochester) -- treated as this project's one Manhattan location since
+    # it's the only Harlem/Manhattan DOHMH entry; a Pork Slider, corroborated
+    # across two independent menu-aggregator listings ($6.00-$6.50).
+    "DINOSAUR BAR-B-QUE": 600,
+    # SoHo bistro/bar (since 1922); a Veggie Burger, confirmed directly on
+    # the restaurant's own current dinner menu.
+    "EAR INN": 1600,
     # Flatiron Michelin 3-star restaurant (plant-based tasting menu);
     # prix-fixe-only, no a la carte -- the tasting menu itself is the
     # "typical meal." Corroborated across multiple menu-aggregator sites,
@@ -202,6 +210,10 @@ PRICES: dict[str, int] = {
     # plate (ricotta dumplings) -- small-plates format has no single
     # "entree" price, used the most-cited signature dish.
     "ESTELA": 3200,
+    # SoHo corner bar/cafe since 1847, one of NYC's oldest continuously
+    # operating establishments; French Fries, confirmed directly on the
+    # restaurant's own current food menu.
+    "FANELLI CAFE": 1000,
     # Chinatown, Manhattan Cantonese roast-meats institution (Bourdain
     # favorite); Roast Pork on Rice, confirmed directly on the
     # restaurant's own current menu page.
@@ -213,9 +225,16 @@ PRICES: dict[str, int] = {
     # Iconic UWS hot dog stand; their own long-advertised "Recession
     # Special" combo (2 hot dogs + a tropical drink).
     "GRAY'S PAPAYA 72 BROADWAY": 750,
+    # Little Italy old-school Italian restaurant (177 Mulberry St); Rice
+    # Balls, corroborated across two independent menu-aggregator listings
+    # that agree on this price.
+    "GROTTA AZZURRA": 1395,
     # Koreatown Korean vegetarian restaurant (shoes-off, floor seating);
     # a bibimbap.
     "HANGAWI": 2600,
+    # Flatiron barbecue hall (30 W 26th St); Honey Butter Glazed Cornbread,
+    # confirmed on two corroborating ordering platforms.
+    "HILL COUNTRY BARBECUE MARKET": 500,
     # Chinatown, Manhattan old-school cheap Cantonese restaurant (since
     # 1968, cash-only, no official site); Young Chow Fried Rice,
     # corroborated across multiple independent secondhand menu
@@ -275,10 +294,19 @@ PRICES: dict[str, int] = {
     # independent secondhand delivery/menu listings since no official
     # pricing page was found.
     "JOE'S SHANGHAI RESTAURANT": 1595,
+    # UWS ramen shop (462 Amsterdam Ave, DOHMH name distinguishes it from
+    # the unrelated multi-location "JIN RAMEN" rows elsewhere); Crispy
+    # Chicken Gyoza Dumplings (6pc), confirmed directly on the restaurant's
+    # own current ordering site.
+    "JIN RAMEN UWS": 1400,
     # East Village Italian restaurant (302 East 12th Street); the
     # Butter Sauce pasta, confirmed on the restaurant's own current
     # menu.
     "JOHN'S OF 12TH STREET": 1195,
+    # West Village coal-fired pizzeria (since 1929, 278 Bleecker St); the
+    # 14" "John's Original" cheese pizza, confirmed directly on the
+    # restaurant's own current menu.
+    "JOHN'S PIZZERIA": 2200,
     # Historic Midtown steakhouse (est. 1885); their signature mutton chop
     # dinner entree, confirmed directly on the restaurant's own menu page.
     "KEENS STEAKHOUSE": 7300,
@@ -383,6 +411,10 @@ PRICES: dict[str, int] = {
     # menu (Primi range $23-$82, this is the mid-range choice, not an
     # endpoint).
     "MAREA RESTAURANT": 4100,
+    # East Village Irish ale house (NYC's oldest continuously operating
+    # bar, since 1854); a Burger, sourced from a search result that itself
+    # drew directly on the bar's own current menu page.
+    "MCSORLEY'S OLD ALE HOUSE": 1000,
     # Chinatown (45 Mott St, chef Danny Bowien); Mapo Tofu, a representative
     # shareable main -- note this is the current pop-up-inside-Cha Kee
     # incarnation of the restaurant (the original LES location closed
@@ -489,6 +521,10 @@ PRICES: dict[str, int] = {
     # Bolognese, confirmed directly on the restaurant's own current
     # menu.
     "ORSO": 3000,
+    # Chelsea ice cream shop (141 8th Ave); a single scoop, corroborated
+    # across two independent secondhand sources ($5-$5.50) since no
+    # official pricing page was found.
+    "ODDFELLOWS ICE CREAM CO.": 500,
     # Tribeca French-American bistro (since 1980); the Odeon Burger,
     # confirmed directly on the restaurant's own current dinner menu.
     "THE ODEON": 2900,
@@ -559,6 +595,11 @@ PRICES: dict[str, int] = {
     # menu for this specific (2170 Broadway) location -- other RedFarm
     # locations price the same dish differently.
     "REDFARM": 2100,
+    # Midtown food-hall pizzeria (1 Penn Plaza), from the Roberta's
+    # Brooklyn pizza group; a Rosso Pizza (vegan, tomato/garlic/oregano),
+    # corroborated across two independent menu-aggregator listings
+    # ($17-$18).
+    "ROBERTA'S": 1800,
     # SoHo classic French bistro, open since 1975; Steak Prime Naturel au
     # Poivre with hand-cut pommes frites, confirmed on the restaurant's
     # own current dinner menu.
