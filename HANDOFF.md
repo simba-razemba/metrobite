@@ -172,26 +172,33 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,368 spots have real prices**, `price_source='hand_checked'`:
+- **1,378 spots have real prices**, `price_source='hand_checked'`:
   - 831 via `api/app/seed/hand_checked_prices.py` (40 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 537 more across **262 independent (non-chain) Manhattan
+  - 547 more across **272 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 229 of
-    the 262 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 239 of
+    the 272 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus two cases
     (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
     the real world but happen to have only one DOHMH-registered
     Manhattan row in this seed data, noted in their docstring comments.
     Re-run with `cd api && uv run python -m app.seed.independent_prices`
-    — also idempotent and safe after any reseed.
+    — also idempotent and safe after any reseed. **Caution for future
+    batches (discovered batch 66):** the `count(*) = 1`-by-exact-name
+    test can be fooled when the same real-world chain registers one
+    Manhattan location under a *differently spelled* DOHMH name than
+    its other locations — e.g. "7 STREET BURGER" (1 row) vs. "7TH
+    STREET BURGER" (16 rows, same brand). Always spot-check a
+    candidate's address and search for near-identical alternate
+    spellings before trusting a lone `count=1` result.
   - **84 formerly-hand-checked independent businesses were removed
     from `independent_prices.py` on 2026-11-04** because they were
     outside Manhattan (Di Fara Pizzeria, Peter Luger, Lucali, Lilia,
@@ -344,27 +351,29 @@ Stop-Process -Id <pid> -Force
 
 1. **Most independent (non-chain) spots still have no price data.**
    Chain spots are backfilled (831/10,556 Manhattan spots, see above),
-   527 more are covered by `independent_prices.py` (252
+   547 more are covered by `independent_prices.py` (272
    individually-researched independent Manhattan businesses — this
    passed the proposal's ~300-spot target before the 2026-11-04
    Manhattan-only pivot removed 84 non-Manhattan ones; now back past
-   target after batches 60-65 added 24 more), and students can now
+   target after batches 60-66 added 34 more), and students can now
    submit real prices via `PriceSubmissionButton` (updates the median
    live). Coverage still skews toward mini-chains with several
    Manhattan locations each (more rows per unit of research), and
    single-location coverage up through batch 46 skewed toward
    mid/high-end spots; batch 47 onward shifted to a budget-first
    strategy, batch 57 onward additionally focused specifically on
-   Manhattan, and batches 60-65 (post-pivot, with Manhattan now the
+   Manhattan, and batches 60-66 (post-pivot, with Manhattan now the
    only scope) continued budget-first, batches 61-64 running into a
    persistent shared web-search-budget constraint that capped
    per-batch yield regardless of candidate count until batch 65 ran in
    a fresh session and confirmed the budget resets per-session (see
-   next-step #4 note); 229 of the 262 businesses are true
-   single-location independents, via the
-   `count(*) = 1` query pattern documented in next-step #4. That slow
-   pass is ongoing, not exhaustive — plenty of true independents
-   remain unpriced.
+   next-step #4 note); batch 66 also found the candidate-selection
+   method needs a manual DB cross-check for chains hiding behind a
+   differently-spelled single DOHMH row (see next-step #4 caution).
+   239 of the 272 businesses are true single-location independents,
+   via the `count(*) = 1` query pattern documented in next-step #4.
+   That slow pass is ongoing, not exhaustive — plenty of true
+   independents remain unpriced.
 2. **`ANTHROPIC_API_KEY` is set but unusable** (workspace has no
    credits — see Environment setup above). Add billing, then
    smoke-test `/search/parse` and `/meal-plan/draft` live and update
@@ -435,11 +444,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 262 independent
-   Manhattan businesses, 537 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-06, sixty-five
-   batches). **Still worth doing, lower priority:** only 229 of the
-   262 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 272 independent
+   Manhattan businesses, 547 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-06, sixty-six
+   batches). **Still worth doing, lower priority:** only 239 of the
+   272 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains (plus two edge cases — Roberta's, Dinosaur Bar-B-Que —
    that are multi-location chains in the real world but have only one
@@ -458,6 +467,20 @@ unverified surface:
    insufficient corroboration — not budget). **Lesson for future
    batches:** if a batch runs into search-budget exhaustion, don't just
    retry with a new fork — start a genuinely new Claude Code session.
+   **Caution from batch 66:** the `count(*) = 1`-by-exact-name
+   single-location test can be fooled when a chain registers one
+   Manhattan location under a differently-spelled DOHMH name than its
+   other locations — caught "7 STREET BURGER" (1 row) vs. the same
+   brand's "7TH STREET BURGER" (16 rows) only by manually checking
+   addresses after the fact; always spot-check for near-identical
+   alternate spellings before trusting a lone `count=1` result. Also
+   from batch 66: when delegating research to a forked agent, give it
+   an explicit "research and report only, no edits/commits" directive
+   and verify compliance — a batch-65 fork disregarded that same
+   instruction (it has full tool access as a fork) and committed/
+   pushed on its own; the result turned out correct on review, but the
+   review step was bypassed. Batch 66's fork complied when told
+   plainly and reminded of the batch-65 precedent.
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row

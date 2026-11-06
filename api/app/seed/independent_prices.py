@@ -131,6 +131,46 @@ PRICES: dict[str, int] = {
     # Washington Heights Ethiopian restaurant; cheapest full entree
     # (spicy misir wot), not the pricier combo platters.
     "ADDEY ABABA ETHIOPIAN CUISINE": 1900,
+    # Chelsea fast-casual Chinese/Thai counter (338 9th Ave); a Vegetable
+    # Roll, corroborated across three independent delivery/menu listings.
+    "AARON'S CHINESE AND THAI": 275,
+    # East Village tiny coffee shop (81 East 7th Street); an espresso,
+    # corroborated across three independent secondhand listings since the
+    # shop has no official pricing site.
+    "ABRACO": 200,
+    # UES Afghan restaurant (1448 1st Ave); Aush (a noodle soup),
+    # confirmed directly on the restaurant's own current menu.
+    "AFGHAN KEBAB HOUSE": 650,
+    # UES gourmet market/prepared-foods counter (1513 1st Ave); Green
+    # Gazpacho Soup, confirmed directly on the market's own current menu.
+    "AGATA & VALENTINA": 799,
+    # Midtown East Mediterranean restaurant (224 East 53rd Street);
+    # French Fries side, confirmed directly on the restaurant's own
+    # current menu -- the overall restaurant reads as a $30-50/person sit-
+    # down spot, but this specific cheap side item is the typical-meal
+    # figure per this project's budget-first convention.
+    "ALI BABA MEDITERRANEAN CUISINE": 700,
+    # UWS tea room (102 West 73rd Street); a scone, corroborated across
+    # independent delivery listings for this location specifically (price
+    # varies slightly by the chain's other NYC locations).
+    "ALICE TEA CUP": 700,
+    # UWS location (520 Amsterdam Ave) of a Brooklyn-born ice cream mini-
+    # chain; a single scoop, corroborated via this location's own
+    # delivery listing.
+    "AMPLE HILLS CREAMERY": 825,
+    # Midtown pizzeria (1697 Broadway), distinct DOHMH name from the
+    # separate "ANGELO'S PIZZERIA" (117 West 57th Street, which sells
+    # whole pies only); a cheese slice, confirmed via the restaurant's own
+    # site and corroborated secondhand listings.
+    "ANGELO'S PIZZA": 375,
+    # Hell's Kitchen wine bar (510 West 52nd Street); an assortment of
+    # olives, corroborated across three independent secondhand listings
+    # since the bar has no official pricing page.
+    "ARDESIA": 300,
+    # FiDi Thai restaurant (20 John Street); Chicken Satay or Curry Puff
+    # appetizer, corroborated across three independent delivery/menu
+    # listings.
+    "AROY DEE THAI KITCHEN": 700,
     # Upper West Side Jewish appetizing-store institution (famous for
     # pricier smoked fish); cheapest menu item, a plain Bagel & Butter,
     # corroborated across multiple independent secondhand menu listings
