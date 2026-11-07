@@ -886,6 +886,11 @@ PRICES: dict[str, int] = {
     # Upper East Side pizzeria (965 Lexington Ave, Manhattan); a regular
     # cheese slice, confirmed on two corroborating ordering platforms.
     "MARIELLA PIZZA": 599,
+    # Harlem French-Senegalese restaurant (341 Saint Nicholas Avenue);
+    # marinated olives (happy-hour menu), confirmed directly on the
+    # restaurant's own official site (single-source exception -- no
+    # WebSearch available this round to corroborate).
+    "MAISON HARLEM": 800,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.
@@ -911,6 +916,12 @@ PRICES: dict[str, int] = {
     # own booking page after an initial search turned up stale, lower
     # figures from an older pre-rebrand menu structure.
     "NAKAJI": 36500,
+    # West Village restaurant (89 Greenwich Avenue); gelato, confirmed
+    # directly on the restaurant's own official site (single-source
+    # exception -- no WebSearch available this round to corroborate);
+    # overall a dinner-menu restaurant, cheapest confirmed item is this
+    # dessert.
+    "NEREA": 1200,
     # Midtown East Greek seafood restaurant; the pan-seared Faroe Island
     # salmon, confirmed directly on the restaurant's own current menu.
     "NERAI": 4000,

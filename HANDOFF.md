@@ -172,19 +172,19 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,465 spots have real prices**, `price_source='hand_checked'`:
+- **1,467 spots have real prices**, `price_source='hand_checked'`:
   - 831 via `api/app/seed/hand_checked_prices.py` (40 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 634 more across **359 independent (non-chain) Manhattan
+  - 636 more across **361 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 326 of
-    the 359 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 328 of
+    the 361 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus two cases
     (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
@@ -351,33 +351,37 @@ Stop-Process -Id <pid> -Force
 
 1. **Most independent (non-chain) spots still have no price data.**
    Chain spots are backfilled (831/10,556 Manhattan spots, see above),
-   634 more are covered by `independent_prices.py` (359
+   636 more are covered by `independent_prices.py` (361
    individually-researched independent Manhattan businesses — this
    passed the proposal's ~300-spot target before the 2026-11-04
    Manhattan-only pivot removed 84 non-Manhattan ones; now back past
-   target after batches 60-72 added 121 more), and students can now
+   target after batches 60-73 added 123 more), and students can now
    submit real prices via `PriceSubmissionButton` (updates the median
    live). Coverage still skews toward mini-chains with several
    Manhattan locations each (more rows per unit of research), and
    single-location coverage up through batch 46 skewed toward
    mid/high-end spots; batch 47 onward shifted to a budget-first
    strategy, batch 57 onward additionally focused specifically on
-   Manhattan, and batches 60-72 (post-pivot, with Manhattan now the
+   Manhattan, and batches 60-73 (post-pivot, with Manhattan now the
    only scope) continued budget-first, batches 61-64 running into a
    persistent shared web-search-budget constraint that capped
    per-batch yield regardless of candidate count until batch 65 ran in
-   a fresh session and confirmed the budget resets per-session (see
+   a fresh session and confirmed the budget resets per-session — but
+   batch 73 then re-exhausted that same long-running session's budget
+   again, confirming this is a recurring cost of staying in one
+   session across many batches rather than a one-time fluke (see
    next-step #4 note); batch 66 also found the candidate-selection
    method needs a manual DB cross-check for chains hiding behind a
    differently-spelled single DOHMH row (see next-step #4 caution),
-   confirmed again in batch 67 (Balade, Beyond Sushi) and batch 69
+   confirmed again in batch 67 (Balade, Beyond Sushi), batch 69
    (Donut Pub, Dear Irving — both missed by the research fork's own
-   flagging and caught only on DB verification); batch 70 fixed the
-   flagging gap by requiring an explicit multi-location check on every
-   candidate, which worked and held in batch 71 (3 flagged concerns,
-   all correctly resolved as closed-sibling cases) and batch 72 (5
+   flagging and caught only on DB verification), and batch 73
+   (Massawa Foods/Masawa); batch 70 fixed the flagging gap by
+   requiring an explicit multi-location check on every candidate,
+   which worked and held in batch 71 (3 flagged concerns, all
+   correctly resolved as closed-sibling cases) and batch 72 (5
    deliberately-included known-chain candidates, all correctly
-   skipped outright by the fork). 326 of the 359 businesses are true
+   skipped outright by the fork). 328 of the 361 businesses are true
    single-location independents, via the `count(*) = 1` query pattern
    documented in next-step #4. That slow pass is ongoing, not
    exhaustive — plenty of true independents remain unpriced.
@@ -451,11 +455,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 359 independent
-   Manhattan businesses, 634 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-07, seventy-two
-   batches). **Still worth doing, lower priority:** only 326 of the
-   359 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 361 independent
+   Manhattan businesses, 636 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-07, seventy-three
+   batches). **Still worth doing, lower priority:** only 328 of the
+   361 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains (plus two edge cases — Roberta's, Dinosaur Bar-B-Que —
    that are multi-location chains in the real world but have only one
@@ -554,6 +558,32 @@ unverified surface:
    check to catch after the fact. This is good confirmation the
    process fix from batch 70 generalizes beyond the cases it was
    originally built to catch.
+   **Batch 73 re-hit the web-search-budget wall from batches 61-64** —
+   this is the same long-running Claude Code session that's been
+   running batches since 60, and by batch 73 it had used its full 200
+   WebSearch allowance again. Confirmed with a one-query test fork
+   before proceeding (hard error, not soft). A fork sharing this
+   session's budget does not get a fresh one — only starting a
+   genuinely new session does, as batch 65 established; that option
+   wasn't exercised here since the task was "keep going" mid-session,
+   not "start fresh." Instead tried the batch-64-style fallback
+   (WebFetch-only on guessed official domains, no WebSearch): yield
+   was low as expected (4 of 22 "priced" vs. the typical 10-17 with
+   WebSearch) and needed *more* scrutiny than usual since there's no
+   secondhand corroboration to catch a bad single source. Two of the
+   fork's 4 were rejected on my own review: "MacDougal Street
+   Alehouse" only had a confirmable beer price (no food item found),
+   breaking the project's "typical meal" convention; "Massawa Foods"
+   (3153 Broadway) turned out to share a near-identical name with
+   "MASAWA" (1239 Amsterdam Avenue) — a differently-spelled Manhattan
+   DOHMH row for what's almost certainly the same brand, the same
+   hidden-chain pattern as batches 66/67/69, caught only by manually
+   broadening the DB search past the address the fork had reported.
+   **Lesson:** a WebFetch-only fallback is usable in a pinch but is a
+   last resort, not a normal operating mode — if a batch hits this
+   wall again, prefer telling the user a fresh session is needed over
+   grinding through a low-yield, higher-risk fallback batch after
+   batch.
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row

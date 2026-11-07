@@ -2,6 +2,20 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-07 — Independent spot price research, batch 73 — WebSearch budget exhausted, WebFetch-only fallback
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" (twice) — this is the same long-running session as batches 60-72, and by now it had used its full 200-WebSearch allowance.
+- **First attempt: 0 of 22 priced, confirmed budget-exhausted.** A fork researching 22 M/N-alphabet candidates (Macaron Cafe, Mah-Ze-Dahr Bakery, Maison Harlem, Maison Pickle, Marie's Crisis, Mark Joseph Steakhouse, May Kaidee, Mei Lai Wah, MacDougal Street Alehouse, Massawa Foods, Manoushe, Nami Nori, Negril Village, Nancy Whiskey Pub, Nepita, Ngon Vietnamese Kitchen, Nica Trattoria, Nerea, Marcellino, Maru, Mamajuana Cafe, Marwin) hit a hard WebSearch error on its very first call — a fork shares the parent session's budget, it doesn't get a fresh one (consistent with the batch 61-65 finding; only a genuinely new Claude Code session resets it). Confirmed independently with a one-query test fork before proceeding further.
+- **Second attempt: WebFetch-only fallback on guessed official domains.** Since a fresh session wasn't available mid-task, tried the batch-64-style fallback (direct WebFetch on guessed domains, no WebSearch) rather than stopping entirely. Yield was low as expected: 4 of 22 "priced," 18 skipped (dead domain guesses, PDF-only or JS-rendered menus, or no prices on the fetched page).
+- **2 of the 4 "priced" items rejected on my own review, not the fork's:**
+  - **MacDougal Street Alehouse's only confirmable item was a Bud Light bottle** (no food prices found on the fetched page) — rejected since a beverage-only price doesn't represent a "typical meal," breaking this project's long-standing convention (every prior entry, even at bars, has been a food item).
+  - **Massawa Foods (3153 Broadway) turned out to share a near-identical name with "MASAWA" (1239 Amsterdam Avenue)** — a different exact DOHMH name at a different address, almost certainly the same Eritrean restaurant brand registered under two spellings, the same hidden-chain pattern flagged in batches 66/67/69. Caught this myself by broadening the DB search past the fork's claimed address; not something the fork (which had no WebSearch to notice the discrepancy) could have caught on its own this round.
+- **2 added:** Maison Harlem (marinated olives, $8.00, single-source exception since no WebSearch was available to corroborate — flagged explicitly), Nerea (gelato, $12.00, same single-source caveat).
+- **Net result:** 2 new spots (634→636 total hand-checked independent spots), 2 new business names (359→361 total); both are true single-location independents (326→328 of 361).
+- **Verified, not assumed:** confirmed exact DB name, address, and `count(*)=1` for both before adding, specifically broadening the DB search for Massawa Foods to catch the Masawa/Massawa naming collision, re-ran the seed script (636 spots across 361 businesses), full pytest suite re-run (46 passed), confirmed no duplicate dict keys before committing.
+- **Lesson for future batches:** when a long session's WebSearch budget runs out mid-project, a WebFetch-only fallback is survivable but much lower-yield (2/22 usable this round vs. the typical 10-17/20-22) and needs *more* scrutiny, not less, since there's no secondhand corroboration to catch a single bad source — both rejections this batch were things a search-equipped fork likely would have caught itself.
+
 ## 2026-11-07 — Independent spot price research, batch 72
 
 - **Who:** Simbarashe, via Claude Code
