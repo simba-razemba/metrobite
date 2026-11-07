@@ -2,6 +2,21 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-07 — Independent spot price research, batch 69
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — candidates from a fresh DB query for unpriced single-location (`count(*)=1`) active Manhattan spots, hand-picked from the D/E-alphabet range for recognizability.
+- **21 candidates researched**, fork again told to report only and explicitly flag any hidden multi-location discovery: Death & Co., Dell'Anima, Despana, Dhamaka, Dirt Candy, Donut Pub, Double Chicken Please, Danji, David's Bagels, Duane Park Patisserie, Edith's Sandwich Counter, El Califa de Leon, Emmett's, Dirty French, Dot's Cafe, Elio's, Eleven B, Dim Sum Bloom, Dragon City, Dear Irving, Dawson 39.
+- **Fork complied with "research and report only"**, and explicitly flagged 3 multi-location risks itself (Edith's Sandwich Counter, Emmett's, Dim Sum Bloom) without unilaterally deciding whether they were safe to price.
+- **14 priced by the fork; 12 actually added after DB verification caught two more hidden-chain cases the fork missed:**
+  - **"DONUT PUB" (203 West 14th St) and "THE DONUT PUB" (740 Broadway) are two separate Manhattan DOHMH rows of the same brand** — the fork priced "Donut Pub" without flagging this; caught on my own DB cross-check and excluded, consistent with the Balade/Beyond Sushi/7th Street Burger precedent.
+  - **"DEAR IRVING" (55 Irving Place), "DEAR IRVING ON BROADWAY" (1717 Broadway), and "FARM TO BURGER / DEAR IRVING ON HUDSON" (310 West 40th St) are three separate Manhattan rows of the same brand** — same issue, also priced by the fork without the flag, also excluded on verification.
+  - **Caught my own near-miss before committing:** while checking the fork's "Edith's Sandwich Counter" multi-location flag, confirmed the Brooklyn sibling location is outside this Manhattan-only dataset (only one Manhattan DOHMH row exists, so the multi-location concern doesn't actually apply here, same as the Roberta's/Dinosaur Bar-B-Que precedent) — but then realized the fork had never actually priced it in the first place (it was in the SKIP section, flagged for multi-location only, no item/price given). Started drafting a docstring for it anyway before catching the missing price and removing the entry entirely, same mistake as batch 67's fabricated Blue Ribbon Fried Chicken price. Lesson restated: resolving a flagged concern is necessary but not sufficient — there still has to be an actual researched price.
+  - The 12 that verified clean and were added: Death & Co., Despana, Dirt Candy (prix-fixe tasting menu, same convention as Eleven Madison Park; distinct DOHMH name from the separate "LITTLE DIRT CANDY"), Double Chicken Please, Danji, David's Bagels, Duane Park Patisserie, El Califa de Leon, Dirty French, Dot's Cafe, Elio's, Eleven B.
+- **7 skipped by the fork**, for genuine reasons: Dell'Anima (upscale, no item under $20), Dhamaka (upscale Michelin Bib Gourmand, cheapest item $22), Edith's Sandwich Counter (flagged multi-location, not priced), Emmett's (flagged — turned out to be two genuine Manhattan rows, "EMMETT'S" and "EMMETT'S ON GROVE"), Dim Sum Bloom (flagged — turned out to be two genuine Manhattan rows, "DIM SUM BLOOM" and "SUPPERBOWL X DIM SUM BLOOM"), Dragon City (generic shared name, no confirmable match), Dawson 39 (no item under $17.53, possible confusion with a differently-named restaurant).
+- **Net result:** 12 new spots (574→586 total hand-checked independent spots), 12 new business names (299→311 total); all 12 are true single-location independents (266→278 of 311).
+- **Verified, not assumed:** confirmed exact DB name, address, and `count(*)=1` for every candidate before adding — catching two hidden-chain cases (Donut Pub, Dear Irving) the fork's own flagging missed, and catching my own near-fabrication on Edith's Sandwich Counter before it reached the dict — re-ran the seed script (586 spots across 311 businesses), full pytest suite re-run (46 passed), confirmed no duplicate dict keys before committing.
+
 ## 2026-11-07 — Independent spot price research, batch 68
 
 - **Who:** Simbarashe, via Claude Code

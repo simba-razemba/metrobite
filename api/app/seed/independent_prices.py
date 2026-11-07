@@ -353,9 +353,64 @@ PRICES: dict[str, int] = {
     # it's the only Harlem/Manhattan DOHMH entry; a Pork Slider, corroborated
     # across two independent menu-aggregator listings ($6.00-$6.50).
     "DINOSAUR BAR-B-QUE": 600,
+    # Midtown Michelin-starred Korean restaurant (346 West 52nd Street);
+    # Kimchi Trio appetizer, corroborated across three independent
+    # secondhand listings.
+    "DANJI": 1400,
+    # East Village bagel shop (273 1st Avenue); a single bagel, confirmed
+    # directly on the shop's own official site.
+    "DAVID'S BAGELS": 175,
+    # East Village cocktail bar (433 East 6th Street); popcorn,
+    # corroborated across three independent secondhand sources -- overall
+    # an $18-23/cocktail menu, cheapest confirmed food item used per this
+    # project's budget-first convention.
+    "DEATH & CO.": 600,
+    # SoHo Spanish tapas cafe/market (408 Broome Street); Tortilla
+    # Serrana, confirmed directly on the cafe's own official site and
+    # corroborated via Tripadvisor.
+    "DESPANA": 500,
+    # Lower East Side bistro (180 Ludlow Street); Toast (brunch side),
+    # corroborated across OpenTable, The Fork, and delivery listings --
+    # overall a $50+/person sit-down spot, cheapest confirmed item used
+    # per this project's budget-first convention.
+    "DIRTY FRENCH": 500,
+    # Lower East Side vegetable-focused restaurant (86 Allen Street,
+    # distinct DOHMH name from the separate "LITTLE DIRT CANDY");
+    # prix-fixe-only five-course tasting menu, confirmed directly on the
+    # restaurant's own official site -- the tasting menu itself is the
+    # "typical meal," same convention used for Eleven Madison Park.
+    "DIRT CANDY": 11800,
+    # Hell's Kitchen cafe (515 West 52nd Street); Bacon Egg & Cheese,
+    # confirmed via the cafe's own Toast ordering page and corroborated
+    # via delivery listings.
+    "DOT'S CAFE": 1050,
+    # Lower East Side cocktail bar (115 Allen Street, World's 50 Best);
+    # Popcorn Chicken, corroborated across two independent secondhand
+    # sources -- overall a $30-50/person menu, cheapest confirmed food
+    # item used per this project's budget-first convention.
+    "DOUBLE CHICKEN PLEASE": 1300,
+    # Tribeca bakery/patisserie (179 Duane Street); a mini cupcake,
+    # confirmed directly on the shop's own official site and
+    # corroborated via Yelp/SinglePlatform.
+    "DUANE PARK PATISSERIE": 300,
     # SoHo bistro/bar (since 1922); a Veggie Burger, confirmed directly on
     # the restaurant's own current dinner menu.
     "EAR INN": 1600,
+    # Flatiron taqueria (20 West 23rd Street, first US location of the
+    # Mexico City taco stand); a Chuleta (Hampshire pork) taco,
+    # corroborated across three independent press sources (Tasting
+    # Table, Time Out, Infatuation).
+    "EL CALIFA DE LEON": 699,
+    # Lower East Side/East Village pizzeria (174 Avenue B); a cheese
+    # slice, corroborated across Tripadvisor and delivery-platform
+    # listings.
+    "ELEVEN B": 459,
+    # Yorkville/UES Italian restaurant (1621 2nd Avenue); a soup
+    # (Minestrone/Tortellini In Brodo/Stracciatella, all same price),
+    # corroborated across Tripadvisor and Yelp/SinglePlatform -- overall
+    # a $100-150/person sit-down spot, cheapest confirmed item used per
+    # this project's budget-first convention.
+    "ELIO'S": 800,
     # Flatiron Michelin 3-star restaurant (plant-based tasting menu);
     # prix-fixe-only, no a la carte -- the tasting menu itself is the
     # "typical meal." Corroborated across multiple menu-aggregator sites,
