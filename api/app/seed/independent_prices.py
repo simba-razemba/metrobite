@@ -201,6 +201,50 @@ PRICES: dict[str, int] = {
     # Balthazar restaurant); a plain butter croissant, confirmed
     # directly on the bakery's own official menu site.
     "BALTHAZAR BAKERY": 550,
+    # SoHo French brasserie (80 Spring Street); Homemade Donuts, confirmed
+    # directly on the restaurant's own current menu -- overall an upscale
+    # sit-down spot, but this is the cheapest confirmed item per this
+    # project's budget-first convention. Distinct DOHMH name from the
+    # adjacent "BALTHAZAR BAKERY" above (same address, separate business).
+    "BALTHAZAR": 300,
+    # Little Italy coal-oven pizzeria (191 Grand Street); 12" cheese
+    # pizza, corroborated across two independent delivery-platform
+    # listings.
+    "BABY JOHN'S PIZZERIA": 2200,
+    # Lower East Side Japanese cocktail bar (245 Eldridge Street); Nori
+    # Chips, confirmed directly on the bar's own current food menu.
+    "BAR GOTO": 600,
+    # West Village Italian restaurant (113 Horatio Street); Pane e Olio
+    # (focaccia, breadsticks, olive oil), confirmed directly on the
+    # restaurant's own current menu -- overall a $31-50/person sit-down
+    # spot, cheapest item used per this project's budget-first convention.
+    "BARBUTO": 800,
+    # Lower East Side Mexican/agave bar (253 Broome Street); hand-made
+    # tortillas, confirmed directly on the restaurant's own current
+    # dinner menu.
+    "BARRIO CHINO": 300,
+    # East Village pizzeria (59 1st Avenue); a cheese slice, corroborated
+    # across two independent delivery-platform listings.
+    "BASILICO PIZZERIA": 400,
+    # Midtown Asian-inspired bakery/cafe (253 West 51st Street); a Cream
+    # Puff, corroborated across two independent secondhand listings.
+    "BIBBLE AND SIP": 390,
+    # West Village pizzeria (69 7th Avenue South); a cheese slice,
+    # confirmed directly on the restaurant's own current menu.
+    "BLEECKER STREET PIZZA": 300,
+    # East Village fried-chicken counter (94 Avenue C); a biscuit,
+    # corroborated across two independent delivery-platform listings.
+    "BOBWHITE COUNTER": 155,
+    # West Village Mediterranean/Israeli restaurant (611 Hudson Street);
+    # Za'atar Pita (2 pieces), corroborated across two independent
+    # secondhand listings -- overall a $31-50/person sit-down spot,
+    # cheapest item used per this project's budget-first convention.
+    "BALABOOSTA": 400,
+    # Little Italy Italian restaurant (55 East Houston Street, commonly
+    # known as "Emilio's Ballato" though DOHMH registers it simply as
+    # "BALLATO"); a Mista mixed house salad, corroborated across
+    # independent aggregated menu listings.
+    "BALLATO": 900,
     # East Village Italian restaurant, famous for tableside cheese-wheel
     # pasta; the signature Tonnarelli Cacio e Pepe.
     "CACIO & PEPE": 2600,
