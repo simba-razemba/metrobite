@@ -424,6 +424,50 @@ PRICES: dict[str, int] = {
     # operating establishments; French Fries, confirmed directly on the
     # restaurant's own current food menu.
     "FANELLI CAFE": 1000,
+    # Midtown fast-casual Mexican (245 West 46th Street, same brand has
+    # NJ locations only, this is its sole NYC spot); Build Your Own
+    # Tacos, corroborated across two independent delivery-platform
+    # listings.
+    "FOLKLORE ARTISANAL TACOS": 1199,
+    # Midtown British fast-casual (31 West 52nd Street, a single current
+    # location, expansion planned but not yet opened); Vegan Tofu Set
+    # Fieldtray, confirmed via the restaurant's own Toast ordering page
+    # and corroborated via press (nrn.com).
+    "FARMER J": 1495,
+    # Historic Little Italy bakery (195 Grand Street, since 1892); a
+    # Cannolo Siciliano, confirmed directly on the bakery's own official
+    # site and corroborated via delivery listings.
+    "FERRARA'S": 650,
+    # NoHo Thai restaurant (55 Bond Street, a second location exists in
+    # Williamsburg, Brooklyn but this is the only Manhattan DOHMH row,
+    # same precedent as Roberta's/Dinosaur Bar-B-Que); Calamari or Hat
+    # Yai Fried Chicken (same price), corroborated across two
+    # independent sources -- overall a $30-50/person menu, cheapest
+    # confirmed small plate used per this project's budget-first
+    # convention.
+    "FISH CHEEKS": 1200,
+    # UES seafood restaurant (1431 3rd Avenue, no other Manhattan DOHMH
+    # row under this exact name found despite an unverified secondhand
+    # mention of a second location); Fish Tacos, corroborated across two
+    # independent sources -- overall a $30-80/person menu, cheapest
+    # confirmed item used per this project's budget-first convention.
+    "FLEX MUSSELS": 1800,
+    # Historic FiDi tavern (54 Pearl Street, since 1762); a warm
+    # baguette with herb butter and sea salt, confirmed directly on the
+    # tavern's own official site and corroborated via Yelp.
+    "FRAUNCES TAVERN": 600,
+    # TriBeCa French brasserie (241 West Broadway, distinct DOHMH name
+    # from the separate "FRENCHETTE BAKERY" locations); Pain Maison
+    # (demi baguette, butter, radish), confirmed directly on the
+    # restaurant's own official site and corroborated via Yelp --
+    # overall a $31-50/person menu, cheapest confirmed item used per
+    # this project's budget-first convention.
+    "FRENCHETTE": 1200,
+    # Gramercy-area pie shop (439 3rd Avenue, the famous flagship is in
+    # Brooklyn but this is the only Manhattan DOHMH row, same precedent
+    # as Roberta's/Dinosaur Bar-B-Que); a pie slice, confirmed directly
+    # on the shop's own official site and corroborated via Menupages.
+    "FOUR & TWENTY BLACKBIRDS": 600,
     # Chinatown, Manhattan Cantonese roast-meats institution (Bourdain
     # favorite); Roast Pork on Rice, confirmed directly on the
     # restaurant's own current menu page.
@@ -439,6 +483,46 @@ PRICES: dict[str, int] = {
     # Balls, corroborated across two independent menu-aggregator listings
     # that agree on this price.
     "GROTTA AZZURRA": 1395,
+    # Inwood Spanish tapas bar (575 West 207th Street); Patatas Bravas,
+    # corroborated across two independent secondhand listings.
+    "GALICIA TAPAS": 900,
+    # Historic Midtown steakhouse (228 West 52nd Street); a Baked
+    # Potato, French Fries, or Sauteed Onions side (same price),
+    # corroborated across two independent sources -- overall a
+    # $39+/entree menu, cheapest confirmed side used per this project's
+    # budget-first convention.
+    "GALLAGHER'S": 900,
+    # Little Italy Italian restaurant (161 Mulberry Street); Espresso
+    # Tiramisu or New York Cheesecake (same price), confirmed directly
+    # on the restaurant's own official site and corroborated via Yelp --
+    # overall a $30-50/person menu, cheapest confirmed item used per
+    # this project's budget-first convention.
+    "GELSO & GRAND": 1200,
+    # Financial District Italian restaurant (5 Gold Street); a Vongole
+    # Cocktail (fresh clams), corroborated across two independent
+    # sources -- overall a $31-50/person menu, cheapest confirmed item
+    # used per this project's budget-first convention.
+    "GIARDINO D'ORO": 1595,
+    # SoHo bakery (180 Mulberry Street, a related "Goat Bakeshop
+    # Newark" location exists in New Jersey but this is the only NYC
+    # location found); a croissant, confirmed directly on the bakery's
+    # own official site and corroborated via a delivery listing.
+    "GOAT BAKESHOP": 290,
+    # Two Bridges/Chinatown diner (123 Madison Street); a Chinatown Egg
+    # Sando, corroborated across two independent delivery-platform
+    # listings.
+    "GOLDEN DINER": 1400,
+    # Chinatown steamed-bun bakery (143 Mott Street, cash-only, no
+    # official site); a plain steam bun, corroborated across two
+    # independent secondhand sources (flagged exception) -- a
+    # secondhand listing's "Sunset Park" tag appears to be a
+    # listing-site error, not independently corroborated as a real
+    # second location.
+    "GOLDEN STEAMER": 80,
+    # East Village cocktail bar/raw bar (134 1st Avenue); a Wild
+    # Seawanhaka Oyster (each), corroborated across two independent
+    # sources.
+    "GOODNIGHT SONNY": 285,
     # Koreatown Korean vegetarian restaurant (shoes-off, floor seating);
     # a bibimbap.
     "HANGAWI": 2600,

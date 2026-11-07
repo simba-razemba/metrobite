@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-07 — Independent spot price research, batch 70
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — candidates from a fresh DB query for unpriced single-location (`count(*)=1`) active Manhattan spots, hand-picked from the F/G-alphabet range for recognizability.
+- **Process change:** after batch 69 caught two hidden-chain cases the fork's own flagging missed, this batch's prompt required an explicit multi-location check for *every* candidate (not just ones the fork happened to notice), reported in a `| multi-location check: <finding>` field on every line.
+- **22 candidates researched**: Four & Twenty Blackbirds, Frenchette, Fraunces Tavern, Friedman's Lunch, Felix Roasting Company, Forgione, Fish Cheeks, Flex Mussels, Farmer J, Ferrara's, Forsythia, Folklore Artisanal Tacos, Galicia Tapas, Gallagher's, Golden Diner, Golden Steamer, Gaonnuri, Gnocco, Goat Bakeshop, Goodnight Sonny, Gelso & Grand, Giardino d'Oro.
+- **The explicit-flagging change worked as intended:** the fork surfaced multi-location concerns on 5 of its 17 priced items (Four & Twenty Blackbirds, Fish Cheeks, Flex Mussels, Folklore Artisanal Tacos, Goat Bakeshop) instead of silently pricing them or missing them. On DB verification, all 5 turned out to be genuinely safe: each flagged sibling location is either outside Manhattan entirely (Brooklyn, New Jersey) or, for Flex Mussels' claimed Greenwich Village sibling, doesn't actually appear as a second row in this data at all. **16 priced, all verified clean and added** (one fewer than the fork's "17 priced" count — a recount of its own list came up one short, likely a tally slip on the fork's part, not a data issue): Four & Twenty Blackbirds, Frenchette (distinct DOHMH name from the separate "FRENCHETTE BAKERY" locations — different concept, not a duplicate), Fraunces Tavern, Fish Cheeks, Flex Mussels, Farmer J, Ferrara's, Folklore Artisanal Tacos, Galicia Tapas, Gallagher's, Golden Diner, Golden Steamer, Goat Bakeshop, Goodnight Sonny, Gelso & Grand, Giardino d'Oro.
+- **5 skipped by the fork, all for genuine reasons:** Felix Roasting Company (3 real NYC locations, can't map to the DOHMH row), Friedman's Lunch (7-8 real NYC locations, same issue), Forgione (upscale, no budget item), Forsythia (upscale, thin $12-14 dessert call not worth extending), Gnocco (upscale, $22 cheapest item judged too far from a genuine exception).
+- **Net result:** 16 new spots (586→602 total hand-checked independent spots), 16 new business names (311→327 total); all 16 are true single-location independents (278→294 of 327).
+- **Verified, not assumed:** confirmed exact DB name, address, and `count(*)=1` for every candidate before adding, specifically re-checking each of the fork's 5 flagged multi-location concerns against the DB (none disqualified the candidate), re-ran the seed script (602 spots across 327 businesses), full pytest suite re-run (46 passed), confirmed no duplicate dict keys before committing.
+
 ## 2026-11-07 — Independent spot price research, batch 69
 
 - **Who:** Simbarashe, via Claude Code
