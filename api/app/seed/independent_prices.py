@@ -253,6 +253,77 @@ PRICES: dict[str, int] = {
     # entree price as the representative figure, not the $95 dinner
     # prix fixe or the $60-80 full entree range (flagged as an estimate).
     "CAFE BOULUD": 7500,
+    # Lower East Side French cafe (26 East 60th Street, distinct DOHMH
+    # name from the separate "LE BILBOQUET" and "FLEMING BY LE
+    # BILBOQUET"); a croissant, corroborated across two independent
+    # delivery-platform listings.
+    "CAFE BILBOQUET": 500,
+    # Midtown Szechuan restaurant (59 West 37th Street); Scallion
+    # Pancakes, corroborated across two independent sources -- overall a
+    # $30-50/person sit-down spot, cheapest item used per this project's
+    # budget-first convention.
+    "CAFE CHINA": 800,
+    # East Village Tibetan restaurant (78 East 1st Street); a Paratha
+    # bread, corroborated across two independent secondhand listings.
+    "CAFE HIMALAYA": 375,
+    # Nolita cafe (162 East Broadway, DOHMH address -- note some
+    # secondhand sources instead describe a well-known Mott Street
+    # location of the same name; only one Manhattan row under this exact
+    # name exists in this data); an espresso, corroborated across two
+    # independent delivery-platform listings.
+    "CAFE GITANE": 375,
+    # Nolita coffee shop (149 Elizabeth Street); an espresso, confirmed
+    # directly on the shop's own official site.
+    "CAFE INTEGRAL": 300,
+    # Lower East Side Austrian restaurant (79 Orchard Street); a pretzel
+    # with spreads (lunch), confirmed on the restaurant's own site and
+    # corroborated via a delivery listing -- overall a $31-50/person
+    # sit-down spot, cheapest item used per this project's budget-first
+    # convention.
+    "CAFE KATJA": 550,
+    # UES vegan restaurant (386 3rd Avenue); Soup of the Day, confirmed
+    # directly on the restaurant's own official site.
+    "CANDLE CAFE": 1100,
+    # UES old-school Italian restaurant (1382 1st Avenue); a Caesar
+    # Salad, corroborated across two independent secondhand sources --
+    # overall a $50+/person sit-down spot, cheapest confirmed item used
+    # per this project's budget-first convention (flagged as a judgment
+    # call since this is pricier than most budget-first exceptions).
+    "CAMPAGNOLA": 1595,
+    # Harlem bakery (186 East 116th Street); a plain croissant,
+    # corroborated across two independent sources.
+    "CAPRI BAKERY": 400,
+    # Harlem Caribbean restaurant (280 Lenox Avenue); Mac and Cheese
+    # (side), corroborated across two independent delivery-platform
+    # listings.
+    "CARIBBEAN STARR": 600,
+    # East Village Michoacan-style taqueria (210 East 3rd Street); a
+    # taco, confirmed directly on the restaurant's own official site and
+    # corroborated via press coverage (Hell Gate, Forbes).
+    "CARNITAS RAMIREZ": 500,
+    # West Village British tearoom (110 Greenwich Avenue); a Scottish
+    # Cheddar with Lettuce and Tomato cold sandwich, confirmed via the
+    # restaurant's own Toast ordering page and corroborated via Menupages.
+    "CARRY ON TEA & SYMPATHY": 900,
+    # Midtown West sandwich/pizza counter (760 8th Avenue); a slice,
+    # confirmed directly on the shop's own official site and corroborated
+    # via Menupages.
+    "CARVE UNIQUE SANDWICHES": 445,
+    # Flatiron Michelin-starred Spanish restaurant (52 Irving Place,
+    # exact DOHMH name includes the "/ BAR JAMON" suffix); Pan Con
+    # Tomate, corroborated across two independent secondhand sources
+    # (flagged exception -- no official menu page found) -- overall an
+    # upscale sit-down spot, cheapest confirmed tapas item used per this
+    # project's budget-first convention.
+    "CASA MONO / BAR JAMON": 800,
+    # East Village Japanese teahouse (230 East 9th Street); 2 Kind of
+    # Pickles appetizer, corroborated across two independent secondhand
+    # sources.
+    "CHA-AN TEAHOUSE": 150,
+    # UES/Lenox Hill dim sum restaurant (1134 1st Avenue); a steamed dim
+    # sum item (e.g. Har Gow), corroborated across two independent
+    # delivery-platform listings.
+    "CHA DIM SUM CHINESE CUISINE": 799,
     # Nolita Cuban-Mexican cafe (17 Prince Street), famous for its
     # street-style grilled corn with chipotle mayo and cotija,
     # confirmed on the restaurant's own current menu.

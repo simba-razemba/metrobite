@@ -2,6 +2,18 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-07 — Independent spot price research, batch 68
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — candidates from a fresh DB query for unpriced single-location (`count(*)=1`) active Manhattan spots, hand-picked from the C-alphabet range for recognizability.
+- **22 candidates researched**, fork again told to report only and explicitly flag (not silently decide) any hidden multi-location discovery: Cafe Gitane, Cafe Integral, Cafe Katja, Candle Cafe, Cha-An Teahouse, Carry On Tea & Sympathy, Carve Unique Sandwiches, Casa Mono / Bar Jamon, Cafe D'Alsace, Cafe Fiorello, Carnitas Ramirez, Capri Bakery, Cassidy's Pub, Cafe Himalaya, Cafe China, Cha Dim Sum Chinese Cuisine, Calexico, Campagnola, Carlo's Bake Shop, Cafe Bilboquet, Cafecito, Caribbean Starr.
+- **Fork complied with "research and report only"** again (no WebSearch budget issues this run either — the fresh-session fix from batch 65 continues to hold).
+- **16 priced, all verified clean and added:** Cafe Gitane, Cafe Integral, Cafe Katja, Candle Cafe, Cha-An Teahouse, Carry On Tea & Sympathy, Carve Unique Sandwiches, Casa Mono / Bar Jamon (verified the exact DOHMH name includes the "/ BAR JAMON" suffix), Carnitas Ramirez, Capri Bakery, Cafe Himalaya, Cafe China, Cha Dim Sum Chinese Cuisine, Campagnola, Cafe Bilboquet (distinct DOHMH name from the separate, unrelated "LE BILBOQUET" and "FLEMING BY LE BILBOQUET"), Caribbean Starr. No hidden-multi-location issues this batch — "Candle Cafe West" and a second "Cafe Gitane" the fork half-flagged turned out not to exist as separate DOHMH rows in this data.
+- **6 skipped by the fork, all for genuine reasons:** Cafe D'Alsace, Cafe Fiorello, Cassidy's Pub (no item under $18 found, didn't feel confident calling anything a true "budget item"), Calexico (confirmed multi-location chain, can't map to the DOHMH row), Carlo's Bake Shop (the "Cake Boss" Hoboken-based chain, multi-location), Cafecito (Yelp shows a same-name location as CLOSED — flagged for a status cross-check rather than priced; turned out the DB row's address, 111 Chrystie St, doesn't even match the closed listing's 185 Avenue C, so may be a non-issue, but left skipped out of caution since no clean confirmation either way).
+- **Judgment call, included:** Campagnola's cheapest confirmed item (Caesar Salad, $15.95) is pricier than most budget-first exceptions used so far — flagged explicitly by the fork. Kept it since this project has long-standing precedent (Cafe Boulud $75, Hangawi $26, Estela $32, Marea $41) of pricing upscale restaurants by their cheapest confirmable item regardless of how "cheap" that item actually is in absolute terms, as long as it's genuinely the lowest-priced thing on the menu.
+- **Net result:** 16 new spots (558→574 total hand-checked independent spots), 16 new business names (283→299 total); all 16 are true single-location independents (250→266 of 299).
+- **Verified, not assumed:** confirmed exact DB name, address, and `count(*)=1` for every candidate before adding, re-ran the seed script (574 spots across 299 businesses), full pytest suite re-run (46 passed), confirmed no duplicate dict keys before committing.
+
 ## 2026-11-07 — Independent spot price research, batch 67
 
 - **Who:** Simbarashe, via Claude Code
