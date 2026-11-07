@@ -957,6 +957,98 @@ PRICES: dict[str, int] = {
     # lunch, the cheapest confirmable meal at this fine-dining venue,
     # confirmed on the restaurant's own site.
     "MANHATTA": 6500,
+    # SoHo restaurant (130 Prince Street); cream biscuits with country
+    # ham, confirmed on Yelp/The Infatuation.
+    "MANUELA": 1600,
+    # TriBeCa restaurant (134 Reade Street); Chili Lobster Roll,
+    # confirmed on Yelp's menu listing.
+    "MARC FORGIONE": 2000,
+    # Times Square resort restaurant (560 7th Avenue); Cheeseburger in
+    # Paradise, confirmed via an Uber Eats listing.
+    "MARGARITAVILLE": 2299,
+    # Greenwich Village restaurant (54 Carmine Street); Old Bay Spiced
+    # Fries, confirmed on Yelp's menu listing.
+    "MARKET TABLE": 1500,
+    # Upper West Side restaurant (1018 Amsterdam Avenue); a Margherita
+    # pizza, confirmed via its own ordering page/DoorDash.
+    "MARLOW BISTRO": 1400,
+    # Upper East Side restaurant (1022 Lexington Avenue); Deviled Eggs
+    # with Caviar-Beet, confirmed on the restaurant's own site.
+    "MARLOW EAST": 2500,
+    # Hell's Kitchen French restaurant (630 9th Avenue); French Onion
+    # Soup, confirmed on the restaurant's own site/Yelp.
+    "MARSEILLE": 1600,
+    # Greenwich Village Japanese restaurant (546 Laguardia Place, since
+    # 1991); a Yakko appetizer, confirmed on the restaurant's own site.
+    "MARUMI": 350,
+    # Upper East Side Italian restaurant (1483 First Avenue); Tiramisu,
+    # confirmed on the restaurant's own site.
+    "MARUZZELLA": 1200,
+    # Midtown location of the national Mastro's steakhouse chain (1285
+    # Avenue of the Americas, its sole Manhattan location); Oysters on
+    # the Half Shell (small plate), confirmed on the restaurant's own
+    # menu and corroborated by delivery-platform listings.
+    "MASTRO'S STEAKHOUSE": 900,
+    # Upper East Side sushi spot (411 East 70th Street); a California
+    # roll, confirmed via menupages.
+    "MATSU SUSHI": 700,
+    # Upper East Side Mexican restaurant (1191 1st Avenue, chef Richard
+    # Sandoval); housemade churros, confirmed on Yelp/OpenTable.
+    "MAYA": 1400,
+    # Upper East Side Mexican restaurant (316 East 86th Street); the
+    # cheapest guacamole/nachos/queso tier, confirmed via menupix/Yelp.
+    "MAZ MEZCAL": 1295,
+    # Upper East Side Italian restaurant (1260 2nd Avenue); Bruschetta,
+    # confirmed via DoorDash/Yelp listings.
+    "MEDITERRANEO": 1900,
+    # Chinatown bakery (26 Pell Street, since 1967); a plain or
+    # pineapple bun, confirmed via menu-collector listings.
+    "MEE SUM CAFE": 90,
+    # Lower East Side Bulgarian bar (113 Ludlow Street); French fries,
+    # confirmed via restaurantguru.
+    "MEHANATA": 600,
+    # Chinatown bakery (125 Mott Street); a plain or pineapple bun,
+    # confirmed via allmenus/mapquest listings.
+    "MANNA HOUSE": 90,
+    # Two Bridges/Chinatown bakery (27 Catherine Street); a cocktail
+    # bun, the cheapest actual food item (a listed hot coffee is cheaper
+    # but doesn't satisfy this project's typical-meal convention),
+    # confirmed via menupix/wanderlog listings.
+    "MANNA ONE": 150,
+    # Upper West Side restaurant (225 Columbus Avenue); Brie Sur Toast,
+    # confirmed on Yelp's menu listing.
+    "MANNY'S BISTRO": 1600,
+    # Washington Heights Spanish restaurant (4161 Broadway); Ensalada
+    # Manolo or Caldo Gallego, confirmed via allmenus.
+    "MANOLO TAPAS RESTAURANT": 500,
+    # Upper East Side coffee shop (1592 3rd Avenue); a croissant or
+    # standard muffin, confirmed via the shop's own site/Yelp.
+    "MARATHON COFFEE": 500,
+    # Murray Hill/Midtown East Indian restaurant (64 East 34th Street);
+    # garlic naan, confirmed via DoorDash/Yelp.
+    "MASALA KING": 500,
+    # Greenwich Village Indian restaurant (194 Bleecker Street);
+    # samosas, confirmed via DoorDash/menupages.
+    "MASALA TIMES": 1200,
+    # Flatiron/NoMad restaurant (45 East 30th Street, opened 2010);
+    # wings or deviled eggs, confirmed via pricelisto/DoorDash.
+    "MASON JAR": 1000,
+    # Flatiron Russian restaurant (41 East 20th Street); a pirozhok,
+    # confirmed via allmenus/the restaurant's own site -- part of an
+    # international restaurant group (Ginza Project) but this is its
+    # only Manhattan location.
+    "MARI VANNA": 720,
+    # Flatiron restaurant (238 Madison Avenue, part of the La Sirene
+    # group); Salade du marche, confirmed on the restaurant's own site
+    # -- distinct concept/address from its sibling restaurants under
+    # different names, not a duplicate location.
+    "MARGAUX BY LA SIRENE": 1300,
+    # Lower East Side bar (66 Rivington Street); a hot pretzel with
+    # mustard, confirmed via mapquest listings.
+    "MARSHALL STACK": 500,
+    # Hell's Kitchen Japanese restaurant (783 9th Avenue); corn ribs,
+    # confirmed on the restaurant's own site/Yelp.
+    "MANHATTO": 1400,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.
