@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-07 — Independent spot price research, batch 72
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — candidates from a fresh DB query for unpriced single-location (`count(*)=1`) active Manhattan spots, hand-picked from the J/K/L-alphabet range for recognizability.
+- **22 candidates researched**, with the same explicit-multi-location-check requirement from batches 70-71, this time deliberately including several candidates known in advance to likely be multi-location (Lady M, Laduree, La Maison du Chocolat, La Sandwicherie, K. Minamoto) to test whether the check reliably catches real chains outright: Jeju Noodle Bar, Jones Wood Foundry, Katana Kitten, Kashkaval Garden, Kenka, Julius', Kellari Taverna, Kashmir 9, Kabawa / Bar Kabawa, L'Express, La Bonne Soupe, La Goulue, La Burdick Chocolate, La Caridad 72, Lady M Cake Boutique, La Maison du Chocolat, La Sandwicherie, Laduree Soho, La Mercerie, Kaiten Zushi Nomad, K. Minamoto, La Grande Boucherie.
+- **The check worked as designed:** all 5 of the deliberately-planted multi-location candidates were correctly skipped outright by the fork with real evidence (Lady M: 3+ Manhattan addresses; La Maison du Chocolat: 5 Manhattan boutiques; La Sandwicherie: 2 Manhattan locations under slightly different Yelp names; Laduree: 4 Manhattan locations; K. Minamoto: 2-3 Manhattan stores). No hidden-chain false negatives reached my DB verification step this batch.
+- **17 priced, all verified clean and added:** Jeju Noodle Bar, Jones Wood Foundry, Julius', Kabawa / Bar Kabawa (prix-fixe tasting menu, same convention as Eleven Madison Park/Dirt Candy; exact DOHMH name includes the "/ BAR KABAWA" suffix), Katana Kitten, Kaiten Zushi Nomad (exact DOHMH name confirmed to include "NOMAD," resolving the fork's own naming uncertainty), Kashkaval Garden, Kashmir 9, Kellari Taverna, Kenka, L'Express, La Bonne Soupe, La Burdick Chocolate (DB confirms only one active Manhattan row despite a reported second storefront that apparently never materialized), La Caridad 72, La Goulue, La Grande Boucherie (exact DOHMH name is "LA GRANDE BOUCHERIE AND KAISEKI ROOM," with suffix), La Mercerie.
+- **5 skipped by the fork, all for confirmed real multi-location**, as intended by this batch's design: Lady M Cake Boutique, La Maison du Chocolat, La Sandwicherie, Laduree Soho, K. Minamoto.
+- **Net result:** 17 new spots (617→634 total hand-checked independent spots), 17 new business names (342→359 total); all 17 are true single-location independents (309→326 of 359).
+- **Verified, not assumed:** confirmed exact DB name, address, and `count(*)=1` for every candidate before adding, re-ran the seed script (634 spots across 359 businesses), full pytest suite re-run (46 passed), confirmed no duplicate dict keys before committing.
+
 ## 2026-11-07 — Independent spot price research, batch 71
 
 - **Who:** Simbarashe, via Claude Code

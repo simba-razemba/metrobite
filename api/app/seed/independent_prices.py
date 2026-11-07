@@ -671,6 +671,19 @@ PRICES: dict[str, int] = {
     # 14" "John's Original" cheese pizza, confirmed directly on the
     # restaurant's own current menu.
     "JOHN'S PIZZERIA": 2200,
+    # West Village Michelin-starred Korean restaurant (679 Greenwich
+    # Street); Gochujang Bokum, confirmed via the restaurant's own
+    # ordering platform and corroborated via a second source -- overall
+    # a $31-50/person menu, cheapest confirmed item used per this
+    # project's budget-first convention.
+    "JEJU NOODLE BAR": 1200,
+    # UES British gastropub (401 East 76th Street); English Pea Soup,
+    # confirmed directly on the restaurant's own official site.
+    "JONES WOOD FOUNDRY": 1000,
+    # West Village bar (159 West 10th Street, NYC's oldest continuously
+    # operating gay bar, cash-only); a hot dog, corroborated across two
+    # independent sources.
+    "JULIUS'": 300,
     # Historic Midtown steakhouse (est. 1885); their signature mutton chop
     # dinner entree, confirmed directly on the restaurant's own menu page.
     "KEENS STEAKHOUSE": 7300,
@@ -686,6 +699,38 @@ PRICES: dict[str, int] = {
     # Guggenheim; the Chef's Tasting Menu, confirmed directly on the
     # restaurant's own current menu.
     "KAPPO MASA": 35000,
+    # East Village Momofuku Caribbean fine-dining restaurant (8 Extra
+    # Place, exact DOHMH name includes the "/ BAR KABAWA" suffix);
+    # prix-fixe-only three-course tasting menu, confirmed directly on
+    # the restaurant group's own official site -- the tasting menu
+    # itself is the "typical meal," same convention as Eleven Madison
+    # Park/Dirt Candy.
+    "KABAWA / BAR KABAWA": 15000,
+    # West Village cocktail bar (531 Hudson Street); Delicious
+    # Cucumbers, confirmed directly on the bar's own official site.
+    "KATANA KITTEN": 1000,
+    # NoMad conveyor-belt sushi restaurant (276 5th Avenue); Aburi
+    # Salmon Mayo Nigiri, corroborated across two independent sources.
+    "KAITEN ZUSHI NOMAD": 450,
+    # Hell's Kitchen Mediterranean restaurant (852 9th Avenue); choice
+    # of one tapas (8 oz), corroborated across two independent sources
+    # and partially confirmed via the restaurant's own site's
+    # happy-hour tapas price.
+    "KASHKAVAL GARDEN": 900,
+    # Garment District Pakistani/Indian halal restaurant (478 9th
+    # Avenue); a Vegetable Samosa (one piece), corroborated across two
+    # independent sources.
+    "KASHMIR 9": 199,
+    # Midtown Greek restaurant (19 West 44th Street); a single spread
+    # (any variety), confirmed directly on the restaurant's own
+    # official site -- overall a $42.95+ prix-fixe-leaning menu,
+    # cheapest confirmed a la carte item used per this project's
+    # budget-first convention.
+    "KELLARI TAVERNA": 1295,
+    # East Village izakaya (25 St Marks Place, cash-only); a Kawa
+    # (chicken skin) skewer, corroborated across two independent
+    # sources.
+    "KENKA": 300,
     # Lower East Side Greek restaurant; the lamb chops, confirmed
     # directly on the restaurant's own current menu.
     "KIKI'S": 3125,
@@ -709,6 +754,43 @@ PRICES: dict[str, int] = {
     # Montanarine fried-dough starter, confirmed on the restaurant's
     # own current menu as its cheapest item.
     "KESTE": 900,
+    # Flatiron French bistro (249 Park Avenue South); a croissant,
+    # corroborated across two independent sources.
+    "L'EXPRESS": 500,
+    # Midtown West French bistro (48 West 55th Street); a small bowl of
+    # soup, corroborated across two independent sources -- overall a
+    # $31-50/person menu, cheapest confirmed item used per this
+    # project's budget-first convention.
+    "LA BONNE SOUPE": 700,
+    # SoHo chocolate shop (156 Prince Street; the official site's
+    # current store-locator lists only this one NYC location despite a
+    # reported second Flatiron storefront that doesn't appear to have
+    # materialized); a single chocolate mousse, confirmed directly on
+    # the brand's own official site and corroborated via Yelp.
+    "LA BURDICK CHOCOLATE": 550,
+    # UWS Cuban-Chinese restaurant (130 West 72nd Street); Chicken
+    # Noodle Soup (small/16oz), corroborated across two independent
+    # delivery-platform sources.
+    "LA CARIDAD 72": 600,
+    # UES French restaurant (29 East 61st Street; "Omar's at La Goulue"
+    # is a related late-night concept at the same address, not a
+    # separate location); Oeufs mimosa (deviled eggs), confirmed
+    # directly on the restaurant's own official site -- overall a
+    # $50+/person menu, cheapest confirmed item used per this project's
+    # budget-first convention.
+    "LA GOULUE": 1200,
+    # Midtown French brasserie/steakhouse (145 West 53rd Street, exact
+    # DOHMH name includes the "AND KAISEKI ROOM" suffix; a related
+    # restaurant group operates other differently-named concepts --
+    # Boucherie Union Square, Boucherie West Village, Petite Boucherie
+    # -- not duplicates of this one); Palourdes (raw clams, per piece),
+    # corroborated across two independent sources.
+    "LA GRANDE BOUCHERIE AND KAISEKI ROOM": 350,
+    # SoHo French bistro (53 Howard Street, inside the Roman and
+    # Williams Guild); Eggs Mimosa, corroborated across two independent
+    # sources -- overall a $31-50/person menu, cheapest confirmed item
+    # used per this project's budget-first convention.
+    "LA MERCERIE": 400,
     # Nolita pizzeria claiming to be America's first (est. 1905); the
     # Original Margherita, large 16" size -- consistent across sources.
     "LOMBARDI'S": 2450,
