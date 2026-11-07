@@ -891,6 +891,72 @@ PRICES: dict[str, int] = {
     # restaurant's own official site (single-source exception -- no
     # WebSearch available this round to corroborate).
     "MAISON HARLEM": 800,
+    # Financial District bakery (225 Liberty Street); a croissant,
+    # confirmed via Yelp's menu listing.
+    "MAH ZE DAHR BAKERY": 540,
+    # Upper West Side pickle-themed restaurant (2309 Broadway); the
+    # pickle appetizer, confirmed via a Toast ordering page.
+    "MAISON PICKLE": 800,
+    # FiDi steakhouse (261 Water Street); the Sizzling Canadian Bacon
+    # appetizer, confirmed on Yelp's menu listing.
+    "MARK JOSEPH STEAKHOUSE": 1400,
+    # Lower East Side vegan Thai restaurant (215 East Broadway); Pumpkin
+    # Hummus, confirmed on the restaurant's own site.
+    "MAY KAIDEE": 1400,
+    # Chinatown bakery (41 Mott Street); a roast pork bun, confirmed on
+    # Yelp's menu listing.
+    "MEI LAI WAH": 275,
+    # Lower East Side Lebanese spot (403 Grand Street); a zaatar
+    # manousheh, confirmed via DoorDash/ezCater listings.
+    "MANOUSHEH": 600,
+    # West Village hand-roll bar (33 Carmine Street); shishito peppers,
+    # confirmed on Yelp's menu listing.
+    "NAMI NORI": 1300,
+    # Greenwich Village Jamaican restaurant (70 West 3rd Street); a beef
+    # patty, confirmed via a DoorDash listing.
+    "NEGRIL VILLAGE": 800,
+    # Tribeca dive bar (1 Lispenard Street); a hamburger, confirmed
+    # across two independent menu-aggregator listings.
+    "NANCY WHISKEY PUB": 700,
+    # Nolita Italian trattoria (178 Mulberry Street); Mozzarella in
+    # Carrozza, confirmed via a DoorDash listing.
+    "MARCELLINO": 1400,
+    # Koreatown karaoke lounge/kitchen (11 West 32nd Street); the Maru
+    # Bulgogi Burger with fries, confirmed via Uber Eats/Yelp listings.
+    "MARU": 1200,
+    # Inwood Dominican restaurant (247 Dyckman Street); Sancocho,
+    # confirmed via a DoorDash listing.
+    "MAMAJUANA CAFE": 1400,
+    # East Village Thai restaurant (1132 1st Avenue); crispy vegetable
+    # rolls, confirmed via an ezCater listing.
+    "MARWIN": 1095,
+    # East Village cocktail bar (649 East 9th Street); a hot dog,
+    # confirmed on Yelp's menu listing.
+    "MACE": 500,
+    # West Village Indian restaurant (154 Bleecker Street); a vegetable
+    # samosa, confirmed via a DoorDash listing.
+    "MADAM JI": 600,
+    # East Village Vietnamese restaurant (212 East 10th Street); Nem
+    # Nuong Cuon, confirmed on Yelp's menu listing.
+    "MADAME VO'S": 1400,
+    # Greenwich Village Italian restaurant (102 MacDougal Street); Aglio
+    # Olio e Peperoncino, confirmed on Yelp's menu listing.
+    "MAESTRO": 2350,
+    # Murray Hill sushi spot (160 East 28th Street); a California roll,
+    # confirmed via a menupages listing.
+    "MAGURO SUSHI": 795,
+    # East Village seafood bar (162 Avenue B, distinct from the separate
+    # "Pho Maiden Lane" at a different address); a salad, confirmed on
+    # Yelp's menu listing.
+    "MAIDEN LANE": 1000,
+    # West Village Italian restaurant (753 Washington Street); Finocchi e
+    # Parmigiano, confirmed via an Uber Eats listing.
+    "MALAPARTE": 1900,
+    # Upper East Side French restaurant atop One World Trade's uptown
+    # sibling (28 Liberty Street); the weekend two-course prix-fixe
+    # lunch, the cheapest confirmable meal at this fine-dining venue,
+    # confirmed on the restaurant's own site.
+    "MANHATTA": 6500,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.
@@ -950,6 +1016,13 @@ PRICES: dict[str, int] = {
     # since 1920; the Original Egg Roll, confirmed via Yelp's menu
     # listing and corroborated by delivery-platform aggregator pricing.
     "NOM WAH RESTAURANT": 850,
+    # East Village Vietnamese restaurant (85 2nd Avenue); Nuoc Mam
+    # Wings, confirmed on the restaurant's own current menu.
+    "NGON VIETNAMESE KITCHEN": 1500,
+    # Upper East Side Italian trattoria (354 East 84th Street); tied
+    # cheapest items (stuffed mushrooms / clam soup), confirmed on
+    # Yelp's menu listing.
+    "NICA TRATTORIA": 1800,
     # Lower East Side restaurant (217 Bowery); Steak Au Poivre, a
     # mid-range entree, confirmed on the restaurant's own current menu
     # PDF.
