@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-07 — Independent spot price research, batch 71
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — candidates from a fresh DB query for unpriced single-location (`count(*)=1`) active Manhattan spots, hand-picked from the H/I/J-alphabet range for recognizability.
+- **22 candidates researched**, with the same explicit-multi-location-check requirement introduced in batch 70: Hamburger America, Hampton Chutney Company, Hanoi House, Harlem Public, Harry's Italian, Harbs, Ho Foods, Houseman, Hudson Clearwater, Jacob's Pickles, Il Buco, Ilili, Isabelle's Osteria, Jajaja Mexicana, Izakaya Toribar, Indochine, Imm Thai, Industry Kitchen, Isla, Inday, Il Gnocchi, Jade Dragon.
+- **Fork complied with "research and report only"** and did careful multi-location diligence — flagged 3 of its 15 priced items (Hampton Chutney Company, Harry's Italian, Harbs) for a DB cross-check, each time correctly identifying that a real second Manhattan location existed historically but has since closed per press coverage, leaving only one active location.
+- **All 15 priced items verified clean and added:** Hamburger America, Hampton Chutney Company, Hanoi House, Harlem Public, Harbs, Harry's Italian, Ho Foods (DB also has a "HO FOODS NYC" row at the *same* address — a duplicate DOHMH registration, not a second location, so no conflict), Houseman, Hudson Clearwater, Il Buco (distinct DOHMH name from the separate "IL BUCO ALIMENTARI & VINERIA"), Il Gnocchi, Imm Thai, Indochine, Industry Kitchen, Izakaya Toribar.
+- **7 skipped by the fork, all for genuine reasons, 4 of them confirmed multi-location:** Jacob's Pickles (3+ Manhattan addresses), Ilili (2 Manhattan locations under "ilili"/"ilili Midtown"), Jajaja Mexicana (3+ Manhattan addresses), Inday (3+ Manhattan addresses), Isla (ambiguous — multiple similarly-named businesses, couldn't confirm a match), Isabelle's Osteria (no item under $18, judged too close to recent skip calls to extend as a budget exception), Jade Dragon (generic shared name, unconfirmable match).
+- **Net result:** 15 new spots (602→617 total hand-checked independent spots), 15 new business names (327→342 total); all 15 are true single-location independents (294→309 of 342).
+- **Verified, not assumed:** confirmed exact DB name, address, and `count(*)=1` for every candidate before adding, specifically re-checking the fork's 3 flagged concerns against the DB (all confirmed safe — the closed siblings don't appear as active rows), re-ran the seed script (617 spots across 342 businesses), full pytest suite re-run (46 passed), confirmed no duplicate dict keys before committing.
+
 ## 2026-11-07 — Independent spot price research, batch 70
 
 - **Who:** Simbarashe, via Claude Code

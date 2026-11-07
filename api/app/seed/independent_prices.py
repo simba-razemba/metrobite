@@ -523,6 +523,49 @@ PRICES: dict[str, int] = {
     # Seawanhaka Oyster (each), corroborated across two independent
     # sources.
     "GOODNIGHT SONNY": 285,
+    # SoHo burger counter (51 MacDougal Street); Cole Slaw, confirmed
+    # directly on the shop's own official site -- cheapest confirmed
+    # item on an otherwise $4.65-$17 menu.
+    "HAMBURGER AMERICA": 300,
+    # NoHo dosa counter (2 Astor Place; a second UWS location closed in
+    # 2021 per press, only this one remains active); Classic Masala
+    # Dosa, confirmed directly on the shop's own official site and
+    # corroborated via Uber Eats.
+    "HAMPTON CHUTNEY COMPANY": 1395,
+    # East Village Vietnamese restaurant (119 Saint Marks Place); Summer
+    # Rolls or Grilled Shishito Peppers (same price), confirmed directly
+    # on the restaurant's own official menu.
+    "HANOI HOUSE": 1300,
+    # Hamilton Heights gastropub (3612 Broadway); Big Mozz Sticks,
+    # corroborated across two independent delivery-platform listings.
+    "HARLEM PUBLIC": 1200,
+    # SoHo Japanese cake shop (465 West Broadway; a second Chelsea
+    # location is now closed per Yelp, only this one remains active);
+    # cheapest cake slice (Royal Milk Tea, Marron, or Strawberry
+    # Mousse, all same price), confirmed directly on the shop's own
+    # official site and corroborated via Yelp.
+    "HARBS": 1500,
+    # FiDi Italian/pizza spot (2 Gold Street; a second Battery Park
+    # City location permanently closed September 2024 per press, only
+    # this one remains active); Meatballs, corroborated across two
+    # independent secondhand sources.
+    "HARRY'S ITALIAN": 900,
+    # Taiwanese beef-noodle shop (110 East 7th Street); Beef Noodle
+    # Soup, corroborated across two independent delivery-platform
+    # listings -- noodle soup is effectively the whole menu, so this is
+    # the "typical meal," not a budget exception.
+    "HO FOODS": 2350,
+    # Tribeca New American restaurant (508 Greenwich Street); a Dressed
+    # Egg small plate, corroborated across two independent sources --
+    # overall a $31-50/person menu, cheapest confirmed item used per
+    # this project's budget-first convention.
+    "HOUSEMAN": 500,
+    # Greenwich Village American cafe (447 Hudson Street); East Coast
+    # Oysters (half-dozen) or Fried Egg & Cheese biscuit (same price),
+    # corroborated across two independent sources -- overall a
+    # $20-80/person menu, cheapest confirmed item used per this
+    # project's budget-first convention.
+    "HUDSON CLEARWATER": 1500,
     # Koreatown Korean vegetarian restaurant (shoes-off, floor seating);
     # a bibimbap.
     "HANGAWI": 2600,
@@ -534,6 +577,33 @@ PRICES: dict[str, int] = {
     # corroborated across multiple independent secondhand menu
     # listings that agree on this price.
     "HOP KEE": 825,
+    # NoHo Italian/Mediterranean restaurant (47 Bond Street, distinct
+    # DOHMH name from the separate "IL BUCO ALIMENTARI & VINERIA");
+    # Cestino di Pane (bread basket), corroborated across two
+    # independent sources -- overall a $50-100/person menu, cheapest
+    # confirmed item used per this project's budget-first convention.
+    "IL BUCO": 500,
+    # East Harlem Mexican-Italian fusion restaurant (118 East 116th
+    # Street, distinct from the unrelated "Gnocchi on 9th"/"Gnocchi
+    # House Bar" businesses); Huevos Rancheros or Huevos Con Chorizo
+    # (same price), corroborated across two independent sources.
+    "IL GNOCCHI": 800,
+    # FiDi Thai comfort-food restaurant (80 Nassau Street); Vegetable
+    # Spring Roll, corroborated across two independent sources.
+    "IMM THAI": 900,
+    # NoHo French-Vietnamese restaurant (430 Lafayette Street); Fried
+    # Spring Rolls, corroborated across two independent sources --
+    # overall a $50-100/person menu, cheapest confirmed appetizer used
+    # per this project's budget-first convention.
+    "INDOCHINE": 1100,
+    # South Street Seaport American/pizza restaurant (70 South Street);
+    # a bread basket, corroborated across two independent sources.
+    "INDUSTRY KITCHEN": 900,
+    # Midtown East izakaya (164 East 56th Street); Gizzard or Heart
+    # yakitori skewer (same price), corroborated across two independent
+    # sources -- overall a $50-100/person menu, cheapest confirmed item
+    # used per this project's budget-first convention.
+    "IZAKAYA TORIBAR": 500,
     # West Village Italian restaurant; a pasta main (Pici con Pesto).
     # Priced from third-party menu aggregators, not the restaurant's
     # own site -- flagged as an estimate.
