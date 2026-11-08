@@ -1049,6 +1049,78 @@ PRICES: dict[str, int] = {
     # Hell's Kitchen Japanese restaurant (783 9th Avenue); corn ribs,
     # confirmed on the restaurant's own site/Yelp.
     "MANHATTO": 1400,
+    # East Village Irish pub (32 Avenue A); a Caesar salad or Buffalo
+    # chicken tenders, confirmed via allmenus.
+    "MARY O'S": 600,
+    # Lower East Side pub (146 Orchard Street); chips and guacamole or
+    # fried cheese curds, confirmed on the restaurant's own site.
+    "MARY'S": 1400,
+    # Morningside Heights restaurant (1239 Amsterdam Avenue, exact
+    # DOHMH name "Masawa" though the business brands itself "Massawa");
+    # Asa Sambusa, confirmed via menupages.
+    "MASAWA": 1000,
+    # TriBeCa restaurant (134 West Broadway); Bruschetta al Pomodoro,
+    # confirmed on the restaurant's own site -- unrelated ownership from
+    # the similarly-named Max Soha/Max Caffe (Morningside Heights).
+    "MAX RESTAURANT": 1600,
+    # Morningside Heights restaurant (1274 Amsterdam Avenue); Bruschetta
+    # Al Pomodoro or Roasted Garlic Crostini, confirmed on the
+    # restaurant's own site.
+    "MAX SOHA": 1195,
+    # Chinatown noodle shop (68 Mott Street, the Manhattan outpost of a
+    # chain whose other two locations are in Flushing, Queens -- so this
+    # is its only Manhattan location); 1-Topping Noodle Soup, confirmed
+    # via Yelp/Uber Eats listings.
+    "MAXI'S NOODLE 3": 1528,
+    # East Village Thai restaurant (58 East 1st Street); a vegetable
+    # spring roll, confirmed on the restaurant's own site/Yelp.
+    "MAY REE": 1100,
+    # Chinatown counter (190 Hester Street); pork chop, chicken, or beef
+    # over rice, confirmed via DoorDash.
+    "MAY WAH FAST FOOD": 750,
+    # East Village restaurant (304 East 6th Street); a salsa trio,
+    # confirmed via the restaurant's own site/menupages.
+    "MAYA MEZCAL": 1200,
+    # East Village taqueria (115 Avenue A); a bean, rice, and cheese
+    # burrito, confirmed via DoorDash/the restaurant's own site.
+    "MAYA TAQUERIA": 925,
+    # East Harlem snack bar (2267 2nd Avenue); an elote, confirmed via
+    # DoorDash.
+    "MAYA'S SNACK BAR": 600,
+    # Midtown build-your-own-bowl restaurant (666 6th Avenue); the base
+    # bowl, confirmed via allmenus.
+    "MAZETE": 1095,
+    # Greenwich Village Ethiopian restaurant (124 MacDougal Street); a
+    # 2-piece sambosa, confirmed via menupages.
+    "MESKEREM": 650,
+    # Upper East Side Italian restaurant (1295 3rd Avenue); a Tricolore
+    # salad, confirmed via allmenus.
+    "MEZZALUNA": 1200,
+    # Battery Park City restaurant (375 South End Avenue); feta fries,
+    # confirmed on the restaurant's own site.
+    "MEZZE ON THE RIVER": 1600,
+    # Washington Heights Dominican/Spanish restaurant (1552 Saint
+    # Nicholas Avenue); fried fish fillet, confirmed via the
+    # restaurant's own site.
+    "MI CASA RESTAURANT CON NCY": 1360,
+    # Washington Heights deli (1608 Saint Nicholas Avenue); quesadillas,
+    # confirmed via DoorDash.
+    "MI PUEBLO DELI & GROCERY": 600,
+    # Washington Heights taqueria (1468 St Nicholas Avenue); tacos,
+    # confirmed via restaurantguru/Uber Eats.
+    "MI RANCHITO MEXICAN RESTAURANT": 457,
+    # Food-hall stall inside Urbanspace Vanderbilt (230 Park Avenue); a
+    # pork belly bao, confirmed via ezCater/zmenu.
+    "MIAN KITCHEN": 599,
+    # Midtown restaurant (24 West 55th Street); a kale Caesar salad,
+    # confirmed on the restaurant's own site.
+    "MICHAEL'S": 2200,
+    # Lower East Side Mexican/Spanish restaurant (17 Orchard Street); an
+    # elote placero, confirmed via stoop.bar's listing.
+    "MICTLAN MEXICO": 900,
+    # West Village restaurant (310 Bleecker Street); tomato basil
+    # bruschetta, confirmed on the restaurant's own happy-hour menu.
+    "MIGARBA": 800,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.

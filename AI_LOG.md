@@ -2,6 +2,22 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-07 — Independent spot price research, batch 76 — resolved three suspected hidden-chain name clusters
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "keep going" — fresh DB query continuing the M-alphabet range right after batch 75's cutoff (Mary O's onward).
+- **33 candidates researched**, with the explicit multi-location-check field on every line plus three specific clusters flagged in advance for the fork to resolve with real research rather than just a DB count, since a broad `ILIKE` sweep before dispatch had turned up suspicious near-identical names that a DB-only check couldn't adjudicate on its own:
+  - **Masseria Caffe / Masseria Dei Vini / Masseria East — confirmed same ownership group** (La Masseria Group, run by the Coladonato family) via each restaurant's own site and press coverage. All three skipped.
+  - **Melt Shop — confirmed multi-location NYC chain** (the candidate plus a separate "The Little Beet / Melt Shop" DB row, plus the chain's own locations page showing more). Skipped.
+  - **Mido / Mido Omakase West Village — confirmed same "Mido Japanese Group"** (two Manhattan locations listed together on the group's own site, plus a third in Brooklyn). Both skipped.
+  - Also independently caught **Mexicue** (a known NYC fast-casual chain) as multi-location and its one candidate address as closed; and **Mighty Quinn's Barbeque**, which I excluded from the candidate list before dispatch entirely after a pre-flight DB sibling check found 5 active Manhattan rows under the same name.
+- **Mijo (25 11th Avenue) skipped for closure, with a useful catch:** the fork found this exact address is permanently closed per Yelp/The Infatuation, but flagged a *different* "Mijo" location at 57 11th Avenue (Market 57 food hall, Pier 57) that is apparently still open — a reminder to check that address specifically in a future batch if it shows up as its own DB row, rather than assuming the brand itself is gone.
+- **Maxi's Noodle 3 kept despite being "the third location" of a chain** — its other two locations are both in Flushing, Queens, not Manhattan, so per the standing Manhattan-only-scope convention it's genuinely this chain's only Manhattan presence and was priced normally.
+- **2 skipped for soft/no pricing rather than guessed:** Maxime's (a members-only private club with no public menu at all), Mean Bean Cafe (only a vague "$15 or under" category description, no itemized price), Midnight Blue (menu items named but no prices attached; only cover/cocktail prices were confirmable, which don't satisfy the food-item convention).
+- **22 priced, all independently re-verified against the DB (exact name, address, `count(*)=1`) before being added:** Mary O's, Mary's, Masawa (note: exact DOHMH name is "Masawa," though the business brands itself "Massawa" — distinct from the already-excluded "Massawa Foods" naming-collision candidate from batch 73), Max Restaurant, Max Soha, Maxi's Noodle 3, May Ree, May Wah Fast Food, Maya Mezcal, Maya Taqueria, Maya's Snack Bar, Mazete, Meskerem, Mezzaluna, Mezze on the River, Mi Casa Restaurant Con NCY, Mi Pueblo Deli & Grocery, Mi Ranchito Mexican Restaurant, Mian Kitchen, Michael's, Mictlan Mexico, Migarba.
+- **Net result:** 22 new spots (1,518→1,540 total hand-checked spots), 22 new independent business names (412→434 total); all 22 are true single-location independents (379→401 of 434).
+- **Verified, not assumed:** confirmed exact DB name, address, and `count(*)=1` for every candidate before adding, re-ran the full `app.seed.run` + `app.seed.independent_prices` pipeline (1,540 hand-checked spots across 474 total independent+chain business names), full pytest suite re-run (46 passed), confirmed no duplicate dict keys before committing.
+
 ## 2026-11-07 — Independent spot price research, batch 75
 
 - **Who:** Simbarashe, via Claude Code
