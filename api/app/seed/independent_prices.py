@@ -1390,6 +1390,62 @@ PRICES: dict[str, int] = {
     # paleta, confirmed via menu listing. This is its only Manhattan
     # location.
     "MORELIA": 749,
+    # Lower East Side ice cream shop (215 Bowery); an ice cream
+    # sandwich, confirmed via delivery listing. The brand's own
+    # locations page lists only this one active store.
+    "MORGENSTERN'S FINEST ICE CREAM": 1000,
+    # SoHo sushi-omakase counter from Catch/Shuko alumni (144 Sullivan
+    # Street); its 16-course omakase tasting menu is the only price
+    # point offered (no a la carte or lunch option), confirmed via
+    # Resy. Confirmed distinct from "Mori Coffee" below (different
+    # address, cuisine, and ownership).
+    "MORI": 12500,
+    # Murray Hill/Kips Bay cafe (529 2nd Avenue); a strawberry matcha
+    # latte, confirmed via delivery listing. Confirmed distinct from
+    # the SoHo sushi restaurant "Mori" above.
+    "MORI COFFEE": 550,
+    # Upper East Side diner (949 2nd Avenue); a regular cheeseburger,
+    # confirmed via menu listing.
+    "MORNING STAR CAFE": 1095,
+    # Morningside Heights park kiosk (353 West 110th Street, run by
+    # "Crabman Mike"); the shrimp boil for one lunch special,
+    # confirmed via the operator's own site. DOHMH also separately
+    # registers "MORNINGSIDE PARK CAFE" at this exact same address --
+    # same business, same operator, skipped as a duplicate
+    # registration rather than priced twice.
+    "MORNINGSIDE CAFE": 1000,
+    # West Village cafe, branded "Moshava Coffee" (47 West 8th Street);
+    # a plain croissant, its cheapest food item, confirmed via the
+    # cafe's own menu.
+    "MOSHAVA": 425,
+    # Nolita bar, independently owned (18 Spring Street); spicy fried
+    # chickpeas, its cheapest food item, confirmed via menu breakdown.
+    "MOTHER'S RUIN": 500,
+    # 24-hour Chinatown/Lower East Side sandwich counter (58 Kenmare
+    # Street); a spicy chicken or fish sandwich, its cheapest sandwich,
+    # confirmed via delivery listing.
+    "MOTT CORNER": 1080,
+    # Midtown restaurant (33 West 54th Street); arancini, happy hour,
+    # confirmed via the restaurant's own menu.
+    "MOZZARELLA & VINO": 800,
+    # Hell's Kitchen bar and grill (596 10th Avenue); mozzarella
+    # sticks, its cheapest appetizer, confirmed via menu listing.
+    "MR. BIGGS BAR AND GRILL": 800,
+    # West Village Italian restaurant (33 West 8th Street); polipetti
+    # alla luciana, confirmed via menu summary.
+    "MR. CAPRI": 1600,
+    # Chinatown/Two Bridges restaurant (40 Market Street); pork buns,
+    # confirmed via menu aggregator. Distinct from unrelated "Mr.
+    # Fong" BBQ/noodle restaurants in California.
+    "MR. FONG'S": 700,
+    # Midtown restaurant (135 West 50th Street); egg fried rice, its
+    # cheapest item, confirmed via delivery listing. A generic-sounding
+    # name with no evidence of being part of a specific chain.
+    "MR. FRIED RICE": 1100,
+    # Times Square dollar-slice counter (1656 Broadway); two slices,
+    # the realistic "meal" at a counter that sells by the slice,
+    # same convention as this file's other dollar-pizza entries.
+    "MR. PIZZA": 300,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.
