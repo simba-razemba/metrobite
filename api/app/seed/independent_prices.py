@@ -867,10 +867,6 @@ PRICES: dict[str, int] = {
     # years ago); price from a DoorDash delivery listing, not an official
     # site menu.
     "MISSION CHINESE FOOD / BASEMENT": 2200,
-    # East Village Jamaican/Caribbean cafe (109 Avenue A); a Fresh Roti
-    # Bread brunch side, confirmed on the restaurant's own current
-    # menu as its cheapest item.
-    "MISS LILY'S 7A CAFE": 400,
     # Danny Meyer's Roman trattoria (relocated from the Gramercy Park
     # Hotel, which is closed for renovation); Tonnarelli a Cacio e Pepe,
     # corroborated across two independent aggregator searches ($16-$17).
@@ -1207,6 +1203,67 @@ PRICES: dict[str, int] = {
     # Harlem soul food restaurant (366 West 110th Street); a side of
     # mashed potatoes, confirmed via allmenus listing.
     "MISS MAIME'S SPOONBREAD TOO": 800,
+    # Flatiron Korean restaurant (41 West 24th Street); kimchi jjigae,
+    # confirmed via DoorDash menu listing.
+    "MISTA OH": 2199,
+    # East Village bar/kitchen (105 1st Avenue); the Paradise Burger,
+    # confirmed via the restaurant's own menu.
+    "MISTER PARADISE": 1200,
+    # Sushi counter inside the Lotte NY Palace hotel (455 Madison
+    # Avenue); its seasonal tasting menu is the only menu tier offered,
+    # confirmed via the restaurant's own site.
+    "MITANI NEW YORK": 70000,
+    # Midtown Thai restaurant (37 West 46th Street); pad Thai, pad
+    # se-ew, and basil fried rice are all priced the same; confirmed via
+    # the restaurant's own menu.
+    "MITR THAI": 2000,
+    # Lower East Side cafe, also DBA "Mxdin" (71 Orchard Street);
+    # heirloom tomato toast, confirmed via the restaurant's own menu.
+    "MIXED INGREDIENTS": 900,
+    # Upper West Side sushi bar (642 Amsterdam Avenue); the dinner
+    # bento, its most-ordered item, confirmed via menu listing.
+    "MIYAKO": 2195,
+    # Upper West Side hibachi/sushi restaurant (940 Amsterdam Avenue);
+    # the lunch special (includes soup), confirmed via menu listing.
+    # Distinct from the similarly-named "New Mizu Sushi" (350 East 9th
+    # Street) and "Mizu Sushi & Ramen" (29 East 20th Street), which
+    # DOHMH registers under different, longer names.
+    "MIZU": 3000,
+    # Midtown East Irish pub (9 East 45th Street); the Angus cheddar
+    # burger, confirmed via the restaurant's own menu.
+    "MJ SMITH FOOD & SPIRITS": 2000,
+    # East Village banh mi shop (77 2nd Avenue); a banh mi, confirmed
+    # via menu listing.
+    "MOC MAC": 1200,
+    # Upper West Side dessert shop (222 West 79th Street); the Korean
+    # chicken burger (delivery price), confirmed via menu listing.
+    # Distinct from the "Mochidoki" mochi-ice-cream chain (2 Manhattan
+    # locations, skipped).
+    "MOCHI DOLCI": 1500,
+    # Chinatown bakery-cafe (105 East Broadway); a BBQ pork bao or a
+    # coffee/milk tea, both priced the same, confirmed via menu listing.
+    "MODERN COFFEE HOUSE": 150,
+    # Garment District ramen shop (302 West 39th Street); tonkotsu,
+    # chicken, miso, and vegetarian ramen are all priced the same,
+    # confirmed via the restaurant's own menu.
+    "MODERN TEA & SALAD": 1300,
+    # Washington Heights Puerto Rican restaurant (3340 Broadway); pork
+    # chunks or roasted pork mofongo, both priced the same, confirmed
+    # via menu listing. "Pizza del Valle" is a secondary DBA at the same
+    # address, not a separate location; a former Bronx offshoot has
+    # since closed, leaving this its only active spot.
+    "MOFONGO DEL VALLE / PIZZA DEL VALLE": 1750,
+    # Lower East Side omakase restaurant (85 Stanton Street); its
+    # 13-course omakase is the only menu offered, confirmed via the
+    # restaurant's own site. Distinct from "Mojo Omakase" (Chelsea, now
+    # closed), a separate DBA by the same founder.
+    "MOJO EAST": 5500,
+    # Publicly accessible hotel lounge on the 35th floor of the
+    # Mandarin Oriental (80 Columbus Circle); the scallion rice pancake,
+    # its cheapest food item, confirmed via menu listing. Walk-ins
+    # accepted, no membership required, unlike the Erewhon/Mogador venue
+    # skipped this same batch (see AI_LOG.md).
+    "MO LOUNGE / THE BAR AT MANDARIN ORIENTAL / LOBBY LOUNGE": 1500,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.
