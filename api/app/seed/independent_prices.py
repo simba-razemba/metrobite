@@ -1326,6 +1326,70 @@ PRICES: dict[str, int] = {
     # Street); Parmesan truffle fries, its cheapest small plate,
     # confirmed via the restaurant's own site.
     "MONARCH (71 W 35ST ENTRANCE)": 1900,
+    # East Village coffee shop/creperie, also DBA "Moncheri Coffee Shop
+    # & Creperie" (323 2nd Avenue); a Nutella crepe, confirmed via
+    # menu listing.
+    "MONCHERI": 800,
+    # Gramercy basement sushi takeout spot (325 East 21st Street); the
+    # 2-classic-roll lunch special with miso soup, confirmed via
+    # delivery listing.
+    "MONDO SUSHI": 1099,
+    # Tribeca bar (57 Murray Street); a house Monks Pils/IPA during
+    # weekday happy hour, confirmed via the bar's own site. The owners
+    # run other, separately-named sister bars, none sharing this name.
+    "MONK MCGINNS": 600,
+    # Hell's Kitchen bar/kitchen (754 9th Avenue); a chicken bao,
+    # confirmed via the restaurant's own menu.
+    "MONKEY THIEF": 1600,
+    # East Village restaurant, also styled "MONO+MONO" (116 East 4th
+    # Street); the small MONO Chicken Combo (6pc wings + 4pc chicken
+    # strips), confirmed via menu listing.
+    "MONOMONO": 1500,
+    # Upper East Side French bistro (853 Lexington Avenue); the MB
+    # Burger, confirmed via the restaurant's own menu. Checked for
+    # shared ownership with the East Village cocktail bar "Monsieur" --
+    # confirmed genuinely unrelated (different owners/concepts).
+    "MONSIEUR BISTRO": 2800,
+    # Murray Hill deli since 2017 (645 2nd Avenue); the Two Egg & Meat
+    # Sandwich, confirmed via menu listing.
+    "MONTAGU'S GUSTO": 736,
+    # Upper East Side diner (2162 2nd Avenue); 2 eggs your way with
+    # home fries and toast, confirmed via menu listing.
+    "MONTE CARLO DINER": 1095,
+    # Greenwich Village Italian restaurant (97 MacDougal Street); its
+    # 3-course tasting menu, confirmed as the lowest concrete price
+    # point via the restaurant's own site.
+    "MONTE'S TRATTORIA": 4500,
+    # West Village sushi restaurant, the sole NYC outpost of Chicago's
+    # Michelin-starred Moody Tongue Brewery (150 West 10th Street); a
+    # two-maki-roll selection, confirmed via the restaurant's own menu.
+    "MOODY TONGUE SUSHI": 2400,
+    # West Village Thai restaurant from the Pata Cafe family, opened
+    # 2025 (117 West 10th Street); the Moo Puang marinated pork dish,
+    # confirmed via menu listing.
+    "MOON & BACK": 1600,
+    # Upper West Side Cantonese restaurant (2642 Broadway); the Hong
+    # Kong style lo mein combo, confirmed via menu listing.
+    "MOON KEE": 2232,
+    # Nolita location of a vegan-burger mini-chain otherwise based in
+    # Brooklyn and the Hudson Valley (72 Kenmare Street); the MB
+    # Classic Cheeseburger, confirmed via menu listing. This is its
+    # only Manhattan location.
+    "MOONBURGER": 1373,
+    # Koreatown restaurant from chef Hoyoung Kim (29 East 32nd Street);
+    # spicy fried chicken wings, confirmed via menu listing. Distinct
+    # from the chef's other, separately-named restaurant Jua.
+    "MOONO": 2200,
+    # West Village location of an upstate-NY-rooted bagel brand (58
+    # West 8th Street); the pizza stuffed bagel, confirmed via menu
+    # listing. This is its only Manhattan location -- its other
+    # location is in Woodstock, NY.
+    "MOONRISE BAGELS": 900,
+    # Upper East Side location of a multi-city paletas chain, trading
+    # as "Morelia Gourmet Paletas" (1435 1st Avenue); a standard-flavor
+    # paleta, confirmed via menu listing. This is its only Manhattan
+    # location.
+    "MORELIA": 749,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.

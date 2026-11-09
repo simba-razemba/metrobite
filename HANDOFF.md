@@ -172,20 +172,20 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,595 spots have real prices**, `price_source='hand_checked'`
+- **1,611 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 764 more across **489 independent (non-chain) Manhattan
+  - 780 more across **505 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 456 of
-    the 489 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 472 of
+    the 505 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus two cases
     (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
@@ -352,11 +352,11 @@ Stop-Process -Id <pid> -Force
 
 1. **Most independent (non-chain) spots still have no price data.**
    Chain spots are backfilled (831/10,556 Manhattan spots, see above),
-   764 more are covered by `independent_prices.py` (489
+   780 more are covered by `independent_prices.py` (505
    individually-researched independent Manhattan businesses — this
    passed the proposal's ~300-spot target before the 2026-11-04
    Manhattan-only pivot removed 84 non-Manhattan ones; now back past
-   target after batches 60-79 added 251 more), and students can now
+   target after batches 60-80 added 267 more), and students can now
    submit real prices via `PriceSubmissionButton` (updates the median
    live). Coverage still skews toward mini-chains with several
    Manhattan locations each (more rows per unit of research), and
@@ -456,11 +456,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 489 independent
-   Manhattan businesses, 764 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-09, seventy-nine
-   batches). **Still worth doing, lower priority:** only 456 of the
-   489 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 505 independent
+   Manhattan businesses, 780 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-09, eighty
+   batches). **Still worth doing, lower priority:** only 472 of the
+   505 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains (plus two edge cases — Roberta's, Dinosaur Bar-B-Que —
    that are multi-location chains in the real world but have only one
@@ -735,6 +735,40 @@ unverified surface:
    not skipped. Mona's was excluded for lack of a confirmable food
    price (primarily a dive bar; "gourmet pizzas" mentioned in
    descriptions but no sourceable menu/price found).
+   **Batch 80 caught a sourcing-address mismatch of its own:** the
+   fork priced "Morgan Cafe" as the Morgan Library & Museum's public
+   atrium café at 225 Madison Avenue, but our DB row for "MORGAN CAFE"
+   is actually at 341 9th Avenue (Hell's Kitchen) — not even the same
+   neighborhood, let alone block. Excluded entirely rather than use a
+   price for what's almost certainly a different, unrelated business,
+   the same caution as Mira (batch 77). Two confirmed real chains
+   hiding behind single DOHMH names, both caught by the fork's own
+   general per-candidate check (not pre-flagged): Monkey Sushi (4
+   Manhattan locations) and Moomoochaa (a second Chinatown location
+   alongside Union Square). Moonlight was skipped as confirmed closed,
+   and Moonstruck Eatery was skipped on a flagged-but-unresolved
+   owner-cluster risk — press coverage describes "Moonstruck Diner"
+   (1st Ave), a second "Moonstruck Diner" near Bellevue Hospital, and
+   "Moonstruck on 3rd" as sharing the same owners, the same shape as
+   the Momoya/Mole clusters but not run to ground this batch; worth a
+   dedicated ownership check in a future batch rather than guessing
+   either way. The requested "Monsieur"/"Monsieur Bistro" check came
+   back clean (an East Village cocktail bar vs. a UES French bistro,
+   confirmed unrelated — Monsieur itself was skipped anyway for having
+   no priceable food item, a drinks-centric bar). The requested
+   "Moonburger" check confirmed it's a real vegan-burger mini-chain
+   (Brooklyn + Hudson Valley) with only one Manhattan location — kept,
+   per the Manhattan-only-scope convention. Three Morgan-building
+   food-service candidates got a public-access judgment call: Morgan
+   Cafe would have qualified (genuinely public, no ticket required)
+   had its address not mismatched our DB row; Morgan Library turned
+   out to be the museum's separate, more formal dining room at the
+   same address, reported closed; Morgan Broadway Coffee Bar is a
+   genuine public street-level coffee shop (not a corporate cafeteria)
+   but its DOHMH record shows only a pre-permit/non-operational
+   inspection, too new to confidently price. Monte Cafe & Bakery,
+   Monkey Cup, and Monty's NYC were each skipped for lack of a
+   confirmable price or business match rather than any chain concern.
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row
