@@ -172,19 +172,21 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,540 spots have real prices**, `price_source='hand_checked'`:
-  - 831 via `api/app/seed/hand_checked_prices.py` (40 chain names —
+- **1,566 spots have real prices**, `price_source='hand_checked'`
+  (per a direct DB count — note this corrected a small pre-existing
+  1-off drift in the previously-quoted running totals):
+  - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 709 more across **434 independent (non-chain) Manhattan
+  - 735 more across **460 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 401 of
-    the 434 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 427 of
+    the 460 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus two cases
     (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
@@ -351,11 +353,11 @@ Stop-Process -Id <pid> -Force
 
 1. **Most independent (non-chain) spots still have no price data.**
    Chain spots are backfilled (831/10,556 Manhattan spots, see above),
-   709 more are covered by `independent_prices.py` (434
+   735 more are covered by `independent_prices.py` (460
    individually-researched independent Manhattan businesses — this
    passed the proposal's ~300-spot target before the 2026-11-04
    Manhattan-only pivot removed 84 non-Manhattan ones; now back past
-   target after batches 60-76 added 196 more), and students can now
+   target after batches 60-77 added 222 more), and students can now
    submit real prices via `PriceSubmissionButton` (updates the median
    live). Coverage still skews toward mini-chains with several
    Manhattan locations each (more rows per unit of research), and
@@ -455,11 +457,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 434 independent
-   Manhattan businesses, 709 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-07, seventy-six
-   batches). **Still worth doing, lower priority:** only 401 of the
-   434 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 460 independent
+   Manhattan businesses, 735 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-09, seventy-seven
+   batches). **Still worth doing, lower priority:** only 427 of the
+   460 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains (plus two edge cases — Roberta's, Dinosaur Bar-B-Que —
    that are multi-location chains in the real world but have only one
@@ -651,6 +653,33 @@ unverified surface:
    are both in Flushing, Queens — Manhattan-only scope means a chain
    with exactly one Manhattan presence is still eligible, same logic
    already applied to Mastro's Steakhouse in batch 75.
+   **Batch 77 found an even stranger hidden-multi-location shape:**
+   Miss Korea / Miss Korea (3FL) / Miss Korea Barbecue "Sun" turned out
+   to be one single restaurant at 10 W 32nd St whose three separately
+   DOHMH-registered floors are branded JIN/SUN/MEE — a reminder that
+   "multiple DB rows under similar names" doesn't always mean multiple
+   locations; sometimes it means one location with multiple health
+   permits. Also resolved via ownership research rather than row
+   counts: Mille-Feuille Bakery / Mille-Feuille Bakery Cafe (same
+   owner, Olivier Dessyn, 2 active Manhattan spots — skipped both) and
+   Miss Yola's Tacos / Miss Yolo's Tacos (same brand, Vanderbilt Market
+   still active + a now-closed Lexington Market location — skipped
+   both, since the brand had multiple active Manhattan spots even
+   though one has since closed). Mimi Cheng's Dumplings and Miriam
+   West Village were each independently confirmed as 2-Manhattan-
+   location chains (East Village+Nolita; UWS+West Village) with no
+   second DB row to hint at it — only the fork's own research caught
+   them, same pattern as Mee Noodle Shop in batch 75. And I caught one
+   sourcing mismatch myself this batch: the fork's Mira price was
+   sourced to "206 E 34th St," but our DB row for "MIRA" is at 208 E
+   34th St — close enough to be suspicious, especially combined with
+   the fork's own flag that an unrelated "Mira Sushi & Izakaya" also
+   exists in NYC, so it was excluded rather than risk a wrong-business
+   price (same caution as Maracuja in batch 75). Batch 77 also surfaced
+   a small pre-existing off-by-one drift between this doc's running
+   totals and the database's actual state (fixed by querying the DB
+   directly for this batch's final numbers instead of trusting
+   incremental arithmetic going forward).
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row

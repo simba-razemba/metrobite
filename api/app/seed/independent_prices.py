@@ -1121,6 +1121,92 @@ PRICES: dict[str, int] = {
     # West Village restaurant (310 Bleecker Street); tomato basil
     # bruschetta, confirmed on the restaurant's own happy-hour menu.
     "MIGARBA": 800,
+    # Little Italy/Nolita sushi spot (85 Kenmare Street); a Mikaku salad,
+    # confirmed via the restaurant's own menu listing.
+    "MIKAKU": 1250,
+    # Washington Heights bagel shop (4003 Broadway); a plain bagel,
+    # confirmed via the restaurant's online-ordering menu.
+    "MIKE'S BAGELS": 140,
+    # Shabu-shabu restaurant (Manhattan's only location of this chain,
+    # which otherwise operates in Flushing and Temple City, CA); a lunch
+    # special, confirmed on the restaurant's own menu.
+    "MIKIYA WAGYU SHABU HOUSE": 2900,
+    # Upper West Side cafe (694 Columbus Avenue); a Caesar salad,
+    # confirmed via Yelp/allmenus listing.
+    "MILA CAFE": 395,
+    # Lower East Side bistro (81 Ludlow Street); an order of French
+    # fries, confirmed via Yelp menu listing.
+    "MILA'S BISTRO": 1000,
+    # SoHo/Nolita brunch spot (160 Prince Street); buttermilk pancakes,
+    # confirmed on the restaurant's own site.
+    "MILADY'S": 1500,
+    # Upper West Side pizzeria (1522 Amsterdam Avenue); penne ala vodka,
+    # confirmed on the restaurant's own site; a different, unrelated
+    # business from Milano's Bar and Milano's Pizzeria.
+    "MILANO PIZZA AND PASTA": 1400,
+    # East Village bakery (2030 3rd Avenue); a muffin, confirmed via
+    # delivery-app listing.
+    "MILENIO BAKERY": 125,
+    # Chelsea bar (166 9th Avenue); cheddar cheese curds, confirmed via
+    # menu listing.
+    "MILK & HOPS": 400,
+    # Chinatown wellness cafe (166 Mott Street); a protein ball,
+    # confirmed via DoorDash menu.
+    "MILKWEED STUDIO": 375,
+    # Midtown East soft-serve shop (130 East 57th Street); a chocolate
+    # vanilla twist with toppings, confirmed via The Infatuation review.
+    "MILKY ICE": 600,
+    # East Village ramen shop (536 East 5th Street); a bean sprout
+    # salad, confirmed via Yelp menu listing.
+    "MINCA RAMEN FACTORY": 450,
+    # Chinatown restaurant (237 Grand Street); a lunch special,
+    # confirmed via the restaurant's own listing.
+    "MING KEE KITCHEN": 900,
+    # Chinatown restaurant (61 Mott Street); wonton noodle soup,
+    # confirmed via restaurantji/Yelp menu listing.
+    "MING WONG": 1185,
+    # East Village deli (230 East 14th Street); an empanada, confirmed
+    # via an EV Grieve article.
+    "MINI GOURMET DELI": 300,
+    # West Village French brasserie (225 West 12th Street); French
+    # onion soup, confirmed via the restaurant's own menu (using the
+    # lower of two sourced figures).
+    "MINO BRASSERIE": 1400,
+    # Greenwich Village Indian restaurant (95 Macdougal Street); a
+    # two-piece vegetable samosa, confirmed on the restaurant's own
+    # site.
+    "MINT MASALA": 799,
+    # Lower East Side ice cream shop (302 Grand Street); a Hong
+    # Kong-style egg waffle, confirmed via menu listing.
+    "MINUS CELSIUS ICE CREAM": 425,
+    # Murray Hill restaurant (120 East 34th Street); a green salad,
+    # confirmed via menupages/Yelp listing.
+    "MIRAJ HEALTHY GRILL": 695,
+    # Washington Heights seafood restaurant (3640 Broadway); a ceviche,
+    # confirmed via the restaurant's own online-ordering menu.
+    "MIRE STAR": 1150,
+    # West Village restaurant (259A Hudson Street); white rice,
+    # confirmed via the restaurant's own menu PDF.
+    "MISHIK": 500,
+    # East Village Italian restaurant (36 East 4th Street); crispy
+    # artichokes, confirmed on the restaurant's own site.
+    "MISIRIZZI": 1200,
+    # East Village sushi restaurant (328 East 6th Street); edamame,
+    # confirmed on the restaurant's own site.
+    "MISO SUSHI": 650,
+    # West Village ramen restaurant (535 Hudson Street); pork gyoza,
+    # confirmed via Caviar menu listing.
+    "MISOYA": 1100,
+    # Alphabet City Caribbean restaurant (109 Avenue A); rice and peas,
+    # confirmed via menu listing; its former SoHo sister location has
+    # since closed, leaving this its only active Manhattan spot.
+    "MISS LILY'S 7A CAFE": 600,
+    # Upper East Side bakery (400 East 82nd Street); a chocolate
+    # croissant, confirmed via SinglePlatform menu.
+    "MISS MADELEINE": 495,
+    # Harlem soul food restaurant (366 West 110th Street); a side of
+    # mashed potatoes, confirmed via allmenus listing.
+    "MISS MAIME'S SPOONBREAD TOO": 800,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.
