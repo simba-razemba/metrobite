@@ -1264,6 +1264,68 @@ PRICES: dict[str, int] = {
     # accepted, no membership required, unlike the Erewhon/Mogador venue
     # skipped this same batch (see AI_LOG.md).
     "MO LOUNGE / THE BAR AT MANDARIN ORIENTAL / LOBBY LOUNGE": 1500,
+    # East Village coffee house, also DBA "Moka Mo Coffee House" (90
+    # West Houston Street); the classic egg & three cheeses breakfast
+    # plate, confirmed via Toast ordering page.
+    "MOKA MO": 1200,
+    # Times Square cafe (687 8th Avenue); the buffalo chicken & cheddar
+    # sandwich, its most-ordered item, confirmed via delivery listing.
+    # A same-named chain exists in Brooklyn/Queens/NJ, but this is the
+    # only active Manhattan location.
+    "MOKAFE": 1200,
+    # East Village omakase restaurant (138 2nd Avenue); its twelve-
+    # course omakase is the cheapest set menu offered, confirmed via
+    # the restaurant's own site.
+    "MOKO": 4800,
+    # East Village restaurant (109 Saint Marks Place); a small plate
+    # (garden ceviche/sweet plantain/pop rocks, all priced the same),
+    # confirmed via menu listing.
+    "MOKYO": 1300,
+    # Gramercy Irish pub operating since 1895 (287 3rd Avenue); a
+    # traditional shepherd's pie, confirmed via the restaurant's own
+    # site. Checked for shared ownership with the similarly-named
+    # "Molly's Coffee House" and "Molly's Cupcakes" below -- no
+    # connection found; three unrelated businesses.
+    "MOLLY'S": 1900,
+    # East Village coffee shop opened ~March 2026 (22 Saint Marks
+    # Place; DOHMH's stored name has a mojibake apostrophe); a matcha
+    # latte, confirmed via delivery listing.
+    "MOLLY’S COFFEE HOUSE": 500,
+    # West Village outpost of the Chicago-founded cupcake chain (228
+    # Bleecker Street); a single cupcake, the standard order unit,
+    # confirmed via delivery/menu listing. The chain has other
+    # locations across several states, but this is its only NYC spot.
+    "MOLLY'S CUPCAKES": 405,
+    # Hell's Kitchen theater-district restaurant (402 West 43rd Street,
+    # Livanos Restaurant Group); grilled chicken souvlaki, lunch menu,
+    # confirmed via the restaurant's own site.
+    "MOLYVOS": 2300,
+    # Hell's Kitchen restaurant (701 9th Avenue); cinnamon French
+    # toast, brunch menu, confirmed via menu listing. The same group
+    # (Hell's Kitchen Hospitality) runs a second Mom's Kitchen & Bar in
+    # Astoria, Queens -- outside Manhattan-only scope, not disqualifying.
+    "MOM'S KITCHEN & BAR": 1800,
+    # Nolita restaurant from the Thai Diner/Uncle Boons team (203 Mott
+    # Street); the Finger Combo (3 chicken fingers + Mommy Cake + side +
+    # drink), confirmed via Toast ordering page.
+    "MOMMY PAI'S": 1900,
+    # Harlem soul food counter (2546 7th Avenue); 6-piece Magic Wings,
+    # confirmed via Toast ordering page. Distinct from unrelated
+    # Tibetan/Himalayan "Momo Kitchen" businesses with a similar name.
+    "MOMO'S MAGIC KITCHEN": 895,
+    # Murray Hill ramen restaurant (342 Lexington Avenue), part of chef
+    # Morimoto's multi-city Momosan chain; tonkotsu ramen, confirmed via
+    # delivery listing. This is its only Manhattan location -- its
+    # other locations are in Boston, San Jose, Waikiki, and Wynwood.
+    "MOMOSAN RAMEN & SAKE": 2530,
+    # Inwood cafe (231A Dyckman Street); a vegetarian flatbread, its
+    # cheapest flatbread, confirmed via the restaurant's own site. A
+    # second location exists in the Bronx, outside Manhattan-only scope.
+    "MON AMOUR COFFEE & WINE": 1025,
+    # Midtown rooftop lounge (960 6th Avenue, entrance at 71 West 35th
+    # Street); Parmesan truffle fries, its cheapest small plate,
+    # confirmed via the restaurant's own site.
+    "MONARCH (71 W 35ST ENTRANCE)": 1900,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.

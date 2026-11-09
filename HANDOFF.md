@@ -172,20 +172,20 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,581 spots have real prices**, `price_source='hand_checked'`
+- **1,595 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 750 more across **475 independent (non-chain) Manhattan
+  - 764 more across **489 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 442 of
-    the 475 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 456 of
+    the 489 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus two cases
     (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
@@ -352,11 +352,11 @@ Stop-Process -Id <pid> -Force
 
 1. **Most independent (non-chain) spots still have no price data.**
    Chain spots are backfilled (831/10,556 Manhattan spots, see above),
-   750 more are covered by `independent_prices.py` (475
+   764 more are covered by `independent_prices.py` (489
    individually-researched independent Manhattan businesses — this
    passed the proposal's ~300-spot target before the 2026-11-04
    Manhattan-only pivot removed 84 non-Manhattan ones; now back past
-   target after batches 60-78 added 237 more), and students can now
+   target after batches 60-79 added 251 more), and students can now
    submit real prices via `PriceSubmissionButton` (updates the median
    live). Coverage still skews toward mini-chains with several
    Manhattan locations each (more rows per unit of research), and
@@ -456,11 +456,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 475 independent
-   Manhattan businesses, 750 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-09, seventy-eight
-   batches). **Still worth doing, lower priority:** only 442 of the
-   475 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 489 independent
+   Manhattan businesses, 764 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-09, seventy-nine
+   batches). **Still worth doing, lower priority:** only 456 of the
+   489 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains (plus two edge cases — Roberta's, Dinosaur Bar-B-Que —
    that are multi-location chains in the real world but have only one
@@ -706,6 +706,35 @@ unverified surface:
    enough on the same block to be normal source variance rather than a
    wrong-business risk, unlike the sharper mismatches in Mira (batch
    77) and Massawa/Masawa (batch 73) — kept.
+   **Batch 79 confirmed another hidden-chain cluster the fork resolved
+   via real ownership research:** Momoya, Momoya Chelsea, and Momoya
+   Soho are explicitly reported (Commercial Observer, the group's own
+   site) as the same three-location restaurant group under owner
+   KwangHo Lee — all three skipped despite each independently passing
+   the `count(*) = 1` test, same pattern as the Modern Bread & Bagel
+   cluster in batch 78. Also caught by the same general multi-location
+   check (not a cluster flagged in advance): "Mole" (West Village) and
+   "Mole Cantina Mexicana" (UES) are the same restaurant group (Sato
+   Inc dba Mole Cantina Mexicana, confirmed via a community board
+   filing) under two different DOHMH names — both skipped. Momentea
+   Kitchen and Momokawa were each independently found to have an
+   undisclosed second active Manhattan location under the same brand
+   (Chelsea+Times Square; Rose Hill+UES) with no second DB row to hint
+   at it, the same "real chain invisible to the DB" pattern as Mee
+   Noodle Shop (batch 75), Mimi Cheng's/Miriam (batch 77) — both
+   skipped. By contrast, the "Molly's" cluster (Molly's, Molly's
+   Coffee House, Molly's Cupcakes) was checked for shared ownership on
+   request and confirmed genuinely unrelated (a 1895 Irish pub, a 2026-
+   opened coffee shop, and a single NYC outpost of a Chicago-founded
+   chain) — all three priced normally. Moka Mo, Mokafe, Molly's
+   Cupcakes, Mom's Kitchen & Bar, Momosan Ramen & Sake, and Mon Amour
+   Coffee & Wine are each real multi-city/multi-borough brands but
+   confirmed to have only one active Manhattan location, consistent
+   with the Manhattan-only-scope convention (same logic as Maxi's
+   Noodle 3 in batch 76, Mastro's Steakhouse in batch 75) — all priced,
+   not skipped. Mona's was excluded for lack of a confirmable food
+   price (primarily a dive bar; "gourmet pizzas" mentioned in
+   descriptions but no sourceable menu/price found).
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row
