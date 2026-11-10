@@ -2,6 +2,21 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-09 — Independent spot price research, batch 84 — two more hidden-chain pairs, one address flag resolved rather than reflexively skipped
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "Keep going" — fresh DB query continuing the N-alphabet range right after batch 83's cutoff (Napa in the Heights onward, through Nerolab Cafe), with five names dropped pre-flight: "NAPOLI PIZZA" (2 DB rows, already confirmed a chain in batch 83), "NARUTO RAMEN" (2 DB rows, same exact name, confirmed chain), "NBC" (corporate commissary), "NESPRESSO" (2 DB rows, known international chain), "NEUBERGER BERMAN EDR" (corporate executive dining room).
+- **25 candidates researched.**
+- **12 priced, all independently re-verified against the DB (exact name, address, `count(*)=1`, `price_source='unknown'`) before being added:** Napa in the Heights, Nar, Nara, Nari, Narkara, Naro, Nata, Native Noodles, NB Wing Wong, Nectar, Neiberhud, Nelly's Chicken & Pizza.
+- **2 hidden-chain pairs caught, same pattern as N25/N25 Nitro Tea (batch 83):** "Naranjito Juice" (1349 Amsterdam Ave) vs. "Naranjito Juice Bar" (507 West 125th St) — near-identical menus/pricing confirmed the same brand under two DOHMH names — and "Nerolab" (340 West 40th St) vs. "Nerolab Cafe" (725 5th Ave) — same NEROLAB company per its own site. Both pairs skipped.
+- **1 skipped as a genuine in-Manhattan multi-location chain (not an out-of-town edge case):** Naya Express — its own site lists 5+ Manhattan addresses, unlike NADC Burger/Nana's Green Tea (batch 83) whose other locations are all outside Manhattan/NYC.
+- **1 flagged address discrepancy resolved, not reflexively skipped:** Naro's DOHMH address ("10 West 50th Street") didn't match the restaurant's commonly-cited "610 5th Avenue" entrance, but checking the DB for other rows at both "West 50th Street" and "5 Avenue" addresses in the immediate area confirmed Rockefeller Center spans the full block with multiple street frontages — not a cross-town mismatch like Ms. Kim's (batch 82). Priced it ($40.00 prix fixe).
+- **3 Broadway/entertainment venues skipped for the Music Box Theatre reason (batch 83) — concessions exist but no priced food menu found:** Nederlander Theatre, Neil Simon Theatre, and Nebula (a nightclub — bottle service only, no food at all).
+- **3 skipped for other no-public-pricing reasons:** National Arts Club (members-only dining), Nassau Bar (drinks-only dive bar), Natura Cafe/Dream Downtown (confirmed closed).
+- **2 skipped for lack of any confirmable food-item price:** NASA Cafe, Nepita (a real West Village gelato shop with no price found anywhere).
+- **Net result:** 12 new independent business names added this batch, confirmed via direct DB query: 563 independent business names / 838 independent spots (530 of the 563 are true single-location), 1,669 total hand-checked spots overall (independent + chain).
+- **Verified, not assumed:** confirmed exact DB name, address, `count(*)=1`, and `price_source='unknown'` for every priced candidate, ran a direct DB check on nearby "West 50 Street"/"5 Avenue" addresses to resolve the Naro address flag instead of defaulting to a skip, re-ran the full `app.seed.independent_prices` pipeline (confirmed 838 spots / 563 businesses afterward), full pytest suite re-run (46 passed, no regressions), AST-parsed the dict literal to confirm no duplicate keys (563 unique).
+
 ## 2026-11-09 — Independent spot price research, batch 83 — two more multi-city edge cases, and a self-caught inconsistency in the fork's own skip logic
 
 - **Who:** Simbarashe, via Claude Code

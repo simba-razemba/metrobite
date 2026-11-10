@@ -1602,6 +1602,69 @@ PRICES: dict[str, int] = {
     # DOHMH as the status source of truth, same as the Ippudo NY
     # precedent (batch 63). Confirmed single location.
     "NANGMAN BBQ": 800,
+    # Inwood Peruvian restaurant (4927 Broadway); a quarter roasted
+    # chicken lunch special, confirmed directly on the restaurant's
+    # own current menu. Confirmed single location.
+    "NAPA IN THE HEIGHTS": 1095,
+    # Flatiron Turkish restaurant (34 East 20th Street); a kebab,
+    # confirmed via delivery listing. A differently-branded "Nar
+    # Turkish Halal" (Madison, WI) and an unrelated "Nar Restaurant"
+    # (Mountain View, CA) exist, but no shared-ownership evidence and
+    # no second Manhattan location found.
+    "NAR": 3099,
+    # Financial District sushi restaurant (76 Pearl Street); a
+    # 2-roll lunch special with soup or salad, confirmed via Toast
+    # ordering listing. Confirmed single location (checked
+    # specifically for other "Nara Sushi" locations).
+    "NARA": 1400,
+    # Midtown West restaurant (43 West 54th Street); a salad, its
+    # cheapest confirmed item (entrees run $30-75), consistent with
+    # this file's upscale-restaurant convention. Confirmed single
+    # location.
+    "NARI": 1800,
+    # Union Square upscale Thai restaurant (5 East 17th Street); a
+    # chicken herb soup, its cheapest confirmed item (other entrees
+    # run $36-75), consistent with this file's upscale-restaurant
+    # convention. Confirmed single location.
+    "NARKARA": 3500,
+    # Rockefeller Center restaurant; a 2-course prix fixe, confirmed
+    # via Rockefeller Center's own event page. DOHMH lists "10 West
+    # 50th Street" while the restaurant is publicly known by its
+    # "610 5th Avenue" Rockefeller Center concourse entrance -- same
+    # block-spanning complex (confirmed via other DOHMH rows at both
+    # "West 50th Street" and "5 Avenue" addresses in this immediate
+    # area), not a genuine address mismatch like the Ms. Kim's case
+    # in batch 82. Confirmed single location.
+    "NARO": 4000,
+    # West Village pastry shop (11 Waverly Place), the brand's
+    # first-ever location (opened Jan 2026); two pastries, the
+    # standard order, confirmed via the restaurant's own site.
+    # Confirmed single location.
+    "NATA": 800,
+    # Washington Heights noodle shop (2129 Amsterdam Avenue),
+    # originally a Queens Night Market stall and now has one
+    # permanent brick-and-mortar home; Singapore noodles, confirmed
+    # via delivery listing. Confirmed single location.
+    "NATIVE NOODLES": 1300,
+    # Chinatown Chinese restaurant (42 Bowery); roast pork with
+    # noodle soup, confirmed via menu aggregator listing. An
+    # unrelated, differently-named "Wing Wong Chinese Restaurant"
+    # also exists as a separate listing -- not disqualifying.
+    # Confirmed single location.
+    "NB WING WONG": 750,
+    # Upper East Side diner (1090 Madison Avenue); two eggs any
+    # style, confirmed via Toast ordering listing. Confirmed single
+    # location.
+    "NECTAR": 1400,
+    # SoHo coffee shop (107 Thompson Street); avocado toast, its most
+    # substantial confirmed food item at this mostly coffee-and-
+    # drinks spot, confirmed via menu aggregator listing. Confirmed
+    # single location.
+    "NEIBERHUD": 1200,
+    # Washington Heights fried-chicken spot (2236 Amsterdam Avenue);
+    # a 4-piece fried chicken box, confirmed via delivery listing.
+    # Confirmed single location.
+    "NELLY'S CHICKEN & PIZZA": 1200,
     # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
     # with Miso, the chain's signature dish, confirmed on the restaurant's
     # own current menu PDF.

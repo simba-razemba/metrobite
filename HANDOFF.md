@@ -172,20 +172,20 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,657 spots have real prices**, `price_source='hand_checked'`
+- **1,669 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 826 more across **551 independent (non-chain) Manhattan
+  - 838 more across **563 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 518 of
-    the 551 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 530 of
+    the 563 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus two cases
     (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
@@ -456,11 +456,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 551 independent
-   Manhattan businesses, 826 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-09, eighty-three
-   batches). **Still worth doing, lower priority:** only 518 of the
-   551 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 563 independent
+   Manhattan businesses, 838 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-09, eighty-four
+   batches). **Still worth doing, lower priority:** only 530 of the
+   563 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains (plus five edge cases — Roberta's, Dinosaur Bar-B-Que,
    Musaafer, NADC Burger, Nana's Green Tea — that are multi-location/
@@ -863,6 +863,30 @@ unverified surface:
    fork never actually sourced; worth revisiting in a future batch
    with a real price lookup rather than retroactively inventing one
    here.
+   **Batch 84 caught two more hidden-chain pairs** the DB row count
+   alone wouldn't show: "Naranjito Juice" (1349 Amsterdam Ave) vs.
+   "Naranjito Juice Bar" (507 West 125th St) — near-identical menus
+   and pricing confirmed the same brand under two DOHMH names — and
+   "Nerolab" (340 West 40th St, inside the Delta Hotel Times Square)
+   vs. "Nerolab Cafe" (725 5th Ave, inside Trump Tower) — same
+   company confirmed via its own site. Both pairs skipped entirely.
+   Also skipped Naya Express as a genuine 5+ location Manhattan chain
+   (its own site lists all five addresses) — a real in-Manhattan
+   chain, not an out-of-town edge case like NADC Burger/Nana's Green
+   Tea. Three Broadway/entertainment venues were skipped for the same
+   reason as Music Box Theatre in batch 83 (concessions exist but no
+   priced food menu found anywhere): Nederlander Theatre, Neil Simon
+   Theatre, and Nebula (a nightclub — bottle service only, no food).
+   National Arts Club was skipped as members-only dining with no
+   public pricing. One flagged item was resolved rather than reflexively
+   skipped: Naro's DOHMH address ("10 West 50th Street") didn't match
+   the restaurant's commonly-cited "610 5th Avenue" Rockefeller Center
+   entrance, but a DB check confirmed other DOHMH rows registered at
+   both "West 50th Street" and "5 Avenue" addresses in the same
+   immediate block — Rockefeller Center spans the full block with
+   multiple street frontages, so this isn't a genuine cross-town
+   mismatch like the Ms. Kim's case (batch 82); priced it ($40.00
+   prix fixe).
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row
