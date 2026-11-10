@@ -1756,6 +1756,154 @@ PRICES: dict[str, int] = {
     # Morningside Cafe/Morningside Park Cafe (batch 81); priced once
     # here, "New King Wok" skipped as the duplicate.
     "NEW KING WOK RESTAURANT": 825,
+    # East Village juice bar (2244 1st Avenue); the "Phat Blaster"
+    # fresh juice, confirmed via UberEats/Yelp listings. Confirmed
+    # single location.
+    "NEW LEVEL JUICE": 800,
+    # Upper West Side Chinese restaurant (1954 Amsterdam Avenue); a
+    # small chicken lo mein, confirmed via menu-aggregator listing.
+    # Confirmed single location.
+    "NEW LUCK GARDEN": 450,
+    # Chelsea/NoMad sushi restaurant (154 West 29th Street); miso
+    # soup, confirmed via DoorDash listing. Confirmed single
+    # location.
+    "NEW M & J SUSHI BAR": 425,
+    # East Village sushi restaurant (350 East 9th Street); an avocado
+    # roll, confirmed via DoorDash/UberEats listings. Explicitly
+    # checked against an unrelated Williamsburg, Brooklyn "Mizu
+    # Sushi" -- different business, not disqualifying. Confirmed
+    # single Manhattan location.
+    "NEW MIZU SUSHI": 595,
+    # East Village Chinese restaurant (547 2nd Avenue); Singapore Mei
+    # Fun, confirmed directly on the restaurant's own site
+    # (newmoonnyc.com). Confirmed single location.
+    "NEW MOON": 1895,
+    # Harlem Chinese restaurant (393 Lenox Avenue), DOHMH's registered
+    # name; trades publicly as "Ocean Restaurant." A pork dumpling,
+    # confirmed via menu-aggregator listing. Confirmed single
+    # location.
+    "NEW OCEAN": 975,
+    # Lower East Side/Chinatown restaurant (39 East Broadway); Chaozhou
+    # Fun Gor (shrimp dumplings), confirmed directly on the
+    # restaurant's own site (sengseafood.com). Confirmed single
+    # location.
+    "NEW SENG SEAFOOD RESTAURANT": 650,
+    # Chinatown restaurant (45 Catherine Street); an egg roll,
+    # confirmed via Allmenus listing. Confirmed single location.
+    "NEW SHUN WEI": 300,
+    # Lower East Side Chinese restaurant (81 Allen Street); peanut
+    # noodles, confirmed via secondary menu-aggregator listings.
+    # Confirmed single location.
+    "NEW SPRING BOY CHINESE RESTAURANT": 350,
+    # East Village sushi restaurant (1694 2nd Avenue); a 3-roll order,
+    # confirmed via DoorDash/UberEats listings. Confirmed single
+    # location.
+    "NEW SUKI ICHIRO": 1675,
+    # Chinatown/Lower East Side restaurant (26 Eldridge Street); hot
+    # sesame noodles, confirmed via Yelp. Confirmed single location.
+    "NEW SUPER TASTE": 950,
+    # Upper East Side Chinese restaurant (1328 3rd Avenue); an egg
+    # roll, confirmed via Beyondmenu listing. Explicitly checked
+    # against "New Tang's Restaurant" below for shared ownership --
+    # confirmed unrelated (that business trades as "Tang Zi Zhong,"
+    # no shared-ownership evidence found). Confirmed single location.
+    "NEW TANG'S GARDEN": 340,
+    # Washington Heights restaurant (306 Saint Nicholas Avenue), which
+    # trades as "Tang Zi Zhong"; a lunch special, confirmed via
+    # Restaurantguru listing. Confirmed unrelated to New Tang's Garden
+    # above (see that entry). Confirmed single location.
+    "NEW TANG'S RESTAURANT": 825,
+    # Times Square pizzeria (236 West 40th Street); a cheese slice,
+    # confirmed via menu-world.com listing. Confirmed single
+    # location.
+    "NEW TIMES SQUARE PIZZA": 150,
+    # Midtown West Thai restaurant (127 West 56th Street), DOHMH's
+    # registered name; trades publicly as "Topaz Thai Authentic."
+    # Spring rolls, confirmed via Toast ordering listing. Confirmed
+    # single location.
+    "NEW TOPAZ": 995,
+    # Upper East Side bagel shop (587 1st Avenue); a bagel with cream
+    # cheese, confirmed via DoorDash listing. Explicitly checked for
+    # a "New York Bagels & Cafe" chain -- none found. Confirmed single
+    # location.
+    "NEW YORK BAGELS & CAFE": 475,
+    # Midtown East deli (369 Madison Avenue), DOHMH's registered name;
+    # the same address now trades as "NY Deli Pizza & Cafe." A plain
+    # bagel, confirmed via Slicelife listing. Confirmed single
+    # location.
+    "NEW YORK DELI & CAFE": 200,
+    # Midtown East luncheonette (135 East 50th Street); the "Famous
+    # Reuben Sandwich," confirmed via PriceListo. Explicitly checked
+    # for a chain -- confirmed single location.
+    "NEW YORK LUNCHEONETTE": 1325,
+    # Chelsea pizzeria (413 8th Avenue); a cheese slice, confirmed via
+    # a cheap-food price-tracking site. Explicitly checked for a
+    # chain -- confirmed single location (same family since 1964, no
+    # second Manhattan location).
+    "NEW YORK PIZZA SUPREMA": 450,
+    # Hell's Kitchen pizzeria (696 10th Avenue); garlic knots (4
+    # pieces), confirmed via menu-aggregator listing. Confirmed
+    # single location.
+    "NEW YORK SAL'S PIZZERIA": 350,
+    # Nolita restaurant (109 Mulberry Street), DOHMH's registered
+    # name; trades publicly as "Vybes 109." Pea shoots dumplings (4),
+    # confirmed via Toast ordering listing. Explicitly checked --
+    # confirmed single location.
+    "NEW YORK VYBES": 850,
+    # Union Square newsstand/cafe (107 University Place); a coffee
+    # (La Colombe), confirmed directly on the business's own site
+    # (newsbarny.com). Confirmed genuine public walk-in cafe, single
+    # location.
+    "NEWSBAR CAFE": 350,
+    # Midtown East Irish pub (218 East 52nd Street); soup of the day,
+    # confirmed via Toast ordering listing. Explicitly checked --
+    # confirmed single-location pub.
+    "NIALL'S ON 52ND": 995,
+    # Upper West Side pizzeria (2127 Amsterdam Avenue); a small
+    # (10-inch) cheese pie, confirmed via DoorDash listing. Explicitly
+    # checked -- confirmed single location.
+    "NICCOLO PIZZERIA": 1295,
+    # Penn Station-area steakhouse (9 Penn Plaza); a chopped salad,
+    # confirmed via OpenTable. Confirmed single NYC location.
+    "NICK & STEF'S STEAKHOUSE": 1800,
+    # East Village pizzeria (1814 2nd Avenue), DOHMH's registered
+    # name; trades publicly as "Nick's Restaurant & Pizzeria."
+    # Meatballs, confirmed via ezCater/Slice listings. Explicitly
+    # checked for a "Nick's Pizza" mini-chain -- none found. Confirmed
+    # single location.
+    "NICK'S PIZZA": 1500,
+    # Upper East Side Italian restaurant (146 East 84th Street); Pollo
+    # Scarpara, its cheapest confirmed item, consistent with this
+    # file's upscale-restaurant convention. Confirmed via
+    # Tripadvisor. Confirmed single location.
+    "NICOLA'S": 2500,
+    # East Village restaurant (1496 2nd Avenue); "Salmon By Nightly's,"
+    # confirmed via The Infatuation/Yelp. Confirmed single location.
+    "NIGHTLY'S": 1500,
+    # Upper West Side restaurant (1280 Amsterdam Avenue), DOHMH's
+    # registered name; trades publicly as "Nikko Hibachi Asian
+    # Fusion." Japanese fried rice, confirmed via menu-aggregator
+    # listing. Confirmed to be part of the multi-location "Nikko
+    # Hibachi & Sushi" brand (also Queens, Hillcrest, Fairfield CT),
+    # but this is its only Manhattan location -- same edge case as
+    # Musaafer/NADC Burger/Nana's Green Tea/NeueHouse above.
+    "NIKKO": 1400,
+    # Upper West Side coffee shop (1090 Amsterdam Avenue); a bagel
+    # with cream cheese, confirmed via a point-of-sale ordering site.
+    # Confirmed single location.
+    "NIKO COFFEE + MORE": 475,
+    # Koreatown restaurant (21 West 35th Street); wagyu fried rice,
+    # confirmed via DoorDash listing. Confirmed part of the real
+    # LA+NYC "Chubby Group" chain, but this is its only Manhattan
+    # location -- same edge case as Nikko above.
+    "NIKU X": 999,
+    # Upper West Side Mexican restaurant (522 Columbus Avenue); a
+    # tostada, confirmed via Yelp. Confirmed single location.
+    "NINA'S GREAT BURRITO BAR": 1400,
+    # Flatiron hotel-lobby cafe (7 East 27th Street); an orange juice,
+    # confirmed via DoorDash listing. Confirmed genuine public
+    # walk-in cafe, single location.
+    "NINEPIN CAFE": 500,
     # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
     # with Miso, the chain's signature dish, confirmed on the restaurant's
     # own current menu PDF.

@@ -172,25 +172,27 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,688 spots have real prices**, `price_source='hand_checked'`
+- **1,721 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 857 more across **582 independent (non-chain) Manhattan
+  - 890 more across **615 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 549 of
-    the 582 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 581 of
+    the 615 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
-    are mini-chains (8-28 Manhattan locations each) — plus two cases
-    (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
-    the real world but happen to have only one DOHMH-registered
-    Manhattan row in this seed data, noted in their docstring comments.
+    are mini-chains (8-28 Manhattan locations each) — plus eight cases
+    (Roberta's, Dinosaur Bar-B-Que, Musaafer, NADC Burger, Nana's
+    Green Tea, NeueHouse, Nikko, Niku X) that are multi-location
+    chains in the real world but happen to have only one DOHMH-
+    registered Manhattan row in this seed data, noted in their
+    docstring comments.
     Re-run with `cd api && uv run python -m app.seed.independent_prices`
     — also idempotent and safe after any reseed. **Caution for future
     batches (discovered batch 66):** the `count(*) = 1`-by-exact-name
@@ -456,16 +458,16 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 582 independent
-   Manhattan businesses, 857 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-09, eighty-five
-   batches). **Still worth doing, lower priority:** only 549 of the
-   582 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 615 independent
+   Manhattan businesses, 890 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-09, eighty-six
+   batches). **Still worth doing, lower priority:** only 581 of the
+   615 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
-   mini-chains (plus six edge cases — Roberta's, Dinosaur Bar-B-Que,
-   Musaafer, NADC Burger, Nana's Green Tea, NeueHouse — that are
-   multi-location/multi-city chains in the real world but have only
-   one DOHMH-registered Manhattan row in this seed data; noted in
+   mini-chains (plus eight edge cases — Roberta's, Dinosaur Bar-B-Que,
+   Musaafer, NADC Burger, Nana's Green Tea, NeueHouse, Nikko, Niku X —
+   that are multi-location/multi-city chains in the real world but have
+   only one DOHMH-registered Manhattan row in this seed data; noted in
    their docstring comments, not hidden). **Constraint from batches
    61-64, confirmed resolved in batch 65:** the research agent's
    web-search
@@ -916,6 +918,32 @@ unverified surface:
    continued the established pattern: New Amsterdam Theater
    (concessions only, no priced menu) and New Bagel RX (no
    confirmable item price found anywhere).
+   **Batch 86 confirmed a hidden-chain pair via real ownership
+   research:** "Nino's 46" and "Nino's Ristorante" share the same
+   owner (Nino Selimaj) — both skipped, the same pattern as the
+   Momoya/Mole clusters (batches 79-80). Also caught two more real
+   chains the DB `count(*)=1` reading alone would have missed: Nish
+   Nush and Nishida Sho-Ten (part of the "Ramen Joe" mini-chain
+   family) each turned out to have a second active Manhattan
+   location. Found one more hidden-chain pair of the Nerolab/Nerolab
+   Cafe shape (batch 84): "New York City Bagel & Coffee House" and
+   "New York City Bagel Coffee House" have identical menus and
+   dollar-for-dollar matching prices at two different DOHMH
+   addresses — confirmed the same brand, both skipped. Added two more
+   multi-city-but-single-Manhattan-row edge cases to the
+   Roberta's/Dinosaur Bar-B-Que/Musaafer/NADC Burger/Nana's Green
+   Tea/NeueHouse pattern: Nikko (trades as "Nikko Hibachi Asian
+   Fusion," part of a real Queens/Hillcrest/Fairfield-CT chain) and
+   Niku X (part of the real LA+NYC "Chubby Group" chain) — both
+   priced since neither has a second Manhattan location. Two flagged
+   clusters checked and cleared as genuinely unrelated: "New Tang's
+   Garden" vs "New Tang's Restaurant" (no shared ownership found), and
+   no "Nick's Pizza" mini-chain found anywhere (priced as a single
+   location). This batch's own direct DB re-count of true
+   single-location businesses surfaced the same kind of small
+   pre-existing arithmetic drift documented in batch 77 — the
+   DB-verified number (581 of 615) is used going forward rather than
+   incremental arithmetic.
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row
