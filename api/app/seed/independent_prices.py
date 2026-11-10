@@ -2060,6 +2060,152 @@ PRICES: dict[str, int] = {
     # Chinatown restaurant (24 Elizabeth Street); a kimchi fried rice
     # cup, confirmed via UberEats listing. Confirmed single location.
     "NORIMEN": 1700,
+    # Tribeca cocktail bar (458 Greenwich Street); a house cocktail
+    # (Venetian Holiday Spritz), confirmed via aggregator happy-hour
+    # listing. No other locations found, confirmed single location.
+    "NORTH BAR": 2100,
+    # West Village restaurant (103 Waverly Place); Wild Mushroom Soup,
+    # confirmed on the restaurant's own current PDF menu. Confirmed
+    # single location.
+    "NORTH SQUARE": 1300,
+    # East Village cafe (241 East 10th Street); a Durian Latte,
+    # confirmed via aggregator/press menu listings. Confirmed single
+    # location.
+    "NOT AS BITTER": 850,
+    # Midtown cocktail bar (1627 Broadway); a house cocktail, confirmed
+    # via an Infatuation review plus aggregator menu. Confirmed single
+    # location.
+    "NOTHING REALLY MATTERS": 1800,
+    # East Village noodle bar (71 1st Avenue); Dan Dan Chicken,
+    # confirmed via Toast/Yelp menu listing. Confirmed single location.
+    "NOUNOU NOODLE BAR": 2400,
+    # West Village restaurant (137 Sullivan Street); a Saba Sandwich,
+    # confirmed via an Infatuation/Resy review. Confirmed single
+    # location.
+    "NOURY": 2300,
+    # Upper East Side pizzeria (1739 2nd Avenue); a whole Margherita
+    # Pizza, confirmed via Slice.com listing. Confirmed single location.
+    "NOVA PIZZA & GRILL": 3100,
+    # Lower East Side cafe (30 Grand Street); Avocado Toast, confirmed
+    # via aggregator menu listing. Confirmed single location.
+    "NOW OR NEVER COFFEE": 700,
+    # East Village bar (322 East 14th Street); a well drink (happy
+    # hour), confirmed via lovehappyhour.com listing. Confirmed single
+    # location.
+    "NOWHERE": 400,
+    # East Village restaurant (507 East 6th Street); the Legendary
+    # Cheeseburger, confirmed via Yelp/aggregator menu. Confirmed
+    # single location.
+    "NOWON": 2300,
+    # Chelsea omakase restaurant (458 West 17th Street); the omakase
+    # tasting menu, confirmed via press coverage. Same ownership group
+    # (Chef Nozomu Abe, also behind Sushi Noz and Noz Market) as the
+    # next entry, but a distinct concept/address, consistent with how
+    # NOBU's chain locations below are each priced individually.
+    # Confirmed single location at this address.
+    "NOZ 17": 19500,
+    # Upper East Side omakase counter (1374 3rd Avenue); the classic
+    # omakase counter menu, confirmed via OpenTable listing. Same
+    # ownership group as Noz 17 (see above) but a distinct
+    # concept/address. Confirmed single location at this address.
+    "NOZ MARKET": 9000,
+    # Upper East Side ramen shop (339 East 75th Street); a Kyoto ramen
+    # bowl, confirmed via Yelp/aggregator menu. Confirmed single
+    # location.
+    "NR": 1700,
+    # Chelsea Thai cafe (48 West 27th Street); the Signature Blend Thai
+    # Tea Latte, confirmed via DoorDash/order.online menu. Confirmed
+    # single location.
+    "NUAR": 784,
+    # East Village restaurant (125 1st Avenue); a Crispy Chicken
+    # Sandwich, confirmed via current press/Yelp menu. Confirmed single
+    # location.
+    "NUDIBRANCH": 1700,
+    # Washington Heights restaurant (1047 Saint Nicholas Avenue);
+    # Mofongo, confirmed via menu-aggregator listing (listed online as
+    # "El Nuevo Rincon Del Sabor," same business). Confirmed single
+    # location.
+    "NUEVO RINCON DEL SABOR": 1500,
+    # East Village pizzeria (105 East 9th Street); a cheese slice,
+    # confirmed on the restaurant's own official menu. Confirmed single
+    # location.
+    "NUOVO YORK PIZZA": 400,
+    # Lower East Side bar (106 Norfolk Street); an Espresso Martini,
+    # confirmed on the restaurant's own official menu. Confirmed single
+    # location.
+    "NURSE BETTIE": 1500,
+    # West Village restaurant (154 West 13th Street); Ceviche Clasico,
+    # confirmed via NYC Tourism/press coverage. Confirmed single
+    # location.
+    "NUYORES": 2900,
+    # West Village pizzeria (12 Perry Street); a whole cheese pie,
+    # confirmed via Slice.com listing. Different Manhattan address from
+    # the similarly-named "NY Fresh Pizza" below -- checked, not
+    # assumed related. Confirmed single location.
+    "NY 99 CENTS FRESH PIZZA": 700,
+    # Flatiron hotel (5 Madison Avenue); the Dry Aged Burger from the
+    # hotel's Michelin-starred restaurant, The Clocktower, confirmed on
+    # the restaurant's own official PDF menu. Public-access restaurant
+    # (open to walk-in non-guests via Resy/OpenTable), treated as
+    # single-location per project convention for hotel restaurants.
+    "NY EDITION HOTEL": 3600,
+    # Lafayette Street pizzeria (109B Lafayette Street); a cheese
+    # slice, confirmed via Yelp listing. Confirmed single location.
+    "NY FRESH PIZZA": 100,
+    # Upper East Side bagel shop (1070 2nd Avenue); a bagel with cream
+    # cheese, confirmed via allmenus.com listing. Confirmed single
+    # location.
+    "NY JUMBO BAGELS": 575,
+    # SoHo cafe (447 Broadway); a croissant sandwich, confirmed via
+    # aggregator listing. Confirmed single location.
+    "NY SOHO COFFEE": 750,
+    # Lower East Side falafel shop (201 Allen Street); the Classic
+    # Falafel Sandwich, confirmed via menupages.com listing. Confirmed
+    # single location.
+    "NYC FALAFEL CO.": 1095,
+    # Midtown restaurant (245 West 46th Street); Jerk Chicken with
+    # Jasmine Rice, confirmed via UberEats/DoorDash menu. Confirmed
+    # single location.
+    "NYC MULTICULTURAL KITCHEN": 1200,
+    # East Village restaurant (20 Avenue A); a Margherita Pizza,
+    # confirmed via aggregator listing. Confirmed single location.
+    "NYC PIZZA & FRIED CHICKEN": 1899,
+    # Murray Hill pizzeria (390 3rd Avenue); a Neapolitan slice,
+    # confirmed via Slice.com listing. Confirmed single location.
+    "NYC PIZZA KITCHEN": 420,
+    # Little Italy restaurant (199 Grand Street, Michelin Bib Gourmand);
+    # Nyonya Satay, confirmed via SinglePlatform/menupages menu.
+    # Confirmed single location.
+    "NYONYA": 1695,
+    # Chelsea pub (518 West 30th Street); Espresso Rubbed Chicken
+    # Wings, confirmed on the restaurant's own official menu. Confirmed
+    # single location.
+    "O'TOOLE'S WAY": 1500,
+    # Koreatown restaurant (9 West 32nd Street); DonKatSu, confirmed via
+    # restaurant's own site/DoorDash menu. Confirmed single location.
+    "O2 HOT STONE HOUSE": 2999,
+    # Chelsea restaurant (101B West 14th Street); the Oases Burger,
+    # confirmed via restaurant's own site/aggregator menu. Confirmed
+    # single location.
+    "OASES": 2800,
+    # Chelsea French bistro (245 West 29th Street); Escargots de
+    # Bourgogne, confirmed on the restaurant's own official menu.
+    # Confirmed single location.
+    "OCABANON": 1900,
+    # Flatiron restaurant (233 Park Avenue South); Oysters & Caviar
+    # (happy hour), confirmed via aggregator/press coverage. Operated by
+    # Toptable Group (Vancouver) as its sole US restaurant -- their
+    # other properties are different concepts/names, not a replicated
+    # brand. Confirmed single location.
+    "OCEANS": 5200,
+    # NoMad Korean-Chinese restaurant (1 East 33rd Street); Jajangmyeon,
+    # confirmed on the restaurant's own official menu. Confirmed single
+    # location.
+    "OCTO": 1595,
+    # Seasonal beer garden at the World Trade Center (33 Vesey Street);
+    # a Bratwurst, confirmed via the venue's official WTC page.
+    # Confirmed single location.
+    "OCULUS BEER GARDEN": 1200,
     # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
     # with Miso, the chain's signature dish, confirmed on the restaurant's
     # own current menu PDF.

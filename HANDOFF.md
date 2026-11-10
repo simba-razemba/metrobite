@@ -172,20 +172,20 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,756 spots have real prices**, `price_source='hand_checked'`
+- **1,792 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 925 more across **650 independent (non-chain) Manhattan
+  - 961 more across **686 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 616 of
-    the 650 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 653 of
+    the 686 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus nine cases
     (Roberta's, Dinosaur Bar-B-Que, Musaafer, NADC Burger, Nana's
@@ -458,11 +458,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 650 independent
-   Manhattan businesses, 925 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-09, eighty-seven
-   batches). **Still worth doing, lower priority:** only 616 of the
-   650 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 686 independent
+   Manhattan businesses, 961 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-10, eighty-eight
+   batches). **Still worth doing, lower priority:** only 653 of the
+   686 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains (plus nine edge cases — Roberta's, Dinosaur Bar-B-Que,
    Musaafer, NADC Burger, Nana's Green Tea, NeueHouse, Nikko, Niku X,
@@ -971,6 +971,38 @@ unverified surface:
    skipped. "No Chewing Allowed" and "No Chewing Allowed!" turned out
    to be the same real multi-stall holiday-market chocolatier chain,
    not two unrelated namesakes — both skipped.
+   **Batch 88 caught five real chains via ownership research, the
+   same lesson as every prior batch's hidden-chain finds:** Nusret
+   Steakhouse (Salt Bae's global Nusr-Et brand), Ocean Prime (Cameron
+   Mitchell Restaurants, 17+ US locations), Oak Berry (Oakberry Açaí
+   Bowls, 5+ Manhattan locations alone), Obica Mozzarella Bar (two
+   active NYC locations under the identical name, directly disproving
+   a clean `count(*)=1` reading), and Oda House (an identically-named
+   second location in Brooklyn) — all five skipped. Oasis Jimma Juice
+   Bar and Oasis Juice Bar turned out to be the same Harlem-founded
+   brand (the latter just a shortened alias used by some aggregators),
+   not two separate businesses — both skipped. A hotel-restaurant
+   public-access question was resolved both ways: "Nosh! - Courtyard
+   by Marriott" is a replicated hotel-brand concept across multiple
+   Manhattan Courtyard properties — skipped; "NY Edition Hotel," by
+   contrast, houses The Clocktower, a distinct Michelin-starred
+   restaurant unique to that address and open to walk-in non-guests —
+   priced, per the existing convention of treating single-address
+   hotel restaurants as independent even when the hotel brand is a
+   chain. Noz 17 and Noz Market share an owner/chef (also behind Sushi
+   Noz, not in this batch) but are different restaurants at different
+   addresses — both kept, consistent with how the pre-existing
+   Nobu-chain entries are each priced individually despite common
+   ownership. One address mismatch was flagged and resolved by direct
+   DB check rather than assumed: web research suggested "O Ohayo Bread
+   House" might only exist in Brooklyn, but the DB's own address for
+   that exact name (271 Grand Street) is a genuine Manhattan address —
+   confirmed real, just skipped for lack of a findable price, not as a
+   phantom listing. Net: 36 new independent businesses added; the
+   direct DB-verified single-location count came back as 653 of 686
+   (one more than the 652 that batch 87's 616 + 36 would predict —
+   the same small, harmless arithmetic drift documented in batch 77,
+   resolved the same way: trust the DB count going forward).
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row
