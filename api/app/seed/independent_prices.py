@@ -3124,6 +3124,84 @@ PRICES: dict[str, int] = {
     # a second location); egg roll, confirmed via aggregated menu
     # listings. Confirmed single location.
     "OZEN": 150,
+    # Hamilton Heights pizzeria (1747 Amsterdam Avenue); regular cheese
+    # slice, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "P & M CLASSIC PIZZA & RESTAURANT": 275,
+    # Midtown West Irish pub (837 7th Avenue; DOHMH registers the name
+    # with mixed-case "Mc", matched exactly as stored); Onion Rings,
+    # confirmed via aggregated menu-price listings. Confirmed single
+    # location.
+    "P.McDAID'S IRISH PUB": 1000,
+    # East Harlem bakery/cafe (135 East 110th Street); a simple coffee,
+    # confirmed via the bakery's own current ordering page. Confirmed
+    # single location.
+    "PABADE BAKERY & CAFE": 200,
+    # Midtown East sushi/Asian restaurant (308 East 49th Street); an egg
+    # roll, confirmed via aggregated delivery-platform menu listings.
+    # Confirmed single location.
+    "PACRIM": 200,
+    # Chelsea Thai restaurant (114 8th Avenue); Bean Curd Soup, confirmed
+    # via aggregated menu listings. Confirmed single location.
+    "PAD THAI NOODLE LOUNGE": 600,
+    # Little Italy Italian restaurant (136 Mulberry Street, publicly
+    # branded "Paesano's of Mulberry Street"); Side Order of Meatballs
+    # or Sausage, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "PAESANO'S": 395,
+    # Washington Heights Dominican restaurant (501 West 167th Street);
+    # Jugo Natural, confirmed via the restaurant's own delivery-platform
+    # ordering pages. Confirmed single location.
+    "PAISA PICAPOLLO": 600,
+    # Tribeca upscale Indian restaurant (429 Greenwich Street); Plain
+    # Naan, confirmed via aggregated menu listings -- overall a
+    # $50-100/person menu, cheapest confirmed item used per this
+    # project's budget-first convention.
+    "PAISLEY": 400,
+    # Union Square Colombian arepa/empanada stall (20 Union Square
+    # West); a single empanada, confirmed via the vendor's own current
+    # menu. Confirmed single location.
+    "PALENQUE AREPAS & EMPANADAS": 625,
+    # Washington Heights paleteria (121 Nagle Avenue; "La Michoacana" is
+    # a common generic name shared by many unrelated independent
+    # paleterias, but this specific "La Michoacanita" storefront reads
+    # as its own single business); a water-based paleta, confirmed via
+    # aggregated delivery-platform menu listings. Confirmed single
+    # location.
+    "PALETERIA LA MICHOACANITA": 250,
+    # Midtown East steakhouse (89 East 42nd Street, inside Grand
+    # Central; also has a Dallas, TX location under the same name and
+    # menu -- the same "single Manhattan row of a multi-city chain"
+    # edge case as Nobu/Mastro's Steakhouse); Baked Clams, confirmed via
+    # aggregated menu listings.
+    "PALLADINO'S": 2500,
+    # The Plaza Hotel's famous tearoom (768 Fifth Avenue); the Plaza Tea
+    # Selection (a la carte, not one of the $120-265 formal afternoon
+    # tea packages), confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "PALM COURT": 900,
+    # Theater District location of "The Palm" steakhouse chain (250 West
+    # 50th Street, the chain's sole currently-operating NYC location
+    # per the chain's own site -- the same "single Manhattan row of a
+    # multi-city chain" edge case as Nobu/Mastro's Steakhouse); Baked
+    # Clams Casino or Oreganata, confirmed via aggregated menu listings.
+    "PALM RESTAURANT": 1450,
+    # Financial District Asian fusion restaurant/cocktail bar (41 John
+    # Street); Hot & Sour Soup, confirmed via aggregated menu listings.
+    # Confirmed single location.
+    "PALM STREET": 800,
+    # Chelsea Italian gelato/cafe (461 6th Avenue); an espresso,
+    # confirmed via the shop's own current ordering page. Confirmed
+    # single location.
+    "PAMINA DOLCI E GELATO": 300,
+    # Midtown Italian bakery/cafe (6 East 42nd Street); a pistachio
+    # cream croissant, confirmed via aggregated menu-price listings.
+    # Confirmed single location.
+    "PAN D'ORO": 750,
+    # Upper West Side Mexican restaurant (964 Amsterdam Avenue); a
+    # single taco, confirmed via aggregated menu-price listings.
+    # Confirmed single location.
+    "PANCHO'S ANTOJITOS MEXICANOS": 300,
 }
 
 

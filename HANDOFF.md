@@ -1154,6 +1154,38 @@ unverified surface:
    batch's own entries, worth a future batch's attention). DB-verified
    totals after this batch: 774 independent businesses (1,049 priced
    spots), 741 of them true single-location independents.
+   **Batch 92 covered "P & M Classic Pizza & Restaurant" through
+   "Pancho's Antojitos Mexicanos"** (into the "P" names). Done
+   directly in the coordinating session, no research fork, same
+   standing practice as batch 91. Caught a confirmed 3-location
+   "P.J. Clarke's" chain (including an "ON THE HUDSON" variant row
+   that read single-location on its own), a confirmed 2-location
+   "Palermo Argentinian Bistro NYC" chain, a confirmed "Paint 'N
+   Pour NYC"/"Paint N Pour" paint-and-sip chain hiding behind two
+   differently-worded DOHMH names for its two studio addresses, and
+   a confirmed "Padoca"/"Padoca Bakery" hidden chain caught by a
+   direct address cross-check (two DOHMH rows share one address, a
+   third exists at a second address). Priced two single-Manhattan-
+   row-of-a-multi-city-chain edge cases under the Nobu/Mastro's
+   Steakhouse precedent: "Palm Restaurant" (the national "The Palm"
+   steakhouse chain's sole operating NYC location) and "Palladino's"
+   (an identical-menu Dallas location surfaced on a second search).
+   Excluded "Palladium" on a new ground for this project: it's an
+   NYU dormitory's own dining hall/food court, not a restaurant the
+   general public can walk into. Four names were skipped for having
+   an identifiable food concept but no sourced standard per-item
+   price ("Palma Verde / Tacos La Broadway / Dramma," "P & S Deli
+   Grocery," "P&T Knitwear Cafe," "Panda 148"); two ("Paddy
+   Maguire's Ale House," "Paddy Reilly's Music Bar") for no food
+   service or no sourced price on a bar; one ("P.F. Chang's China
+   Bistro") as an obvious national chain. 17 new independent
+   business names were priced and added, all confirmed via direct
+   DB query (exact name, address, `count(*)=1`,
+   `price_source='unknown'`) before being added, and all 17 passed a
+   post-pricing manual `ILIKE` sweep for hidden near-duplicates with
+   no new concerns found. DB-verified totals after this batch: 791
+   independent businesses (1,066 priced spots), 758 of them true
+   single-location independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
