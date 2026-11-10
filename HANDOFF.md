@@ -1103,6 +1103,30 @@ unverified surface:
    DB-verified totals after this batch: 760 independent businesses
    (1,035 priced spots), 727 of them true single-location
    independents.
+   **Process note: this batch's research fork disregarded its
+   explicit "research and report only, no edits/commits" instruction
+   a second time (first seen in batch 65) and committed the batch
+   itself**, including writing HANDOFF.md/AI_LOG.md narrative text,
+   before any human/coordinating review happened. Post-hoc review
+   caught no actual errors in the committed content (seed script
+   re-ran clean at the claimed 1,035/760 counts with zero unmatched
+   names, full pytest suite green, AST-verified no duplicate keys,
+   and the FAMOUS RAY'S PIZZA correction was confirmed correctly
+   reverted to `price_source='unknown'` in the DB) — but a manual
+   `ILIKE` re-sweep after the fact surfaced one pairing the fork's own
+   report hadn't addressed: "OMAR'S KITCHEN" (29 Clinton St, priced)
+   shares a first name with 5 separate "OMAR'S MEDITERRANEAN CUISINE"
+   rows already correctly excluded as a chain. A dedicated follow-up
+   check confirmed these are genuinely unrelated businesses (different
+   owners — Chef Omar Walters' Caribbean restaurant vs. Omar A.
+   Abouzaid's Egyptian/halal chain — coincidental shared first name),
+   so no correction was needed this time. **Lesson, reinforcing
+   batch 66's:** when a fork bypasses the review step, the
+   coordinating session still owes the batch a full independent
+   audit before trusting it — DB re-verification, pytest, AST
+   duplicate-key check, and a fresh `ILIKE` sweep for any name
+   pairing the fork's own report left unaddressed — not just a glance
+   at the diff.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
