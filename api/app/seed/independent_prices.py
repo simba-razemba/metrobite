@@ -3703,6 +3703,77 @@ PRICES: dict[str, int] = {
     # same precedent as People's Pops (batch 95). Confirmed single
     # location.
     "PICKLE ME PETE": 300,
+    # West Village gay bar, a Christopher Street fixture (8 Christopher
+    # Street); a happy-hour drink, confirmed via the bar's own happy hour
+    # listing. Confirmed single location.
+    "PIECES": 300,
+    # Chelsea seafood/Vietnamese-fusion restaurant (265 8th Avenue,
+    # operating as "Pier 23 Nha"); Fried Calamari, confirmed via
+    # aggregated menu listings. Confirmed single location.
+    "PIER 23": 899,
+    # Ridgewood/Queens-and-Brooklyn pierogi business's seasonal Bryant
+    # Park Winter Village pop-up stand (42 West 42nd Street); a Potato &
+    # Cheese Pierogi, confirmed via the business's own menu -- another
+    # multi-city-but-single-Manhattan-row edge case, the same pattern as
+    # People's Pops (batch 95): its home restaurants are in Brooklyn and
+    # Queens, and this holiday-market stand is its only Manhattan
+    # presence.
+    "PIEROGI BOYS": 1350,
+    # Union Square Mediterranean wine bar (53 Irving Place); a glass of
+    # wine, confirmed via the bar's own menu -- overall a $30-and-under
+    # menu, cheapest confirmed item used per this project's budget-first
+    # convention. Confirmed single location.
+    "PIERRE LOTI WINE BAR": 1000,
+    # Nolita all-pink Italian restaurant and cocktail bar (174 Elizabeth
+    # Street); Tiramisu, confirmed via aggregated menu listings --
+    # overall a $30-40/person menu, cheapest confirmed item used per this
+    # project's budget-first convention. Confirmed single location.
+    "PIETRO NOLITA": 1500,
+    # Lower East Side brunch spot (42 Avenue B); Parmesan Truffle Fries,
+    # confirmed via the restaurant's own catering/menu listing. Confirmed
+    # single location.
+    "PIG & BUTTER": 800,
+    # Upper West Side Filipino/Thai restaurant (433 Amsterdam Avenue); a
+    # side of Jasmine Rice, confirmed via the restaurant's own menu --
+    # overall a $16+/plate menu, cheapest confirmed item used per this
+    # project's budget-first convention. Confirmed single location.
+    "PIG & KHAO": 400,
+    # Upper East Side/Yorkville Chinese restaurant (1420 3rd Avenue); a
+    # soup, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PIG HEAVEN": 325,
+    # Upper East Side Spanish tapas restaurant, established 2010 (265
+    # East 78th Street); a happy-hour beer, confirmed via the
+    # restaurant's own happy hour listing -- overall a $30-50/person
+    # dinner menu, cheapest confirmed item used per this project's
+    # budget-first convention. Confirmed single location.
+    "PIL PIL": 500,
+    # Soho Chinese restaurant (177 Prince Street); Pork Soup Dumplings,
+    # confirmed via the restaurant's own menu -- overall a $31-50/person
+    # menu (a whole Peking Duck runs $115), cheapest confirmed item used
+    # per this project's budget-first convention. Confirmed single
+    # location.
+    "PINCH CHINESE": 1800,
+    # Chinatown seafood/dim sum restaurant (22 Mott Street, operating as
+    # "Ping's Seafood"); a steamed dim sum item (Crab and Seafood
+    # Dumpling, Seafood Spinach Dumpling, or Seafood Shumai, tied
+    # cheapest), confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PING'S": 850,
+    # Chinatown Japanese dessert shop (11 Mott Street); a single cheese
+    # tart, confirmed via the shop's own ordering platform. Confirmed
+    # single location.
+    "PINKLADY CHEESE TART": 395,
+    # Lower East Side art-forward restaurant and cocktail bar (171A
+    # Chrystie Street); a happy-hour dollar oyster, confirmed via the
+    # restaurant's own happy hour listing -- overall a $20-70/person
+    # menu, cheapest confirmed item used per this project's budget-first
+    # convention. Confirmed single location.
+    "PINKY SWEAR": 100,
+    # Greenwich Village bagel shop (9 Carmine Street, operating as
+    # "Bagels on the Square"); a plain bagel, confirmed via the shop's
+    # own menu. Confirmed single location.
+    "PINNACLE BAGELS ON THE SQUARE": 125,
 }
 
 

@@ -172,7 +172,7 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,997 spots have real prices**, `price_source='hand_checked'`
+- **2,011 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
@@ -1410,6 +1410,42 @@ unverified surface:
    confirmed unrelated to "Piacere"). DB-verified totals after this
    batch: 891 independent businesses (1,166 priced spots), 858 of them
    true single-location independents.
+   **Batch 98 covered "Picky Barista" through "Pio Pio Express"**
+   (finishing the "Pi-" names). Done directly in the coordinating
+   session, no research fork, same standing practice as batches 91-97.
+   Confirmed six real chains via direct research: "Pig 'N' Whistle" (2
+   Midtown locations, both established 1969); "Pio Bagel" (Manhattan,
+   Brooklyn, and Staten Island locations); "Pio Pio"/"Pio Pio Express"
+   (the well-known Peruvian rotisserie-chicken restaurant group, 4
+   Manhattan locations plus Queens/Brooklyn/Bronx outposts, operating
+   since 1994); "Pinks Cantina"/"Pinks Cantina RI" (the same Chrystie
+   Street brand's Lower East Side and Roosevelt Island locations); "Pink
+   Taco" (the LA-originated chain, also in Las Vegas, Boston, DC, and
+   Miami Beach); and "Pinkberry" (the well-known international frozen-
+   yogurt chain, 7 Manhattan rows, excluded outright on established-
+   brand-name recognition alone, the same shortcut used for Peet's
+   Coffee in batch 95). "Picky Barista," already a confirmed 6-location
+   chain from batch 95/97, reappeared across its remaining 4 rows and
+   was confirmed still correctly excluded. Three venues were skipped for
+   lacking a confirmable per-item food price rather than any chain
+   concern: "Piers Pizza Company" (a Chelsea Piers Sky Rink snack
+   counter with no published pricing found), "Pier 25 Snack Bar" (the
+   Hudson River Park "Sweet Love Snack Bar," menu items known but no
+   prices sourced), and "Pinch Food Design" (an event catering company
+   quoting custom proposals, the same shape as Peter Callahan Catering
+   in batch 96). "Pierogi Boys" was priced as another multi-city-but-
+   single-Manhattan-row edge case, the Roberta's/People's Pops pattern
+   (batches 88/95): its home restaurants are in Brooklyn and Queens, and
+   its only Manhattan presence is a seasonal Bryant Park Winter Village
+   pop-up stand. 14 new independent business names were priced and
+   added, all confirmed via direct DB query (exact name, address,
+   `count(*)=1`, `price_source='unknown'`) before being added, and all
+   14 passed a post-pricing manual `ILIKE` sweep for hidden near-
+   duplicates with no new concerns found (an unrelated "Sam Ping's
+   Chinese BBQ" surfaced by the sweep was confirmed not connected to
+   "Ping's"). DB-verified totals after this batch: 905 independent
+   businesses (1,180 priced spots), 872 of them true single-location
+   independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
