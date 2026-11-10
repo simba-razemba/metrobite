@@ -3538,6 +3538,86 @@ PRICES: dict[str, int] = {
     # used per this project's budget-first convention. Confirmed single
     # location.
     "PEPOLINO": 2000,
+    # Garment District Szechuan restaurant (66 West 39th Street); Wood Ear
+    # Salad or Cucumber Salad (tied cheapest appetizer), confirmed via
+    # aggregated menu listings -- overall a mid-priced menu, cheapest
+    # confirmed item used per this project's budget-first convention.
+    # Confirmed single location.
+    "PEPPERCORN STATION": 800,
+    # East Harlem small-plates/cocktail bar (1693 Lexington Avenue); a
+    # happy-hour wine, confirmed via the bar's own happy hour listing.
+    # Confirmed single location.
+    "PERCH BAR": 1200,
+    # Upper West Side picnic caterer (405 Central Park West); a Baguettini
+    # Sandwich, confirmed via the business's own ordering platform.
+    # Confirmed single location.
+    "PERFECT PICNIC": 650,
+    # NoMad Mediterranean restaurant and lounge (36 West 28th Street); a
+    # Mezze item (Tzatziki, Babaganoush, or Warm Olives, tied cheapest),
+    # confirmed via the restaurant's own menu. Confirmed single location.
+    "PERGOLA 36": 1200,
+    # Inwood breakfast/brunch diner (158 Dyckman Street); a 2 Eggs Sandwich,
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "Perista Cafe": 395,
+    # Washington Heights Latin cocktail bar (3454 Broadway); a taco (the
+    # bar's standing all-day Tuesday price), confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "PERLA NEGRA COCTELERIA": 800,
+    # West Village oyster and raw bar (22 Greenwich Avenue); a happy-hour
+    # oyster, confirmed via the bar's own happy hour listing -- overall a
+    # $18+/item menu, cheapest confirmed item used per this project's
+    # budget-first convention. Confirmed single location.
+    "PERLE": 200,
+    # Upper East Side restaurant inside the Pierre Hotel (2 East 61st
+    # Street); a Mushroom Bisque or Caesar Salad (tied cheapest starter),
+    # confirmed via aggregated menu listings -- a public hotel restaurant,
+    # not a guest-only amenity, consistent with this project's hotel-
+    # restaurant convention. Confirmed single location.
+    "PERRINE": 1600,
+    # Midtown East bistro across from Grand Central (90 East 42nd Street,
+    # not to be confused with the unrelated Pershing Square Capital
+    # Management hedge fund at the same DOHMH-adjacent block); an Espresso,
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "PERSHING SQUARE CAFE": 500,
+    # Midtown East seafood kitchen (601 Lexington Avenue); a Fennel Avocado
+    # Salad, confirmed via aggregated delivery-platform menu listings.
+    # Confirmed single location.
+    "PESCE LULU": 1650,
+    # Lower East Side pie shop (61 Delancey Street); a 4oz ice cream cup
+    # (cheapest menu item; pie is sold whole or by the $9+ slice),
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "PETEE'S PIE COMPANY": 600,
+    # Chelsea Irish-American pub, operating since 1936 (152 7th Avenue); a
+    # Gelato, confirmed via the pub's own menu -- overall a $20-30/person
+    # menu, cheapest confirmed item used per this project's budget-first
+    # convention. Confirmed single location.
+    "PETER MCMANUS CAFE": 495,
+    # East Village French patisserie (229 1st Avenue); a macaron,
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "PETIT CHOU": 375,
+    # West Village address shared by two independently-run restaurants, a
+    # French bistro (Petite Boucherie) and a sushi omakase counter below it
+    # (Omakase Room by Mitsu), registered as one DOHMH business (14
+    # Christopher Street); Petite Boucherie's Soupe a l'Oignon, confirmed
+    # via aggregated menu listings -- the omakase counter runs $220/person,
+    # cheapest confirmed item of the pair used per this project's budget-
+    # first convention. Confirmed single location.
+    "PETITE BOUCHERIE / OMAKASE ROOM BY MITSU": 1900,
+    # Tribeca Italian restaurant (34 White Street); a Bruschetta, confirmed
+    # via the restaurant's own menu -- overall a $31-50/person menu,
+    # cheapest confirmed item used per this project's budget-first
+    # convention. Confirmed single location.
+    "PETRARCA": 900,
+    # East Village tavern and grill, an East Village staple since 1968 (359
+    # Bowery); a Bread Pudding Cake, confirmed via the restaurant's own
+    # menu -- overall a $20-30/person menu, cheapest confirmed item used
+    # per this project's budget-first convention. Confirmed single
+    # location.
+    "PHEBE'S": 900,
+    # Yorkville Irish pub, open since 1957 (1682 1st Avenue); a classic hot
+    # dog, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PHIL HUGHES BAR": 300,
 }
 
 

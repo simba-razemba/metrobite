@@ -172,7 +172,7 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,963 spots have real prices**, `price_source='hand_checked'`
+- **1,980 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
@@ -1311,6 +1311,56 @@ unverified surface:
    Peppa's Jerk Chicken pair above before it was committed. DB-verified
    totals after this batch: 857 independent businesses (1,132 priced
    spots), 824 of them true single-location independents.
+   **Batch 96 covered "Peppercorn Station" through "Phil Hughes Bar"**
+   (continuing through the "P" names). Done directly in the coordinating
+   session, no research fork, same standing practice as batches 91-95.
+   Confirmed five real chains via direct research despite each row
+   passing a `count(*)=1` reading individually: "Pera Mediterranean
+   Brasserie" and "Pera Soho" (explicitly marketed by their shared owner,
+   Burak Karacam, as "sister" locations of the same brand); "Perk
+   Coffee" (2 confirmed Manhattan locations, 2nd Avenue/Yorkville and
+   East 37th Street); "Peter Dillon's" and "Peter Dillon's Pub" (the same
+   Irish-pub brand's 5th Avenue and East 40th Street locations, the
+   latter's own site URL path literally "/40th"); "PHD Rooftop Lounge"
+   and "PHD Terrace" (the same TAO Group Hospitality "PHD" brand at two
+   different Dream hotel properties, Dream Downtown and Dream Midtown).
+   Two more were excluded on the DB row count alone before any web
+   research, the same shortcut used for Mighty Quinn's Barbeque in batch
+   76: "Petisco Brazuca" (2 Manhattan rows, Pearl Street and West 42nd
+   Street, plus a Brooklyn location and a food-hall stall confirmed via
+   its own site's locations page) and "Petite Maman" (4 Manhattan rows,
+   all confirmed Maman-family cafe locations via the brand's own site).
+   "Peter Callahan Catering" was skipped for lacking a confirmable
+   per-item food price (an events caterer that quotes custom proposals
+   with only a $10,000 minimum budget published, no menu pricing).
+   "Pestana Hotel Group" (the Pestana Park Avenue hotel) was skipped on
+   a not-public-access finding, the same exclusion ground as batch 92's
+   Pearl Street Hampton Inn — its only food service is a guest grab-and-
+   go/breakfast, no walk-in restaurant. "Pfizer" and "Pfizer Cafe" were
+   excluded outright before research as the pharmaceutical company's own
+   corporate offices and employee cafeteria, not public restaurants, the
+   same shape as this file's law-firm/design-firm exclusions in batch 95.
+   "Peppa's" and "Peppa's Jerk Chicken," already identified as a hidden
+   chain pair in batch 95, reappeared in this batch's DB slice and were
+   confirmed still correctly excluded (`price_source` still `'unknown'`).
+   "Petite Boucherie / Omakase Room by Mitsu" — one DOHMH business name
+   covering two independently-run, differently-branded restaurants that
+   share one address (a French bistro upstairs, a sushi omakase counter
+   below) — was priced as a single row using the cheaper of the two
+   concepts' menus, per this project's budget-first convention; a
+   same-address, differently-named "Omakase Room by Maaser" surfaced by
+   the post-pricing sweep is an unrelated restaurant with no shared chef
+   or branding, not a duplicate. "Pershing Square Cafe" (the Grand
+   Central-area bistro) was confirmed unrelated to "Pershing Square
+   Capital" (Bill Ackman's hedge fund, whose Hell's Kitchen office
+   address happened to land in this same DB slice but was excluded
+   outright as not a food business). 17 new independent business names
+   were priced and added, all confirmed via direct DB query (exact name,
+   address, `count(*)=1`, `price_source='unknown'`) before being added,
+   and all 17 passed a post-pricing manual `ILIKE` sweep for hidden
+   near-duplicates with no new concerns found. DB-verified totals after
+   this batch: 874 independent businesses (1,149 priced spots), 841 of
+   them true single-location independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
