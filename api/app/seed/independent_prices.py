@@ -3885,6 +3885,31 @@ PRICES: dict[str, int] = {
     # item used per this project's budget-first convention. Confirmed
     # single location.
     "PIZZARTE": 1200,
+    # Union Square personal-sized Neapolitan pizza counter (38 Union
+    # Square East); a Margherita Pizza, confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "PIZZAZZ": 1500,
+    # Washington Heights pizzeria (3789 Broadway); Garlic Knots,
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "PIZZERIA L'ANTICA": 225,
+    # Upper East Side Jewish delicatessen (1215 3rd Avenue); Chopped Egg
+    # & Onion, confirmed via aggregated menu listings -- overall a
+    # $20-30/person menu, cheapest confirmed item used per this
+    # project's budget-first convention. Confirmed single location.
+    "PJ BERNSTEIN DELI": 695,
+    # Midtown Irish pub (906 7th Avenue at 57th Street); a cup of soup,
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "PJ CARNEY'S": 300,
+    # East Village Mediterranean tapas/tasting bar (192 East 2nd
+    # Street); a happy-hour glass of wine, confirmed via the bar's own
+    # happy hour listing -- overall a $31-50/person menu, cheapest
+    # confirmed item used per this project's budget-first convention.
+    # Confirmed single location.
+    "PLADO": 1000,
+    # Hell's Kitchen taco restaurant (705 9th Avenue); a Nopales & Corn
+    # taco, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "PLANET TACO": 350,
 }
 
 

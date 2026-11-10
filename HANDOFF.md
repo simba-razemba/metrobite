@@ -172,7 +172,7 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **2,036 spots have real prices**, `price_source='hand_checked'`
+- **2,042 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
@@ -1494,6 +1494,59 @@ unverified surface:
    surfaced and confirmed not duplicates). DB-verified totals after
    this batch: 930 independent businesses (1,205 priced spots), 897 of
    them true single-location independents.
+   **Batch 100 covered "Pizzazz" through "Planet Taco"** -- a
+   deliberately partial batch, cut short mid-DB-slice when this
+   session's web-search budget (200 calls) ran out. Done directly in
+   the coordinating session, no research fork, same standing practice
+   as batches 91-99. Confirmed eight real chains before the search
+   budget was exhausted: "Planet Hollywood / Chicken Guy!" (excluded
+   outright on established-brand-name recognition, the Peet's Coffee/
+   Pinkberry shortcut); "Planta Queen" (the PLANTA restaurant group,
+   with other locations in Brooklyn, Toronto, Miami, and West Palm
+   Beach); "PLNT Burger" (a multi-state plant-based chain with a dozen
+   East Coast locations, mostly inside Whole Foods); "Plantshed"/
+   "Plantshed Cafe"/"Plantshed Coffee Bar" (the same family-owned
+   flower-shop-and-cafe brand's 5 Manhattan rows); "Playwright Celtic
+   Pub"/"Playwright Irish Pub" (both described in press as the "second
+   act" of the same Playwright franchise, despite differing ownership
+   details); "Playa Bowls" (the well-known açaí-bowl chain, 2 Manhattan
+   rows in this slice out of 6+ citywide); and "Plowshares Coffee"/
+   "Plowshares Coffee Roasters" (the same Harlem/UWS 2-location coffee
+   brand) and "Pocket Bar NYC"/"Pocket Bar 57" (confirmed same owner,
+   Suzanne "Suzy" Darling, across 3 NYC locations). Three venues were
+   excluded as not being public restaurants: "Platinum Dolls
+   Gentlemen's Club" (a strip club, excluded outright without research,
+   the same shape as this file's law-firm/design-firm exclusions);
+   "Playwrights Horizons" (an Off-Broadway theater confirmed to have no
+   in-house cafe or restaurant); and "PlayStation Theater" (now
+   Palladium Times Square, whose concession stands serve only
+   ticketed-event attendees, not public walk-in customers -- the
+   not-public-access ground). "Planet Rose" (an East Village karaoke
+   bar) was skipped for lacking any confirmable food menu -- its
+   pricing is entirely drinks and per-song karaoke fees. "Plant Based"
+   (the Bleecker Street location of "Ras Plant Based") was skipped
+   after being confirmed permanently closed, with its only other
+   location in Crown Heights, Brooklyn, outside this project's
+   Manhattan scope. 6 new independent business names were priced and
+   added, all confirmed via direct DB query (exact name, address,
+   `count(*)=1`, `price_source='unknown'`) before being added, and all
+   6 passed a post-pricing manual `ILIKE` sweep for hidden near-
+   duplicates with no concerns found. DB-verified totals after this
+   batch: 936 independent businesses (1,211 priced spots), 903 of them
+   true single-location independents.
+   **Important note for the next batch:** this batch's DB slice
+   (`name > 'PIZZARTE'`, the first 40 rows) was not fully worked through
+   -- roughly a dozen candidates in this same alphabetical window
+   ("Plant Blossom," "Plate of Cake," "Platform/Good to Go," "Playa
+   Betty's / West Side Comedy Club," "Playhouse," "Playroom NYC,"
+   "Ploo," "Plue," "Plug & Uglies," "Plum," "Pocha 32," "Poco") were
+   never researched at all -- not skipped for any finding, simply not
+   reached -- because this session hit its hard per-session web-search
+   call limit before finishing the slice. Batch 101 should re-query
+   `name > 'PLANET TACO'` (one step earlier than this batch's actual
+   stopping point) specifically to pick up this unresearched gap before
+   moving on to new alphabetical territory, in a fresh session with a
+   full search budget.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
