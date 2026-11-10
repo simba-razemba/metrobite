@@ -172,20 +172,20 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,669 spots have real prices**, `price_source='hand_checked'`
+- **1,688 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 838 more across **563 independent (non-chain) Manhattan
+  - 857 more across **582 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 530 of
-    the 563 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 549 of
+    the 582 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus two cases
     (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
@@ -456,18 +456,19 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 563 independent
-   Manhattan businesses, 838 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-09, eighty-four
-   batches). **Still worth doing, lower priority:** only 530 of the
-   563 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 582 independent
+   Manhattan businesses, 857 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-09, eighty-five
+   batches). **Still worth doing, lower priority:** only 549 of the
+   582 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
-   mini-chains (plus five edge cases — Roberta's, Dinosaur Bar-B-Que,
-   Musaafer, NADC Burger, Nana's Green Tea — that are multi-location/
-   multi-city chains in the real world but have only one DOHMH-
-   registered Manhattan row in this seed data; noted in their
-   docstring comments, not hidden). **Constraint from batches 61-64,
-   confirmed resolved in batch 65:** the research agent's web-search
+   mini-chains (plus six edge cases — Roberta's, Dinosaur Bar-B-Que,
+   Musaafer, NADC Burger, Nana's Green Tea, NeueHouse — that are
+   multi-location/multi-city chains in the real world but have only
+   one DOHMH-registered Manhattan row in this seed data; noted in
+   their docstring comments, not hidden). **Constraint from batches
+   61-64, confirmed resolved in batch 65:** the research agent's
+   web-search
    budget (`CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`, 200) is a shared
    allowance tied to the whole Claude Code *session*, not a per-fork
    one — it stayed exhausted across batches 61-64 regardless of
@@ -887,6 +888,34 @@ unverified surface:
    multiple street frontages, so this isn't a genuine cross-town
    mismatch like the Ms. Kim's case (batch 82); priced it ($40.00
    prix fixe).
+   **Batch 85 covered a long run of generic "New ___" Chinese-
+   takeout names** (New China, New Dragon, New Dynasty, New Golden
+   Dragon/Empire/Star, etc.) — treated the same way as this file's
+   dollar-slice-shop cluster: a common longstanding NYC independent-
+   takeout naming convention, not a chain signal by itself, since
+   each resolved to its own single address/phone/site with no shared
+   ownership evidence. Caught one genuine duplicate DOHMH
+   registration the same way as Morningside Cafe/Morningside Park
+   Cafe (batch 81): "New King Wok" and "New King Wok Restaurant" are
+   the same Harlem business at the identical address *and* phone
+   number (2025 7th Ave, recently re-registered as "New King Wok Ying
+   Inc.") — priced once, skipped the duplicate. Caught one DOHMH
+   address error: "New China Tung" is registered in our Manhattan
+   seed data at "140 5th Avenue," but every source (Yelp, UberEats,
+   ezCater) places the actual business at 140 5th Avenue in **Park
+   Slope, Brooklyn** — a same-named street in a different borough;
+   skipped for lack of a verifiable Manhattan match rather than
+   trusting the DOHMH row's borough. Added a sixth multi-city-but-
+   single-Manhattan-row edge case (same pattern as Roberta's/Dinosaur
+   Bar-B-Que/Musaafer/NADC Burger/Nana's Green Tea): NeueHouse, a real
+   multi-city members'-club chain (also LA/Hollywood, Venice) whose
+   only Manhattan location is this one ("NeueHouse Madison Square").
+   Skipped Neuhaus outright (not an edge case) since it's explicitly
+   its own "ninth Manhattan location," a real in-Manhattan chain like
+   Naya Express (batch 84). Two more no-food-menu-style skips
+   continued the established pattern: New Amsterdam Theater
+   (concessions only, no priced menu) and New Bagel RX (no
+   confirmable item price found anywhere).
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row

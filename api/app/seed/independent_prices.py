@@ -1665,6 +1665,97 @@ PRICES: dict[str, int] = {
     # a 4-piece fried chicken box, confirmed via delivery listing.
     # Confirmed single location.
     "NELLY'S CHICKEN & PIZZA": 1200,
+    # Flatiron/NoMad private members' coworking club ("NeueHouse
+    # Madison Square," 110 East 25th Street); one summer roll,
+    # confirmed via Toast ordering listing. A real multi-city club
+    # chain (also LA/Hollywood, Venice), but this is its only
+    # Manhattan location -- same edge case as Musaafer/NADC Burger/
+    # Nana's Green Tea above.
+    "NEUEHOUSE": 800,
+    # Lower East Side/Chinatown snack counter, also known as "New Ah
+    # Ping Snacketeria" (45 Division Street); a fish ball soup
+    # (~10 fish balls), the only exactly-priced item found, confirmed
+    # via press/menu summary. Confirmed single location.
+    "NEW ARPING": 300,
+    # Upper West Side Chinese restaurant (666 Amsterdam Avenue); a
+    # dinner combo special (entree + rice + egg roll or soda),
+    # confirmed via menu aggregator listing. Confirmed single
+    # location -- its own ordering site is specific to this address.
+    "NEW ASIA": 1295,
+    # Washington Heights/Inwood pizzeria and coffee shop (4312
+    # Broadway); a breakfast egg platter (2 eggs, meat, potato,
+    # toast), confirmed via delivery listing. An unrelated "Broadway
+    # Pizza" chain exists under a different name/ownership, not
+    # disqualifying. Confirmed single location.
+    "NEW BROADWAY PIZZERIA AND COFFEE": 900,
+    # Chinatown bakery (242 Canal Street); two roast pork buns, the
+    # standard 2-item order, same convention as this file's other
+    # bakery/pastry-counter entries, confirmed via press/menu summary.
+    # Confirmed single location.
+    "NEW CAMERON BAKERY": 450,
+    # Gramercy/Kips Bay Chinese restaurant (285 3rd Avenue); roast
+    # pork fried rice, confirmed via delivery listing. A differently-
+    # named "New China III" exists in Queens, not disqualifying.
+    # Confirmed single Manhattan location.
+    "NEW CHINA": 1795,
+    # Upper East Side Chinese restaurant (1650 3rd Avenue); a lunch
+    # special (fried rice/lo mein/sesame chicken), confirmed via
+    # delivery listing. Confirmed single location -- has its own
+    # dedicated reservation page specific to this address.
+    "NEW CHINATOWN": 1400,
+    # Upper West Side Chinese restaurant (2199 Broadway); sesame
+    # chicken, confirmed via menu listing. Confirmed single location
+    # -- has its own dedicated site for this address.
+    "NEW COTTAGE": 1595,
+    # East Village Chinese restaurant (2413A 2nd Avenue); General
+    # Tso's chicken, confirmed via delivery listing. Confirmed single
+    # location.
+    "NEW DRAGON": 1250,
+    # Chelsea Chinese restaurant (393 8th Avenue); a dinner daily
+    # special (eggplant with pork, fried rice, egg roll), confirmed
+    # via press menu summary. Confirmed single location.
+    "NEW DYNASTY": 1125,
+    # East Side Chinese restaurant, also known simply as "Fresh Wok"
+    # (1777 1st Avenue); chicken with broccoli, confirmed via menu
+    # aggregator listing. Confirmed single location.
+    "NEW FRESH WOK": 960,
+    # Harlem Chinese restaurant (398A West 145th Street); a General
+    # Tso's chicken combo with rice/soup, confirmed via menu
+    # aggregator listing. Confirmed single location.
+    "NEW GOLDEN DRAGON": 1795,
+    # Washington Heights Chinese restaurant (757 Saint Nicholas
+    # Avenue); a boneless spare ribs special combo platter, confirmed
+    # via online-ordering listing. Confirmed single location.
+    "NEW GOLDEN EMPIRE": 1275,
+    # Inwood Chinese restaurant (4247 Broadway); a chicken chow mein
+    # combo platter, confirmed via menu aggregator listing. Confirmed
+    # single location.
+    "NEW GOLDEN STAR RESTAURANT": 1375,
+    # Hell's Kitchen Chinese restaurant (760 10th Avenue); chicken lo
+    # mein or chow mein, confirmed via menu aggregator listing.
+    # Confirmed single location.
+    "NEW HAPPY JOY CHINESE KITCHEN": 1000,
+    # Chinatown seafood restaurant (11 Division Street); a lunch
+    # special (entree + rice + soup), confirmed via the restaurant's
+    # own dedicated site. Confirmed single location.
+    "NEW HUA XIA SEAFOOD RESTAURANT": 1000,
+    # East Harlem Ivorian/West African restaurant (76 East 119th
+    # Street); spaghetti with beef, confirmed via delivery listing.
+    # Confirmed single location.
+    "NEW IVOIRE": 1400,
+    # Lower East Side/Chinatown restaurant (83 Chrystie Street); a
+    # three-meat combo over rice, confirmed via press/menu summary.
+    # Confirmed single location.
+    "NEW KIM TUONG": 1050,
+    # Harlem Chinese restaurant (2025 7th Avenue / 2025 Adam Clayton
+    # Powell Jr Blvd); a lunch special (chicken w. broccoli, with rice
+    # + soup), confirmed via press/menu summary. DOHMH also
+    # separately registers "NEW KING WOK" at this exact same address
+    # and phone number (recently re-registered as "New King Wok Ying
+    # Inc.") -- same business, same duplicate-registration pattern as
+    # Morningside Cafe/Morningside Park Cafe (batch 81); priced once
+    # here, "New King Wok" skipped as the duplicate.
+    "NEW KING WOK RESTAURANT": 825,
     # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
     # with Miso, the chain's signature dish, confirmed on the restaurant's
     # own current menu PDF.
