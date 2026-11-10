@@ -2754,6 +2754,130 @@ PRICES: dict[str, int] = {
     # Harlem gastropub; the Truffle Burger, confirmed directly on the
     # restaurant's own current menu.
     "HARLEM TAVERN": 1900,
+    # Times Square Irish pub (156 West 44th Street); French Onion Soup,
+    # confirmed via the restaurant's own menu site. Confirmed single
+    # location.
+    "O'DONOGHUE'S": 1000,
+    # Financial District pub/restaurant (120 Cedar Street); O'Hara's
+    # Classic Burger, confirmed via an aggregator menu summary.
+    # Confirmed single location (checked against the unrelated,
+    # differently-named "Gabby O'Hara's").
+    "O'HARA'S": 1095,
+    # Little Italy restaurant (174 Grand Street); Tex Mex Tortilla Soup,
+    # confirmed via allmenus.com. Confirmed single location.
+    "O'NIEAL'S": 900,
+    # Pub across from Madison Square Garden (220 West 31st Street);
+    # Calamari, confirmed via aggregated listings. Confirmed single
+    # location.
+    "OBRIENS": 1595,
+    # Brazilian cafe (482 Avenue of the Americas); Pao de Queijo,
+    # confirmed via aggregated menu. Confirmed single location.
+    "OCAFE": 300,
+    # SoHo restaurant (45 Mercer Street); Popcorn Chicken, confirmed via
+    # press coverage and Yelp. Confirmed single location.
+    "ODD SISTER": 1800,
+    # Pier 57 restaurant (25 11th Avenue, City Winery Group); Fluke
+    # Crudo, confirmed via restaurant reviews. Confirmed single
+    # location -- an aggregator's "Jersey City" listing for the same
+    # name wasn't corroborated anywhere else and is treated as a
+    # mismatched listing, not a second site.
+    "OFCORSICA": 2300,
+    # Greenwich Village sports bar (109 MacDougal Street); Hot Dog,
+    # confirmed via the restaurant's own site and allmenus. Confirmed
+    # single location.
+    "OFF THE WAGON": 399,
+    # East Village bar (94 Avenue A); Mac and Cheese Bites, confirmed
+    # via Yelp menu. Confirmed single location.
+    "OFFSIDE": 1000,
+    # West Village restaurant (113 7th Avenue South); Elote, confirmed
+    # via menupages.com. Confirmed single location (some aggregators
+    # list it as temporarily closed; a more recent Yelp listing shows
+    # active hours, consistent with trusting the most current source).
+    "OFRENDA": 600,
+    # East Village Japanese restaurant (36 East 4th Street); Edamame,
+    # confirmed via delivery-platform aggregate menu. Confirmed single
+    # location -- a same-named Miami restaurant and an unrelated
+    # Wikipedia entry for "Ogawa (restaurant)" are different businesses.
+    "OGAWA": 650,
+    # East Village Korean restaurant (9 St Marks Place); Kimchi,
+    # confirmed via allmenus.com. Confirmed single location.
+    "OH TAISHO": 650,
+    # Kips Bay sushi spot (230 East 29th Street); Miso Soup, confirmed
+    # via menupages.com. Confirmed single location.
+    "OISHI BAY SUSHI": 420,
+    # Midtown East restaurant (135 East 45th Street); Vegetable Ramen,
+    # confirmed via a delivery-platform aggregate listing. Confirmed
+    # single location.
+    "OKI POKE & RAMEN": 1400,
+    # Greenwich Village Japanese restaurant (216 Thompson Street);
+    # California Roll, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "OKINII": 800,
+    # SoHo cafe (110 Thompson Street); an Omelette, confirmed via the
+    # restaurant's own site. Confirmed single location.
+    "OLD FASHION CAFE": 999,
+    # Meatpacking District steakhouse (56 9th Avenue, since 1868); Prime
+    # Rib on the Bone, confirmed via Wikipedia, which also confirms the
+    # former Atlantic City and Las Vegas branches have both closed,
+    # leaving only this Manhattan flagship active.
+    "OLD HOMESTEAD": 9350,
+    # Upper West Side diner (148 West 67th Street); the Old John's
+    # Burger, confirmed via press coverage and Yelp. Confirmed single
+    # location.
+    "OLD JOHN'S DINER": 1600,
+    # Seaport pub (170 John Street); Porterhouse Chips, confirmed via
+    # the restaurant's own menu. Confirmed single location.
+    "OLD MATES": 1000,
+    # Greenwich Village Georgian restaurant (174 Bleecker Street);
+    # Khinkali (Mushroom), confirmed via menupages.com. Confirmed single
+    # location -- an alternate "tbilisigarden.com" domain is the same
+    # business, not a second site.
+    "OLD TBILISI GARDEN": 1400,
+    # Flatiron District historic bar (45 East 18th Street, since 1892);
+    # Chili (cup), confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "OLD TOWN BAR": 975,
+    # Financial District noodle shop (164 Pearl Street); Stewed Pork
+    # Burger, confirmed via allmenus.com. Confirmed single location --
+    # some delivery platforms list the same address under "Jenny's
+    # Noodle Shop (Formerly Old Xi'an)," the same business rebranded,
+    # not a second location.
+    "OLD XI'AN": 595,
+    # Grand Central-area bakery/cafe (120 East 42nd Street); a Blueberry
+    # Muffin, confirmed via aggregated menu pricing. Confirmed single
+    # location.
+    "OLIVIO": 450,
+    # Garment District restaurant (575 8th Avenue); One Egg on a Roll,
+    # confirmed via the restaurant's own site. Confirmed single
+    # location.
+    "OLIYO": 350,
+    # Flatiron/Koreatown restaurant (11 East 30th Street); Naengmyeon,
+    # confirmed via press coverage. Confirmed single location.
+    "OLLE": 1895,
+    # East Harlem taqueria (339 East 108th Street); a Classic Taco,
+    # confirmed via menupages.com. Confirmed single location.
+    "OLLIN": 550,
+    # Deli (761 Avenue of the Americas); a 2 Eggs Sandwich, confirmed
+    # via aggregated menu pricing. Confirmed single location.
+    "OLYMPIA DELI & JUICE": 495,
+    # Flatiron/NoMad juice bar (62 Madison Avenue); Energy Balls,
+    # confirmed via allmenus.com. Confirmed single location.
+    "OM JUICE BAR": 300,
+    # Upper East Side Indian restaurant (1531 York Avenue); a Samosa,
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "OM RESTAURANT": 795,
+    # Kips Bay omakase counter (157 East 33rd Street); the lunch
+    # omakase, confirmed via restaurant press coverage. Confirmed
+    # single location.
+    "OMAKASE 33": 4800,
+    # Hell's Kitchen omakase counter (400 West 50th Street); the
+    # 15-course omakase, confirmed via theinfatuation.com. Confirmed
+    # single location.
+    "OMAKASE BY KORAMI": 8900,
+    # East Village omakase counter (106 Avenue B); the 14-course
+    # omakase, confirmed via evgrieve.com/Resy. Confirmed single
+    # location.
+    "OMAKASE BY TENTO": 7500,
 }
 
 

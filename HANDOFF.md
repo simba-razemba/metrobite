@@ -178,14 +178,14 @@ problem for prices via a trigger instead — see Key decisions.
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 961 more across **686 independent (non-chain) Manhattan
+  - 993 more across **718 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 653 of
-    the 686 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 685 of
+    the 718 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus nine cases
     (Roberta's, Dinosaur Bar-B-Que, Musaafer, NADC Burger, Nana's
@@ -458,11 +458,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 686 independent
-   Manhattan businesses, 961 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-10, eighty-eight
-   batches). **Still worth doing, lower priority:** only 653 of the
-   686 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 718 independent
+   Manhattan businesses, 993 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-10, eighty-nine
+   batches). **Still worth doing, lower priority:** only 685 of the
+   718 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains (plus nine edge cases — Roberta's, Dinosaur Bar-B-Que,
    Musaafer, NADC Burger, Nana's Green Tea, NeueHouse, Nikko, Niku X,
@@ -1008,7 +1008,38 @@ unverified surface:
    closed and won't reopen until Spring 2027 — the `food_spots` row
    there still shows `status='active'` per DOHMH data; left as-is
    (DOHMH is the status source of truth here) but worth a look if this
-   comes up again. The full batch-by-batch research narrative —
+   comes up again.
+   **Batch 89 covered "O'Donoghue's" through "Omakase by Tento"
+   alphabetically.** Caught four hidden-chain pairs via ownership
+   research, each independently missed by a clean `count(*)=1` DB
+   reading: "OL'DAYS" and "OLDAYS" (same Buenos Aires-founded "Ol'Days
+   Coffee" chain, 2 active Manhattan locations under differently-cased
+   DOHMH names); "OLDE CITY" and the two differently-addressed "Olde
+   City Cheesesteaks & Brew" rows (same Evan Stein-owned chain, 4
+   active Manhattan locations total); "OLIVER'S CAFE" and "OLIVER'S
+   CAFE 58" (same brand per shared catering/delivery listings, 2
+   Manhattan locations); and "OLLIE'S CHINESE RESTAURANT"/"OLLIES
+   42ND" (same family-owned "Ollie's Restaurant Group," 4 Manhattan
+   locations) — all eight names skipped. "OFFICE HOURS" and "OH K-DOG
+   & EGG TOAST" were also skipped on real multi-location findings (a
+   DMK Restaurants concept with a second Manhattan site; a 28-location
+   chain with a second NYC/Manhattan site), and "OKIBORU"/"OKIBORU
+   HOUSE OF UDON" were skipped as confirmed sister restaurants under
+   one ownership. "OLIVE GARDEN" was excluded outright before research
+   (obvious national chain). Five candidates were skipped for lacking
+   a confirmable priced food item (O'Hanlon's, Obvio, Ohana Exhibition
+   Kitchen — an event space, not a public-menu restaurant — Ohhi Deli
+   and Kitchen, Okatte Tanto), and one ("Odre Yeoul") was skipped on
+   conflicting open/closed signals rather than trusted either way.
+   31 new independent business names were priced and added, all
+   confirmed via direct DB query (exact name, address, `count(*)=1`,
+   `price_source='unknown'`) before being added, and all 31 passed a
+   second manual `ILIKE` sweep for near-identical alternate spellings
+   with no hidden duplicates found — a clean batch on that front,
+   unlike several recent ones. DB-verified totals after this batch:
+   718 independent businesses (993 priced spots), 685 of them true
+   single-location independents.
+   The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
    additional Manhattan-only focus from batch 57, ahead of the
