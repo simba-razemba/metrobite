@@ -172,20 +172,20 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,625 spots have real prices**, `price_source='hand_checked'`
+- **1,644 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 794 more across **519 independent (non-chain) Manhattan
+  - 813 more across **538 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 486 of
-    the 519 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 505 of
+    the 538 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus two cases
     (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
@@ -456,17 +456,18 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 519 independent
-   Manhattan businesses, 794 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-09, eighty-one
-   batches). **Still worth doing, lower priority:** only 486 of the
-   519 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 538 independent
+   Manhattan businesses, 813 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-09, eighty-two
+   batches). **Still worth doing, lower priority:** only 505 of the
+   538 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
-   mini-chains (plus two edge cases — Roberta's, Dinosaur Bar-B-Que —
-   that are multi-location chains in the real world but have only one
-   DOHMH-registered Manhattan row in this seed data; noted in their
-   docstring comments, not hidden). **Constraint from batches 61-64,
-   confirmed resolved in batch 65:** the research agent's web-search
+   mini-chains (plus three edge cases — Roberta's, Dinosaur Bar-B-Que,
+   Musaafer — that are multi-location/multi-city chains in the real
+   world but have only one DOHMH-registered Manhattan row in this seed
+   data; noted in their docstring comments, not hidden). **Constraint
+   from batches 61-64, confirmed resolved in batch 65:** the research
+   agent's web-search
    budget (`CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`, 200) is a shared
    allowance tied to the whole Claude Code *session*, not a per-fork
    one — it stayed exhausted across batches 61-64 regardless of
@@ -793,6 +794,38 @@ unverified surface:
    partial one. Morgan's, Moss Cafe, Mott Eatery, Mr. Broadway
    Restaurant, and Mr. Lee's Bakery were each skipped for lack of a
    confirmable business match or price, not a chain concern.
+   **Batch 82 closed out Mr. Purple's carryover check:** a fresh
+   search confirmed definitively that there is no second Mr. Purple
+   location anywhere — priced it this time ($19.00 burger). Skipped
+   three others on real multi-location/identity concerns the DB
+   `count(*)=1` alone wouldn't catch: Mr. Wu Dim Sum (a confirmed real
+   2-location Manhattan chain, 750 7th Ave and 126 University Pl,
+   even though only the 750 7th Ave row is DOHMH-registered — same
+   caution as Moshe's Falafel in batch 81), Mrs. Fish (confirmed
+   closed per Yelp), and Ms. Kim's (the DOHMH address, 8 West 28th
+   St, doesn't match the one every other source gives, 6 West 28th
+   St — not confident enough it's the same registered business).
+   Also skipped Mt. Shootao Hot Pot despite a found "price": the only
+   number available was a hot-pot broth-base starting price, not a
+   complete meal (real per-person spend is quoted elsewhere as
+   $50-100, too vague to use) — same bar that sank 99 Favor Taste in
+   an earlier batch. Priced Musaafer ($23.00 dal) as a new instance
+   of the Roberta's/Dinosaur Bar-B-Que edge case: a genuine Houston-
+   based chain's Manhattan "second outpost," but only one Manhattan
+   DOHMH row exists, so it's priced and documented rather than
+   skipped. Mudspot was flagged by the fork as sharing an operator
+   with other "Mud"-branded formats (Mudtruck cart, a Mudpark kiosk)
+   but a DB search for any `MUD%`-prefixed name found only Mudspot
+   and the unrelated Mudville9 — no hidden duplicate registration, so
+   it was priced. 19 new independent business names added this
+   batch, all confirmed via direct DB query (exact name, address,
+   `count(*)=1`, `price_source='unknown'`) before being added: Mr.
+   Purple, Mr. Taka Ramen, Mrs. Green Salad & Juice, Ms. Wu Savory
+   Crepes, Ms. Yoo, Mudspot, Mudville9, Mui Kitchen & Bar, Muje
+   ($150 tasting menu, its only price point), Mulligan's, Mumbai
+   Masala, Muna, Munchies Crepes, Murals on 54/Randolph's, Murphy's
+   Irish Pub, Murphy's Law, Murray Cafe, Murray Hill Diner, and
+   Musaafer.
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row

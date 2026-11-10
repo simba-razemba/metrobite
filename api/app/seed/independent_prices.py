@@ -1446,10 +1446,93 @@ PRICES: dict[str, int] = {
     # the realistic "meal" at a counter that sells by the slice,
     # same convention as this file's other dollar-pizza entries.
     "MR. PIZZA": 300,
+    # Rooftop restaurant/bar atop Hotel Indigo LES (180 Orchard Street);
+    # a burger, confirmed via TheFork menu listing. Confirmed single
+    # location -- no second Mr. Purple found anywhere.
+    "MR. PURPLE": 1900,
+    # Lower East Side ramen shop (170 Allen Street); Tonkotsu Ramen,
+    # confirmed directly on the restaurant's own current menu. Its own
+    # site lists only this one address.
+    "MR. TAKA RAMEN": 1900,
+    # East Village/Gramercy salad and juice bar (328 East 14th Street);
+    # a build-your-own bowl, confirmed via delivery listing. Confirmed
+    # single location.
+    "MRS. GREEN SALAD & JUICE": 1095,
+    # SoHo crepe counter (447 Broadway); a crispy chicken fillet crepe,
+    # confirmed via delivery listing. Confirmed single location.
+    "MS. WU SAVORY CREPES": 1495,
+    # Lower East Side Korean restaurant from chef Esther Choi (163 Allen
+    # Street); pork belly buns, confirmed via menu listing. Choi operates
+    # other restaurants under different names (mokbar, GAHM) but "Ms.
+    # Yoo" itself has only this one location.
+    "MS. YOO": 1400,
+    # East Village sit-down restaurant (307 East 9th Street); French
+    # breakfast, confirmed via menu aggregator listing. Part of the
+    # broader "Mud" brand family (Mudtruck cart, a Mudpark kiosk) but no
+    # second DOHMH registration under the exact name "Mudspot" exists.
+    "MUDSPOT": 795,
+    # TriBeCa diner, operating since 1977 (126 Chambers Street); fried
+    # mozzarella, confirmed via menu-with-price listing. Confirmed
+    # single location.
+    "MUDVILLE9": 999,
+    # Koreatown restaurant and bar (10 West 32nd Street); a kimchi
+    # fried rice set, confirmed via delivery listing. Confirmed single
+    # location.
+    "MUI KITCHEN & BAR": 1800,
+    # Chef Jungsik Yim's 2026 tasting-room concept (151 West 30th
+    # Street), distinct from his flagship "Jungsik" restaurant; its
+    # 8-course tasting menu is the only price point offered, confirmed
+    # via Resy/press coverage. Confirmed single location.
+    "MUJE": 15000,
+    # Murray Hill pub, DOHMH name "Mulligan's" (commonly "Mulligan's
+    # Pub"), same address confirming same business (267 Madison
+    # Avenue); a turkey club, confirmed via menu aggregator. Confirmed
+    # single location.
+    "MULLIGAN'S": 1150,
+    # Hamilton Heights/Washington Heights Indian restaurant (1768
+    # Amsterdam Avenue); chicken tikka masala, confirmed via delivery
+    # listing. Confirmed single location.
+    "MUMBAI MASALA": 1500,
+    # Midtown East restaurant (152 East 46th Street); a $17 lunch
+    # special, confirmed via delivery listing. A sister restaurant
+    # ("Sathi") exists under a different name by the same ownership
+    # group -- not disqualifying, same pattern as prior batches.
+    "MUNA": 1700,
+    # Washington Heights crepe counter, storefront branded "Los
+    # Munchies Crepes" at the same DOHMH-registered address (601 West
+    # 180th Street); a build-your-own crepe, confirmed via Toast
+    # ordering listing. Confirmed single location.
+    "MUNCHIES CREPES": 800,
+    # Restaurant inside the Warwick New York Hotel (65 West 54th
+    # Street); a papaya salad, confirmed via menu aggregator. Confirmed
+    # single location.
+    "MURALS ON 54, RANDOLPH'S": 1500,
+    # Midtown East pub, operating since 1976/77 (986 2nd Avenue);
+    # mozzarella sticks, confirmed directly on the restaurant's own
+    # current menu. Confirmed single location.
+    "MURPHY'S IRISH PUB": 1442,
+    # Upper East Side bar (417 East 70th Street); a beef patty,
+    # confirmed via menu aggregator. A same-named Bridgeport, CT
+    # location was found but is already closed; confirmed single
+    # active location.
+    "MURPHY'S LAW": 600,
+    # Murray Hill Filipino restaurant (165 Lexington Avenue); beef tapa
+    # silog, confirmed via delivery listing. Confirmed single location.
+    "MURRAY CAFE": 2064,
+    # Murray Hill diner, operating since 2005 (222 Lexington Avenue);
+    # two eggs any style, confirmed via menu aggregator. Confirmed
+    # single location.
+    "MURRAY HILL DINER": 1195,
     # Chelsea/Flatiron bagel shop (500 Avenue of the Americas); a plain
     # bagel with cream cheese, confirmed directly on the restaurant's
     # own current menu for this exact location.
     "MURRAY'S BAGELS": 525,
+    # Tribeca Indian restaurant (133 Duane Street); a dal, confirmed
+    # via menu listing. This is a genuine Houston-based brand's
+    # Manhattan "second outpost," but only one Manhattan DOHMH row
+    # exists -- same edge case as Roberta's and Dinosaur Bar-B-Que
+    # (multi-city chains with a single Manhattan registration).
+    "MUSAAFER": 2300,
     # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
     # with Miso, the chain's signature dish, confirmed on the restaurant's
     # own current menu PDF.
