@@ -3618,6 +3618,91 @@ PRICES: dict[str, int] = {
     # dog, confirmed via aggregated menu listings. Confirmed single
     # location.
     "PHIL HUGHES BAR": 300,
+    # Little Italy/Bowery Vietnamese restaurant (157 Mott Street); a
+    # Vietnamese spring roll, confirmed via the restaurant's own menu --
+    # distinct, cash-only pricing structure unrelated to the "Pho 35"/
+    # "Pho Maiden Lane" cluster below. Confirmed single location.
+    "PHO BANG": 475,
+    # Two Bridges Vietnamese restaurant (30 Market Street); Egg Rolls,
+    # confirmed via aggregated delivery-platform menu listings -- a
+    # distinct menu/pricing structure from the hidden-chain cluster below.
+    # Confirmed single location.
+    "PHO GA VANG": 1299,
+    # Chinatown Vietnamese restaurant (277 Grand Street); a Shrimp Summer
+    # Roll, confirmed via aggregated menu listings -- a distinct menu/
+    # pricing structure from the hidden-chain cluster below. Confirmed
+    # single location.
+    "PHO GRAND": 765,
+    # Upper West Side Vietnamese restaurant (141 West 72nd Street); a
+    # Shrimp Summer Roll (2 pcs), confirmed via the restaurant's own menu
+    # -- a distinct menu/pricing structure from the hidden-chain cluster
+    # below. Confirmed single location.
+    "PHO SHOP": 1200,
+    # Chinatown/Bowery Cantonese restaurant (85 Bowery, sister restaurant
+    # to Potluck Club); olive/breadsticks, confirmed via aggregated menu
+    # listings -- overall a $31-50/person menu, cheapest confirmed item
+    # used per this project's budget-first convention. Confirmed single
+    # location.
+    "PHOENIX PALACE": 800,
+    # Murray Hill Vietnamese/Asian-fusion restaurant (165 East 33rd
+    # Street); Crab Rangoon, confirmed via aggregated menu listings.
+    # Confirmed single location.
+    "PHOSHIME": 920,
+    # East Village specialty tea shop (96 St Marks Place, opened 2011); a
+    # Cinnamon Apple Spice tea, confirmed via the shop's own menu.
+    # Confirmed single location.
+    "PHYSICAL GRAFFITEA": 575,
+    # Financial District Greek bakery-cafe (35 Cedar Street); a Tyropita
+    # or Spanakopita (tied cheapest), confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "PI GREEK BAKERIE": 850,
+    # Nolita/Little Italy Italian restaurant, pizzeria, and wine bar (351
+    # Broome Street); a Timballo di Zucchine, confirmed via aggregated
+    # menu listings -- overall a $31-50/person menu, cheapest confirmed
+    # item used per this project's budget-first convention. Confirmed
+    # single location.
+    "PIACERE": 2095,
+    # Lower East Side bar/live-music venue, operating since 2002 (158
+    # Ludlow Street); happy-hour fries, confirmed via the venue's own
+    # happy hour listing -- overall a $7-10/item food menu, cheapest
+    # confirmed item used per this project's budget-first convention.
+    # Confirmed single location.
+    "PIANOS": 300,
+    # Harlem Mexican restaurant (3424 Broadway); a Tres Leches or Vanilla
+    # Flan (tied cheapest dessert), confirmed via the restaurant's own
+    # menu. Confirmed single location.
+    "PICANTE": 800,
+    # Upper West Side Mexican restaurant (768 Amsterdam Avenue); a
+    # Guacamole, confirmed via aggregated menu listings -- overall a $30
+    # and under menu, cheapest confirmed item used per this project's
+    # budget-first convention. Confirmed single location.
+    "PICO DE GALLO BAR & KITCHEN": 500,
+    # East Village BYOB Italian restaurant (77 East 4th Street); an
+    # Insalata Caprese, confirmed via aggregated menu listings. Confirmed
+    # single location -- distinctly branded from the unrelated "Piccola
+    # Cucina" restaurant group excluded below.
+    "PICCOLA STRADA": 1000,
+    # Soho Italian restaurant (40 Kenmare Street); a $9 martini (the
+    # restaurant's own standing nightly special, cheaper than any food
+    # item on its $20+/plate menu), confirmed via the restaurant's own
+    # site. Confirmed single location.
+    "PICCOLO MORINI": 900,
+    # Roosevelt Island pizzeria/trattoria (455 Main Street, within
+    # Manhattan's borough boundaries though geographically separate from
+    # the island of Manhattan); Garlic Knots, confirmed via aggregated
+    # menu listings. Confirmed single location.
+    "PICCOLO TRATTORIA": 375,
+    # Midtown East food-hall cheese counter inside Shaver Hall (424 5th
+    # Avenue, the former Lord & Taylor building); bread, confirmed via a
+    # press review of the counter's own pricing. Confirmed single
+    # location.
+    "PICK AND CHEESE, LAYAWAY BAR AND BODEGA": 350,
+    # Seasonal fried-pickle kiosk at Bryant Park's Winter Village (42 West
+    # 42nd Street); a 4-pickle order, confirmed via the vendor's own
+    # pricing -- a walk-up public food vendor with confirmed pricing, the
+    # same precedent as People's Pops (batch 95). Confirmed single
+    # location.
+    "PICKLE ME PETE": 300,
 }
 
 

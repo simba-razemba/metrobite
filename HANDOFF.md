@@ -172,7 +172,7 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,980 spots have real prices**, `price_source='hand_checked'`
+- **1,997 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
@@ -1361,6 +1361,55 @@ unverified surface:
    near-duplicates with no new concerns found. DB-verified totals after
    this batch: 874 independent businesses (1,149 priced spots), 841 of
    them true single-location independents.
+   **Batch 97 covered "Philippe by Philippe Chow" through "Pickle Me
+   Pete"** (continuing through the "Ph-"/"Pi-" names). Done directly in
+   the coordinating session, no research fork, same standing practice as
+   batches 91-96. Caught a hidden chain the DB `count(*)=1` reading alone
+   wouldn't show: "Pho 35," "Pho 39," "Pho Amsterdam," "Pho Avenue," "Pho
+   John St," and "Pho Maiden Lane" — six differently-named, differently-
+   addressed Vietnamese restaurants (Garment District, Morningside
+   Heights, 2nd Avenue, FiDi, Maiden Lane) sharing a near-identical menu
+   and pricing structure down to the dollar (Flank & Brisket Pho $17.00,
+   Beef Stew $20.00, Summer Roll $8-9.00, Banh Mi $11.00, Vermicelli
+   $16.00 at every single one) — direct web research found no explicit
+   ownership-group confirmation, but the exact matching menu/pricing
+   across six unrelated-looking storefronts is the same signal this
+   project used to catch "Pasta Eater"/"Pasta Eater N Go" in batch 94,
+   so all six were excluded as a likely shared-ownership/commissary
+   chain rather than priced. Four other "Pho ___" names in this batch's
+   slice were confirmed to have distinctly different menus/pricing from
+   that cluster and were priced as genuine independents (see below).
+   Confirmed four more real chains via direct research: "Philippe by
+   Philippe Chow" (the Philippe Chow restaurant group, with locations in
+   NYC, DC, Miami, and Nashville); "Piccola Cucina," "Piccola Cucina
+   Osteria," and "Piccola Cucina Uptown" (the Piccola Cucina restaurant
+   group's Nolita, Soho, and Uptown locations); "Pick A Bagel" (7
+   confirmed Manhattan locations dating to 1988, found under "Pick A
+   Bagel," "Pick-A-Bagel," and "Pick-A-Bagel" lowercase-variant DOHMH
+   rows); and "Pica Pollo Barra Payan Restaurant"/"Pica Pollo Joa" (both
+   tied to the same "Barra Payan - Pica Pollo Joa" Dominican fried-
+   chicken network, which also has Bronx and Paterson NJ locations,
+   confirmed via matching delivery-platform storefronts). "Picky
+   Barista," already a confirmed 6-location chain from batch 95 (there
+   as "Peaky Barista"), reappeared across 4 more rows in this batch's
+   slice and was confirmed still correctly excluded. "Pianos" (the Lower
+   East Side bar/live-music venue) was priced under this project's
+   happy-hour-pricing convention (established for Perle/Perk Coffee in
+   batch 96) rather than its full-menu prices. "Piccolo Trattoria," at a
+   Roosevelt Island address, was priced despite being geographically
+   separate from the island of Manhattan, since Roosevelt Island is
+   administratively part of the Manhattan borough. "Pickle Me Pete," a
+   seasonal fried-pickle kiosk at Bryant Park's Winter Village, was
+   priced as a walk-up public food vendor with confirmed pricing, the
+   same precedent as People's Pops (batch 95). 17 new independent
+   business names were priced and added, all confirmed via direct DB
+   query (exact name, address, `count(*)=1`, `price_source='unknown'`)
+   before being added, and all 17 passed a post-pricing manual `ILIKE`
+   sweep for hidden near-duplicates with no new concerns found (a
+   same-prefix "Trattoria Piacere Mio" surfaced by the sweep was
+   confirmed unrelated to "Piacere"). DB-verified totals after this
+   batch: 891 independent businesses (1,166 priced spots), 858 of them
+   true single-location independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
