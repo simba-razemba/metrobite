@@ -1127,6 +1127,33 @@ unverified surface:
    duplicate-key check, and a fresh `ILIKE` sweep for any name
    pairing the fork's own report left unaddressed — not just a glance
    at the diff.
+   **Batch 91 covered "Osteria Barocca" through "Ozen"
+   alphabetically**, finishing out the "O" names. Done directly in
+   the coordinating session with no research fork this time, given
+   the batch-90 process note above — kept to a clean 24-candidate,
+   single-letter-finishing size instead of delegating it. Caught a
+   confirmed 2-location "Osteria Carlina"/"Osteria Carlina Tribeca"
+   chain (same owner, Tribeca expansion), a confirmed 14-location
+   "Osteria Serafina" (really the broader "Serafina" restaurant
+   group) despite a clean `count(*)=1` reading, and a confirmed
+   multi-location "Oxido" caught only by a menu aggregator's own note
+   that its prices vary across two different NYC zip codes rather
+   than any location list. Two names ("Oti," "Our New Place") were
+   skipped on ambiguous/conflicting closure signals rather than
+   trusted either way; two ("Otto's Shrunken Head," "Outer Heaven")
+   were skipped as drinks-only bars with no food service; one ("Out
+   of Ordinary") for having a menu with no sourced per-item price;
+   one ("Ova Cafe Mezz") for no findable public menu at all. 13 new
+   independent business names were priced and added, all confirmed
+   via direct DB query (exact name, address, `count(*)=1`,
+   `price_source='unknown'`) before being added, and all 13 passed a
+   post-pricing manual `ILIKE` sweep for hidden near-duplicates with
+   no new concerns found (the sweep did turn up a pre-existing,
+   not-yet-priced "OSTERIA DELBIANCO" appearing twice at two
+   different addresses — a real hidden chain unrelated to this
+   batch's own entries, worth a future batch's attention). DB-verified
+   totals after this batch: 774 independent businesses (1,049 priced
+   spots), 741 of them true single-location independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

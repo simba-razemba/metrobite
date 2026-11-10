@@ -3062,6 +3062,68 @@ PRICES: dict[str, int] = {
     # Manhattan locations (Grand Central Market, 3rd Avenue, Waverly
     # Place) are confirmed closed.
     "OREN'S DAILY ROAST": 325,
+    # Little Italy Italian restaurant (133 Mulberry Street); OB Fried
+    # Calamari, confirmed via the restaurant's own delivery-platform
+    # ordering pages (DoorDash/Uber Eats). Confirmed single location.
+    "OSTERIA BAROCCA": 2000,
+    # Seaport-area Italian restaurant & bar (212 Front Street); Snow
+    # Pea Salad, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "OSTERIA DEL PORTO": 1500,
+    # Greenwich Village Italian restaurant (15 East 12th Street);
+    # Mozzarella In Carrozza, confirmed via aggregated menu listings
+    # (skipped the menu's cheaper "EL"-prefixed items -- a prix-fixe
+    # lunch-menu abbreviation, not a clearly standalone a la carte
+    # price). Confirmed single location.
+    "OSTERIA FIGA": 1700,
+    # Midtown Italian restaurant/cafe (129 West 52nd Street); Create
+    # Your Own Omelet, confirmed via aggregated menu listings.
+    # Confirmed single location.
+    "OSTERIA LA BAIA": 1200,
+    # Midtown East Italian restaurant (209 East 42nd Street);
+    # Minestrone, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "OSTERIA LAGUNA": 1600,
+    # Upper East Side restaurant (1589 2nd Avenue, operating under this
+    # DOHMH name though some listings still carry its prior "Bistro
+    # Nando" branding); Burrata appetizer, confirmed via the
+    # restaurant's own current menu. Confirmed single location.
+    "OSTERIA NANDO": 1700,
+    # West Village Italian restaurant (637 Hudson Street); Arancine
+    # (rice balls), confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "OSTERIA NONNINO": 1600,
+    # Financial District Japanese restaurant (59 Nassau Street); Miso
+    # Soup, confirmed via the restaurant's own delivery-platform
+    # ordering pages. Confirmed single location.
+    "OTANI": 400,
+    # Union Square cafe (816 Broadway); Avo Smash Toast, confirmed via
+    # aggregated menu listings. Confirmed single location.
+    "OUTRO": 1500,
+    # Midtown East sports bar & kitchen (225 East 44th Street); Turkey
+    # Burger, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "OVERLOOK": 1349,
+    # Chelsea pizzeria/enoteca (513 West 27th Street), part of the
+    # Luzzo's restaurant group but with no second Ovest Pizzoteca
+    # location found; Caesar Salad, confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "OVEST PIZZOTECA": 1600,
+    # Hudson Yards Mexican restaurant (501 West 30th Street), one of
+    # chef Jose Andres's ThinkFoodGroup restaurants -- its only
+    # Manhattan location, the same "single Manhattan row of a
+    # multi-city chain" edge case as Nobu/Mastro's Steakhouse; single
+    # taco, confirmed via the restaurant's own current menu.
+    "OYAMEL": 700,
+    # Upper East Side takeout sushi spot (230 East 80th Street);
+    # avocado roll, confirmed via the restaurant's own delivery-
+    # platform ordering pages. Confirmed single location.
+    "OYISHI SUSHI": 600,
+    # Upper West Side Asian fusion restaurant (760 Amsterdam Avenue,
+    # a rebrand of the same address's former "LA New Ozen Asian," not
+    # a second location); egg roll, confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "OZEN": 150,
 }
 
 
