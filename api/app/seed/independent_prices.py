@@ -3774,6 +3774,117 @@ PRICES: dict[str, int] = {
     # "Bagels on the Square"); a plain bagel, confirmed via the shop's
     # own menu. Confirmed single location.
     "PINNACLE BAGELS ON THE SQUARE": 125,
+    # Chelsea sports bar (138 West 29th Street); a coffee, confirmed via
+    # the bar's own menu -- overall a $7+/sandwich, $12/hot-dog menu,
+    # cheapest confirmed item used per this project's budget-first
+    # convention. Confirmed single location.
+    "PIONEERS BAR & LOUNGE": 200,
+    # East Harlem Mexican restaurant (166 East 118th Street); Sopes,
+    # confirmed via aggregated delivery-platform menu listings. Confirmed
+    # single location.
+    "PIPO'S": 1200,
+    # Harlem Italian restaurant (125 La Salle Street); Roasted Garlic
+    # Bread, confirmed via aggregated menu listings -- overall a
+    # $20-30+/entree menu, cheapest confirmed item used per this
+    # project's budget-first convention. Confirmed single location.
+    "PISTICCI RESTAURANT": 1000,
+    # Lower East Side kosher pita restaurant (11 Delancey Street,
+    # operating as "PitaBar NYC"); Herb French Fries (Large), confirmed
+    # via the restaurant's own menu -- overall a $20-26/sandwich menu,
+    # cheapest confirmed item used per this project's budget-first
+    # convention. Confirmed single location.
+    "PITA BAR": 800,
+    # Midtown East kosher Mediterranean restaurant (1083 2nd Avenue,
+    # operating as "Pita Grill Kosher"); a salad or hummus plate (tied
+    # cheapest), confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "PITA GRILL": 895,
+    # Financial District Greek rotisserie restaurant (25 Cedar Street,
+    # operating as "Pita Press Greek Rotisserie"); a Chicken Pita,
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "PITA PRESS / CEDAR LOCAL": 1510,
+    # Chelsea pizza counter (526 7th Avenue); a cheese slice, confirmed
+    # via the counter's own delivery-platform listing. Confirmed single
+    # location.
+    "PIZZA BITES": 299,
+    # Harlem pizzeria (26C Macombs Place); French Fries, confirmed via
+    # aggregated menu listings -- overall a $22-30/pie menu, cheapest
+    # confirmed item used per this project's budget-first convention.
+    # Confirmed single location.
+    "PIZZA BY LUCILLE'S": 1000,
+    # Lower East Side/Chinatown pizza counter (34 Canal Street); a cheese
+    # slice, confirmed via the counter's own delivery-platform listing.
+    # Confirmed single location.
+    "PIZZA CAFE": 300,
+    # Upper East Side/Yorkville pizzeria (1760 1st Avenue); a regular
+    # cheese pizza, confirmed via aggregated menu listings -- a specific
+    # slice price wasn't sourced, so the smallest confirmed whole-pie
+    # price is used per this project's budget-first convention.
+    # Confirmed single location.
+    "PIZZA CITY": 1400,
+    # Upper West Side Roman-style pizzeria (2060 Broadway); a Rossa
+    # Pizza slice, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "PIZZA COLLECTIVE": 425,
+    # East Village pizzeria (109 1st Avenue); a pizza slice (two for
+    # $10, confirmed via the restaurant's own delivery-platform
+    # listing). Confirmed single location.
+    "PIZZA DAA NAPOLI": 500,
+    # Midtown East pizzeria and bagel shop (621 2nd Avenue, operating as
+    # "Pizza Daa Roma & Bagel"); a classic cheese slice, confirmed via
+    # aggregated menu listings. Confirmed single location.
+    "PIZZA DAA ROMA": 450,
+    # Financial District pizzeria (20 Beaver Street); Buffalo Wings and
+    # Fries, confirmed via aggregated menu listings -- overall a
+    # $22-35/pie menu, cheapest confirmed item used per this project's
+    # budget-first convention. Confirmed single location.
+    "PIZZA ETALIA": 895,
+    # Midtown pizza counter (31 West 46th Street); a regular cheese
+    # slice, confirmed via aggregated menu listings. Confirmed single
+    # location -- distinctly addressed from the unrelated "Pizza Foto
+    # Cafe" (1693 Broadway) skipped below.
+    "PIZZA FOTO": 300,
+    # Chelsea pizzeria (171 West 23rd Street); Garlic Knots (4 pieces),
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "PIZZA GAGA": 150,
+    # Lower East Side pizzeria (147 East Houston Street); the NYC
+    # Classic Cheese Slice, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "PIZZA LOVES SAUCE": 550,
+    # Upper East Side pizzeria (876 Lexington Avenue); a regular cheese
+    # slice, confirmed via the restaurant's own delivery-platform
+    # listing. Confirmed single location.
+    "PIZZA NAPOLI": 350,
+    # Upper East Side pizzeria (1233 1st Avenue); a regular cheese
+    # slice, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PIZZA PARK": 350,
+    # Upper West Side pizzeria (528 Columbus Avenue); Garlic Knots (5
+    # pieces), confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PIZZA PETE'S": 295,
+    # Washington Heights pizzeria (123 Nagle Avenue); a Margherita Pizza
+    # Slice, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PIZZA POINT": 499,
+    # East Village pickup-only pizzeria (38 Avenue B, operating as
+    # "Potenza Centrale"); a Marinara slice, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "PIZZA POTENZA CENTRALE": 250,
+    # Hell's Kitchen pizzeria (600 West 57th Street); a cheese slice,
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "PIZZA SHACK": 350,
+    # Hell's Kitchen pizzeria (754 10th Avenue); a regular NYC thin-crust
+    # cheese slice, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "PIZZA SPOT HELLS KITCHEN": 300,
+    # Midtown Italian restaurant and pizzeria (69 West 55th Street,
+    # operating as "PizzArte"); a Bruschetta, confirmed via aggregated
+    # menu listings -- overall a $30-and-under menu, cheapest confirmed
+    # item used per this project's budget-first convention. Confirmed
+    # single location.
+    "PIZZARTE": 1200,
 }
 
 

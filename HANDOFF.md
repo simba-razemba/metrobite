@@ -172,7 +172,7 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **2,011 spots have real prices**, `price_source='hand_checked'`
+- **2,036 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
@@ -1446,6 +1446,54 @@ unverified surface:
    "Ping's"). DB-verified totals after this batch: 905 independent
    businesses (1,180 priced spots), 872 of them true single-location
    independents.
+   **Batch 99 covered "Pioneers Bar & Lounge" through "Pizzarte"**
+   (finishing the "Pi-" names and a large generic-named pizza-shop
+   cluster). Done directly in the coordinating session, no research
+   fork, same standing practice as batches 91-98. Confirmed three real
+   chains: "Pisillo Italian Panini" (3 Manhattan locations: FiDi, Times
+   Square, Chelsea); "Pita Yeero" (6 Manhattan locations, a fast-casual
+   Greek concept founded 2020); and "Pizza Stop" (2 confirmed Manhattan
+   locations, Lenox Avenue and Frederick Douglass Boulevard). This
+   batch's DB slice surfaced a large cluster of generically-named pizza
+   shops ("Pizza Cafe," "Pizza City," "Pizza Napoli," etc.) -- per this
+   file's existing convention for generic shop names (the "$1 Pizza"
+   category note in this file's header), each distinctly-addressed shop
+   was researched and priced independently rather than assumed to share
+   ownership merely for using a common pizza-shop-naming pattern. Two
+   exact-name collisions needed individual research before pricing:
+   "Pizza Express" (two Harlem rows, 110th Street and Lenox Avenue) and
+   "Pizza Plus" (4 South Street, a Staten Island Ferry terminal
+   concession run by "Staten Island Ferry Inc d/b/a Pizza Plus," vs.
+   2253 3rd Avenue, an unrelated family-owned East Harlem shop) -- both
+   were confirmed to be different, unrelated businesses sharing a
+   generic name rather than a hidden chain, but both were still skipped
+   rather than priced: "Pizza Express" for lacking any sourced per-item
+   price at either address, and "Pizza Plus" because the `PRICES` dict
+   is keyed by exact name only, so one price entry would apply to both
+   of these confirmed-different businesses -- an unresolvable ambiguity
+   this project has not had to handle before, so the safer choice was to
+   skip rather than misattribute a price. "Pizza/Rio Bronco/Air
+   Streems/Soup," a multi-vendor concession name inside 270 Park Avenue
+   (a corporate office tower), was skipped on this project's
+   not-public-access ground -- an employee cafeteria stall cluster, not
+   a walk-in restaurant. "Pizza Town" (85 5th Avenue) was skipped after
+   its DOHMH address was found to exactly match a well-documented
+   Park Slope, Brooklyn business (85 5th Ave, Brooklyn, phone (718)
+   789-4040) rather than any confirmable Manhattan location -- an
+   address-level cross-borough mismatch, the same caution as the Ms.
+   Kim's (batch 82) and Mira (batch 77) precedents. "Pizza Concession"
+   (4 Penn Plaza) and "Pizza Foto Cafe" (1693 Broadway, a different
+   address from the separately-priced "Pizza Foto" at 31 West 46th
+   Street) were both skipped for lacking any sourced per-item price. 25
+   new independent business names were priced and added, all confirmed
+   via direct DB query (exact name, address, `count(*)=1`,
+   `price_source='unknown'`) before being added, and all 25 passed a
+   post-pricing manual `ILIKE` sweep for hidden near-duplicates with no
+   new concerns found (the unrelated "Lazzara's Pizza Cafe &
+   Restaurant" and the already-skipped "Pizza Foto Cafe" were both
+   surfaced and confirmed not duplicates). DB-verified totals after
+   this batch: 930 independent businesses (1,205 priced spots), 897 of
+   them true single-location independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
