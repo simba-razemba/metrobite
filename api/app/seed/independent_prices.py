@@ -1904,6 +1904,162 @@ PRICES: dict[str, int] = {
     # confirmed via DoorDash listing. Confirmed genuine public
     # walk-in cafe, single location.
     "NINEPIN CAFE": 500,
+    # Roosevelt Island restaurant (549 Main Street), DOHMH's registered
+    # name; trades publicly as "Nisi Bistro"/"Nisi Kitchen." The Golden
+    # Morning Plate, confirmed via menu-aggregator listings. Confirmed
+    # single location.
+    "NISI": 1100,
+    # Hell's Kitchen Italian restaurant (523 9th Avenue); an olive
+    # tapenade bruschetta, confirmed via menu-world.com listing.
+    # Confirmed single location.
+    "NITTIS": 1100,
+    # Lower East Side dumpling counter (394 Broome Street); pork and
+    # shrimp shumai, confirmed directly on the restaurant's own site.
+    # Explicitly checked for Flushing/Brooklyn locations -- none
+    # found. Confirmed single location.
+    "NIUKEE SHUMAI": 995,
+    # Hell's Kitchen/Hudson Yards restaurant (485 10th Avenue); street
+    # corn esquites, confirmed via menu aggregator. The business has
+    # since rebranded in-place to "Talavera" (same physical
+    # restaurant, not a second location). Confirmed single location.
+    "NIZUC": 1400,
+    # East Village sandwich shop (131 Avenue A); "The Famous NoFork,"
+    # confirmed via Yelp/DoorDash menu. Confirmed a real 2-location
+    # business (also 612 Crescent Ave, Bronx), but only one Manhattan
+    # location -- same edge case as Musaafer/NADC Burger/Nikko above.
+    "NO FORK": 1099,
+    # NoHo juice bar and deli (208 Mercer Street); a falafel pita,
+    # confirmed via DoorDash listing. Confirmed single location.
+    "NO HO JUICE BAR & DELI": 500,
+    # East Village cafe (280 East 10th Street); an Americano,
+    # confirmed via menu listing. Confirmed single location.
+    "NO NAZAR CAFE": 444,
+    # Financial District coffee shop (12 John Street); an espresso,
+    # confirmed via res-menu.net listing. Confirmed single location.
+    "NO PLATES COFFEE": 400,
+    # Lower East Side juice bar (193 Orchard Street); a small orange
+    # juice, confirmed directly on the business's own site
+    # (nopulp.com). Explicitly checked -- confirmed single location.
+    "NO PULP": 799,
+    # Washington Heights/Inwood restaurant (4480 Broadway), DOHMH's
+    # registered name; trades as "No.1 Tex-Mex Express." A chicken
+    # fried rice, confirmed via allmenus.com listing. Generic "No. 1"
+    # naming is a common NYC takeout convention (same category as
+    # this file's dollar-slice-shop and generic-"New ___" clusters),
+    # not itself a chain signal. Confirmed single location.
+    "NO. 1 RESTAURANT": 750,
+    # Washington Heights seafood counter (1609 Saint Nicholas Avenue);
+    # a lobster patty, confirmed via SinglePlatform listing. Confirmed
+    # single location.
+    "NO.1 CALLE 191 PESCADERIA": 300,
+    # East Village restaurant (265 1st Avenue), DOHMH's registered
+    # name; trades as "No.1 New York Kitchen." Pork dumplings (8
+    # pieces), confirmed via Postmates listing. Same generic-naming
+    # note as "No. 1 Restaurant" above. Confirmed single location.
+    "NO.1 KITCHEN": 950,
+    # Murray Hill/NoMad cafe (34 East 32nd Street); an espresso,
+    # confirmed via Yelp menu. DOHMH also separately registers "NOA"
+    # at this exact same address -- same single-business
+    # duplicate-registration pattern as Morningside Cafe/Morningside
+    # Park Cafe and New King Wok/New King Wok Restaurant (earlier
+    # batches); priced once here, "NOA" skipped as the duplicate.
+    "NOA, A CAFE": 400,
+    # Kips Bay sushi restaurant (437 3rd Avenue); a tuna roll,
+    # confirmed via allmenus listing. Confirmed single location.
+    "NOBI SUSHI": 850,
+    # Midtown West Italian restaurant near Carnegie Hall (257 West
+    # 55th Street); soup of the day, confirmed via Yelp menu.
+    # Confirmed single location.
+    "NOCELLO": 800,
+    # Upper West Side Mexican restaurant (842 Amsterdam Avenue); huevos
+    # revueltos en salsa verde, confirmed via menupages listing.
+    # Checked for a distinct active "Noche Mexicana" (without "II")
+    # sibling row -- none found. Confirmed single location.
+    "NOCHE MEXICANA II": 900,
+    # Flatiron Michelin-starred sushi counter (37 West 20th Street); a
+    # 20-course omakase, its only menu tier, confirmed via
+    # Michelin/press coverage, consistent with this file's
+    # upscale-restaurant/single-tasting-menu convention. Confirmed
+    # single location.
+    "NODA": 31500,
+    # Koreatown gastropub (35 West 36th Street); fried pork dumplings
+    # (3 pieces), confirmed via UberEats listing. Confirmed single
+    # location.
+    "NOGARI": 600,
+    # Upper East Side gluten-free bakery/cafe (21 East 90th Street); a
+    # muffin, confirmed via menu-aggregator listing. Checked for a
+    # second active NYC location -- none currently confirmed.
+    # Confirmed single location.
+    "NOGLU": 700,
+    # Koreatown Michelin-starred tasting-menu counter (49 West 32nd
+    # Street); a 10-course tasting menu, its only tier, confirmed via
+    # Michelin coverage, same upscale/single-tier convention as Noda
+    # above. Confirmed single location.
+    "NOKSU": 22500,
+    # Nolita pizzeria (68 Kenmare Street); a margherita cheese slice,
+    # confirmed via Slice ordering listing. Confirmed single
+    # location.
+    "NOLITA PIZZA": 375,
+    # Flatiron deli/sandwich shop (1178 Broadway); a caprese sandwich,
+    # confirmed via DoorDash listing. Confirmed single location.
+    "NOM": 899,
+    # Murray Hill Vietnamese restaurant (210 East 34th Street); rice
+    # paper summer rolls, confirmed via UberEats listing. Confirmed
+    # single location.
+    "NOM NAM": 850,
+    # Tribeca sandwich shop (179 Church Street); a Philly cheese
+    # panini, confirmed via Tribeca Citizen coverage/menu. Confirmed
+    # single location (relocated from a prior Hudson Square address,
+    # not a second active one).
+    "NOMAD": 1200,
+    # NoMad hotel restaurant (11 East 31st Street), registered in
+    # DOHMH with a double space as "NOMAD  DINER / ART NOMAD"; the
+    # Arlo Hot Dog, confirmed via press/menu coverage. Confirmed
+    # single location -- both named outlets belong to the one Arlo
+    # NoMad hotel.
+    "NOMAD  DINER / ART NOMAD": 1100,
+    # NoMad tea shop (244 5th Avenue); scallion pancakes, confirmed via
+    # res-discover.com menu. Explicitly checked against Nomad (the
+    # Tribeca sandwich shop above) and Nomad Diner/Art Nomad --
+    # confirmed unrelated ownership. Confirmed single location.
+    "NOMAD TEA PARLOUR": 1000,
+    # Inwood restaurant (3855 10th Avenue); tostón de pollo, confirmed
+    # via Yelp/menu listing. Confirmed single location.
+    "NOMAS RESTAURANT": 500,
+    # East Village Vietnamese restaurant (128 East 4th Street); cha
+    # gio pork (fried spring rolls), confirmed via menu listing.
+    # Confirmed single location.
+    "NON LA": 1000,
+    # Chinatown restaurant (70 Mott Street); a scallion pancake,
+    # confirmed via menupages listing. Confirmed single, well-known
+    # location.
+    "NOODLE VILLAGE": 975,
+    # Restaurant (192 Mott Street); a Thai basil chop, confirmed via
+    # menu listing. Confirmed single location.
+    "NOODLELOVE": 1625,
+    # Koreatown restaurant (46 West 36th Street); icy naengmyeon,
+    # confirmed directly on the restaurant's own site
+    # (noonanoodles.com). Confirmed single location.
+    "NOONA NOODLES": 1700,
+    # Public-access restaurant inside Nordstrom's NYC flagship store
+    # (225 West 57th Street); a rustic cheddar chive biscuit,
+    # confirmed via menu aggregators. Confirmed genuine walk-in public
+    # venue, single location.
+    "NORDSTROM BISTRO VERDE": 450,
+    # Public-access restaurant inside Nordstrom's NYC flagship store
+    # (225 West 57th Street); yeasted polenta fritters, confirmed via
+    # res-menu.net listing. Named after chef Ethan Stowell's Seattle
+    # restaurant "How to Cook a Wolf," but this exact "Wolf" concept
+    # exists only at this one Manhattan location. Confirmed genuine
+    # public venue, single location.
+    "NORDSTROM WOLF": 2100,
+    # Food-hall counter inside Shaver Hall (424 5th Avenue); a negi
+    # toro hand roll, confirmed via menu listing. Confirmed single
+    # location.
+    "NORIHANA": 1500,
+    # Chinatown restaurant (24 Elizabeth Street); a kimchi fried rice
+    # cup, confirmed via UberEats listing. Confirmed single location.
+    "NORIMEN": 1700,
     # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
     # with Miso, the chain's signature dish, confirmed on the restaurant's
     # own current menu PDF.
