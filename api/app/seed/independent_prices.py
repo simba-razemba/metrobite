@@ -2721,11 +2721,6 @@ PRICES: dict[str, int] = {
     # Heritage Pork Chop, confirmed directly on the restaurant's own
     # current menu.
     "FREEMANS": 4700,
-    # Midtown/Times Square pizzeria (736 7th Avenue) -- one of several
-    # unrelated businesses using the "Ray's" name after the historic
-    # trademark dispute; a basic cheese slice, corroborated across two
-    # independent review sources.
-    "FAMOUS RAY'S PIZZA": 350,
     # West Village American bistro; Grilled Chicken with Cabbage and
     # Anchovy Dressing, a representative mid-range main, confirmed
     # directly on the restaurant's own current dated (November 2026)
@@ -2878,6 +2873,195 @@ PRICES: dict[str, int] = {
     # omakase, confirmed via evgrieve.com/Resy. Confirmed single
     # location.
     "OMAKASE BY TENTO": 7500,
+    # Midtown East omakase counter (373 Madison Avenue); the 10-course
+    # lunch omakase, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "OMAKASE OSUKAA": 4800,
+    # West Village omakase counter (321 Bleecker Street); the 12-course
+    # omakase, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "OMAKASE ROOM BY MAASER": 9500,
+    # Lower East Side omakase counter (114 Eldridge Street); the
+    # 13-course omakase, confirmed via Resy/aggregated menu listings.
+    # Confirmed single location.
+    "OMAKASE SUSHI BY NONAME": 8900,
+    # Lower East Side Caribbean restaurant and rum bar (29A Clinton
+    # Street); Chicken and Waffles, confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "OMAR'S KITCHEN": 1400,
+    # SoHo Kyoto-style Japanese restaurant (113 Thompson Street); the
+    # Omen udon noodle dish, confirmed via the restaurant's own current
+    # menu PDF. Confirmed single Manhattan location of a real
+    # multi-city chain -- Omen has three locations in Kyoto, Japan, but
+    # this is its only outpost outside Japan, the same "single
+    # Manhattan row" edge case as Musaafer/NADC Burger/Nana's Green
+    # Tea/NeueHouse/Nikko/Niku X/No Fork.
+    "OMEN AZEN": 2150,
+    # Greenwich Village Middle Eastern restaurant (131 7th Avenue
+    # South); Shawarma Mini Pita, confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "OMG SHAWARMA": 1000,
+    # Koreatown restaurant (312 5th Avenue, Korean hot-springs cuisine);
+    # Crispy Beef Fritters, confirmed via Toast/aggregated menu
+    # listings. Confirmed single location.
+    "ONCHEON": 1800,
+    # East Village bar (12 1st Avenue); Caesar Salad, confirmed via
+    # allmenus.com. Confirmed single location.
+    "ONE AND ONE": 1200,
+    # Upper West Side omakase counter (411B Amsterdam Avenue); the
+    # 9-course lunch omakase, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "ONE BITE OMAKASE": 4900,
+    # Lower East Side bubble tea shop (124A Hester Street); Crispy
+    # Chicken, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "ONE CUP TEA": 599,
+    # Historic West Village fine-dining restaurant (17 Barrow Street,
+    # since 1976); Duck Confit from the bar-only a la carte menu,
+    # confirmed via allmenus.com. Confirmed single location.
+    "ONE IF BY LAND, TWO IF BY SEA": 6000,
+    # Lower East Side Thai restaurant (6 Clinton Street); the lunch
+    # special, confirmed via beyondmenu.com. Confirmed single location.
+    "ONE MORE THAI": 799,
+    # Murray Hill Thai restaurant (153 East 33rd Street); the lunch
+    # special, confirmed via allmenus.com. Confirmed single location.
+    "ONE TWO THAI": 1399,
+    # Financial District rooftop restaurant (140 Washington Street,
+    # atop Club Quarters Hotel); Trio of Crostini, confirmed via
+    # ediblemanhattan.com. Public-access restaurant (open walk-in via
+    # Resy), treated as single-location per project convention for
+    # single-address hotel restaurants. Confirmed single location.
+    "ONE40": 1700,
+    # Gramercy onigiri/handroll shop (171 3rd Avenue); Spicy Tuna Mayo
+    # onigiri, confirmed via UberEats/DoorDash aggregate menu. Confirmed
+    # single location.
+    "ONIGIRI TANAKAYA": 599,
+    # Chelsea Japanese grab-and-go shop (547 Avenue of the Americas);
+    # Spicy Tuna Onigiri, confirmed via the shop's own site. Confirmed
+    # single location.
+    "ONIMART": 649,
+    # Garment District Szechuan/Cantonese restaurant (128 West 36th
+    # Street); the lunch special, confirmed via the restaurant's own
+    # site (oohunyc.com). Confirmed single location -- some aggregators
+    # show it as closed, but DOHMH's active status is trusted as the
+    # source of truth, the same call as Ippudo NY and Nangman BBQ.
+    "OOHU SZECHUAN & CANTON CUISINES": 1299,
+    # Upper East Side sushi restaurant (1575 3rd Avenue); California
+    # Roll, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "OOKI SUSHI": 800,
+    # Midtown East rooftop lounge (3 Mitchell Place, Beekman Tower,
+    # 26th floor); Steak Tartare from the bar-food menu, confirmed via
+    # biteofthebest.com. Confirmed single location.
+    "OPHELIA": 2400,
+    # East Village pizzeria (176 2nd Avenue, James Beard-nominated);
+    # the Classic pizza, confirmed via the restaurant's own current
+    # menu (via Doordash aggregate). Confirmed single location.
+    "OPS": 1600,
+    # Flatiron Mediterranean restaurant (35 West 20th Street, former
+    # Periyali space); Taramosalata, confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "OPTO": 2106,
+    # SoHo Levantine restaurant (450 West Broadway); Golden Halloumi
+    # Kadayif, confirmed via the restaurant's own menu (oresh.com).
+    # Confirmed single location.
+    "OR'ESH": 995,
+    # Midtown East speakeasy-style whiskey bar (212 East 52nd Street,
+    # "Bar Orai"); Truffle Tots, confirmed via aggregated menu listings.
+    # Confirmed single location.
+    "ORAI RECORD BAR": 1200,
+    # Greenwich Village Japanese ramen restaurant (579 Avenue of the
+    # Americas); Shoyu Ramen, confirmed via aggregated menu listings.
+    # Confirmed single location.
+    "ORAMEN": 2100,
+    # Midtown East Italian cafe/bakery (1045 1st Avenue); Blueberry
+    # Financier, confirmed via Uber Eats aggregate menu. Confirmed
+    # single location.
+    "ORANGE MOON CAFE": 625,
+    # Lower East Side vegan deli (78 Orchard Street); the Bowery
+    # Sandwich, confirmed via the restaurant's own site. Confirmed
+    # single location.
+    "ORCHARD GROCER": 1399,
+    # Nolita live-fire American restaurant (174 Mott Street); Grilled
+    # Bread or Grilled Carrots (tied cheapest confirmed item), confirmed
+    # via theinfatuation.com. Confirmed single location.
+    "ORIANA": 1400,
+    # West Village cocktail bar (325 West 11th Street, "Orient Express
+    # Cocktail Bar"); Hummus, confirmed via allmenus.com. Confirmed
+    # single location.
+    "ORIENT EXPRESS": 700,
+    # Washington Heights Chinese takeout counter (3774 Broadway); Roast
+    # Pork Egg Roll, confirmed via the restaurant's own aggregate menu.
+    # Confirmed single location.
+    "ORIENTAL CHINESE FOOD TAKEOUT": 275,
+    # East Harlem Chinese restaurant (1728 Madison Avenue); Fried
+    # Chicken Wings (4), confirmed via allmenus.com. Confirmed single
+    # location.
+    "ORIENTAL PALACE": 850,
+    # Yorkville pizzeria (1562 3rd Avenue); a basic cheese slice,
+    # confirmed via Slice.com. Confirmed single location.
+    "ORIGINAL ROMA PIZZA": 350,
+    # Gramercy diner (395 2nd Avenue); Char-Broiled Beef Burger,
+    # confirmed via beyondmenu.com. Confirmed single location.
+    "ORION DINER & GRILL": 1275,
+    # West Village cafe/wine bar (668 Greenwich Street); a plain
+    # croissant, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "OROVA": 600,
+    # Times Square Japanese restaurant (654 9th Avenue, "Osaka Fusion
+    # BBQ & Sushi"); Shrimp Avocado Roll, confirmed via the restaurant's
+    # own site. Confirmed single location -- a differently-named,
+    # unrelated kosher restaurant "Osaka Sushi NYC" at 1165 2nd Avenue
+    # is priced separately below.
+    "OSAKA FUSION SUSHI & BBQ": 1200,
+    # Upper East Side kosher sushi restaurant (1165 2nd Avenue, "Osaka
+    # Sushi NYC"); Tuna Avocado Roll, confirmed via the restaurant's own
+    # menu. Confirmed single location -- unrelated to the differently
+    # named, differently owned "Osaka Fusion BBQ & Sushi" above.
+    "OSAKA SUSHI NYC": 900,
+    # Koreatown Korean gastropub (5 West 31st Street); Korean Market
+    # Fried Chicken, confirmed via aggregated delivery-platform
+    # listings. Confirmed single location -- the name derives from the
+    # address (5-31). A duplicate DOHMH registration exists for the
+    # second-floor cocktail bar inside the same restaurant ("Osamil
+    # Upstairs"), accessed via the same entrance; skipped as the same
+    # business, not priced separately.
+    "OSAMIL": 3900,
+    # NoMad Victorian-themed bar and restaurant (45 West 27th Street);
+    # Buffalo Cauliflower, Wilde Wings, Chicken Dumplings, or Crispy
+    # Calamari (all tied cheapest at $19), confirmed via aggregated
+    # menu listings. Confirmed single location.
+    "OSCAR WILDE'S": 1900,
+    # West Village restaurant (466 Hudson Street); French Onion Soup,
+    # confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "OSCAR'S PLACE": 900,
+    # Upper West Side Italian restaurant (53 West 106th Street);
+    # Ravioli Di Zucca, confirmed via menupages.com. Confirmed single
+    # location.
+    "OSTERIA 106": 2000,
+    # Greenwich Village Italian restaurant (57 West 10th Street);
+    # Insalata, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "OSTERIA 57": 2100,
+    # Upper West Side Italian restaurant (646 Amsterdam Avenue); Kale &
+    # Romaine Caesar salad, confirmed via aggregated menu listings.
+    # Confirmed single location.
+    "OSTERIA ACCADEMIA": 1500,
+    # Times Square Italian restaurant (142 West 44th Street); Bruschetta
+    # al Pomodoro, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "OSTERIA AL DOGE": 1600,
+    # Morningside Heights cafe (2882 Broadway, near Columbia
+    # University); Iced Coffee, confirmed via aggregated menu listings.
+    # Confirmed single Manhattan location of a real multi-borough
+    # chain -- its only other active location ("AvaBrew by Oren's") is
+    # in Brooklyn, outside Manhattan, the same "single Manhattan row"
+    # edge case as Omen Azen/Musaafer/NADC Burger/Nana's Green
+    # Tea/NeueHouse/Nikko/Niku X/No Fork; several other former
+    # Manhattan locations (Grand Central Market, 3rd Avenue, Waverly
+    # Place) are confirmed closed.
+    "OREN'S DAILY ROAST": 325,
 }
 
 

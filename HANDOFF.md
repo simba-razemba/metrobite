@@ -178,14 +178,14 @@ problem for prices via a trigger instead — see Key decisions.
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 993 more across **718 independent (non-chain) Manhattan
+  - 1,035 more across **760 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 685 of
-    the 718 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 727 of
+    the 760 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus nine cases
     (Roberta's, Dinosaur Bar-B-Que, Musaafer, NADC Burger, Nana's
@@ -458,11 +458,11 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 718 independent
-   Manhattan businesses, 993 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-10, eighty-nine
-   batches). **Still worth doing, lower priority:** only 685 of the
-   718 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 760 independent
+   Manhattan businesses, 1,035 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-10, ninety
+   batches). **Still worth doing, lower priority:** only 727 of the
+   760 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
    mini-chains (plus nine edge cases — Roberta's, Dinosaur Bar-B-Que,
    Musaafer, NADC Burger, Nana's Green Tea, NeueHouse, Nikko, Niku X,
@@ -1039,6 +1039,70 @@ unverified surface:
    unlike several recent ones. DB-verified totals after this batch:
    718 independent businesses (993 priced spots), 685 of them true
    single-location independents.
+   **Batch 90 covered "Omakase Osukaa" through "Osteria Al Doge"
+   alphabetically**, plus "Oren's Daily Roast" (a name the DB sweep
+   had initially missed and caught on a second pass). **A real
+   correction to a previous batch's entry, not just a new-batch
+   skip:** researching this batch's "ORIGINAL RAY'S PIZZA" (811
+   Lexington Avenue) turned up clear evidence that "Famous Original
+   Ray's Pizza" is a licensed 4-location Manhattan chain (462 Columbus
+   Ave, 736 7th Ave, 831 7th Ave, and 811 Lexington Ave) — and that
+   736 7th Ave is the exact address already priced in an earlier
+   batch as "FAMOUS RAY'S PIZZA," documented then as "one of several
+   unrelated businesses using the Ray's name." That was wrong: the
+   736 7th Ave row is one of this specific licensed chain's 4
+   locations, not an unrelated independent, despite being registered
+   under a differently-spelled DOHMH name than the other 3 (the same
+   hidden-chain-under-a-different-name pattern as 7th Street Burger,
+   Donut Pub, Nerolab, etc.). The old "FAMOUS RAY'S PIZZA" entry was
+   removed from `independent_prices.py` and its DB row reverted to
+   `price_source='unknown'`; the new "ORIGINAL RAY'S PIZZA" candidate
+   was skipped on the same grounds. **Lesson:** a hidden-chain finding
+   can retroactively invalidate an older, already-committed entry —
+   worth checking whether a newly-confirmed chain's other locations
+   include an address this project already priced under a different
+   name, not just skipping the new candidate and moving on.
+   One omakase-counter "same restaurant, two DOHMH rows" case, the
+   same pattern as Miss Korea (batch 77)/Morningside Cafe (batch
+   81)/NOA (batch 87)/New King Wok (batch 85): "OSAMIL" and "OSAMIL
+   UPSTAIRS" are the same Koreatown gastropub at 5 West 31st Street —
+   the latter is just the second-floor cocktail bar, accessed through
+   the same entrance, not a separate business. Priced "OSAMIL" (the
+   restaurant); skipped "OSAMIL UPSTAIRS" as the duplicate.
+   Two more real chains caught via research rather than a bare row
+   count: "OOTOYA CHELSEA" (a real 3-Manhattan-location chain — Chelsea,
+   Times Square, Union Square) and "ORA'S MARKET" (a real 5-location
+   chain spanning 3 Manhattan addresses — Times Square, W 37th St, and
+   Wall St — plus Long Island City). "ORWASHERS" was also skipped on
+   the same grounds (a real 2-Manhattan-location bakery chain, UES +
+   UWS). Two more multi-city-but-single-Manhattan-row edge cases were
+   added to the running Musaafer/NADC Burger/Nana's Green
+   Tea/NeueHouse/Nikko/Niku X/No Fork pattern: "OMEN AZEN" (a 3-location
+   Kyoto, Japan chain with only this one outpost outside Japan) and
+   "OREN'S DAILY ROAST" (its only other active location, "AvaBrew by
+   Oren's," is in Brooklyn, outside Manhattan).
+   Three venues were skipped for lacking a confirmable walk-in food
+   item price, not a chain concern: "ONE WORLD OBSERVATORY" (its
+   restaurant requires a paid observatory admission ticket to access —
+   bundled admission, same call as Nordstrom Icon Lounge), "OPUS" (a
+   nightlife lounge at that address with an entry fee and drinks only,
+   no food menu found), and "OS NYC" (a gaming lounge/barcade; food
+   service was reported as not yet available). "ONE STAR" was also
+   skipped — its only menu items found were bar snacks ($1 cheez-its,
+   $3 pop-tarts), not a real meal item. "ONE 4 ONE" and "ORA LA CASA DE
+   LAS FLORES" were skipped for having a real food menu but no specific
+   sourced per-item price (only a package price or vague descriptions).
+   "ON THE ROCKS" (a whiskey bar) and "OST CAFE" (unreliable/outdated
+   pricing sources) were skipped on similar grounds. "OMONIA CAFE" was
+   skipped as a confirmed 3-borough chain (Astoria, Brooklyn, and this
+   Manhattan location). Two differently-named, differently-owned
+   restaurants that could have been mistaken for a hidden-chain pair on
+   name similarity alone were checked and confirmed unrelated: "OSAKA
+   FUSION SUSHI & BBQ" (Times Square) and "OSAKA SUSHI NYC" (a kosher
+   restaurant, Upper East Side) — priced both separately.
+   DB-verified totals after this batch: 760 independent businesses
+   (1,035 priced spots), 727 of them true single-location
+   independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
