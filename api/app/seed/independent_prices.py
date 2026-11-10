@@ -3202,6 +3202,104 @@ PRICES: dict[str, int] = {
     # single taco, confirmed via aggregated menu-price listings.
     # Confirmed single location.
     "PANCHO'S ANTOJITOS MEXICANOS": 300,
+    # Harlem hip-hop-themed Chinese fusion restaurant/lounge (2331 12th
+    # Avenue); Vegetable Fried Rice, corroborated across aggregated
+    # delivery-platform menu listings. Confirmed single location.
+    "PANDA HARLEM": 1400,
+    # Inwood Chinese takeout restaurant (82B Nagle Avenue); a single egg
+    # roll, confirmed via aggregated menu-price listings. Confirmed
+    # single location.
+    "PANDA HOUSE": 130,
+    # East Village restaurant/cabaret dinner theater (178 2nd Avenue);
+    # Hummus and Pita, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "PANGEA": 700,
+    # East Village sandwich/panini counter (589 1st Avenue); a small
+    # order of Cheese Fries, confirmed via the shop's own current menu.
+    # Confirmed single location.
+    "PANINI NATURAL FOODS": 475,
+    # East Village Indian restaurant (93 1st Avenue, part of the East
+    # 6th Street "Indian Row" cluster); a Papadum, confirmed via
+    # aggregated menu listings. Confirmed single location.
+    "PANNA II GARDEN INDIAN RESTAURANT": 295,
+    # Greenwich Village Asian-bread bakery by chef Dominique Ansel (64
+    # University Place, a distinct DOHMH name/concept from the
+    # already-priced "DOMINIQUE ANSEL BAKERY"); a Mochi Toastie,
+    # confirmed via aggregated menu listings. Confirmed single location.
+    "PAPA D'AMOUR": 375,
+    # Hudson Yards/Hell's Kitchen Japanese-Peruvian (Nikkei) restaurant
+    # (501 West 34th Street); Side Pickled Cucumbers, confirmed via the
+    # restaurant's own current menu -- overall a $20-30/dish menu,
+    # cheapest confirmed item used per this project's budget-first
+    # convention.
+    "PAPA SAN": 750,
+    # UES hot dog stand (206 East 86th Street, DOHMH registers the
+    # business simply as "Papaya" though it operates publicly as the
+    # historic "Papaya King," reopened 2024 half a block from its
+    # original address; confirmed down to this single current NYC
+    # location per the brand's own location count); a Classic hot dog,
+    # confirmed via aggregated menu listings.
+    "PAPAYA": 699,
+    # Chinatown coffee shop (10 Mott Street); a "Pork" Puff (vegetarian),
+    # confirmed via the shop's own current menu. Confirmed single
+    # location.
+    "PAPER SONS CAFE": 300,
+    # Garment District pizzeria/Italian restaurant (485 7th Avenue);
+    # Garlic Knots (5 pieces), confirmed via aggregated menu listings.
+    # Confirmed single location.
+    "PAPI PASTA & PIZZA": 472,
+    # East Village Mexican restaurant (143 1st Avenue, DOHMH registers
+    # the business as "Paq's Take Out" though it operates publicly as
+    # "Paquito's"); a Quesadilla, confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "PAQ'S TAKE OUT": 850,
+    # West Village tea house (242 West 10th Street, distinct business
+    # from the unrelated "Paq's Take Out"/"Paquito's" above despite the
+    # similar name); a BLT tea sandwich, confirmed via aggregated menu
+    # listings. Confirmed single location.
+    "PAQUITA": 1100,
+    # Hell's Kitchen Mexican restaurant (526 West 47th Street); Super
+    # Nachos, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PARADA 47 MEXICAN RESTAURANT": 800,
+    # Lower East Side French restaurant & bar (162 Orchard Street);
+    # Marinated Olives or Mixed Nuts (same price), confirmed via
+    # aggregated delivery-platform menu listings -- overall a $30-40+
+    # entree menu, cheapest confirmed item used per this project's
+    # budget-first convention.
+    "PARDON ME": 1050,
+    # East Village French restaurant, publicly branded "PMF - Pardon My
+    # French" (103 Avenue B); a dessert (Banana Split, Tartelette au
+    # Chocolat, or Poire Belle Helene, all same price), confirmed via
+    # aggregated menu listings -- overall a $20-50/person menu, cheapest
+    # confirmed item used per this project's budget-first convention.
+    "PARDON MY FRENCH": 700,
+    # Midtown French brasserie inside the Le Meridien hotel (120 West
+    # 57th Street); a breakfast pastry, confirmed via the restaurant's
+    # own current breakfast menu -- overall a $31-50/person dinner menu,
+    # cheapest confirmed item used per this project's budget-first
+    # convention.
+    "PARIS BAR": 700,
+    # Little Italy/Nolita Italian bakery and deli (198 Mott Street,
+    # since 1903, cash only); an Italian Hero sandwich, confirmed via
+    # aggregated menu listings. Confirmed single location.
+    "PARISI BAKERY & DELI": 1250,
+    # Little Italy Korean specialty coffee shop (119 Elizabeth Street);
+    # an iced oat latte, confirmed via aggregated secondhand listings.
+    # Confirmed single location.
+    "PARK AT KIMS": 550,
+    # Murray Hill American tavern (99 Park Avenue); French Onion Soup,
+    # confirmed via aggregated menu listings -- overall a $30-and-under
+    # menu, cheapest confirmed item used per this project's budget-first
+    # convention.
+    "PARK AVENUE TAVERN": 1400,
+    # Midtown East New American brasserie/cafe by chef David Burke (277
+    # Park Avenue, ground floor with its own public entrance -- distinct
+    # from the separate tenant-only "277 Park Avenue Cafe'"/"Park Ave
+    # Juice Co" amenity-center businesses at the same address, which are
+    # not open to the public); Two Simply Scrambled Eggs, confirmed via
+    # the restaurant's own current cafe menu.
+    "PARK AVE KITCHEN BY DAVID BURKE": 600,
 }
 
 

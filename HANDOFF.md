@@ -1186,6 +1186,34 @@ unverified surface:
    no new concerns found. DB-verified totals after this batch: 791
    independent businesses (1,066 priced spots), 758 of them true
    single-location independents.
+   **Batch 93 covered "Panda Bubble Tea" through "Park Avenue
+   Tavern"** (continuing through the "P" names). Done directly in
+   the coordinating session, no research fork, same standing
+   practice as batches 91-92. Caught a confirmed 3-location "Paola's"
+   /"Paola's Osteria"/"Paola's Restaurant" Italian restaurant-group
+   chain (three different addresses, three different DOHMH names,
+   same owner), and a confirmed 2-location "Panda Bubble Tea" chain
+   caught at the brand level despite only one Manhattan DOHMH row
+   existing for it. Confirmed two closed businesses on a clean
+   signal ("Paramount Bar," "Panorama Room") and extended batch 92's
+   new "not public-access" exclusion ground to three more: "Paramount
+   Club" (a private members' club) and "277 Park Avenue Cafe'"/"Park
+   Ave Juice Co" (tenant-only amenities inside an office building's
+   own wellness center) — while confirming that "Park Ave Kitchen by
+   David Burke," at that same building address, is a genuinely
+   separate, publicly-open restaurant with its own street entrance
+   and reservations, and priced it rather than excluding the whole
+   address on the amenity-center finding alone. Two names ("Paradise
+   Lost," "Park & Bel") were skipped for having a real food menu but
+   no sourced per-item price; one ("Paradis in the Park") for being a
+   confirmed 2-location chain per its own brand's site. 20 new
+   independent business names were priced and added, all confirmed
+   via direct DB query (exact name, address, `count(*)=1`,
+   `price_source='unknown'`) before being added, and all 20 passed a
+   post-pricing manual `ILIKE` sweep for hidden near-duplicates with
+   no new concerns found. DB-verified totals after this batch: 811
+   independent businesses (1,086 priced spots), 778 of them true
+   single-location independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
