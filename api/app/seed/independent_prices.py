@@ -3300,6 +3300,105 @@ PRICES: dict[str, int] = {
     # not open to the public); Two Simply Scrambled Eggs, confirmed via
     # the restaurant's own current cafe menu.
     "PARK AVE KITCHEN BY DAVID BURKE": 600,
+    # Garment District New American restaurant inside the Refinery
+    # Hotel (63 West 38th Street, confirmed the hotel's own address
+    # despite listings also referencing the attached 64 West 39th
+    # Street side of the same building); a Malted Waffle, confirmed
+    # via the restaurant's own current breakfast menu -- overall a
+    # $30-and-under menu, cheapest confirmed item used per this
+    # project's budget-first convention.
+    "PARKER & QUINN": 1800,
+    # Upper West Side pizza place and cocktail bar (320 Columbus
+    # Avenue, corner of 75th Street); a Burrata appetizer, confirmed
+    # via aggregated menu listings -- overall a $19-29 pizza menu,
+    # cheapest confirmed item used per this project's budget-first
+    # convention.
+    "PARLA": 1100,
+    # Hamilton Heights/Sugar Hill hookah lounge and cafe (1780
+    # Amsterdam Avenue); a baklava, confirmed via aggregated menu
+    # listings as the only food item on an otherwise drinks-only
+    # menu. Confirmed single location.
+    "PARLAY CAFE": 250,
+    # NoMad Italian-American restaurant and downstairs bar sharing one
+    # DOHMH address (444 Park Avenue South, inside Hotel Park Ave);
+    # a Green Salad / Fruit Salad, confirmed via the restaurant's own
+    # current menu -- overall a $12-and-up lunch/dinner menu, cheapest
+    # confirmed item used per this project's budget-first convention.
+    "PARK ROSE / SEED LIBRARY": 1000,
+    # Sutton Place/Midtown East Irish pub (350 East 53rd Street);
+    # Soup of the Day, confirmed via aggregated menu listings --
+    # overall a $20-40 pub menu, cheapest confirmed item used per this
+    # project's budget-first convention. Confirmed single location,
+    # no second Parnell's found.
+    "PARNELL'S PUB": 900,
+    # Union Square Taiwanese night-market-themed arcade and bubble tea
+    # cafe (220 East 14th Street); OG Fries, confirmed via aggregated
+    # menu listings as the clearest single-item price on a menu where
+    # the bubble tea itself is mostly sold as a "2 for" bundle price.
+    # A differently-addressed "Partea Lab" tea bar inside a separate
+    # sushi-omakase restaurant group (32 East 32nd Street) was checked
+    # and confirmed to be an unrelated business, not a second location
+    # of this one.
+    "PARTEA": 700,
+    # Lower East Side artisan bakery (31 Essex Street); a croissant,
+    # confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PARTYBUS BAKESHOP": 400,
+    # Upper East Side contemporary French restaurant (1308 Madison
+    # Avenue); Daily Soup, confirmed via aggregated menu listings --
+    # overall a $30-and-under menu, cheapest confirmed item used per
+    # this project's budget-first convention.
+    "PASCALOU": 1000,
+    # Flatiron/Gramercy Indian bistro (36 East 20th Street); Jackfruit
+    # Ghee Roast, a priced a la carte dish, used in preference to the
+    # restaurant's $140-155 tasting menus per this project's
+    # budget-first convention.
+    "PASSERINE": 3000,
+    # Lower East Side build-your-own-pasta counter (199 Orchard
+    # Street); the Make Your Own Pasta base, confirmed via the
+    # restaurant's own current menu as its most-ordered item.
+    # Confirmed single location.
+    "PASTA LAB": 1200,
+    # Midtown West Italian trattoria (142 West 49th Street); Stuffed
+    # Mushrooms, confirmed via aggregated menu listings -- overall a
+    # $30-and-under menu, cheapest confirmed item used per this
+    # project's budget-first convention.
+    "PASTA LOVERS TRATTORIA": 1500,
+    # East Village build-your-own pasta counter (441 East 9th Street);
+    # the base Fettuccine Alfredo / Gnocchi Alfredo, confirmed via the
+    # restaurant's own current menu as its lowest-priced base option
+    # before add-on sauces/toppings.
+    "PASTA RULLO": 990,
+    # Chelsea Sicilian restaurant and wine bar (186 9th Avenue); fried
+    # breaded Castelvetrano olives stuffed with pecorino, confirmed via
+    # aggregated menu listings -- overall a $20-30/person menu,
+    # cheapest confirmed item used per this project's budget-first
+    # convention.
+    "PASTAI": 1200,
+    # Chinatown Vietnamese restaurant (85 Baxter Street); Summer Rolls
+    # (2 pieces), confirmed via aggregated menu listings -- overall a
+    # $10-20/person menu, cheapest confirmed item used per this
+    # project's budget-first convention.
+    "PASTEUR GRILL & NOODLES": 1100,
+    # West Village Italian pastry shop, family-owned since 1974 (243
+    # Bleecker Street); a cannoli, confirmed via aggregated menu
+    # listings. Confirmed single location, distinct from the
+    # unrelated "La Bella Ferrara Pasticceria" (Little Italy, a
+    # different bakery under a different name).
+    "PASTICCERIA ROCCO": 500,
+    # Harlem build-your-own-pasta spot (264 Lenox Avenue); Burro E
+    # Parmigiano Pasta, confirmed via aggregated menu listings as its
+    # lowest-priced pasta. Confirmed single location.
+    "PASTITALIA": 1540,
+    # Lower East Side Venezuelan restaurant (139 Essex Street, serving
+    # since 2005); Maduros with Cheese + Nata, confirmed via
+    # aggregated menu listings. Confirmed single location.
+    "PATACON PISAO": 875,
+    # Inwood Latin American bar and grill (251 Dyckman Street); a
+    # Flan, confirmed via aggregated menu listings -- overall a
+    # $20-50/person menu, cheapest confirmed item used per this
+    # project's budget-first convention.
+    "PATE PALO": 800,
 }
 
 

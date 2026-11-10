@@ -1214,6 +1214,27 @@ unverified surface:
    no new concerns found. DB-verified totals after this batch: 811
    independent businesses (1,086 priced spots), 778 of them true
    single-location independents.
+   **Batch 94 covered "Park Bar" through "Pate Palo"** (continuing
+   through the "P" names). Done directly in the coordinating session,
+   no research fork, same standing practice as batches 91-93. Caught
+   a Major Food Group "Parm Restaurant" chain, a multi-location
+   "Partners Coffee" chain, and a 2-location "Pasta Eater"/"Pasta
+   Eater N Go" hidden chain caught by matching an unusual signature
+   dish name ("Pasta Giusto") across two differently-worded DOHMH
+   names rather than by address or brand-page research. Resolved a
+   same-first-word coincidence as unrelated rather than a hidden
+   chain: "Partea" (a Union Square bubble-tea arcade) vs. "Sushi By
+   Bou / Wagyu Room / Partea Lab" (a separate sushi-omakase group's
+   tea bar, different address) — priced Partea, left the other alone.
+   Two dive bars ("Park Bar," "Parkside Lounge") were skipped for no
+   sourced per-item food price. 18 new independent business names
+   were priced and added, all confirmed via direct DB query (exact
+   name, address, `count(*)=1`, `price_source='unknown'`) before
+   being added, and all 18 passed a post-pricing manual `ILIKE`
+   sweep for hidden near-duplicates with no new concerns found.
+   DB-verified totals after this batch: 829 independent businesses
+   (1,104 priced spots), 796 of them true single-location
+   independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
