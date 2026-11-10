@@ -172,7 +172,7 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,792 spots have real prices**, `price_source='hand_checked'`
+- **1,963 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
@@ -1235,6 +1235,82 @@ unverified surface:
    DB-verified totals after this batch: 829 independent businesses
    (1,104 priced spots), 796 of them true single-location
    independents.
+   **Batch 95 covered "Patent Coffee" through "Pepolino"** (continuing
+   through the "P" names). Done directly in the coordinating session,
+   no research fork, same standing practice as batches 91-94. Caught a
+   hidden-chain pair the DB `count(*)=1` reading alone wouldn't show:
+   "Peppa's" (96 Clinton/Stanton St) and "Peppa's Jerk Chicken" (493
+   2nd Ave) are the same Caribbean jerk-chicken brand at two Manhattan
+   addresses, confirmed via matching branding across both locations'
+   own ordering pages — both skipped. Confirmed four real chains via
+   direct research despite each passing (or, for Patiala Grill, failing
+   outright) a `count(*)=1` reading: "Patok by Rach" (Manhattan +
+   Brooklyn locations), "Patsy's Pizzeria" (6 Manhattan locations, the
+   famous NYC chain), "Peaky Barista" (aka "Picky Barista," 6 Manhattan
+   locations), and "Pelicana Chicken" (2 confirmed Manhattan locations,
+   K-Town + Hell's Kitchen) — plus "Patiala Grill," which was excluded
+   on the DB row count alone (2 Manhattan addresses under the identical
+   name) before any web research, the same shortcut used for Mighty
+   Quinn's Barbeque in batch 76. "Patisserie Chanson" was skipped on
+   the same real-chain grounds (3 confirmed Manhattan locations) despite
+   this batch's DB slice only surfacing one of its rows. "Patrizia's of
+   Brooklyn" (despite its DOHMH name) and "Pepe Rosso To Go" were each
+   skipped after research tied them to a larger same-owner restaurant
+   group (Patrizia's Pizza and Pasta's multi-location family; the Pepe
+   Rosso/Pepe Rosso Social/Pepe Verde group) — the same "real chain
+   invisible to a bare row count" pattern as recent batches. "Paulie
+   Gee'z" (One Penn Plaza) was skipped as a second active Manhattan
+   location of the Paulie Gee's brand (alongside its East Village Slice
+   Shop) despite being differently spelled. Three venues were skipped
+   for lacking a confirmable per-item food price rather than any chain
+   concern: "Paul's Casablanca" (a Moroccan-themed lounge, drinks
+   only), "Patula" (a wine bar inside a retail store, no food menu
+   found), and "People's" (a Greenwich Village speakeasy whose only
+   described food item, a burger, had no sourced price). "Paul Weiss
+   Rifkin Wharton" and "Pentagram Design" were excluded outright before
+   research (a law firm and a design firm, not public restaurants);
+   "Peloton" likewise excluded as the fitness company, not a food
+   business. Two venues were skipped on a not-public-access finding,
+   extending batch 92's exclusion ground: "Pearl Street Hampton Inn"
+   (guest-only hot breakfast, no walk-in restaurant). "Patisserie" (225
+   Liberty Street) was skipped for a different reason — that Brookfield
+   Place address hosts several different patisseries (Mah-Ze-Dahr, Le
+   District, Laduree), and the DOHMH name alone doesn't identify which
+   one, so there was no confirmable exact business match. "Peet's
+   Coffee @ NYU" and "Peking Duck House" (the famous 2-Manhattan-
+   location chain) were excluded outright as established chains, and
+   "Pee Dee Steak House"/"Pee Dee Steak House II" were skipped as an
+   explicit same-brand "II" pair, the same shape as Peking Kitchen II
+   below but with clearer chain evidence (both rows under near-
+   identical names). By contrast, "Peking Kitchen II" was priced after
+   research found no ownership link to the other NYC restaurants
+   sharing the generic "Peking Kitchen" name (Bronx, Brooklyn, Staten
+   Island) — the "II" reflects a corporate-filing detail ("Peking
+   Kitchen II of 2008 Inc.") for a second iteration by the same single
+   local owner, not a multi-location brand, the same generic-naming
+   reasoning as this file's "New ___" Chinese-takeout cluster (batch
+   85). "Pecking House" was priced after confirming its only other
+   location (Flatbush Ave, Brooklyn) has since closed per Yelp. "Peak
+   with Priceless" was priced despite its DOHMH address (500 West 33rd
+   Street) differing from its commonly-cited Hudson Yards address (30
+   Hudson Yards) — both are within the same Hudson Yards megadevelopment
+   complex, not a cross-town mismatch like Ms. Kim's (batch 82) or
+   Mira (batch 77). "Paul's on Times Square (Hilton Garden Inn)" was
+   priced under the same hotel-restaurant convention as NY Edition
+   Hotel/The Clocktower (batch 88) and PB Brasserie-style standalone
+   branding — a distinctly-branded, walk-in-welcome restaurant, not a
+   generic hotel amenity. "People's Pops" (Governors Island) was
+   priced as another multi-city-but-single-Manhattan-row edge case
+   (its original shop is in Brooklyn, this Governors Island outpost is
+   its only Manhattan-area location), the same pattern as
+   Roberta's/Musaafer/NeueHouse/etc. 27 new independent business names
+   were priced and added, all confirmed via direct DB query (exact
+   name, address, `count(*)=1`, `price_source='unknown'`) before being
+   added, and all 27 passed a post-pricing manual `ILIKE` sweep for
+   hidden near-duplicates — the sweep is what caught the Peppa's/
+   Peppa's Jerk Chicken pair above before it was committed. DB-verified
+   totals after this batch: 857 independent businesses (1,132 priced
+   spots), 824 of them true single-location independents.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

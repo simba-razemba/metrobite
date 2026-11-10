@@ -3399,6 +3399,145 @@ PRICES: dict[str, int] = {
     # $20-50/person menu, cheapest confirmed item used per this
     # project's budget-first convention.
     "PATE PALO": 800,
+    # Upper East Side French patisserie (1340 Lexington Avenue); a
+    # Madeleine, confirmed via the bakery's own ordering site.
+    # Confirmed single location.
+    "PATISSERIE VANESSA": 325,
+    # Hamilton Heights/West Harlem Caribbean restaurant (1627
+    # Amsterdam Avenue); a side (House Salad/Garlic Mashed Banana, both
+    # tied for cheapest), confirmed via press coverage and aggregated
+    # menu listings. Confirmed single location.
+    "PATRICK'S ON THE HILL": 900,
+    # Hell's Kitchen Mexican restaurant (608 9th Avenue); a Soft Veggie
+    # Taco, confirmed via aggregated menu listings. No second Patron
+    # Mexican Grill location found anywhere in NYC. Confirmed single
+    # location.
+    "PATRON MEXICAN GRILL": 1300,
+    # Times Square-area restaurant/bar (242 West 49th Street); a side
+    # (Mac & Cheese/Collard Greens/Roasted Vegetables/Fries, all tied),
+    # confirmed via the restaurant's own ordering site. Confirmed
+    # single location.
+    "PATTIN'": 1200,
+    # Theatre District pizza counter (231 West 46th Street), known for
+    # grandma slices; a plain cheese slice, confirmed via the
+    # restaurant's own ordering site. Confirmed single location.
+    "PATZERIA'S PERFECT PIZZA": 375,
+    # East Village 1950s-style burger diner (131 2nd Avenue); a
+    # Cheeseburger, confirmed via the restaurant's own ordering site.
+    # Confirmed single location.
+    "PAUL'S DA BURGER JOINT": 1060,
+    # Times Square Contemporary Italian restaurant inside the Hilton
+    # Garden Inn (136 West 42nd Street), independently branded and
+    # open to walk-in non-guests; a Butternut Squash Soup, confirmed
+    # via aggregated menu listings -- the restaurant's own branding is
+    # unique to this address, same convention as NY Edition
+    # Hotel/The Clocktower. Confirmed single location.
+    "PAUL'S ON TIMES SQUARE (HILTON GARDEN INN)": 1200,
+    # Lower East Side Italian restaurant (251 Broome Street); a Dolce
+    # Ricotta, confirmed via aggregated menu listings (the regular
+    # menu's cheapest item -- happy-hour-only specials excluded per
+    # this project's convention). Confirmed single location.
+    "PAUSA": 1495,
+    # Midtown French bakery-cafe from chefs ex-Balthazar/Jungsik/Per
+    # Se/Jungsik (20 West 46th Street); a Jambon Beurre, confirmed via
+    # the bakery's own ordering site. Confirmed single location.
+    "PAVE NYC": 900,
+    # East Village mochi and coffee shop (199 Avenue B); a Tiramisu
+    # Mochi, confirmed via the shop's own ordering site. Confirmed
+    # single location.
+    "PAVLO MOCHI": 475,
+    # Midtown Italian restaurant (1375 6th Avenue); a Crab Stuffed
+    # Shrimp, confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PAZZA NOTTE": 1500,
+    # Harlem steakhouse (60 West 125th Street); an Asparagus appetizer,
+    # confirmed via the restaurant's own ordering site -- overall a
+    # $50-100/person menu, cheapest confirmed item used per this
+    # project's budget-first convention. Confirmed single location.
+    "PB BRASSERIE": 2000,
+    # Hudson Yards fine-dining restaurant (30 Hudson Yards, DOHMH
+    # address 500 West 33rd Street -- same Hudson Yards complex); a
+    # raw-bar Oyster, confirmed via aggregated menu listings -- overall
+    # a $100+/person menu, cheapest confirmed item used per this
+    # project's budget-first convention. Confirmed single location.
+    "PEAK WITH PRICELESS": 2900,
+    # Financial District classic diner (212 Pearl Street); Two Eggs
+    # Any Style, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "PEARL DINER": 825,
+    # Nolita upscale Italian restaurant (194 Elizabeth Street); a
+    # Margherita Pizza, confirmed via aggregated menu listings --
+    # overall a $50+/person menu, cheapest confirmed item used per this
+    # project's budget-first convention. Confirmed single location.
+    "PEASANT": 1100,
+    # Chinatown/Lower East Side fried-chicken spot (83 Henry Street); a
+    # Whole Wings (4) order, confirmed via aggregated menu listings. A
+    # second location (244 Flatbush Ave, Brooklyn) has since closed per
+    # Yelp, leaving this the only active location. Confirmed single
+    # location.
+    "PECKING HOUSE": 1599,
+    # Greenwich Village pub (145 Bleecker Street); a Hamburger,
+    # confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PECULIAR PUB": 1200,
+    # Morningside Heights Chinese takeout counter (3163 Broadway); an
+    # Egg Roll, confirmed via aggregated menu listings. Confirmed
+    # single location.
+    "PEKING GARDEN": 100,
+    # Harlem Chinese takeout counter (2162 8th Avenue/Frederick
+    # Douglass Blvd); a Shrimp Lo Mein, confirmed via aggregated menu
+    # listings -- the "II" in the name reflects a second iteration by
+    # the same local owner (corporate filing: "Peking Kitchen II of
+    # 2008 Inc."), not a multi-location chain; other NYC restaurants
+    # sharing the generic "Peking Kitchen" name (Bronx, Brooklyn,
+    # Staten Island) show no ownership link, same generic-naming
+    # pattern as this file's "New ___" Chinese-takeout cluster.
+    # Confirmed single location.
+    "PEKING KITCHEN II": 875,
+    # Upper East Side ramen/noodle restaurant (1016 Lexington Avenue);
+    # an Edamame side, confirmed via aggregated menu listings.
+    # Confirmed single location.
+    "PENG'S NOODLE FOLK": 975,
+    # Chelsea New American restaurant (132 West 31st Street); an
+    # Arancini/Ten Spiced Wings (both tied for cheapest food item),
+    # confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PENNSYLVANIA 6": 1600,
+    # East Village seafood wine bar (90 East 10th Street); a raw-bar
+    # Oyster, confirmed via press coverage -- overall a $150-200/person
+    # menu, cheapest confirmed item used per this project's
+    # budget-first convention. Confirmed single location.
+    "PENNY": 350,
+    # Washington Heights bar (3898 Broadway); a Whiskey Brownie,
+    # confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PENNY JO'S": 900,
+    # Midtown East coffee shop (305 East 45th Street); a Seasonal
+    # Coffee, confirmed via the shop's own ordering site. Confirmed
+    # single location.
+    "PENNYLANE COFFEE": 250,
+    # Governors Island popsicle stand (Liggett Terrace, DOHMH address
+    # 517 Clayton Road); a shave ice, confirmed via aggregated menu
+    # listings -- genuinely public (no ferry fee, free island access).
+    # Its original Brooklyn shop (opened 2008) predates this
+    # Governors Island outpost, the same multi-city-but-single-
+    # Manhattan-row edge case as Roberta's/Musaafer/etc. Confirmed
+    # single Manhattan location.
+    "PEOPLE'S POPS (Governor's Island)": 250,
+    # Chelsea Italian restaurant (195 10th Avenue); a Tomato Bruschetta,
+    # confirmed via aggregated menu listings. Confirmed single
+    # location.
+    "PEPE GIALLO": 1200,
+    # Upper West Side pizza counter (21 West End Avenue); a Calzone,
+    # confirmed via the restaurant's own ordering platform. Confirmed
+    # single location.
+    "PEPERINO": 900,
+    # Tribeca Tuscan restaurant (281 West Broadway); a Terrina di Cozze
+    # al Burro (steamed mussels), confirmed via aggregated menu
+    # listings -- overall a $30+/person menu, cheapest confirmed item
+    # used per this project's budget-first convention. Confirmed single
+    # location.
+    "PEPOLINO": 2000,
 }
 
 
