@@ -172,20 +172,20 @@ problem for prices via a trigger instead — see Key decisions.
 - **172,573 spot↔station walking-distance links** (within ~1.2km),
   down from 248,687 pre-pivot — the drop is proportionate to the spot
   count drop, not a bug.
-- **1,644 spots have real prices**, `price_source='hand_checked'`
+- **1,657 spots have real prices**, `price_source='hand_checked'`
   (per a direct DB count):
   - 831 via `api/app/seed/hand_checked_prices.py` (41 chain names —
     one entry, Papa John's, has no active Manhattan rows to match).
     Re-run with `cd api && uv run python -m app.seed.hand_checked_prices`
     — idempotent and safe after any reseed.
-  - 813 more across **538 independent (non-chain) Manhattan
+  - 826 more across **551 independent (non-chain) Manhattan
     businesses** via `api/app/seed/independent_prices.py` — past the
     proposal's ~300 hand-checked independent spots target. Each price
     was researched individually (current menu/delivery listing or
     recent press), not estimated; a few names are generic dollar-
     slice-shop names NYC's budget pizza counters commonly share (e.g.
-    "$1.50 Fresh Pizza"), documented in the script's docstring. 505 of
-    the 538 are true single-location independents (the
+    "$1.50 Fresh Pizza"), documented in the script's docstring. 518 of
+    the 551 are true single-location independents (the
     `count(*) = 1` query pattern documented in next-step #4); the rest
     are mini-chains (8-28 Manhattan locations each) — plus two cases
     (Roberta's, Dinosaur Bar-B-Que) that are multi-location chains in
@@ -456,18 +456,18 @@ unverified surface:
    previously-unpriced seeded spot, confirmed the trigger updated
    `food_spots` immediately, and confirmed a fresh search reflected it.
 4. ~~Hand-check a batch of real independent (non-chain) spot
-   prices~~ — the ~300-spot numeric target is done: 538 independent
-   Manhattan businesses, 813 spots, via `independent_prices.py`
-   (research ran 2026-10-3x through 2026-11-09, eighty-two
-   batches). **Still worth doing, lower priority:** only 505 of the
-   538 are confirmed true single-location independents (the
+   prices~~ — the ~300-spot numeric target is done: 551 independent
+   Manhattan businesses, 826 spots, via `independent_prices.py`
+   (research ran 2026-10-3x through 2026-11-09, eighty-three
+   batches). **Still worth doing, lower priority:** only 518 of the
+   551 are confirmed true single-location independents (the
    `count(*) = 1` query pattern against `food_spots`); the rest are
-   mini-chains (plus three edge cases — Roberta's, Dinosaur Bar-B-Que,
-   Musaafer — that are multi-location/multi-city chains in the real
-   world but have only one DOHMH-registered Manhattan row in this seed
-   data; noted in their docstring comments, not hidden). **Constraint
-   from batches 61-64, confirmed resolved in batch 65:** the research
-   agent's web-search
+   mini-chains (plus five edge cases — Roberta's, Dinosaur Bar-B-Que,
+   Musaafer, NADC Burger, Nana's Green Tea — that are multi-location/
+   multi-city chains in the real world but have only one DOHMH-
+   registered Manhattan row in this seed data; noted in their
+   docstring comments, not hidden). **Constraint from batches 61-64,
+   confirmed resolved in batch 65:** the research agent's web-search
    budget (`CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`, 200) is a shared
    allowance tied to the whole Claude Code *session*, not a per-fork
    one — it stayed exhausted across batches 61-64 regardless of
@@ -826,6 +826,43 @@ unverified surface:
    Masala, Muna, Munchies Crepes, Murals on 54/Randolph's, Murphy's
    Irish Pub, Murphy's Law, Murray Cafe, Murray Hill Diner, and
    Musaafer.
+   **Batch 83 added two more genuine multi-city-but-single-Manhattan-
+   row edge cases** to the Roberta's/Dinosaur Bar-B-Que/Musaafer
+   pattern: NADC Burger (Austin-based chain, also Chicago/Denver/
+   Nashville/Vegas, but none of those are Manhattan) and Nana's Green
+   Tea (a ~80-location Japan-based matcha chain plus a Las Vegas
+   spot, but no other Manhattan/NYC-area location) — both priced.
+   Skipped N25 and N25 Nitro Tea as a genuine hidden-chain pair: two
+   different DOHMH names/addresses (27 St Marks Pl and 61 Lexington
+   Ave) for the same brand, the same pattern as 7th Street Burger
+   (batch 66) and Donut Pub/Dear Irving (batch 69). Also skipped "Nan
+   Xiang Express Soup Dumplings" (2783 Broadway) as a fast-growing
+   sister chain of the already-excluded "Nan Xiang Xiao Long Bao" (2
+   DOHMH rows under that other name) — multi-location uncertainty on
+   its own siblings, not a clean single independent. Three venues
+   were skipped for having no separately-priced food item at all
+   rather than any chain concern: Museum of Ice Cream (food bundled
+   into admission, and itself a known international chain), Museum of
+   Sex (only a stale 2014 source for its cafe), and Music Box Theatre
+   (confirmed no in-house food or drink sold). My Cooking Party and
+   Muses 35 Bar & Karaoke were skipped as selling only per-person
+   class/room packages, not a retail food purchase. Mylk Co. and
+   Mushtari Cafe were skipped for lack of any confirmable food-item
+   price (drink prices only). Nangman BBQ had one secondhand "out of
+   business" signal against DOHMH's active status and other current
+   listings — trusted DOHMH as the status source of truth, the same
+   call as the Ippudo NY precedent just below. **Self-caught
+   inconsistency:** the research fork skipped "Naisnow Tea & Bakery"
+   as a multi-location chain (it's the US flagship of the
+   international "Nayuki" brand, with a second location in Long
+   Island City, Queens) while in the same batch pricing Nana's Green
+   Tea and NADC Burger under the exact same only-one-Manhattan-row
+   edge-case logic — a real inconsistency, since Queens is no more
+   disqualifying than Las Vegas or Austin under this project's own
+   precedent. Left it skipped anyway rather than fabricate a price the
+   fork never actually sourced; worth revisiting in a future batch
+   with a real price lookup rather than retroactively inventing one
+   here.
    Separately, researching Ippudo NY (321 West 51st Street) surfaced
    back in batch 63 that the restaurant's own site says that location
    closed and won't reopen until Spring 2027 — the `food_spots` row

@@ -1533,6 +1533,75 @@ PRICES: dict[str, int] = {
     # exists -- same edge case as Roberta's and Dinosaur Bar-B-Que
     # (multi-city chains with a single Manhattan registration).
     "MUSAAFER": 2300,
+    # Harlem wine bar (420 Lenox Avenue, also addressed as 420 Malcolm
+    # X Boulevard); a BLT sandwich, confirmed directly on the
+    # restaurant's own current menu. Confirmed single location.
+    "MUSETTE WINE BAR": 800,
+    # Chelsea bar and restaurant (352 7th Avenue); fish and chips,
+    # confirmed via menu-rate listing. A different-named sister bar
+    # ("Mustang Sally's") from the same owners isn't disqualifying.
+    "MUSTANG HARRY'S": 2000,
+    # Murray Hill/East Side dollar-slice pizzeria (690 Lexington
+    # Avenue); two Margherita slices, the realistic "meal" at a
+    # counter that sells by the slice, same convention as this file's
+    # other dollar-pizza entries. An unrelated, already-closed "My
+    # Pie" once existed on the Upper West Side -- confirmed no other
+    # current locations.
+    "MY PIE": 1390,
+    # Upper East Side Greek restaurant (25 East 83rd Street);
+    # tzatziki, its cheapest confirmed item, consistent with this
+    # file's upscale-restaurant convention. Confirmed single location.
+    "MYKONIAN HOUSE": 1100,
+    # Washington Heights dollar-slice pizzeria, storefront branded
+    # "N&M's Pizza Bar" at the same address (2048 Amsterdam Avenue);
+    # two cheese slices, the realistic "meal," same convention as this
+    # file's other dollar-pizza entries. Confirmed single location.
+    "N & M PIZZA": 700,
+    # Nolita location of an Austin-based burger chain (25 Cleveland
+    # Place); "The Single," confirmed via delivery listing. A genuine
+    # multi-city chain, but Austin/Chicago/Denver/Nashville/Vegas are
+    # all outside Manhattan/NYC, so this is its only Manhattan DOHMH
+    # row -- same edge case as Musaafer above.
+    "NADC BURGER": 900,
+    # Upper West Side Chinese restaurant (2817 Broadway); a one-person
+    # sauerkraut fish order, confirmed via delivery listing. A second
+    # Manhattan location (654 9th Avenue) was found but confirmed
+    # closed per Yelp; other active locations are in Queens/Brooklyn,
+    # outside Manhattan. Confirmed single active Manhattan location.
+    "NAI BROTHER SAUERKRAUT FISH": 1495,
+    # East Village Filipino restaurant from the "Unapologetic Foods"
+    # group (201 1st Avenue, opened Dec 2023); lumpiang hubad, its
+    # cheapest confirmed item, confirmed via delivery listing. Sister
+    # restaurants under different names (Dhamaka, Semma) aren't
+    # disqualifying -- same pattern as prior batches. Confirmed single
+    # location under this name.
+    "NAKS": 1700,
+    # TriBeCa bagel and ice cream shop (108 Chambers Street); a plain
+    # cream cheese bagel, confirmed via delivery listing. Confirmed
+    # single location.
+    "NALAS BAGEL AND ICE CREAM": 550,
+    # Chinatown/Lower East Side Vietnamese restaurant (245 Grand
+    # Street); pho bo vien, its cheapest pho bowl, confirmed via
+    # delivery listing. Confirmed single location.
+    "NAM SON": 1725,
+    # Flatiron Thai restaurant, operating since 2010 (31 East 21st
+    # Street); pad thai, confirmed via delivery listing. Confirmed
+    # single, non-chain location.
+    "NANA THAI STREET": 1700,
+    # NoMad location of a large Japanese matcha-cafe chain (1250
+    # Broadway); a matcha cheesecake, its representative food item at
+    # this dessert-and-drinks cafe, confirmed via delivery listing. A
+    # genuine ~80-location Japan-based chain plus a Las Vegas spot,
+    # but this is its only Manhattan/NYC-area location -- same edge
+    # case as NADC Burger above.
+    "NANA'S GREEN TEA": 1080,
+    # Garment District Korean BBQ restaurant (793 6th Avenue); a
+    # handmade fried dumpling, confirmed via menu aggregator listing.
+    # One secondhand source flagged it as "out of business" against
+    # DOHMH's active status and other current listings; trusting
+    # DOHMH as the status source of truth, same as the Ippudo NY
+    # precedent (batch 63). Confirmed single location.
+    "NANGMAN BBQ": 800,
     # Midtown location of Nobu Matsuhisa's chain (40 W 57th St); Black Cod
     # with Miso, the chain's signature dish, confirmed on the restaurant's
     # own current menu PDF.
