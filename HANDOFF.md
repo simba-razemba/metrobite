@@ -1671,24 +1671,43 @@ unverified surface:
    batch, all DB-verified beforehand and swept for near-duplicates
    afterward with no concerns found. DB-verified totals after this
    batch: 987 independent businesses (1,262 priced spots).
-   **Left for batch 104:** the rest of the "Pr-"/"Pu-" names starting
-   at "Prohibition" (503 Columbus Ave) through "Qahwah" -- Proletariat
-   / Third Kingdom, Pronto Pizza, Proof Coffee Roaster(s) (2 addresses
-   -- check for shared ownership), Proper Food (3 addresses -- check
-   for shared ownership), Prosciutto, Prova Pizza Bar, PS Kitchen,
-   PubKey, Public Kitchen / Louis / Two Fifteen / Lobby Bar, Publique
-   Espresso, Puebla Mexican Food, Puffy's Tavern, Puglia, Pulley Coffee
-   Bar, Punjabi Chaap Corner, Punjabi Spice, Punto De Sabor, Pura Vida
-   Miami (6 addresses -- the "Miami" branding and repeat-address
-   pattern strongly suggest a real chain, check before pricing), Pure
-   Green (2 addresses -- check for shared ownership), Pure Poke, Pure
-   Thai Restaurant, Purple Waves, Puttery / Bomba / Rory's Rooftop /
-   Easy Tiger / High Line Comedy Club, Puya (30 Rockefeller Plaza --
-   check whether this is a corporate-building concession before
-   pricing, same as this batch's cafeteria skips), Pyramid Coffee
-   Company, Q & N Buffet & Deli, Q Marqet, Qahwah House (2 addresses --
-   check for shared ownership), and Qahwah Valley -- not yet
-   researched.
+   **Batch 104 finished the "Pr-"/"Pu-"/"Q-" window through "Qahwah,"
+   confirming 7 real chains and adding 3 more multi-city-but-single-
+   Manhattan-row edge cases.** All 4 ownership checks flagged by batch
+   103 resolved as real chains before pricing: "Proof Coffee Roaster"/
+   "Proof Coffee Roasters" (differently-pluralized DOHMH names, 4+
+   confirmed Manhattan locations total), "Proper Food" (3 addresses,
+   properfood.com/location lists all 3), "Pura Vida Miami" (6
+   addresses including a "(Bryant Park)" row, confirmed via the
+   brand's own site/Yelp, plus a Brooklyn location), and "Qahwah
+   House" (2 addresses, a national chain also in Brooklyn) -- 11 rows
+   skipped. "Pure Green" (2 addresses, puregreenfranchise.com) and
+   "Prova Pizza Bar" (a real 2nd location at 485 7th Ave/Moxy Hotel,
+   found despite only one Manhattan DOHMH row) were each independently
+   caught the same way. Three more multi-city-but-single-Manhattan-row
+   edge cases joined the Roberta's/NADC Burger/Nana's Green Tea/
+   NeueHouse/Nikko/Niku X/No Fork/Musaafer/People's Pops/Pierogi
+   Boys pattern: "PubKey" (a 2nd location opened in DC in late 2025),
+   "Punjabi Chaap Corner" (a Canada-founded chain with Queens/Long
+   Island/NJ locations but only one in Manhattan), and "Puttery /
+   Bomba / Rory's Rooftop / Easy Tiger / High Line Comedy Club" (a
+   national 10-city indoor mini-golf chain, only NYC location) -- all
+   three priced. "Proletariat / Third Kingdom" (21 East 7th St) was
+   skipped on ambiguous closure signals for both concepts sharing that
+   address, the same shape as "Oti"/"Our New Place" (batch 91).
+   "Puya" (30 Rockefeller Plaza) extended the not-public-access ground
+   the other way: confirmed a genuinely public walk-in taqueria, not a
+   corporate concession, and priced -- unlike this batch's "Proskauer
+   Rose"/"Providence Equity" skips (a law firm and investment firm,
+   the same shortcut as batch 103's Price Waterhouse Cafeteria).
+   "Prosciutto" and "Public Kitchen / Louis / Two Fifteen / Lobby Bar"
+   were skipped for lacking any reliably sourced per-item price. 20
+   new independent business names priced and added this batch, all
+   DB-verified beforehand and swept for near-duplicates afterward with
+   no new concerns found. DB-verified totals after this batch: 1,007
+   independent businesses (1,282 priced spots).
+   **Left for batch 105:** the DB slice starting at "Qahwah Valley"
+   and onward into the "Q-"/"R-" names -- not yet queried/researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

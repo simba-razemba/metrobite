@@ -4229,6 +4229,101 @@ PRICES: dict[str, int] = {
     # egg roll, the cheapest listed food item. Confirmed single
     # location.
     "PROFIT CHINESE RESTAURANT": 300,
+    # Upper West Side New American restaurant/bar (503 Columbus Avenue);
+    # blistered shishito peppers, the cheapest listed food item.
+    # Confirmed single location.
+    "PROHIBITION": 800,
+    # FiDi pizzeria (114 Liberty Street), doing business as "Pronto
+    # Pizza & Empanadas"; a cheese pizza slice, the cheapest listed
+    # food item. Confirmed single location.
+    "PRONTO PIZZA": 435,
+    # Theater District vegan restaurant (246 West 48th Street), doing
+    # business as "P.S. Kitchen"; an order of french fries, the
+    # cheapest listed food item. Confirmed single location.
+    "PS KITCHEN": 800,
+    # Greenwich Village "Bitcoin bar" (85 Washington Place); an NY
+    # Style hot dog, the cheapest listed food item. A second location
+    # opened in Washington, DC in late 2025, but this remains the only
+    # Manhattan location -- same multi-city-but-single-Manhattan-row
+    # pattern as Roberta's/NADC Burger/etc.
+    "PUBKEY": 700,
+    # Columbia University-area espresso bar (420 West 118th Street);
+    # a single espresso, the cheapest listed menu item (no sourced
+    # food-item price found). Confirmed single location -- not
+    # affiliated with the similarly-named, now-closed "Pubblico
+    # Espresso Bar" on MacDougal Street.
+    "PUBLIQUE ESPRESSO": 300,
+    # Lower East Side Mexican restaurant (88 Essex Street), doing
+    # business as "Puebla Mexican Food"; huevos rancheros, the
+    # cheapest listed food item. Confirmed single location.
+    "PUEBLA MEXICAN FOOD": 800,
+    # Tribeca corner pub (81 Hudson Street) serving Alidoro Italian
+    # sandwiches by day; an order of "Puffy Fries," the cheapest
+    # listed food item. Confirmed single location.
+    "PUFFY'S TAVERN": 400,
+    # Little Italy Italian restaurant (189 Hester Street), a
+    # longtime neighborhood spot; spaghetti with tomato sauce, the
+    # cheapest listed entree. Confirmed single location.
+    "PUGLIA": 1095,
+    # Chelsea Market coffee bar (75 9th Avenue); a single espresso,
+    # the cheapest listed menu item. Confirmed single location.
+    "PULLEY COFFEE BAR": 385,
+    # Murray Hill soy-chaap restaurant (110 Lexington Avenue), doing
+    # business as "Punjabi Chaap Manhattan"; a chaap wrap, the
+    # cheapest listed food item. Part of a real Canada-founded
+    # "Punjabi Chaap Corner"/"Punjabi Chaap USA" chain with other US
+    # locations in Queens, Long Island and New Jersey, but this is its
+    # only Manhattan location -- same multi-city-but-single-Manhattan-
+    # row pattern as Roberta's/NADC Burger/PubKey/etc.
+    "PUNJABI CHAAP CORNER": 1499,
+    # East Village Indian deli (75 2nd Avenue), doing business as
+    # "Punjabi Spice & Deli"; a samosa burger, the cheapest listed
+    # food item. Confirmed single location.
+    "PUNJABI SPICE": 500,
+    # Washington Heights Dominican restaurant (1464 St Nicholas
+    # Avenue); an order of fried plantains, the cheapest listed side.
+    # Confirmed single location.
+    "PUNTO DE SABOR": 200,
+    # Upper East Side poke/sushi spot (1457 3rd Avenue), doing
+    # business as "Pure Poke"; an edamame side, the cheapest listed
+    # menu item. Confirmed single location -- not part of the
+    # "Poke Bowl" chain excluded in batch 102.
+    "PURE POKE": 550,
+    # Hell's Kitchen Thai restaurant (766 9th Avenue), doing business
+    # as "Pure Thai Cookhouse"; pad Thai, fried rice, pad see ew, and
+    # green curry are all tied as the cheapest listed entrees.
+    # Confirmed single location.
+    "PURE THAI RESTAURANT": 2000,
+    # Morningside Heights cafe/market/event space (285 West 110th
+    # Street); a frozen broccoli cheddar soup, the cheapest sourced
+    # prepared-food price found (no sandwich price was confirmable).
+    # Confirmed single location.
+    "PURPLE WAVES": 1100,
+    # Meatpacking District indoor mini-golf-and-bar venue (446 West
+    # 14th Street), doing business as "Puttery"; an order of chips &
+    # dip, the cheapest listed food item. Part of a real 10-city
+    # national "Puttery" chain, but this is its only NYC location --
+    # same multi-city-but-single-Manhattan-row pattern as Roberta's/
+    # NADC Burger/PubKey/Punjabi Chaap Corner/etc.
+    "PUTTERY / BOMBA / RORY'S ROOFTOP / EASY TIGER / HIGH LINE COMEDY CLUB": 1500,
+    # Rockefeller Center rink-level taqueria (30 Rockefeller Plaza),
+    # doing business as "Puya Tacos de Puebla"; a genuinely public,
+    # walk-in counter (not a corporate-building cafeteria); a
+    # vegetarian taco, tied as the cheapest listed item. Confirmed
+    # single location.
+    "PUYA": 575,
+    # Upper East Side coffee shop/deli (535 East 70th Street); a
+    # chicken sandwich, tied with a bagel-with-egg-and-cheese as the
+    # cheapest listed food item. Confirmed single location.
+    "PYRAMID COFFEE COMPANY": 399,
+    # East Harlem buffet-and-deli (107 East 125th Street); pancakes,
+    # french toast, and an egg/cheese/beef-bacon sandwich are all tied
+    # as the cheapest listed food items. Confirmed single location.
+    "Q & N BUFFET & DELI": 549,
+    # East Harlem 24-hour deli (1414 Madison Avenue at East 98th
+    # Street), doing business as "Q-MarQet"; a grilled cheese, the
+    # cheapest listed food item. Confirmed single location.
+    "Q MARQET": 700,
 }
 
 
