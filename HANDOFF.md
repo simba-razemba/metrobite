@@ -1706,8 +1706,53 @@ unverified surface:
    DB-verified beforehand and swept for near-duplicates afterward with
    no new concerns found. DB-verified totals after this batch: 1,007
    independent businesses (1,282 priced spots).
-   **Left for batch 105:** the DB slice starting at "Qahwah Valley"
-   and onward into the "Q-"/"R-" names -- not yet queried/researched.
+   **Batch 105 covered "Qahwah Valley" through "Raj's Indian
+   Kitchen," pricing 23 of 39 candidates.** Confirmed closed (no
+   price, despite active-looking DB rows): QKO (447 Broadway), Rafele
+   (29 7th Ave S), and Rain II (1095 St Nicholas Ave) -- all three
+   showed current "CLOSED" status on Yelp as of November 2026, caught
+   by a direct follow-up WebSearch after the research fork flagged
+   them as ambiguous rather than skipping or pricing on its own.
+   Confirmed real chains with multiple active Manhattan locations
+   (skipped): "Quesadillas De Maty"/"Quesadillas Dona Maty" (3 DB rows
+   across 2 spellings, same East Harlem group); Rai Rai Ken (this
+   Harlem row plus an East Village original, no second DB row to hint
+   at it -- same "real chain invisible to the DB" pattern as Mee
+   Noodle Shop/Momentea/Momokawa in earlier batches); Raines Law Room
+   (this Chelsea original plus "The Raines Law Room @ The William," 2
+   confirmed Manhattan DB rows); and Raising Cane's (5 Manhattan DB
+   rows across 4 differently-formatted names -- "Raising Cane's" x2,
+   "Raising Cane's #1202," "Raising Cane's #879," "Raising Canes
+   #888" -- confirmed national chain). Three more joined the
+   Roberta's/NADC Burger/etc. multi-city-but-single-Manhattan-row
+   pattern and were priced anyway per the Manhattan-only-scope
+   convention: Qahwah Valley (Queens sister locations), RA Sushi (a
+   national chain, only 1 of 12 total locations in Manhattan), and RA
+   Broadway Famous Pizza (a same-named Brooklyn storefront, likely
+   unrelated ownership but not confirmed either way). Skipped for not
+   being genuine public-access food service: Racket NYC (event venue,
+   no confirmable food price), Racquet & Tennis Club (private
+   members-only club), Radio City Music Hall (7 DB rows -- confirmed
+   to be internal arena concession stands, not a single ordinary
+   restaurant), and Rafters/Prime Rib - FC6130 (CC6132) (a Madison
+   Square Garden internal concession, same shape as Radio City Music
+   Hall). Radio Nublu was skipped for lacking any confirmable
+   per-item price despite having a food menu. One pricing-convention
+   judgment call: Rainbow Room (30 Rockefeller Plaza) is only
+   publicly bookable for a $125/person prix-fixe Sunday brunch (the
+   rest of the week is private-event buyouts) -- priced at that figure
+   as its only confirmable price point, consistent with the
+   tasting-menu-only precedent already used for Muje, Mitani New York,
+   and Mori. Que Rico was checked against a similarly-named,
+   differently-spelled Bronx business for shared ownership and cleared
+   (no DB or web evidence of a connection) -- priced individually. 23
+   new independent business names priced and added this batch, all
+   DB-verified beforehand and swept for near-duplicates afterward with
+   no concerns found. DB-verified totals after this batch: 1,030
+   independent businesses (1,305 priced spots).
+   **Left for batch 106:** the DB slice starting after "Raj's Indian
+   Kitchen" into the rest of the "R-" names -- not yet
+   queried/researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

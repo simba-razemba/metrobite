@@ -4324,6 +4324,117 @@ PRICES: dict[str, int] = {
     # Street), doing business as "Q-MarQet"; a grilled cheese, the
     # cheapest listed food item. Confirmed single location.
     "Q MARQET": 700,
+    # East Village coffee shop (630 1st Avenue); an espresso, the
+    # cheapest listed menu item. Sister locations exist in Jackson
+    # Heights and Astoria (Queens), but this is its only Manhattan
+    # location -- same multi-city-but-single-Manhattan-row pattern as
+    # Roberta's/NADC Burger/Mastro's Steakhouse/etc.
+    "QAHWAH VALLEY": 450,
+    # Chelsea Middle Eastern restaurant (180 9th Avenue); hummus, the
+    # cheapest listed food item. Confirmed single location, no DB or
+    # web-research evidence of other branches.
+    "QANOON": 1200,
+    # Greenwich Village arthouse cinema's bar/cafe (34 West 13th
+    # Street), doing business as "Quad Bar"; a small order of
+    # "Pretzel Pete's," the cheapest listed menu item. Single-venue
+    # business, not a chain.
+    "QUAD CINEMA / QUAD BAR": 125,
+    # Midtown pizzeria (888 Avenue of the Americas); a pepperoni
+    # slice, the cheapest confirmed delivery-listing price found (no
+    # separate plain-cheese-slice price was confirmable). Confirmed
+    # single location via the business's own ordering site.
+    "QUALITY PIZZA": 495,
+    # Lower East Side sushi spot (375 Broome Street); an edamame
+    # side, the cheapest listed menu item. Confirmed single location.
+    "QUAN SUSHI & GRILL": 605,
+    # Upper East Side restaurant (1103 1st Avenue); a sweet potato
+    # soup or soup of the day (tied), the cheapest listed menu item.
+    # Its Greenwich Village sibling (226 Thompson Street) is reported
+    # closed, leaving this as the only active location.
+    "QUANTUM LEAP": 595,
+    # Kips Bay restaurant (221 East 23rd Street); an empanada, the
+    # cheapest listed food item. Checked for shared ownership with a
+    # similarly-named but differently-spelled Bronx business ("Que
+    # Rico Latin Cuisine") and found no DB or web evidence of a
+    # connection -- confirmed single Manhattan location.
+    "QUE RICO": 525,
+    # Hudson Yards dessert kiosk inside Mercado Little Spain (501
+    # West 30th Street), doing business as "Que Sweet!"; a xuxo de
+    # crema pastry, the cheapest listed menu item. The host food hall
+    # has other-city locations, but no evidence this specific kiosk
+    # brand operates outside this one. Confirmed single location.
+    "Que Sweet!": 500,
+    # Upper East Side Peruvian restaurant (1634 Lexington Avenue),
+    # formerly "Best Lexington Peruvian Food"; a papa rellena, the
+    # cheapest listed menu item. Confirmed single location.
+    "QUECHUA NOSTRA": 795,
+    # Chinatown bakery (139 Centre Street); a spam-and-egg sandwich,
+    # the cheapest listed menu item. The original "Queen Bakery" (150
+    # Mott Street) is reported closed, leaving this as the only
+    # active location of the name.
+    "QUEEN BAKERY II": 300,
+    # South Street Seaport cocktail bar (22 Peck Slip), doing
+    # business as "Quick Eternity"; a sticky toffee pudding, the
+    # cheapest listed food item despite being a bar-forward venue.
+    # Confirmed single location.
+    "QUICK ETERNITY": 1000,
+    # Midtown Vietnamese restaurant (148 West 49th Street); a Hanoi
+    # grilled-chicken-lemongrass banh mi, the cheapest listed menu
+    # item. Confirmed single location.
+    "QUICK PHO VIETNAMESE CUISINE": 1200,
+    # West Village restaurant (27 Bedford Street); a guacamole,
+    # tied with several other items as the cheapest listed menu
+    # item. Confirmed single location.
+    "QUIQUE CRUDO": 1800,
+    # Washington Heights pizzeria (4250 Broadway); an order of garlic
+    # knots (5 pcs), the cheapest reliably-sourced delivery-listing
+    # price found (a $1.50 single-slice figure also appears but was
+    # too low-confidence to use). A same-named Brooklyn storefront
+    # exists, but only one active Manhattan location.
+    "RA BROADWAY FAMOUS PIZZA": 250,
+    # Times Square sushi restaurant (229 West 43rd Street), part of
+    # the national "RA Sushi"/"RA Steak & Sushi" chain (12 locations
+    # across several states); happy-hour edamame, the cheapest listed
+    # menu item. Only one active Manhattan location, same multi-
+    # city-but-single-Manhattan-row pattern as Qahwah Valley/Roberta's
+    # /etc.
+    "RA SUSHI": 300,
+    # West Village cafe/wine bar (172 Waverly Place); an egg-and-
+    # cheese sandwich or avocado toast (tied), the cheapest listed
+    # food items. Confirmed single location.
+    "RADIANT CAFE & WINE BAR": 1600,
+    # Midtown pizzeria (142 West 49th Street); a regular cheese pizza
+    # slice, the cheapest listed menu item. Confirmed single
+    # location, unrelated to Radio City Music Hall despite the name.
+    "RADIO CITY PIZZA": 300,
+    # Midtown karaoke bar (3 West 35th Street); french fries, tied
+    # with ramen and a cocktail-sausage order as the cheapest listed
+    # food items. Confirmed single location.
+    "RADIO STAR": 695,
+    # Upper West Side Thai restaurant (844 Amsterdam Avenue), doing
+    # business as "Raenu Continental Thai"; a tom kha soup, the
+    # cheapest listed menu item. Confirmed single location.
+    "RAENU THAI": 550,
+    # Nolita bakery/cafe (290 Elizabeth Street), from the team behind
+    # The Musket Room; a croissant, the cheapest listed menu item.
+    # Confirmed single location.
+    "RAF'S": 550,
+    # West Village falafel counter (26 East 17th Street), doing
+    # business as "Rainbow Falafel & Shawarma"; a falafel sandwich,
+    # the cheapest listed menu item. Confirmed single location.
+    "RAINBOW FALAFEL": 350,
+    # Rockefeller Center fine-dining/event venue (30 Rockefeller
+    # Plaza); its Sunday brunch (prix-fixe, $125/person before
+    # gratuity/tax), its only publicly bookable à la carte-adjacent
+    # price point -- the rest of the week is private-event buyouts
+    # only. Priced on the same "upscale venue's only confirmable
+    # price point" convention already used for Muje's and Mitani New
+    # York's tasting menus and Mori's omakase.
+    "RAINBOW ROOM": 12500,
+    # Financial District Indian restaurant (53 Nassau Street); a
+    # garlic naan, the cheapest listed menu item. Confirmed single
+    # location.
+    "RAJ'S INDIAN KITCHEN": 350,
 }
 
 
