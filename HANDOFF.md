@@ -1547,6 +1547,44 @@ unverified surface:
    stopping point) specifically to pick up this unresearched gap before
    moving on to new alphabetical territory, in a fresh session with a
    full search budget.
+   **Batch 101 closed that gap** (`name > 'PLANET TACO'`, in a fresh
+   session): of the 12 unresearched carryover candidates, 4 were
+   skipped (Playhouse -- a gay bar/nightclub with no food menu;
+   Playroom NYC -- confirmed closed; Plug & Uglies -- a confirmed real
+   2-location Manhattan chain, Gramercy + UES; Poco -- confirmed
+   permanently closed) and 8 were priced. One of those, "Plant
+   Blossom," triggered a name-confusion false alarm -- an initial web
+   search conflated it with the unrelated "Blossom" restaurant group
+   (different owners, different neighborhoods, founded 2005) purely on
+   name similarity; the business's own site confirmed these are two
+   distinct businesses, not a hidden chain, and it was priced normally.
+   Also skipped moving into new territory: "Poetica Coffee" (a
+   confirmed 9+ location Brooklyn-founded chain with a new Manhattan
+   outpost) and "Polar Pub" (a seasonal pop-up bar with no confirmable
+   food menu). 2 more were priced past the carryover list: "Polanco"
+   (Polanco Social, a 2025-opened kosher Mexican restaurant -- a
+   secondhand source's address was one digit off our DB row's, same
+   block, treated as ordinary variance per the Moc Mac precedent from
+   batch 78) and "Polash Indian Restaurant." 11 new independent
+   business names priced and added this batch, all DB-verified
+   beforehand and swept for near-duplicates afterward with no concerns
+   found. DB-verified totals after this batch: 947 independent
+   businesses (1,222 priced spots), 912 of them true single-location
+   independents.
+   **Left for batch 102:** the dense "Poke Bowl"/"Poke" generic-name
+   cluster starting at "Poke Bar" (11+ distinctly-addressed "Poke
+   Bowl" rows alone, same generic-shop-name pattern as batch 99's
+   pizza-shop cluster), plus "Polpette 71," "Pomme Palais," "Pomodoro
+   Rosso," "Ponche Taqueria," "Ponty Bistro," "Pop Empanada NYC,"
+   "Pop's Bagels Nolita," "Pop's Eat-Rite," "Pop's Pizza," and others
+   through the rest of the "Po-" names -- not yet researched. Four
+   names in this same DB slice are already known to be real chains
+   without needing a fresh look: "Pokeworks" (3 rows, national chain),
+   "Pollo Campero" (3 rows, well-known Central American chain),
+   "Popeyes Louisiana Kitchen" (major national chain), and
+   "PopUp Bagels"/"Pop Up Bagels" (6 rows combined, 14+ NYC locations)
+   -- skip all four outright on brand recognition, same shortcut as
+   Pinkberry/Peet's Coffee.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

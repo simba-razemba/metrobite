@@ -3910,6 +3910,75 @@ PRICES: dict[str, int] = {
     # taco, confirmed via the restaurant's own menu. Confirmed single
     # location.
     "PLANET TACO": 350,
+    # Batch 101 -- closes the batch 100 web-search-budget gap
+    # (candidates alphabetically after "Planet Taco" that batch 100
+    # never reached), plus a few more names into new "Po-" territory.
+    #
+    # Hell's Kitchen vegan Vietnamese/pan-Asian takeout window (881 10th
+    # Avenue); plant-based chicken nuggets, confirmed via a delivery
+    # listing. A web search initially conflated this with the
+    # unrelated "Blossom" vegan restaurant group (Upper West
+    # Side/Greenwich Village, founded 2005 by different owners) purely
+    # on name similarity -- confirmed via the restaurant's own site
+    # that 881 10th Ave is this business's only location, distinct
+    # from "Blossom."
+    "PLANT BLOSSOM": 950,
+    # East Harlem dessert bar, "Plate of Cake" (1966 3rd Avenue); a
+    # sugar cookie, confirmed via the bakery's own Toast ordering page.
+    # Has a second location in Jersey City, NJ -- outside this
+    # project's Manhattan scope, same convention as Mastro's
+    # Steakhouse/Maxi's Noodle 3 -- kept.
+    "PLATE OF CAKE": 199,
+    # The James Beard Foundation's "Good To Go by JBF" fast-casual
+    # kiosk inside Pier 57's Market 57 food hall (25 11th Avenue) --
+    # the DOHMH row's combined name also includes "Platform," JBF's
+    # separate ticketed tasting-room/event space at the same address,
+    # which is not itself public walk-in dining. Priced for the public
+    # Good To Go counter only: a vegan tomato soup, confirmed via the
+    # kiosk's own menu coverage. Confirmed single location (a one-off
+    # kiosk launched 2023).
+    "PLATFORM/GOOD TO GO": 700,
+    # Upper West Side Mexican restaurant (320 Amsterdam Avenue) that
+    # shares its address with the West Side Comedy Club (the club's
+    # after-show entrance runs through the restaurant, food is sent
+    # downstairs) -- a real public restaurant, not just a club
+    # concession. A taco, confirmed via the restaurant's own online
+    # ordering menu. Confirmed single location.
+    "PLAYA BETTY'S / WEST SIDE COMEDY CLUB": 500,
+    # Chelsea Mexican taqueria inside the Starrett-Lehigh Building (601
+    # West 26th Street); chips and guacamole, confirmed via the
+    # restaurant's own ordering site. Confirmed single location.
+    "PLOO": 749,
+    # East Harlem Thai restaurant (1575 Lexington Avenue); a chicken
+    # satay appetizer, confirmed via an aggregated delivery-menu
+    # listing. No evidence found of any other location.
+    "PLUE": 1000,
+    # Upper West Side Vietnamese restaurant (210 West 94th Street);
+    # crispy spring rolls, confirmed via an aggregated delivery-menu
+    # listing. No evidence found of any other location.
+    "PLUM": 798,
+    # Koreatown late-night Korean pub/soju bar (15 West 32nd Street,
+    # 2nd floor); a bowl of ramyun, confirmed via an aggregated
+    # delivery-menu listing. Confirmed single location, open since 2006.
+    "POCHA 32": 999,
+    # Midtown East upscale seafood restaurant in the MetLife Building
+    # near Grand Central (200 Park Avenue), from chef Franklin Becker;
+    # the Kyoto-LA bento box from its "Bento By Point Seven" lunch
+    # counter, confirmed via the bento menu's own PDF coverage.
+    # Confirmed single location.
+    "POINT SEVEN": 2250,
+    # Upper West Side kosher Mexican restaurant, "Polanco Social" (474
+    # Columbus Avenue; a 2025 opening) -- a bass taco, confirmed via a
+    # secondhand menu listing. A separate website gives the address as
+    # 476 Columbus Avenue, the same block as the DOHMH row; treated as
+    # ordinary source variance per the Moc Mac precedent (batch 78), not
+    # a wrong-business risk. Confirmed single location.
+    "POLANCO": 1900,
+    # East Harlem sit-down Indian restaurant (2321 1st Avenue, across
+    # from Hunter College's East Harlem campus); a plain nan bread,
+    # confirmed via an aggregated delivery-menu listing. Confirmed
+    # single location.
+    "POLASH INDIAN RESTAURANT": 299,
 }
 
 
