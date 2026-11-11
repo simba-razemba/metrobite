@@ -1585,6 +1585,60 @@ unverified surface:
    "PopUp Bagels"/"Pop Up Bagels" (6 rows combined, 14+ NYC locations)
    -- skip all four outright on brand recognition, same shortcut as
    Pinkberry/Peet's Coffee.
+   **Batch 102 cleared the whole "Poke" cluster:** "Poke Bowl" (10
+   addresses) turned out to be the real pokebowlny.com chain (founded
+   2017, 8+ Manhattan locations, active franchise program) -- skipped
+   as one confirmed chain, no per-address research needed. "Pokeworks"
+   and "Pollo Campero" were skipped outright per the note above.
+   "Pokeme/Gong Cha" (925 Lexington Ave) is a Gong Cha bubble-tea
+   franchise storefront (Gong Cha is a large international chain) --
+   skipped as a chain location. The remaining 7 "Poke"-prefixed rows
+   turned out to be unrelated single-location independents that merely
+   share the common prefix by coincidence, not part of the Poke Bowl
+   chain: Poke Bar, Poke Inn, Poke N' Roll, Poke Restaurant, Poke Rice,
+   Poke Sushi, Pokedoke -- all priced. 8 more priced moving into new
+   "Po-" territory: Polpette 71, Pomme Palais, Pomodoro Rosso, Ponche
+   Taqueria, Ponty Bistro, Pop's Bagels Nolita, Poppy, and a three-way
+   split of the "Pop's/Pops Pizza" name cluster -- "Pop's Pizza" (360 W
+   42nd St), "Pops Pizza" (975 8th Ave), and "Pop's Pizza of East
+   Village" (223 Avenue B) are three separately-branded, separately-
+   addressed independents with no confirmed shared ownership (a
+   marketing blurb about a *fourth*, differently-named "Famous Pop's
+   Pizzas" does not establish a chain here), each priced individually
+   per the generic-pizza-shop-name convention from batch 99. Note: the
+   360 W 42nd St row stores its name with a curly right-single-quote
+   (U+2019) rather than a straight apostrophe in DOHMH data -- the
+   `PRICES` dict key preserves that exact character. 2 skipped: "Pop
+   Empanada NYC" (a confirmed real 2-location Manhattan chain) and
+   "Pop's Eat-Rite" (confirmed permanently closed before 2023). 2 more
+   pre-identified chains skipped per the note above with no fresh
+   research: "Popeyes Louisiana Kitchen" and "PopUp Bagels"/"Pop Up
+   Bagels." 17 new independent business names priced and added this
+   batch, all DB-verified beforehand and swept for near-duplicates
+   afterward with no concerns found. DB-verified totals after this
+   batch: 964 independent businesses (1,239 priced spots).
+   **Left for batch 103:** the rest of the "Po-" names starting around
+   "Porchlight" (271 11th Avenue) -- Port Sa'id, Portable Provisions,
+   Portale, Porteno, Posh Pop Bake Shop (2 addresses), Post, Post
+   Billiards Cafe, Postcard, Posto Thin Crust Pizza, Potluck Club,
+   Poulet Sans Tete, Poulette (3 addresses, including a combined
+   "Poulette / Croquant" row), Power Bowls, Powerhouse Gym, Pranakhon,
+   Prawnaholic, PreGame Dyckman, Premier Deli Cafe, Present Momentz,
+   Press Room, Pressed (2 addresses), Presto Fresh Cafe, Pretty
+   Ricky's, Previti Pasta & Pizza/Previti Pizza (3 addresses), Price
+   Waterhouse Cafeteria, Prime Catch 46, Primo's, Primola, Prince Deli
+   & Juice Bar, Prince Tea House (3 addresses), Printers Alley, Prive,
+   Producers Club Theatre, Profit Chinese Food/Profit Chinese
+   Restaurant (2 addresses), and onward -- not yet researched. Two
+   names in this slice are already known to be real chains without
+   needing a fresh look: "Potbelly"/"Potbelly Sandwich Shop" (11 rows
+   combined, major national chain) and "Pret-A-Manger"/"Pret A Manger"
+   (a confirmed national/international chain) -- skip both outright on
+   brand recognition. Several other names repeat across 2-3 addresses
+   in this slice (Poulette, Previti, Prince Tea House, Profit Chinese)
+   without an obvious brand-name tell either way -- check each for
+   shared ownership before pricing, same diligence as the "Pop's/Pops
+   Pizza" cluster this batch.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

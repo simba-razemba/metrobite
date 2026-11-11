@@ -3979,6 +3979,108 @@ PRICES: dict[str, int] = {
     # confirmed via an aggregated delivery-menu listing. Confirmed
     # single location.
     "POLASH INDIAN RESTAURANT": 299,
+    # Batch 102. The "Poke Bowl" generic cluster (10 DOHMH-listed
+    # addresses) turned out to be the real pokebowlny.com chain (8+
+    # Manhattan locations, founded 2017, franchised); skipped outright
+    # without per-address research. "Pokeworks" (3 addresses) and
+    # "Pollo Campero" (3 addresses) are likewise confirmed chains,
+    # skipped on brand recognition. "Pokeme/Gong Cha" (925 Lexington
+    # Avenue) is a Gong Cha bubble-tea franchise location (Gong Cha is
+    # a large international chain) selling poke as a side concept;
+    # skipped as a chain storefront. "Pop Empanada NYC" is confirmed to
+    # have 2 Manhattan locations (245 W 46th St and 772 9th Ave);
+    # skipped as a small real chain. "Pop's Eat-Rite" (123 Saint Marks
+    # Place) was a pandemic-era pop-up that closed permanently before
+    # 2023 (EV Grieve, Facebook); skipped as closed. "Popeyes Louisiana
+    # Kitchen" and "PopUp Bagels"/"Pop Up Bagels" (7 addresses) are
+    # confirmed national chains, skipped on brand recognition.
+    #
+    # Midtown West Hawaiian poke counter (1333 Broadway); confirmed via
+    # web search to be the only "Poke Bar" location in NYC (distinct
+    # from the "Poke Bowl" chain above). Small bowl, the cheapest
+    # listed food item (not a drink). Confirmed single location.
+    "POKE BAR": 1750,
+    # Hell's Kitchen poke counter (357 W 49th Street, in the Worldwide
+    # Plaza courtyard); a signature poke bowl, confirmed via its own
+    # delivery-menu listings. Confirmed single location.
+    "POKE INN": 1425,
+    # East Village poke/sushi spot (441 East 9th Street), doing
+    # business online as "Poke and Roll Sushi"; a 2-protein poke bowl,
+    # the cheapest listed food item. Confirmed single location.
+    "POKE N' ROLL": 2295,
+    # Yorkville sit-down Japanese/sushi restaurant (343 East 85th
+    # Street), doing business online as "Poke Japanese Restaurant"; an
+    # edamame appetizer, the cheapest listed food item. Confirmed
+    # single location.
+    "POKE RESTAURANT": 400,
+    # West Village poke counter (162 West 4th Street), doing business
+    # online as "PokeRice"; a miso soup, the cheapest listed food item.
+    # Confirmed single location.
+    "POKE RICE": 250,
+    # SoHo poke/sushi counter (447 Broadway), doing business online as
+    # "Poke Sushi Works"; an onigiri, tied with miso soup as the
+    # cheapest listed food item. Confirmed single location (the
+    # "Broadway Poke & Sushi" of the same search results is an
+    # unrelated Seattle business).
+    "POKE SUSHI": 549,
+    # Upper West Side poke counter (200 West 106th Street), doing
+    # business as "Pokedoke Inc"; a signature bowl, the cheapest listed
+    # food item. Confirmed single location.
+    "POKEDOKE": 1595,
+    # Upper West Side old-style Italian restaurant known for its
+    # meatballs (71 West 71st Street); a sauced-meatball appetizer, the
+    # cheapest listed food item. Confirmed single location.
+    "POLPETTE 71": 1500,
+    # Midtown French market/bakery just off the lobby of the Lotte New
+    # York Palace hotel (455 Madison Avenue); a pain au chocolat, the
+    # cheapest listed food item. Confirmed single location.
+    "POMME PALAIS": 350,
+    # Upper West Side Italian restaurant (229 Columbus Avenue); a
+    # vongole oreganata appetizer, the cheapest listed food item.
+    # Confirmed single location (no other locations found).
+    "POMODORO ROSSO": 1000,
+    # Hell's Kitchen Mexican restaurant (420 West 49th Street), doing
+    # business as "Ponche Taqueria & Cantina"; a house taco, the
+    # cheapest listed food item. Confirmed single location.
+    "PONCHE TAQUERIA": 525,
+    # Harlem French/Senegalese bistro (144 West 139th Street / 2375
+    # Adam Clayton Powell Blvd, the same corner building); a croque
+    # monsieur, the cheapest listed non-drink food item. Confirmed
+    # single location.
+    "PONTY BISTRO": 1400,
+    # Nolita bagel shop (55 East Houston Street), doing business as
+    # "Pop's Bagels NOLITA"; a bagel with schmear, the cheapest listed
+    # food item. Confirmed single location (the shop's own domain name
+    # ties it to this one neighborhood).
+    "POP'S BAGELS NOLITA": 400,
+    # Times Square/Hell's Kitchen pizzeria (360 West 42nd Street),
+    # doing business as "Pop's Pizzas" / "Pop's Pizza at Time Square";
+    # a plain cheese slice. Despite the generically similar name to the
+    # other "Pop's/Pops Pizza" DOHMH rows nearby, no confirmed common
+    # ownership was found linking this address to the others (a
+    # marketing blurb calling a *different*, separately-branded "Famous
+    # Pop's Pizzas" at 840 8th Avenue a "local favorite with multiple
+    # locations" does not establish a chain here); priced individually
+    # per the generic-pizza-shop-name convention (batch 99). NOTE: the
+    # DOHMH row stores this name with a curly right-single-quote
+    # (U+2019), not a straight apostrophe -- the dict key below
+    # preserves that exact character so the update query matches.
+    "POP’S PIZZA": 400,
+    # Hell's Kitchen pizzeria (975 8th Avenue, near 57th Street), doing
+    # business as "Pop's Pizzas"; a plain cheese slice, confirmed via
+    # multiple independent delivery-menu listings. Priced individually
+    # from the 360 West 42nd Street location per the generic-pizza-
+    # shop-name convention; no common ownership was confirmed.
+    "POPS PIZZA": 300,
+    # East Village pizzeria (223 Avenue B), doing business as "Pop's
+    # Pizza of East Village"; a cheese slice, the cheapest listed food
+    # item. Distinctly branded from the other "Pop's/Pops Pizza" rows;
+    # priced individually. Confirmed single location.
+    "POP'S PIZZA OF EAST VILLAGE": 516,
+    # East Village American restaurant/event space (505 East 12th
+    # Street); a mac & cheese, tied with the "Poppy Pot" as the
+    # cheapest listed food item. Confirmed single location.
+    "POPPY": 1600,
 }
 
 
