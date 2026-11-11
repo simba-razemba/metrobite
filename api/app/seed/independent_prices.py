@@ -4081,6 +4081,154 @@ PRICES: dict[str, int] = {
     # Street); a mac & cheese, tied with the "Poppy Pot" as the
     # cheapest listed food item. Confirmed single location.
     "POPPY": 1600,
+    # Batch 103. "Posh Pop Bakeshop" (315 West 39th St, 483 Columbus
+    # Ave) confirmed as a real 3-location chain (a third on Bleecker
+    # Street); skipped outright. "Potbelly"/"Potbelly Sandwich Shop"
+    # (11 addresses combined) and "Pret-A-Manger"/"Pret A Manger" (2
+    # addresses) are pre-identified national chains, skipped on brand
+    # recognition without fresh research. "Poulette" (304 East 49th
+    # St, 790 9th Ave) and the combined "Poulette / Croquant" row (88
+    # Fulton St) are confirmed to be the same NYC French rotisserie-
+    # chicken concept (poulettenyc.com lists all 3 addresses); skipped
+    # as one chain. "Previti Pasta & Pizza" (341 Lexington Ave) and
+    # "Previti Pizza" (122 East 41st St, 344 East 34th St) are
+    # confirmed the same family-run 3-location pizzeria (owner Paul
+    # Previti, previtipizza.com/locations lists all 3); skipped as one
+    # chain. "Prince Tea House" (134 Bowery, 204 East 10th St, 324 5th
+    # Ave) is a real multi-location tea-house chain that started in
+    # Flushing in 2014 and expanded across NYC, Philadelphia, and New
+    # Jersey; skipped as a chain. "Profit Chinese Food" (643 2nd Ave)
+    # and "Profit Restaurant" (430 3rd Ave) are confirmed, via
+    # profitchinese.com's own locations page (which lists both
+    # addresses plus a third at 538 2nd Ave, all under Profit Chinese
+    # Restaurant, Inc., principal Tony Tien), to be the same small
+    # chain; skipped. "Pressed" (1285 1st Ave, 383 West 31st St) is
+    # confirmed to be Pressed Juicery, an 11+ location NYC chain;
+    # skipped. "Powerhouse Gym" (158 West 27th St) is a national gym
+    # franchise with its own branded fuel-bar food concession; skipped
+    # as a chain location, not independent.
+    #
+    # Several names were skipped for lacking a confirmable per-item
+    # food menu or public food service, not for being chains:
+    # "Portable Provisions" (220 East 81st St) is a catering company
+    # with only per-person event pricing, no standalone menu found;
+    # "Postcard" (31 Carmine St) is confirmed permanently closed as of
+    # October 2026; "Press Room" (4 Penn Plaza) could not be reliably
+    # distinguished from several unrelated same-named businesses in
+    # other cities, so no price was sourced with confidence; "Prive"
+    # (119 Essex St) is a private event space with custom per-event
+    # food pricing and no fixed menu; "Producers Club Theatre" (358
+    # West 44th St) is confirmed to serve no food or drink at all. On
+    # this project's established not-public-access ground, three
+    # confirmed corporate/employee cafeterias were also skipped:
+    # "Price Waterhouse Cafeteria" (300 Madison Ave), "Proskauer Rose"
+    # (11 Times Square, a law firm), and "Providence Equity" (31 West
+    # 52nd St, an investment firm).
+    #
+    # Chelsea gastropub (271 11th Avenue), doing business as
+    # "Porchlight"; deviled eggs, the cheapest listed food item.
+    # Confirmed single location (porchlightbar.com).
+    "PORCHLIGHT": 600,
+    # Hudson Square Israeli restaurant (350 Hudson Street); a batata
+    # (potato) dish, the cheapest listed food item. Confirmed single
+    # location.
+    "PORT SA'ID": 1300,
+    # Chelsea Italian restaurant (126 West 18th Street) from chef
+    # Alfred Portale, in a former 19th-century carriage house; a
+    # focaccia, the cheapest listed food item. Confirmed single
+    # location.
+    "PORTALE": 1200,
+    # Chelsea Argentine restaurant (299 10th Avenue), doing business as
+    # "Porteno"; a single empanada ("from $7"), the cheapest listed
+    # food item. Confirmed single location.
+    "PORTENO": 700,
+    # East Village breakfast/brunch restaurant (217 East 3rd Street),
+    # established 2016; a fried chicken biscuit, the cheapest listed
+    # food item. Confirmed single location.
+    "POST": 1600,
+    # Washington Heights pool hall (154 Post Avenue); a fries and
+    # longaniza plate, the cheapest listed food item (not table-rental
+    # or hookah pricing). Confirmed single location.
+    "POST BILLIARDS CAFE": 2000,
+    # Gramercy Park sit-down pizza restaurant (310 2nd Avenue), doing
+    # business as "Posto NYC Thin Crust"; a 9-inch plain pizza, the
+    # cheapest listed food item. Confirmed single location.
+    "POSTO THIN CRUST PIZZA": 1500,
+    # Chinatown Cantonese-American restaurant (133 Chrystie Street), a
+    # 2025 MICHELIN Guide Bib Gourmand pick; a pork and chive
+    # potsticker appetizer, the cheapest listed food item. Confirmed
+    # single location.
+    "POTLUCK CLUB": 1500,
+    # Upper West Side rotisserie-chicken restaurant (590 Amsterdam
+    # Avenue); hand-cut French fries, the cheapest listed food item.
+    # Confirmed single location.
+    "POULET SANS TETE": 900,
+    # Financial District Korean restaurant (29 John Street); a kimchi
+    # side, the cheapest listed food item. Confirmed single location.
+    "POWER BOWLS": 599,
+    # NYU-area Thai restaurant (88 University Place); a garden roll
+    # appetizer, the cheapest listed food item. Confirmed single
+    # location.
+    "PRANAKHON": 1400,
+    # Midtown West hawker stall inside the Urban Hawker food hall (135
+    # West 50th Street), doing business as "Prawnaholic Collections";
+    # a stir-fry garlic yu choy side, the cheapest listed food item.
+    # Confirmed single location.
+    "PRAWNAHOLIC": 1295,
+    # Inwood sports bar/lounge (104 Dyckman Street), doing business as
+    # "PreGame Dyckman"; a side dish (coconut rice, tostones, yucca
+    # fries, or similar), the cheapest listed food item. Confirmed
+    # single location.
+    "PreGame Dyckman": 600,
+    # Midtown deli near Carnegie Hall (856 7th Avenue), doing business
+    # as "Premier Deli Cafe"; a cheese omelet sandwich, the cheapest
+    # listed food item. Confirmed single location.
+    "PREMIER DELI CAFE": 550,
+    # Lower East Side bar/restaurant (96 Orchard Street); a side dish
+    # (crudite, pita chips, or chips), the cheapest listed food item.
+    # Confirmed single location.
+    "PRESENT MOMENTZ": 240,
+    # Harlem restaurant (559 Lenox Avenue), doing business as "Presto
+    # Fresh Cafe"; a California wrap, the cheapest listed food item.
+    # Confirmed single location.
+    "PRESTO FRESH CAFE": 895,
+    # Lower East Side cocktail bar (101 Rivington Street), doing
+    # business as "Pretty Ricky's"; smoked chicken wings, the cheapest
+    # sourced regular-menu food item (not a happy-hour-only price).
+    # Confirmed single location.
+    "PRETTY RICKY'S": 1400,
+    # Tribeca restaurant/lounge off the lobby of the Frederick Hotel
+    # (95 West Broadway), doing business as "Primo's"; a meatball
+    # appetizer, the cheapest listed food item. Confirmed single
+    # location.
+    "PRIMO'S": 2700,
+    # Upper East Side Italian restaurant (1226 Second Avenue), a
+    # longtime celebrity-frequented spot; a polenta appetizer, the
+    # cheapest listed food item. Confirmed single location.
+    "PRIMOLA": 1500,
+    # East Village deli (59 4th Avenue), doing business as "Prince Deli
+    # & Juice Bar" / "Prince Deli & Market"; an order of french fries,
+    # the cheapest listed food item. Confirmed single Manhattan
+    # location (a same-named Brooklyn listing, if related, is outside
+    # Manhattan scope and doesn't affect this row either way).
+    "PRINCE DELI & JUICE BAR": 399,
+    # Theater District steakhouse (140 West 46th Street), doing
+    # business as "Prime Catch"; a Caesar salad, the cheapest listed
+    # food item. Confirmed single location.
+    "PRIME CATCH 46": 1400,
+    # Midtown West sports bar (215 West 40th Street); fried green
+    # tomatoes, tied with rib tips as the cheapest listed starter.
+    # Confirmed single location.
+    "PRINTERS ALLEY": 1100,
+    # East 2nd Avenue Chinese restaurant (1026 2nd Avenue), doing
+    # business as "Profit Chinese Restaurant" on its own profitnewyork.com
+    # site -- a different domain and phone number from the confirmed
+    # "Profit Chinese Restaurant, Inc." 3-location chain (538/643 2nd
+    # Ave and 430 3rd Ave, on profitchinese.com), so treated as an
+    # unrelated, separately-owned business despite the similar name; an
+    # egg roll, the cheapest listed food item. Confirmed single
+    # location.
+    "PROFIT CHINESE RESTAURANT": 300,
 }
 
 

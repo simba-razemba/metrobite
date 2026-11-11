@@ -1639,6 +1639,56 @@ unverified surface:
    without an obvious brand-name tell either way -- check each for
    shared ownership before pricing, same diligence as the "Pop's/Pops
    Pizza" cluster this batch.
+   **Batch 103 resolved all four of those ownership checks as real
+   chains:** "Poulette" (poulettenyc.com lists all 3 addresses as one
+   French rotisserie-chicken concept), "Previti Pasta & Pizza"/"Previti
+   Pizza" (previtipizza.com/locations lists all 3 under owner Paul
+   Previti), "Prince Tea House" (a chain since its 2014 Flushing
+   opening, now 3 Manhattan rows among others citywide), and "Profit
+   Chinese Food"/"Profit Restaurant" (profitchinese.com's own locations
+   page lists both addresses plus a third, 538 2nd Ave, under Profit
+   Chinese Restaurant, Inc.) -- all skipped as confirmed chains. A
+   near-miss: a *third* similarly-named business, "Profit Chinese
+   Restaurant" (1026 2nd Ave), uses a different website and phone
+   number and is not on that chain's locations page -- treated as
+   unrelated despite the near-identical name, and priced individually.
+   "Posh Pop Bake Shop" (2 addresses) was also confirmed a chain (a
+   third location on Bleecker Street). "Pressed" (2 addresses) is
+   Pressed Juicery, an 11+ location NYC chain. "Powerhouse Gym" is a
+   national gym franchise with its own food concession. "Potbelly" and
+   "Pret-A-Manger" were skipped per the note above with no fresh
+   research. 6 skipped for lacking a confirmable per-item food menu or
+   public food service: Portable Provisions (catering only, no
+   standalone menu), Postcard (confirmed permanently closed, October
+   2026), Press Room (could not be reliably distinguished from
+   unrelated same-named businesses elsewhere, so no price was guessed),
+   Prive (private event space, custom per-event pricing, no fixed
+   menu), Producers Club Theatre (confirmed no food or drink served).
+   3 more skipped as corporate/employee cafeterias on this project's
+   established not-public-access ground: Price Waterhouse Cafeteria,
+   Proskauer Rose (a law firm), and Providence Equity (an investment
+   firm). 23 new independent business names priced and added this
+   batch, all DB-verified beforehand and swept for near-duplicates
+   afterward with no concerns found. DB-verified totals after this
+   batch: 987 independent businesses (1,262 priced spots).
+   **Left for batch 104:** the rest of the "Pr-"/"Pu-" names starting
+   at "Prohibition" (503 Columbus Ave) through "Qahwah" -- Proletariat
+   / Third Kingdom, Pronto Pizza, Proof Coffee Roaster(s) (2 addresses
+   -- check for shared ownership), Proper Food (3 addresses -- check
+   for shared ownership), Prosciutto, Prova Pizza Bar, PS Kitchen,
+   PubKey, Public Kitchen / Louis / Two Fifteen / Lobby Bar, Publique
+   Espresso, Puebla Mexican Food, Puffy's Tavern, Puglia, Pulley Coffee
+   Bar, Punjabi Chaap Corner, Punjabi Spice, Punto De Sabor, Pura Vida
+   Miami (6 addresses -- the "Miami" branding and repeat-address
+   pattern strongly suggest a real chain, check before pricing), Pure
+   Green (2 addresses -- check for shared ownership), Pure Poke, Pure
+   Thai Restaurant, Purple Waves, Puttery / Bomba / Rory's Rooftop /
+   Easy Tiger / High Line Comedy Club, Puya (30 Rockefeller Plaza --
+   check whether this is a corporate-building concession before
+   pricing, same as this batch's cafeteria skips), Pyramid Coffee
+   Company, Q & N Buffet & Deli, Q Marqet, Qahwah House (2 addresses --
+   check for shared ownership), and Qahwah Valley -- not yet
+   researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
