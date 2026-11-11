@@ -1750,9 +1750,56 @@ unverified surface:
    DB-verified beforehand and swept for near-duplicates afterward with
    no concerns found. DB-verified totals after this batch: 1,030
    independent businesses (1,305 priced spots).
-   **Left for batch 106:** the DB slice starting after "Raj's Indian
-   Kitchen" into the rest of the "R-" names -- not yet
-   queried/researched.
+   **Batch 106 covered "Rake" through "Ready to Eat," pricing 30 of 49
+   candidates.** The big find: "Raku" is a real 3-location Manhattan
+   chain (342 East 6th St, 48 Macdougal St, and "Raku Hell's Kitchen" at
+   776 9th Ave -- all confirmed as "Raku NYC," chef Norihiro Ishizuka's
+   udon group, via its own site) hiding behind a plain, differently-
+   worded DOHMH name at two of the three addresses -- same "real chain
+   invisible to the DB" pattern as Rai Rai Ken last batch. A second,
+   unrelated "Raku" brand turned up alongside it: "Raku It's Japanese"
+   (212 East 52nd St) and "Raku It's Japanese II"/"Raku Japanese" (both
+   registered at the identical 57 West 76th St address -- a duplicate
+   DOHMH registration for one physical restaurant, priced once under
+   "Raku It's Japanese II" and skipped under "Raku Japanese"); no
+   common ownership between the 52nd St and 76th St locations could be
+   confirmed, so both were priced as separate independents rather than
+   folded into one chain. Other confirmed multi-Manhattan-location
+   chains (skipped): all four "Ralph's ... Italian Ices" name spellings
+   (370 2nd Ave, 196 7th Ave, 145 Ave A, 1588 1st Ave -- one well-known
+   ices chain) plus "Ralph's Coffee" (the unrelated Ralph Lauren brand,
+   itself multi-location across Madison Ave, Rockefeller Center, and
+   5th Ave/21st St); Ramen Ishida + Ramen Ishida Chelsea (confirmed
+   same ownership, Kosaka Restaurant Group); Rancho Tequilera/Rancho
+   Tequileria (same business, two name spellings); and Ravagh Persian
+   Grill (2 Manhattan DB rows). "Rao's Bar & Grill" (455 East 114th St)
+   was confirmed to be the famous, no-public-menu Rao's -- skipped for
+   no confirmable per-item price, the same reasoning as a private club,
+   since a seat cannot be booked by the public at all. "Randalls Island
+   Cafe" was skipped as an institutional cafeteria inside Randall's
+   Island's psychiatric/forensic facilities, no public food menu.
+   "Rapha Cycle Club" and "Raspberry Deli & Grocery" were skipped for
+   lacking any confirmable per-item price despite being open. "Rampoldi
+   / Atlantic Grill" (49 West 64th St) looked at first like it might be
+   tied to the multi-location "Atlantic Grill" brand, but its only
+   other Manhattan location (1341 3rd Ave) is confirmed closed --
+   priced as the brand's sole surviving Manhattan location. Two more
+   joined the multi-city-but-single-Manhattan-location pattern and were
+   priced anyway: Ramen Danbo (a Japan-origin chain, 1 Manhattan
+   location) and Randy's Donuts (California chain, 1 Manhattan
+   location, despite an unconfirmed rumor of a second). "Ray's Pizza"
+   (829 7th Ave) was priced as the same storefront as the adjacent,
+   separately-DOHMH-registered "Famous Original Ray's Pizza" (831 7th
+   Ave) given the one-door address gap -- NYC's "Ray's Pizza" name is
+   otherwise notorious for unrelated businesses sharing it (confirmed
+   via our own DB: 4 differently-named "Ray's"/"Famous"/"Original"
+   pizzerias at 4 different addresses, none overlapping this one). 30
+   new independent business names priced and added this batch, all
+   DB-verified beforehand and swept for near-duplicates afterward with
+   no new concerns found. DB-verified totals after this batch: 1,060
+   independent businesses (1,335 priced spots).
+   **Left for batch 107:** the DB slice starting after "Ready to Eat"
+   into the rest of the "RE-" names -- not yet queried/researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

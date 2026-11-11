@@ -4435,6 +4435,131 @@ PRICES: dict[str, int] = {
     # garlic naan, the cheapest listed menu item. Confirmed single
     # location.
     "RAJ'S INDIAN KITCHEN": 350,
+    # East Village natural wine bar (45 1st Avenue); Güeyu Mar tinned
+    # seafood, a confirmed menu item. Independent, single location.
+    "RAKE": 2100,
+    # East Village Middle Eastern restaurant (156 1st Avenue, relocated
+    # from its original St. Marks Place spot; family-run since 1985),
+    # not the same business as "Rake" despite the similar name. Falafel
+    # sandwich, the cheapest confirmed item.
+    "RAKKA": 650,
+    # Midtown East Japanese restaurant (212 East 52nd Street) -- NOT
+    # part of the "Raku NYC" udon chain (see skip note below); Sushi
+    # Deluxe entree, a confirmed menu item. Single location.
+    "RAKU IT'S JAPANESE": 2700,
+    # Upper West Side Japanese restaurant (57 West 76th Street); same
+    # physical restaurant as "RAKU JAPANESE" (identical address, a
+    # duplicate DOHMH registration under two names) -- priced once here.
+    # Sushi Regular entree, a confirmed menu item.
+    "RAKU IT'S JAPANESE II": 2200,
+    # West Village ramen counter (70 East 1st Street) from chef Rasheeda
+    # Purdie; lox ramen, a confirmed menu item. Independent, single
+    # location.
+    "RAMEN BY RA": 2700,
+    # West Village tonkotsu ramen shop (48 Carmine Street); a real
+    # Japan-origin chain (NY/Seattle/Vancouver), but only one active
+    # Manhattan location -- priced per the multi-city-single-Manhattan-
+    # location convention. Classic (signature tonkotsu) ramen.
+    "RAMEN DANBO": 1600,
+    # Flatiron ramen shop (435 Park Avenue South); confirmed single
+    # location. Tonkotsu/Chicken Miso/Tan Tan ramen, a confirmed menu
+    # item.
+    "RAMEN GOKU": 2000,
+    # Washington Heights ramen shop (3952 Broadway); confirmed single
+    # location. Pork miso ramen, a confirmed menu item.
+    "RAMEN KU-RAKU": 1850,
+    # Upper East Side ramen shop (1574 2nd Avenue); confirmed single
+    # location. Spicy miso ramen, a confirmed menu item.
+    "RAMEN MEIJIN": 2300,
+    # Greenwich Village ramen shop (1 University Place); confirmed
+    # single location. Shio/Tan Tan/Shoyu ramen, all the same price.
+    "RAMEN TAKUMI": 1900,
+    # West Village ramen shop (469 6th Avenue); confirmed single
+    # location. Tonkotsu ramen, a confirmed menu item.
+    "RAMEN YA": 1895,
+    # Midtown Italian restaurant (16 East 39th Street); confirmed single
+    # location. Pollo Ramerino, the cheapest confirmed entree.
+    "RAMERINO": 3400,
+    # Garment District espresso bar (265 West 37th Street); confirmed
+    # single location. Specialty latte, a confirmed menu item.
+    "RAMINI ESPRESSO BAR": 600,
+    # Lincoln Square seafood restaurant (49 West 64th Street, through-
+    # block from 50 West 65th); the DOHMH name joins it with "Rampoldi,"
+    # an affiliated Italian concept sharing the same split space. The
+    # chain's other Manhattan location (Atlantic Grill East Side, 1341
+    # 3rd Avenue) has since closed, leaving this as its only active
+    # Manhattan location -- priced, not skipped. Salmon bearnaise, a
+    # confirmed menu item.
+    "RAMPOLDI / ATLANTIC GRILL": 4350,
+    # Greenwich Village donut shop (185 Bleecker Street); a California-
+    # based chain, but this is its only active Manhattan location --
+    # priced per the multi-city-single-Manhattan-location convention.
+    # Classic glazed donut, a confirmed menu item.
+    "RANDY'S DONUTS": 280,
+    # Upper East Side Indian restaurant (1393A 2nd Avenue); confirmed
+    # single location. Chicken dum biryani, a confirmed menu item.
+    "RANGOLI EXQUISITE INDIAN CUISINE": 2195,
+    # East Harlem chicken-burger counter (2041 1st Avenue); confirmed
+    # single location. Chicken sandwich on a roll, a confirmed menu
+    # item.
+    "RANO'S CHICKEN BURGERS": 750,
+    # Midtown East upscale Korean restaurant (207 East 59th Street);
+    # confirmed single location. Its 10-course tasting menu, the only
+    # publicly confirmable price point -- same convention already used
+    # for Muje, Mitani New York, Mori, and Rainbow Room.
+    "RAON NYC": 25500,
+    # Greenwich Village halal Malaysian/Thai/Singaporean restaurant (25
+    # West 8th Street); confirmed single location. Curry laksa soup, a
+    # confirmed menu item.
+    "RASA": 1800,
+    # Washington Heights Caribbean-Italian fusion counter (1548 Saint
+    # Nicholas Avenue); confirmed single location. Goat curry roti, a
+    # confirmed menu item.
+    "RASTA-PASTA AND SALADS": 1600,
+    # Upper East Side pub (1471 1st Avenue); confirmed single location.
+    # Wings, a confirmed menu item.
+    "RAVEN PUB": 1500,
+    # Sutton Place vegan chocolate boutique (1053 1st Avenue); its wide
+    # wholesale distribution through other retailers' shelves is not the
+    # same as operating multiple Manhattan storefronts -- this is its
+    # only flagship location. Dubai chocolate bar, a confirmed menu
+    # item.
+    "RAWMANTIC CHOCOLATE": 1999,
+    # Lower East Side raw-vegan dessert shop (158 Orchard Street);
+    # confirmed single location. Berry Bomb truffles, a confirmed menu
+    # item.
+    "RAWSOME TREATS": 1800,
+    # SoHo Ray-Ban-branded restaurant (62 Prince Street) from chef
+    # Pasquale Cozzolino (also of Ribalta); confirmed single location.
+    # House pastrami sando, a confirmed menu item.
+    "RAY-BAN HOUSE": 2000,
+    # Lower East Side dive bar (177 Chrystie Street), celebrity-backed
+    # (Justin Theroux, Nicholas Braun, Jon Neidich); confirmed single
+    # location. Single burger, a confirmed menu item.
+    "RAY'S": 1600,
+    # Inwood pizza counter (500 West 215th Street); confirmed single
+    # location. Grandma slice, a confirmed menu item.
+    "RAY'S CORNER": 500,
+    # Midtown pizzeria (829 7th Avenue, directly adjacent to the
+    # separately-owned "Famous Original Ray's Pizza" at 831 7th Avenue
+    # -- NYC's "Ray's Pizza" name is notoriously used by many legally
+    # unrelated pizzerias); treated as that same storefront given the
+    # one-door address gap. Regular cheese slice, a confirmed menu
+    # item.
+    "RAY'S PIZZA": 300,
+    # East Village pizza-and-bagel shop (2 Saint Marks Place); confirmed
+    # single location, unrelated to the "Ray's Pizza" trademark disputes
+    # above. Pepperoni slice, a confirmed menu item.
+    "RAY'S PIZZA BAGEL CAFE": 695,
+    # Midtown restaurant/bar at the Gotham Hotel (16 East 46th Street);
+    # confirmed single location. Fried chicken sandwich, a confirmed
+    # menu item.
+    "READING ROOM": 1900,
+    # West Village prepared-foods/rotisserie shop (525 Hudson Street);
+    # confirmed single location. Half rotisserie chicken with a side, a
+    # confirmed menu item (delivery-platform price; in-store price may
+    # differ slightly).
+    "READY TO EAT": 2593,
 }
 
 
