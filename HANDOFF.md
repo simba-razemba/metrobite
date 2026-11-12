@@ -2100,12 +2100,38 @@ unverified surface:
    added to the status-recheck pile. DB-verified totals after this
    batch: 1,367 independent businesses (1,642 priced spots; 2,473
    total hand-checked spots including chains).
-   **Left for batch 116:** the DB slice continuing right after "Stage
-   Star Deli" (past the out-of-scope "Starbucks" cluster) -- not yet
-   queried/researched. The status-recheck pile (Sidewalk Cafe, Silver
-   Apricot, Sip Coffee, Sip Sak from batch 113; Somtum Der NYC from
-   batch 114; Southgate Restaurant from batch 115) is also still open
-   -- no code path exists yet to flip a spot's `status` to closed.
+   **Batch 116** covered "Star on 18th Diner Cafe" through "Supreme
+   Eats Pizza & Pasta" (80 candidates), pricing 47. Caught two real
+   hidden-chain cases an `ILIKE` address sweep found but the research
+   fork's own per-candidate check missed entirely: "Stout" (60 East
+   41st Street) is the same "Stout NYC" brand as three other
+   already-known Manhattan addresses (confirmed via WebSearch), and
+   "Sullivan Street Bakery" turned out to have 3+ active Manhattan
+   locations despite the fork concluding it was the sole flagship --
+   both skipped. **New kind of skip reason:** "Stoned Pizza" is a
+   legitimate single-Manhattan-location business under this project's
+   scope convention, but its only sourced pricing is for a
+   cannabis-dosed tasting menu -- excluded on venue-suitability
+   grounds for a general-audience student app, not the usual
+   pricing/multi-location reasons. A genuine duplicate-address pair,
+   "Super Nice Coffee and Bakery" / "Super Nice Pizza" (same 196 West
+   108th Street DOHMH address), was handled cautiously: priced the
+   former (reliable sourcing), left the latter unpriced after outside
+   sources placed a near-identically-named pizza business at a
+   different address under the same ownership. DB-verified totals
+   after this batch: 1,414 independent businesses (1,689 priced
+   spots; 2,520 total hand-checked spots including chains).
+   **Left for batch 117:** the DB slice continuing right after
+   "Supreme Eats Pizza & Pasta" into the rest of the "SU-"/"SW-"/"SY-"
+   names -- not yet queried/researched. The status-recheck pile grows
+   by one (Star on 18th Diner Cafe, confirmed closed) alongside the
+   existing items (Sidewalk Cafe, Silver Apricot, Sip Coffee, Sip Sak
+   from batch 113; Somtum Der NYC from batch 114; Southgate Restaurant
+   from batch 115) -- no code path exists yet to flip a spot's
+   `status` to closed. "Star's Cafe (Westin Hotel)" and "Star Pizza"
+   were left unpriced on a weaker, separate basis -- an unresolved
+   business-identity question, not a confirmed-closed claim -- worth
+   a fresh look in a future batch.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

@@ -5746,6 +5746,211 @@ PRICES: dict[str, int] = {
     # Midtown deli (105 West 55th Street); confirmed single location.
     # Grilled cheese, the cheapest confirmed menu item.
     "STAGE STAR DELI": 675,
+    # Batch 116 (2026-11-12): the DB slice "Star on 18th Diner Cafe"
+    # through "Supreme Eats Pizza & Pasta."
+    # Hudson Yards/Hell's Kitchen coffee shop (454 9th Avenue);
+    # confirmed single location. Egg and cheese sandwich, the cheapest
+    # confirmed menu item.
+    "STARSTRUCK COFFEE": 1088,
+    # Empire State Building restaurant (350 5th Avenue); confirmed
+    # single location. State Beef Burger, the cheapest confirmed menu
+    # item.
+    "STATE GRILL AND BAR": 2800,
+    # Hell's Kitchen/Garment District French bistro (496 9th Avenue);
+    # confirmed single location. Prix fixe lunch (starter + entree +
+    # dessert), the cheapest confirmed representative order.
+    "STEAK FRITES BISTRO": 4000,
+    # Midtown East steakhouse-to-go (642 Lexington Avenue); confirmed
+    # single location. 6oz USDA Prime Ranch Steak, the cheapest
+    # confirmed menu item.
+    "STEAK STREET": 1849,
+    # Upper East Side cafe/wine bar (1705 1st Avenue); confirmed single
+    # location. Mesquite Turkey sandwich, the cheapest confirmed
+    # substantial item.
+    "STELLA & FLY": 700,
+    # Public food hall inside Macy's Herald Square (151 West 34th
+    # Street), "Stella 34 Trattoria" -- genuinely open to all shoppers,
+    # not a private/ticketed venue; confirmed single location. Garlic
+    # piadine, the cheapest confirmed menu item.
+    "STELLA 34": 800,
+    # Chelsea pizzeria (110 9th Avenue); confirmed single location.
+    # Regular slice, the cheapest confirmed menu item.
+    "STELLA'S PIZZA": 200,
+    # Garment District dumpling/potsticker shop (224 West 35th Street);
+    # confirmed single location. Classic flavor dumpling, the cheapest
+    # confirmed menu item.
+    "STICK TO MY POT": 599,
+    # Lower East Side Thai restaurant (85 Orchard Street); confirmed
+    # single location. Pad Thai, the cheapest confirmed full entree.
+    "STICKY RICE": 1400,
+    # SoHo cafe (379 Broome Street); independently branded from the
+    # separate "Stone Street Coffee Roasters" retail/roasting brand --
+    # confirmed single location of this specific cafe concept. Breakfast
+    # burrito, the cheapest confirmed menu item.
+    "STONE STREET COFFEE SOHO": 1300,
+    # Financial District tavern (85 Pearl Street / 52 Stone Street);
+    # confirmed single location. Classic burger, the cheapest confirmed
+    # menu item.
+    "STONE STREET TAVERN (@ 52 STONE ST)": 1600,
+    # Hell's Kitchen Brazilian cafe (342 West 57th Street); confirmed
+    # single location. Chicken croquette, the cheapest confirmed savory
+    # item.
+    "STOP BY CAFE": 540,
+    # Inwood Dominican restaurant (537 West 207th Street); confirmed
+    # single location. Ham and cheese sandwich (jamon y queso), the
+    # cheapest confirmed menu item.
+    "STOP809": 400,
+    # "The Storehouse NYC," a Flatiron/Chelsea Irish pub (757 6th
+    # Avenue); confirmed single location. Chicken fingers, the cheapest
+    # confirmed menu item.
+    "STORE HOUSE": 1400,
+    # Chinatown dessert shop (34A Mott Street); confirmed single
+    # location. Ice cream cone, the cheapest confirmed menu item.
+    "STRAWBERRY HOME": 400,
+    # East Village omakase/vinyl bar above the Nublu music venue (151
+    # Avenue C); confirmed single location. 12-piece omakase, the
+    # cheapest confirmed menu item (flat-priced tasting format, same
+    # convention already used for Mori's $125 omakase in batch 81).
+    "STUDIO 151 / NUBLU": 8000,
+    # In-store cafe at the flagship Bloomingdale's (1000 3rd Avenue);
+    # genuinely open to all shoppers, same public-access judgment call
+    # already used for Stella 34 above; confirmed single location under
+    # this name (distinct from the similarly-named but different "59th
+    # & Lex Cafe" brand at other Bloomingdale's stores). Egg sandwich,
+    # the cheapest confirmed menu item.
+    "STUDIO 59": 1100,
+    # Cafe inside the Studio Museum in Harlem (144 West 125th Street),
+    # run by Settepani (a separate Harlem bakery with its own
+    # standalone location, not disqualifying this museum cafe);
+    # confirmed single location under this name. Breakfast pastry, the
+    # cheapest confirmed menu item.
+    "STUDIO CAFE": 500,
+    # Midtown East Thai restaurant, "Sukhumvit 51" (224 East 51st
+    # Street); confirmed single location. Spring roll, the cheapest
+    # confirmed menu item.
+    "SU KHUM VIT 51": 700,
+    # Morningside Heights/Columbia-adjacent sandwich shop (1213
+    # Amsterdam Avenue); confirmed single location. Chicken cutlet
+    # sandwich, the cheapest confirmed named sandwich.
+    "SUBCONSCIOUS": 1099,
+    # Upper West Side restaurant, "Ashford & Simpson's Sugar Bar" (254
+    # West 72nd Street); confirmed single location. Salmon and spinach
+    # dumplings, the cheapest confirmed item.
+    "SUGAR BAR": 1300,
+    # Harlem cafe (410 West 145th Street); confirmed single location.
+    # "C-Train" egg and cheddar sandwich, the cheapest confirmed menu
+    # item.
+    "SUGAR HILL CAFE": 500,
+    # Financial District breakfast/brunch cafe (45 John Street);
+    # confirmed single location. Scrambled eggs and toast, the cheapest
+    # confirmed menu item.
+    "SUITED": 1350,
+    # West Village Italian bookstore-bistro (41 Carmine Street);
+    # confirmed single location. Cavolo nero salad, the cheapest
+    # confirmed full dish (a dessert runs slightly cheaper but a salad
+    # is the more representative "meal" item).
+    "SULLALUNA": 1700,
+    # SoHo taqueria (71 Sullivan Street); confirmed single location --
+    # unrelated to the law firm Sullivan & Cromwell or Sullivan Street
+    # Bakery despite the shared street name. Taco (barbacoa de res or
+    # carne asada), the cheapest confirmed menu item.
+    "SULLIVAN TAQUERIA": 550,
+    # Upper East Side Mediterranean/Turkish spot, "Sultan Mediterranean
+    # Cuisine" (791 Lexington Avenue); confirmed single location.
+    # Shepherd salad, the cheapest confirmed menu item.
+    "SULTAN": 1695,
+    # Upper West Side sushi restaurant (964 Amsterdam Avenue); confirmed
+    # single location. Sushi lunch special, the cheapest confirmed
+    # representative order.
+    "SUMA SUSHI": 1250,
+    # Chinatown Cantonese/seafood restaurant (100 Bowery); confirmed
+    # single location. Roast duck over rice, the cheapest confirmed
+    # menu item.
+    "SUN HONG WONG SEAFOOD RESTAURANT": 800,
+    # Chinatown Cantonese restaurant (220 Canal Street); confirmed
+    # single location. BBQ pork with rice, the cheapest confirmed
+    # representative meal item.
+    "SUN SAI GAI RESTAURANT": 1000,
+    # East Village ice cream shop (95 East 10th Street); confirmed
+    # single location. Sundae (2 scoops, 2 toppings), the cheapest
+    # confirmed menu item.
+    "SUNDAES AND CONES": 550,
+    # Koreatown Korean-gelato shop (315 5th Avenue); confirmed single
+    # location. Small (2 scoops), the cheapest confirmed menu item.
+    "SUNDAES BEST": 650,
+    # Lower East Side breakfast/brunch restaurant (88 Orchard Street);
+    # confirmed single location. Avocado toast, the cheapest confirmed
+    # full food item.
+    "SUNDAY TO SUNDAY": 1500,
+    # Kips Bay gastropub, "Sunday's Well" (360 3rd Avenue); confirmed
+    # single location. Sunday Burger, the cheapest confirmed main item.
+    "SUNDAYS WELL": 1500,
+    # Midtown espresso bar (1196 6th Avenue); confirmed single location
+    # -- unrelated to "Sunflower Gramercy" below despite the shared
+    # "Sunflower" name (different concept, different neighborhood, no
+    # shared-ownership evidence). Cheese empanada, the cheapest
+    # confirmed menu item.
+    "SUNFLOWER ESPRESSO BAR": 377,
+    # Gramercy breakfast/brunch restaurant, "Sunflower - Gramercy" (335
+    # 3rd Avenue); confirmed single location, unrelated to "Sunflower
+    # Espresso Bar" above (see note there). Granola bowl or overnight
+    # oats, the cheapest confirmed breakfast item.
+    "SUNFLOWER GRAMERCY": 1400,
+    # Lower East Side Korean restaurant (139 Division Street); confirmed
+    # single location. Banchan rice bowl, the cheapest confirmed
+    # representative meal item.
+    "SUNN'S": 2000,
+    # East Harlem Dominican/Latin restaurant, "Sunset Restaurant Grill"
+    # (29 East 104th Street); confirmed single location. Mini desayuno
+    # (breakfast item), the cheapest confirmed menu item.
+    "SUNSET RESTAURANT": 521,
+    # West/Greenwich Village taqueria (169 Bleecker Street); confirmed
+    # single location. Pollo verde burrito, the cheapest confirmed
+    # burrito.
+    "SUPER BURRITO": 1295,
+    # Financial District Chinese restaurant (77 Pearl Street); confirmed
+    # single location. Chicken fried rice, the cheapest confirmed menu
+    # item.
+    "SUPER GOLDEN CHOPSTICKS": 850,
+    # Upper West Side/Morningside coffee and bakery counter (196 West
+    # 108th Street); confirmed single location under this name. Donut,
+    # the cheapest confirmed menu item. (A separate DOHMH registration,
+    # "Super Nice Pizza," shares this exact address but could not be
+    # confirmed as the same current operation -- outside sources place
+    # a pizza counter under a near-identical name at a different
+    # address, 975 Amsterdam Avenue -- so that one was left unpriced
+    # rather than guessed; see next-step notes.)
+    "SUPER NICE COFFEE AND BAKERY": 450,
+    # Upper East Side Chinese restaurant (1502 1st Avenue); confirmed
+    # single location. Steamed pork and chive dumplings, the cheapest
+    # confirmed menu item.
+    "SUPER TASTE": 995,
+    # East Village vegetarian burger restaurant (119 Avenue A); the
+    # original smaller counter at 430 East 9th Street has closed, this
+    # is now the sole active location. Sloppy Dave or spicy lentils &
+    # cornbread, the cheapest confirmed menu item.
+    "SUPERIORITY BURGER": 1700,
+    # Lower East Side bakery (120 Rivington Street); confirmed single
+    # location. Traditional croissant, the cheapest confirmed menu
+    # item.
+    "SUPERMOON BAKEHOUSE": 600,
+    # East Village Italian restaurant (156 East 2nd Street); confirmed
+    # single location. Spaghetti al limone, the cheapest confirmed
+    # pasta/main item.
+    "SUPPER": 2395,
+    # Chinatown dim sum/cafeteria-style spot (250 Grand Street);
+    # confirmed single location -- unrelated to "Supper" above despite
+    # the shared root word. Steamed traditional pork bun, the cheapest
+    # confirmed menu item.
+    "SUPPERBOWL X DIM SUM BLOOM": 199,
+    # West/Greenwich Village Italian restaurant, "Suprema Provisions"
+    # (305 Bleecker Street); confirmed single location. Truffle deviled
+    # eggs, the cheapest confirmed item.
+    "SUPREMA": 900,
+    # East Harlem pizzeria (1590 Lexington Avenue); confirmed single
+    # location. Two-slices-and-a-drink special, the cheapest confirmed
+    # menu item.
+    "SUPREME EATS PIZZA & PASTA": 699,
 }
 
 
