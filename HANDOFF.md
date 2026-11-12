@@ -2036,9 +2036,53 @@ unverified surface:
    Midtown Pub, Slice Pizza, Slicehaus Pizzeria. DB-verified totals
    after this batch: 1,296 independent businesses (1,571 priced spots;
    2,402 total hand-checked spots including chains).
-   **Left for batch 114:** the DB slice starting right after
-   "Slicehaus Pizzeria" (the next unqueried names begin around "Smacking
-   Burger"/"Smash House").
+   **Batch 114** covered "Smacking Burger" through "Sophra Grill" (64
+   candidates). Resolved the "Smoke"/"Smoke Jazz & Supper Club" pair as
+   a confirmed single physical venue under two DOHMH registrations at
+   the identical address (2751 Broadway) -- priced once, under the
+   longer name. Skipped eleven real multi-location brands the DB's
+   single Manhattan row would otherwise have hidden: Smash House
+   (10-11 kosher locations), Smashed Express/Smashed NYC (4+ locations
+   plus SF, same brand), Smashy Burger (NYC + Budapest), Smokin' Joe
+   (same owner also runs a Singapore location), Smoove Ice Cream (NYC +
+   Milpitas CA), Smør/Smør Bakery (4 locations/concepts under the same
+   two owners), Soba Noodle Azuma (a second Midtown spot plus an
+   affiliated Fort Lee, NJ location), Social Circle at Cambria Hotels
+   (the hotel brand's house-restaurant concept used at many Cambria
+   properties nationwide), Sogno Toscano (6+ locations, NY/CA/AZ),
+   Somewhere Nowhere (a national/international nightlife brand), and
+   Somm Time (3+ NYC addresses under the same name). Skipped Somtum Der
+   NYC as confirmed closed (May 2026) despite the DB's active status --
+   another one for the status-recheck pile alongside batch 113's four.
+   Five candidates (Song E' Napule UWS, Song' E Napule, Sonnier &
+   Castle, Sonny's Pub, Soogil, Soom Soom) were left unpriced because
+   the fork's web-search budget ran out mid-batch before it could
+   confirm a number, not for a data-quality reason -- genuine carryovers
+   for batch 115, same "not reached" category as several earlier
+   batches. One additional carryover held back on principle rather than
+   budget: "Song Bo Yuan" had a price but an admittedly incomplete
+   multi-location check (the fork ran out of search budget before
+   fully ruling out a chain) -- skipped this batch rather than trusting
+   a partial check, the same caution applied to Mr. Purple in batch 81
+   (then resolved in batch 82). 31 of the 64 priced, each confirmed via
+   a direct DB query (exact name, address, `count(*)=1`,
+   `price_source='unknown'`) before being added: Smacking Burger, Smile
+   Burger, Smiley Coffee, Smithereens, Smithfield Hall, Smoke Jazz &
+   Supper Club, So Good, Sobaya, Social 45, Society Billards & Bar,
+   Society Cafe, Soda Club, Sofia Pizza Shoppe, Sofia Wine Bar, Sofia's
+   of Little Italy, Sofrito, Soho Cigar Bar, Soho Diner, Soho Room,
+   Soho Sushi, Soho Thai, Sojourn Social, Soju Haus, Sol Maya
+   Restaurant, Soledad, Solid State Coffee, Soma Salads, Sombrero,
+   Sonnyboy, Soothr, Sophra Grill. DB-verified totals after this batch:
+   1,327 independent businesses (1,602 priced spots; 2,433 total
+   hand-checked spots including chains).
+   **Left for batch 115:** the 7 not-fully-resolved carryovers above
+   (Song Bo Yuan, Song E' Napule UWS, Song' E Napule, Sonnier & Castle,
+   Sonny's Pub, Soogil, Soom Soom), plus the DB slice continuing right
+   after "Sophra Grill" into the rest of the "SO-"/"SP-" names -- not
+   yet queried/researched. The status-recheck pile (Sidewalk Cafe,
+   Silver Apricot, Sip Coffee, Sip Sak from batch 113; Somtum Der NYC
+   from this batch) is also still open.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

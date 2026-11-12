@@ -5459,6 +5459,133 @@ PRICES: dict[str, int] = {
     # location. Slice, the cheapest confirmed menu item -- full pies run
     # $31.00-$48.00.
     "SLICEHAUS PIZZERIA": 600,
+    # West Village smash-burger counter (63 8th Avenue); confirmed
+    # single location. "The Classic" single smash burger, the cheapest
+    # confirmed menu item.
+    "SMACKING BURGER": 649,
+    # Food-hall stall inside Olly Olly Market (601 West 26th Street);
+    # confirmed single location. Cheeseburger, the cheapest confirmed
+    # menu item.
+    "SMILE BURGER": 899,
+    # Lower East Side cafe (138 Ludlow Street); confirmed single
+    # location. Classic butter croissant, the cheapest confirmed menu
+    # item.
+    "SMILEY COFFEE": 600,
+    # East Village spot (414 East 9th Street); confirmed single
+    # location, Michelin-listed. Bean & shrimp, the cheapest confirmed
+    # main.
+    "SMITHEREENS": 2400,
+    # Chelsea gastropub (138 West 25th Street); confirmed single
+    # location. Classic burger, the cheapest confirmed menu item.
+    "SMITHFIELD HALL": 1700,
+    # Upper West Side jazz club/supper club (2751 Broadway); confirmed
+    # single physical venue -- the DB's "SMOKE" row at the same address
+    # is the same venue under a shorter second DOHMH registration, not a
+    # separate business, so it's priced once here under this name only.
+    # Slow roasted pork belly, the cheapest confirmed appetizer.
+    "SMOKE JAZZ & SUPPER CLUB": 1800,
+    # Bleecker Street cafe (197 Bleecker Street), also seen as "So Good
+    # Coffee"; confirmed single location. Egg and cheese on a house-made
+    # English muffin, the cheapest confirmed menu item.
+    "SO GOOD": 600,
+    # East Village soba spot since 1998 (229 East 9th Street); confirmed
+    # single location, Michelin Bib Gourmand. Zaru (cold soba), the
+    # cheapest confirmed menu item.
+    "SOBAYA": 1500,
+    # Hotel bistro inside the Sofitel New York (45 West 44th Street);
+    # confirmed single location -- a property-specific restaurant, not a
+    # chain. S45 burger, the cheapest confirmed menu item.
+    "SOCIAL 45": 3600,
+    # Flatiron billiards bar (10 East 21st Street); confirmed single
+    # location. Churros, the cheapest confirmed food item.
+    "SOCIETY BILLARDS & BAR": 1000,
+    # Cafe inside the Walker Hotel (52 West 13th Street); confirmed
+    # single location. Chickpea fries, the cheapest confirmed standalone
+    # food item.
+    "SOCIETY CAFE": 1300,
+    # East Village restaurant, part of the Overthrow Hospitality group
+    # (relocated from 155 to 95 Avenue B, same single business, not a
+    # second location); confirmed single location. Mezze maniche (vegan
+    # pasta), the cheapest confirmed menu item.
+    "SODA CLUB": 1800,
+    # Family-owned pizzeria since the 1950s (989 1st Avenue); confirmed
+    # single location. "Red" round pizza, the cheapest confirmed whole
+    # pie.
+    "SOFIA PIZZA SHOPPE": 2500,
+    # Wine bar since 2009 (242 East 50th Street); confirmed single
+    # location. Margherita pizza, the cheapest confirmed menu item.
+    "SOFIA WINE BAR": 2200,
+    # Little Italy restaurant (143 Mulberry Street); confirmed single
+    # location -- the owner's other, unrelated past restaurant has since
+    # closed. Margherita pizza, the cheapest confirmed menu item.
+    "SOFIA'S OF LITTLE ITALY": 1600,
+    # Harlem restaurant inside Riverbank State Park since 2007 (679
+    # Riverside Drive); confirmed single location. Pernil, the cheapest
+    # confirmed menu item.
+    "SOFRITO": 2200,
+    # SoHo lounge/bar, successor to Circa Tabac (32 Watts Street);
+    # confirmed single location. Flatbread pizza (mozzarella/pink vodka
+    # sauce), the cheapest confirmed food item.
+    "SOHO CIGAR BAR": 1700,
+    # Diner inside the Soho Grand Hotel (320 West Broadway); confirmed
+    # single location. Buttermilk pancakes, the cheapest confirmed menu
+    # item.
+    "SOHO DINER": 2100,
+    # SoHo bar (201/203 Spring Street, same address, normal variance);
+    # confirmed single location -- unrelated to the global "Soho House"
+    # private-club chain despite the similar name. Sliders (3 pc), the
+    # cheapest confirmed food item.
+    "SOHO ROOM": 1495,
+    # SoHo sushi spot (231 Sullivan Street); confirmed single location.
+    # Avocado roll, the cheapest confirmed menu item.
+    "SOHO SUSHI": 750,
+    # SoHo Thai spot (141 Grand Street); confirmed single location. Pad
+    # Thai, the cheapest confirmed menu item.
+    "SOHO THAI": 1900,
+    # Yorkville/UES restaurant (1708 2nd Avenue); confirmed single
+    # location -- an unrelated, separately-run restaurant nearby happens
+    # to share the plain "Sojourn" name, not the same business. Roasted
+    # beet salad, the cheapest confirmed food item.
+    "SOJOURN SOCIAL": 1700,
+    # Korean spot (315 5th Avenue); confirmed single location. Spicy
+    # rice cake with fried squid, the cheapest confirmed dish.
+    "SOJU HAUS": 1095,
+    # East Harlem Mexican diner (2061 2nd Avenue); confirmed single
+    # location -- a same-named "Sol Maya" in Whittier, CA is a
+    # Salvadoran pupuseria, a different cuisine/concept, judged an
+    # unrelated coincidence rather than a real chain. 2 eggs any style
+    # with meat, the cheapest confirmed typical-meal item.
+    "SOL MAYA RESTAURANT": 1199,
+    # Upper East Side Mexican spot (1825 2nd Avenue); confirmed single
+    # location -- the chef's other restaurants (El Fish, Toloache,
+    # Tacuba, La Chula) are separate, unrelated concepts, not Soledad
+    # locations. Albondigas, the cheapest confirmed menu item.
+    "SOLEDAD": 2200,
+    # Upper West Side cafe (104 West 71st Street); confirmed single
+    # location -- a cross-listed Jersey City "Solid State Coffee" in
+    # some directories is judged a listing error, not a real second
+    # site. Scrambled State sando, the cheapest confirmed menu item.
+    "SOLID STATE COFFEE": 1300,
+    # Chelsea salad counter (520 8th Avenue); confirmed single location.
+    # Create-your-own salad (base price), the cheapest confirmed menu
+    # item.
+    "SOMA SALADS": 1200,
+    # Hell's Kitchen Mexican spot since 1983 (303 West 48th Street);
+    # confirmed single location -- other same-named "Sombrero" spots
+    # found elsewhere (Nanuet, LES, Hasbrouck Heights) are confirmed
+    # separate, unrelated businesses. Elote de feria, the cheapest
+    # confirmed item.
+    "SOMBRERO": 1000,
+    # Lower East Side spot (65 Rivington Street); confirmed single
+    # location. "A Proper Aussie Pie," the cheapest confirmed menu item.
+    "SONNYBOY": 2500,
+    # East Village Thai spot (204 East 13th Street); confirmed single
+    # location. Had Yai chicken, the cheapest confirmed small-bite item.
+    "SOOTHR": 1400,
+    # Murray Hill Turkish spot (535 3rd Avenue); confirmed single
+    # location. Adana kebab (wrap or with home bread), the cheapest
+    # confirmed menu item.
+    "SOPHRA GRILL": 1350,
 }
 
 
