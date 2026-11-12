@@ -4816,6 +4816,171 @@ PRICES: dict[str, int] = {
     # confirmed single location. Slippery sliders, a confirmed menu
     # item.
     "ROCHELLE'S / 205 CLUB": 400,
+    # West Village pizzeria (304 West 14th Street); confirmed single
+    # location. Garlic knots with marinara sauce, a confirmed menu item.
+    "ROSETTA PIZZA": 350,
+    # Rosie Dunn's Victorian Pub (729 3rd Avenue); part of a small bar
+    # group (with Bayard's/Niall's) but each a distinct single-site
+    # concept, not a duplicated "Rosie Dunn's" brand; confirmed single
+    # location. Bowl of hot chilli, a confirmed menu item.
+    "ROSIE DUNN": 1075,
+    # Midtown Irish bar (148 West 51st Street); confirmed single
+    # location. Caesar salad, a confirmed menu item.
+    "ROSIE O'GRADY'S": 1395,
+    # LES Mexican restaurant (29 East 2nd Street, Marc Meyer group, not
+    # a duplicated "Rosie's" brand); confirmed single location.
+    # Picadillo taco, a confirmed menu item.
+    "ROSIE'S": 400,
+    # UWS pizzeria (1385 Broadway); confirmed single location. Plain
+    # cheese slice, a confirmed menu item.
+    "ROSIE'S KOSHER PIZZA": 415,
+    # East Village bar (127 East 7th Street); confirmed single
+    # location. Empanadas (2), a confirmed menu item.
+    "ROSSO BAR": 1875,
+    # UES Mexican restaurant (1907 Lexington Avenue); confirmed single
+    # location. Pescuezos de pollo (chicken neck, 5pc), a confirmed menu
+    # item.
+    "ROSTICERIA Y TORTILLERIA LUPITA": 800,
+    # UWS Indian food cart/stand (992 Amsterdam Avenue); confirmed
+    # single location. Masala unda frankie, a confirmed menu item.
+    "ROTI ROLL / SUITE": 400,
+    # Time Out Market Union Square stall (124 East 14th Street);
+    # confirmed single location, no other locations found. Weekday
+    # lunch special (roasted chicken sandwich), a confirmed menu item.
+    "ROTISSERIE HAUS": 1400,
+    # FiDi BBQ restaurant (Route 66 Smokehouse, 79 Pearl Street);
+    # confirmed single location. Hand-cut fries, a confirmed menu item.
+    "ROUTE 66 AMERICAN BBQ": 600,
+    # Midtown steakhouse (1 East 35th Street); confirmed single
+    # location. Mixed green salad, a confirmed menu item.
+    "ROYAL 35 STEAK HOUSE": 1800,
+    # UWS coffee shop (2263 Broadway); confirmed single location. Green
+    # ice tea, a confirmed menu item.
+    "ROYAL COFFEE": 375,
+    # Chinatown seafood restaurant (103 Mott Street, Royal Seafood
+    # Restaurant); confirmed single location. Shrimp dumpling, a
+    # confirmed menu item.
+    "ROYAL SEAFOOD CAFE": 600,
+    # LES bar (Royale, 157 Avenue C); confirmed single location. "The
+    # Royale" burger, a confirmed menu item.
+    "ROYALE": 750,
+    # Hell's Kitchen bar/venue (244 West 54th Street); not connected to
+    # the Chicago-based "RPM Italian/Steak" restaurant group despite the
+    # name similarity; confirmed single location. Dumplings (pork or
+    # veggie), a confirmed menu item.
+    "RPM UNDERGROUND": 1000,
+    # Hard Rock Hotel NY rooftop bar (RT60 Rooftop, 159 West 48th
+    # Street); confirmed single location. Queso cheesecake, a confirmed
+    # menu item.
+    "RT 60": 1800,
+    # Hell's Kitchen bar (627 9th Avenue); confirmed single location.
+    # Rudy's Blonde draft beer, the cheapest confirmable price point, a
+    # confirmed menu item.
+    "RUDY'S BAR & GRILL": 250,
+    # East Village wine bar (125 East 7th Street); confirmed single
+    # location. Pickles & olives, a confirmed menu item.
+    "RUFFIAN WINE BAR": 800,
+    # LES bar (54 Eldridge Street); confirmed single location. Cold
+    # brew, a confirmed menu item.
+    "RULE 257": 625,
+    # Hell's Kitchen bar (933 8th Avenue); confirmed single location.
+    # Soup du jour, a confirmed menu item.
+    "RUMOURS": 595,
+    # LES nightclub (249 Eldridge Street); confirmed single location.
+    # Water, the cheapest confirmable priced item (no food menu found).
+    "RUMPUS ROOM": 500,
+    # Midtown Russian restaurant (256 West 52nd Street); confirmed
+    # single location. Pirozhok, a confirmed menu item.
+    "RUSSIAN SAMOVAR": 800,
+    # Midtown Russian restaurant/bar (265 West 52nd Street); confirmed
+    # single location. Assorted pirozhki, a confirmed menu item.
+    "RUSSIAN VODKA ROOM": 850,
+    # Inwood sandwich shop (255 Dyckman Street); confirmed single
+    # location. Thai crispy chicken sandwich, a confirmed menu item.
+    "RUSTICO CRAFT SANDWICHES": 1199,
+    # FiDi Irish pub (28 Cliff Street); confirmed single location. Soup
+    # of the day, a confirmed menu item.
+    "RYAN MAGUIRE'S": 895,
+    # UES Irish bar (350 East 85th Street); confirmed single location.
+    # "The Stoney" (shepherd's pie), a confirmed menu item.
+    "RYAN'S DAUGHTER": 1000,
+    # East Village restaurant (309 East 5th Street); confirmed single
+    # location. Weekday lunch menu, a confirmed menu item.
+    "RYNN": 1500,
+    # Park Slope-adjacent-sounding but Manhattan sandwich shop (174 5th
+    # Avenue, dba Eisenberg's Sandwich Shop); confirmed single location.
+    # Pickles side, a confirmed menu item.
+    "S & P LUNCH": 500,
+    # Chinatown cafe (85 Eldridge Street); confirmed single location.
+    # Toast with butter, a confirmed menu item.
+    "S. WAN CAFE": 100,
+    # Midtown restaurant (241 West 51st Street); confirmed single
+    # location. Naan, a confirmed menu item.
+    "SAAR": 500,
+    # Flatiron Thai restaurant (432 Park Avenue South); confirmed single
+    # location. Thung tong, a confirmed menu item.
+    "SABAI": 1400,
+    # UES restaurant (1330 3rd Avenue); confirmed single location.
+    # Smoked trout, a confirmed menu item.
+    "SABLE'S": 1400,
+    # Inwood restaurant (143 Sherman Avenue); confirmed single location.
+    # Garlic mashed potato, a confirmed menu item.
+    "SABOR TROPICAL": 400,
+    # Hell's Kitchen pizzeria (819 9th Avenue); confirmed single
+    # location. Garlic knots, a confirmed menu item.
+    "SACCO PIZZA": 100,
+    # UES restaurant (713 2nd Avenue); confirmed single location. Miso
+    # soup, a confirmed menu item.
+    "SACHI ASIAN BISTRO I": 300,
+    # Seaport bakery (19 Fulton Street); confirmed single location.
+    # Housemade sourdough, a confirmed menu item.
+    "SADIE'S": 500,
+    # Washington Heights restaurant (55 Saint Nicholas Avenue); confirmed
+    # single location. Sambusa, a confirmed menu item.
+    "SAFARI": 1050,
+    # Flatiron restaurant (4 West 22nd Street); confirmed single
+    # location. Calamari, a confirmed menu item.
+    "SAGAPONACK": 1500,
+    # Washington Heights restaurant (829 West 181st Street); confirmed
+    # single location. Extra bread, the cheapest confirmable price
+    # point, a confirmed menu item.
+    "SAGGIO": 200,
+    # East Village Middle Eastern restaurant (184 1st Avenue); confirmed
+    # single location. Feta cheese pie, a confirmed menu item.
+    "SAHARA EAST": 695,
+    # UES Turkish restaurant (513 2nd Avenue); confirmed single
+    # location. Hummus, a confirmed menu item.
+    "SAHARA'S TURKISH CUISINE": 1195,
+    # Murray Hill restaurant (104 Lexington Avenue); confirmed single
+    # location. Raita, a confirmed menu item.
+    "SAHIB": 620,
+    # Murray Hill coffee shop (108 East 31st Street); confirmed single
+    # location. Americano, a confirmed menu item.
+    "SAHOLA COFFEE SHOP": 455,
+    # Theater District Thai restaurant (SaiTong Thai, 244 West 48th
+    # Street); confirmed single location. Pad Thai, a confirmed menu
+    # item.
+    "SAI TONG": 1800,
+    # LES Vietnamese restaurant (172 Orchard Street); confirmed single
+    # location. Water spinach, a confirmed menu item.
+    "SAIGON SOCIAL": 1400,
+    # LES Vietnamese sandwich shop (369 Broome Street); confirmed single
+    # location, distinct from the already-priced "Saigon Shack" chain.
+    # Shrimp summer rolls, a confirmed menu item.
+    "SAIGON VIETNAMESE SANDWICH DELI": 1000,
+    # UWS Vietnamese restaurant (935 Columbus Avenue); confirmed single
+    # location. Grilled lemongrass pork shoulder banh mi, a confirmed
+    # menu item.
+    "SAIGUETTE": 1200,
+    # Harlem Senegalese restaurant (381 Lenox Avenue); confirmed single
+    # location. Shawarma, a confirmed menu item.
+    "SAINT LOUIS KEUR YAYOU DARA": 1200,
+    # Hell's Kitchen lounge (626B 10th Avenue); confirmed single
+    # location. "Saint Wings," a confirmed menu item.
+    "SAINT RESTO-LOUNGE": 2600,
+    # West Village restaurant (340 Bleecker Street); confirmed single
+    # location. Olive oil cake, a confirmed menu item.
+    "SAINT THEO'S": 1600,
 }
 
 

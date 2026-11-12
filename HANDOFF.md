@@ -1866,8 +1866,42 @@ unverified surface:
    Riu Plaza Manhattan Times Square hotel's two dining-concept rows had
    no confirmable price and were both skipped. DB-verified totals after
    this batch: 1,121 independent businesses (1,396 priced spots).
-   **Left for batch 109:** the DB slice starting after "Rosen's Cafe"
-   into the rest of the "RO-" names -- not yet queried/researched.
+   **Batch 109 covered "Rosetta Bakery" through "Saint Theo's," pricing
+   50 of 84 candidates.** Caught the research fork's own summary count
+   being wrong -- it claimed "56 priced / 28 skip" but its itemized
+   84-line report actually works out to 50 priced / 34 skipped, found
+   only by re-tallying the list by hand; every individual verdict in
+   the list was correct, the fork just added its own total wrong.
+   9 confirmed real chains (skipped): "Rosetta Bakery" (3 Manhattan
+   rows in this batch alone, plus a Bryant Park kiosk implying more),
+   "Rowdy Rooster" (Unapologetic Foods group, 2 Manhattan rows),
+   "Ruby's Cafe" ("Little Ruby's" brand, 2 Manhattan rows in this
+   batch plus others), "Royal Napoli Pizza" (2nd location confirmed at
+   712 9th Ave), "Saba's Pizza" (2nd location at 1217 Lexington Ave),
+   "Sabba's Chicken" (Westchester + Bronx locations also confirmed),
+   "Sabor a Mexico" (explicitly "I"/"II," both in this batch),
+   "Sadelle's" (Major Food Group, multi-city/international), "Saint
+   Ambroeus Cafe at Sotheby's" (Sant Ambroeus brand, 5+ other NYC
+   locations). "Sahadi's" (Pier 57 kiosk of the Brooklyn Heights
+   grocer) turned out closed at that location anyway, so the
+   chain-vs-closure question was moot -- skipped. 4 confirmed-closed
+   (skipped): Rotiss, Round K, Rowland's Bar and Grill, S'Aimer NYC.
+   4 not-a-public-restaurant skips: Royal Bank of Canada "For the
+   World" (corporate cafeteria), Rudin - 3TS Cafe (office tenant
+   amenity), RX30 (gym/fitness brand, smoothie bar not a restaurant),
+   Russian Turkish Baths (bathhouse with ancillary cafe). 1 new
+   skip ground: S'mores N'More, a seasonal Bryant Park Winter Village
+   kiosk, not a fixed-address year-round restaurant. 2 unconfirmed-
+   identity skips, same caution as Revive/Roscioli: Rowe Studios
+   Lounge (no standalone public menu confirmed), RPM (address now
+   reads as "The Broome," no current "RPM" found there). 8 skipped for
+   no confirmable per-item price: Rossa Cafe, Rossini's, Rothschild
+   TLV, Rubby Pizzeria, Rudraks Fine Indian Cuisine, Sadie's Ward,
+   Saga (tasting-menu-only, same ground as Muje/Mitani/Mori/Que Rico),
+   S & P Cafe and Grill. DB-verified totals after this batch: 1,171
+   independent businesses (1,446 priced spots).
+   **Left for batch 110:** the DB slice starting after "Saint Theo's"
+   into the rest of the "SA-" names -- not yet queried/researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
