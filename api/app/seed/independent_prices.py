@@ -4981,6 +4981,130 @@ PRICES: dict[str, int] = {
     # West Village restaurant (340 Bleecker Street); confirmed single
     # location. Olive oil cake, a confirmed menu item.
     "SAINT THEO'S": 1600,
+    # Murray Hill Japanese restaurant (Sakagura, 211 East 43rd Street,
+    # DOHMH-listed with a "kiosk" suffix); confirmed single NYC
+    # location (identically-named restaurants abroad share no common
+    # ownership). Miso soup, a confirmed menu item.
+    "SAKAGURA, KIOSK": 300,
+    # FiDi sushi/poke restaurant (47 Broadway); confirmed single
+    # location. "Wall Street Roll" (signature roll), a confirmed menu
+    # item.
+    "SAKARA SUSHI & POKE (STD 5)": 1700,
+    # East Village sake bar (opened 1993, 240 East 9th Street);
+    # confirmed single location. Lychee fruit bowl, a confirmed menu
+    # item.
+    "SAKE BAR DECIBEL": 500,
+    # East Village sake bar (since 2004, 202 East 7th Street); confirmed
+    # single location. Miso soup, a confirmed menu item.
+    "SAKE BAR SATSKO": 350,
+    # Chinatown restaurant (273 Mott Street); confirmed single
+    # location. Fish cake, a confirmed menu item.
+    "SAKURA SUSHI AND THAI": 825,
+    # UWS pizzeria (since 1959, 2671 Broadway); confirmed single
+    # location. A soda, the cheapest confirmable price point, a
+    # confirmed menu item.
+    "SAL & CARMINE PIZZA": 95,
+    # UWS Thai restaurant (307 Amsterdam Avenue); confirmed single
+    # location. Papaya salad, a confirmed menu item.
+    "SALA THAI": 1400,
+    # LES market stall (Essex Market, 88 Essex Street); confirmed
+    # single location. Build-your-own bowl/wrap, a confirmed menu item.
+    "SALAD DON": 1100,
+    # West Village restaurant (104 W. 13th Street); confirmed single
+    # location. Lentil soup, a confirmed menu item.
+    "SALAM": 500,
+    # Chelsea restaurant (136 9th Avenue); confirmed single location.
+    # Pan tumaca, a confirmed menu item.
+    "SALINAS": 1400,
+    # East Village restaurant (351 East 12th Street); confirmed single
+    # location. Lentil soup, a confirmed menu item.
+    "SALMA": 950,
+    # NoHo restaurant (177 Lafayette Street); confirmed single
+    # location. Edamame, a confirmed menu item.
+    "SALMON NOODLE 3.0": 500,
+    # Garment District restaurant (139 West 33rd Street); confirmed
+    # single location. Naan, a confirmed menu item.
+    "SALT AND PEPPER RESTAURANT & CAFE": 150,
+    # West Village restaurant (280 Bleecker Street); confirmed single
+    # location. A soda, the cheapest confirmable price point, a
+    # confirmed menu item.
+    "SALT HANK'S": 500,
+    # Chelsea Italian deli/restaurant combo (378 8th Avenue); confirmed
+    # single location (the "Birricchino" sister concept named in the
+    # same DOHMH row is a separate address under the same owners, not a
+    # repeat of this location). Italian combo sandwich, a confirmed
+    # menu item.
+    "SALUMERIA BEILLESE, BIRICCHINO REST": 1100,
+    # FiDi Chinese BBQ restaurant (88 Fulton Street); confirmed single
+    # location. "One Meat Over Rice," a confirmed menu item.
+    "SAM PING'S CHINESE BBQ": 899,
+    # UES Korean restaurant (517 2nd Avenue); confirmed single
+    # location. Korean fried chicken, a confirmed menu item.
+    "SAM SUNNY": 1500,
+    # Little Italy deli (30 Mulberry Street); confirmed single
+    # location. Breakfast Special B4 (2 eggs, turkey bacon & cheese on
+    # a roll), a confirmed menu item.
+    "SAM'S DELI": 325,
+    # LES dessert shop (37B Orchard Street); confirmed single location.
+    # Fried Oreos (6), a confirmed menu item.
+    "SAM'S FRIED ICE CREAM": 500,
+    # Murray Hill restaurant (132 East 39th Street); confirmed single
+    # location. Stracciatella soup, a confirmed menu item.
+    "SAM'S PLACE": 1000,
+    # Theater District pizzeria (370 West 51st Street); confirmed
+    # single location. "Corn to be Wild" pizza, a confirmed menu item.
+    "SAMA'ZA": 2400,
+    # LES Middle Eastern restaurant (190 Orchard Street); confirmed
+    # single location. Muhammara dip, a confirmed menu item.
+    "SAMI & SUSU": 1000,
+    # LES Romanian steakhouse (112 Stanton Street); confirmed single
+    # location. A small Romanian appetizer (chopped liver/kishka), a
+    # confirmed menu item.
+    "SAMMY'S ROUMANIAN STEAKHOUSE": 695,
+    # East Harlem pizzeria (150 East 116th Street); confirmed single
+    # location. A slice of pizza, a confirmed menu item.
+    "SAMS FAMOUS PIZZA": 385,
+    # Hell's Kitchen Thai restaurant (480 9th Avenue); confirmed single
+    # location. Lunch-special Pad Thai, a confirmed menu item.
+    "SAMSAEN RESTAURANT": 1700,
+    # LES bar (247 Eldridge Street); confirmed single location. A
+    # margarita, the cheapest confirmable price point, a confirmed menu
+    # item.
+    "SAN ANTONIOS": 800,
+    # SoHo Italian restaurant (90 Thompson Street); confirmed single
+    # location. "Biscotti San Carlo," a confirmed menu item.
+    "SAN CARLO OSTERIA PIEMONTE": 1200,
+    # Midtown Italian restaurant (18 East 54th Street); confirmed
+    # single location. Fegatini di pollo (chicken livers), a confirmed
+    # menu item.
+    "SAN PIETRO": 3400,
+    # Grand Central Terminal food stall (89 East 42nd Street); confirmed
+    # single location. Brown sugar bubble tea, a confirmed menu item.
+    "SAN WEI": 699,
+    # Hilton Fashion District rooftop restaurant (152 West 26th
+    # Street); confirmed single location (a same-hotel sister concept
+    # under a different name is a separate brand, not a repeat).
+    # Traditional margherita pinsa pizza, a confirmed menu item.
+    "SANDBAR ROOFTOP": 1400,
+    # UES Italian restaurant (322 East 86th Street); confirmed single
+    # location. Suppli, a confirmed menu item.
+    "SANDRO'S": 1800,
+    # East Village restaurant (167 1st Avenue); confirmed single
+    # location. Tornado potato, a confirmed menu item.
+    "SANKU MAOTS'AI": 595,
+    # UWS Mexican restaurant (40+ years, 73 West 71st Street); confirmed
+    # single location. Esquites, a confirmed menu item.
+    "SANTA FE": 1100,
+    # Greenwich Village udon restaurant (31 West 4th Street); confirmed
+    # single location. Kake udon (base price), a confirmed menu item.
+    "SANUKI UDON": 695,
+    # Chelsea omakase restaurant (228 West 18th Street); confirmed
+    # single location. Omakase prix fixe, the only pricing format
+    # offered, a confirmed menu item.
+    "SANYUU WEST": 8700,
+    # East Village Vietnamese restaurant (203 1st Avenue); confirmed
+    # single location. Pho ga, a confirmed menu item.
+    "SAO MAI": 900,
 }
 
 

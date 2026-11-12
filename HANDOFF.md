@@ -1900,8 +1900,35 @@ unverified surface:
    Saga (tasting-menu-only, same ground as Muje/Mitani/Mori/Que Rico),
    S & P Cafe and Grill. DB-verified totals after this batch: 1,171
    independent businesses (1,446 priced spots).
-   **Left for batch 110:** the DB slice starting after "Saint Theo's"
-   into the rest of the "SA-" names -- not yet queried/researched.
+   **Batch 110 covered "Saint Tuesday" through "Sao Mai," pricing 36
+   of 89 candidates.** Confirmed the flagged "Sant Ambroeus" cluster
+   (6 rows) is the same chain as "Saint Ambroeus Cafe at Sotheby's,"
+   already skipped in batch 109 -- 7 rows of that brand now known
+   across both batches. 8 more confirmed chains, each spanning rows
+   outside this batch too: Sakura of Japan (2nd FiDi row), Salad Box
+   (international chain, also independently closed), Salento/Salento
+   Colombian Cafe (2 rows), Salt & Straw (2 rows, national chain),
+   Saltwater Coffee (3 Manhattan rows total), Salumeria Rosi (2nd
+   location), Salvatore's NY Pizza (Bronx location), Sam Woo Jung
+   (Korean chain since 1963, NYC its first location abroad). 8 more
+   confirmed chains entirely within this batch's own candidate slice:
+   Salswee (2 rows), San Babila/San Babila Cafe (2 rows), San Loco
+   (2nd location), San Matteo/San Matteo Pizzeria E Cucina (2 rows),
+   San Vicente West Village (private-club chain, also CA locations),
+   Sandwell (3 rows), Sanmiwago (3 rows), Santo Taco (3 rows). 1
+   not-a-public-restaurant skip: Sandbar Concession, a Broadway
+   theater concession stand (distinct from the separately-registered,
+   genuinely public "Sandbar Rooftop," priced individually). 1 new
+   skip-ground variant: "Saint Tuesday / Mostrador NYC / The Flower
+   Shop" bundles three distinct concepts under one DOHMH row, too
+   ambiguous to price under any single identity. 1 not-a-restaurant
+   (Samuel Friedman Theatre), 1 confirmed-closed (Salud SoHo), 1
+   catering-only skip (Salsa Catering, bulk/per-tray pricing with a
+   25-guest minimum), and 17 more skipped for no confirmable per-item
+   price. DB-verified totals after this batch: 1,207 independent
+   businesses (1,482 priced spots).
+   **Left for batch 111:** the DB slice starting after "Sao Mai" into
+   the rest of the "SA-"/"SE-" names -- not yet queried/researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
