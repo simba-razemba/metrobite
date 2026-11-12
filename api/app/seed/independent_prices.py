@@ -4646,6 +4646,176 @@ PRICES: dict[str, int] = {
     # confirmed single location. Crinkle-cut fries, a confirmed menu
     # item.
     "REVELIE LUNCHEONETTE": 600,
+    # Meatpacking District rooftop restaurant inside the RH (Restoration
+    # Hardware) flagship store, doing business as "RH Rooftop
+    # Restaurant" (9 9th Avenue); confirmed single location. French
+    # fries, a confirmed menu item.
+    "RH F&B MEATPACKING": 1100,
+    # East Village Neapolitan pizzeria (48 East 12th Street); confirmed
+    # single location since 2013. Marinara pizza (whole pie, no by-the-
+    # slice option), a confirmed menu item.
+    "RIBALTA": 1900,
+    # East Village restaurant (334 East 9th Street); confirmed single
+    # location. Signature claypot dish, a confirmed menu item.
+    "RICE BIRD": 2199,
+    # SoHo Korean restaurant (204 Spring Street); confirmed single
+    # location. Tofu bite set, a confirmed menu item.
+    "RICE KITCHEN": 1200,
+    # Hell's Kitchen Brazilian restaurant (688 10th Avenue); confirmed
+    # single location. Pao de queijo (Brazilian cheese puffs), a
+    # confirmed menu item.
+    "RICE X BEANS": 1300,
+    # Midtown East bagel shop (238 Madison Avenue); confirmed single
+    # location. A bagel, a confirmed menu item.
+    "RICO BAGEL": 325,
+    # Tribeca market/restaurant (227 West Broadway); confirmed single
+    # location. Half roasted chicken, a confirmed menu item.
+    "RIGOR HILL MARKET": 2400,
+    # Washington Heights Dominican restaurant, doing business as "El
+    # Rinconcito Serie 56" (1650 Saint Nicholas Avenue); confirmed single
+    # location. Especial del dia (rice, stewed chicken, beans, soda or
+    # water), a confirmed menu item.
+    "RINCONCITO SERIE 56 RESTAURANT": 1095,
+    # SoHo restaurant (14 Spring Street); confirmed single location.
+    # Avocado toast, a confirmed menu item.
+    "RINTINTIN": 1000,
+    # Hell's Kitchen 21+ drag-brunch venue (859 9th Avenue); confirmed
+    # single location. Basic drink package, the cheapest confirmed price
+    # point (food items all start at $30).
+    "RISE BAR": 2900,
+    # East Village Italian risotto restaurant (309 East 5th Street);
+    # confirmed single location. Trio bruschetta di riso, a confirmed
+    # menu item.
+    "RISOTTERIA MELOTTI": 1700,
+    # Harlem Italian restaurant (196 Lenox Avenue); confirmed single
+    # location, no other same-named Manhattan restaurant found (a
+    # same-named bakery brand exists in Brooklyn, outside this project's
+    # scope). Tiramisu, a confirmed menu item.
+    "RISTORANTE SETTEPANI": 1250,
+    # SoHo gelato shop (195 Spring Street); confirmed single Manhattan
+    # location, no second Manhattan location confirmed despite this
+    # being an Italian gelato brand with outlets elsewhere. A bottle of
+    # still water, the only officially listed menu price found (no
+    # itemized gelato-cup price could be sourced).
+    "RIVARENO GELATO": 350,
+    # UWS Thai restaurant, doing business as "River Thai & Beyond" (1766
+    # Amsterdam Avenue); confirmed single location. Crab rangoon, a
+    # confirmed menu item.
+    "RIVER THAI & BEYOND": 800,
+    # Kips Bay restaurant from chef Tom Colicchio (450 East 29th Street);
+    # confirmed single location. Butternut squash maple soup, a
+    # confirmed menu item.
+    "RIVERPARK": 1800,
+    # West Village pizzeria (501 Hudson Street); confirmed single
+    # Manhattan DB row under this exact name -- no "Rivoli Pizza"
+    # original location could be confirmed elsewhere despite the "II" in
+    # the name. Beef patty, a confirmed menu item.
+    "RIVOLI PIZZA II": 350,
+    # Murray Hill coffee shop (250 East 40th Street); confirmed single
+    # Manhattan location. Coconut coffee cloud, a confirmed menu item.
+    "ROAST": 850,
+    # LES coffee shop (81 Orchard Street); its only other Manhattan
+    # location (75 Greenwich Avenue, West Village) is confirmed closed
+    # after its 10-year lease ended, leaving this as the brand's sole
+    # active Manhattan location. Small coffee, a confirmed menu item.
+    "ROASTING PLANT COFFEE": 200,
+    # Restaurant inside the Museum of Arts and Design (2 Columbus
+    # Circle), doing business as "Robert"; confirmed a genuine
+    # public-access restaurant, not a members-only museum amenity.
+    # Challah French toast, a confirmed menu item.
+    "ROBERT": 1900,
+    # Diamond District kosher espresso bar (50 West 47th Street);
+    # confirmed single location. Espresso, a confirmed menu item.
+    "ROBUSTA ESPRESSO BAR": 245,
+    # Hell's Kitchen pizzeria (148 8th Avenue), owned by Nicola "Nick"
+    # Accardi (also of Cola's); confirmed unrelated to the separately-
+    # owned "Rocco's Steakhouse"/"Rocco Steakhouse" 2-location chain
+    # researched in this same batch. Cheese slice, a confirmed menu
+    # item.
+    "ROCCO'S PIZZA": 350,
+    # West Village gay bar (185 Christopher Street); confirmed single
+    # location. "Trio of balls" (meatballs), a confirmed menu item.
+    "ROCKBAR": 500,
+    # East Village izakaya (351 East 14th Street); confirmed single
+    # location. Gobo chips, a confirmed menu item.
+    "ROCKMEISHA": 700,
+    # UES pizzeria (607 2nd Avenue); confirmed single active Manhattan
+    # location despite the "II" in the name. Mozzarella sticks, a
+    # confirmed menu item.
+    "ROCKY'S PIZZERIA & RESTAURANT II": 895,
+    # West Village restaurant (1 Perry Street), part of the Casa Nela
+    # restaurant group (same group as the skipped "Rosemary's" chain
+    # researched this batch) but confirmed itself a single-location
+    # concept, unlike Rosemary's. Meatballs, a confirmed menu item.
+    "ROEY'S": 1700,
+    # LES restaurant (67 Clinton Street); confirmed single location.
+    # Sushi rice, a confirmed menu item.
+    "ROKU NANA": 500,
+    # Gramercy German restaurant (281 3rd Avenue); confirmed single
+    # location. Chicken soup (tied with French onion soup), a confirmed
+    # menu item.
+    "ROLF'S": 1000,
+    # Koreatown restaurant inside Food Gallery 32 (11 West 32nd Street);
+    # confirmed single location. Avocado roll (tied with California
+    # roll), a confirmed menu item.
+    "ROLL & KATSU KITCHEN": 550,
+    # Hell's Kitchen Colombian coffee shop, doing business as "Romeo and
+    # Juliet Colombian Coffee" (555 West 42nd Street); confirmed single
+    # location. Pan de queso, a confirmed menu item.
+    "ROMEO & JULIET COFFEE HOUSE": 410,
+    # East Village cocktail bar (118 Saint Marks Place); confirmed single
+    # location. Tater tots, a confirmed menu item.
+    "ROMEO'S": 1000,
+    # LES/Chinatown-border Fujianese restaurant (38 Eldridge Street);
+    # confirmed single location. Oxtail noodle soup, a confirmed menu
+    # item.
+    "RONG HANG RESTAURANT": 600,
+    # UWS wellness cafe, doing business as "BeFit Clubhaus" (2681
+    # Broadway); confirmed single location. Loose leaf tea, a confirmed
+    # menu item.
+    "ROOT OF ALL HEALTH": 500,
+    # Chelsea pizzeria, a Chicago-area chain with locations in multiple
+    # cities but only this one active Manhattan location, confirmed
+    # eligible per the Manhattan-only-scope convention. Mozzarella
+    # sticks, a confirmed menu item.
+    "ROSATI'S PIZZA": 900,
+    # Midtown East bakery/cafe inside Dover Street Market (160 Lexington
+    # Avenue); confirmed single Manhattan location -- the Rose Bakery
+    # brand is based in Paris/London, no second Manhattan location found.
+    # House-made yogurt (tied with a scone), a confirmed menu item.
+    "ROSE BAKERY": 400,
+    # Midtown pizzeria inside 1 Penn Plaza; confirmed single location.
+    # Cheese slice, a confirmed menu item.
+    "ROSE PIZZA": 399,
+    # West Village florist/cafe combo (7 Greenwich Avenue); confirmed
+    # single location. CocoJune vegan yogurt, a confirmed menu item.
+    "ROSECRANS": 375,
+    # LES dessert shop (137 Avenue A); confirmed single location. Orange
+    # cream amazake, a confirmed menu item.
+    "ROSELLA": 900,
+    # FiDi pizzeria (164 William Street); confirmed single location.
+    # Garlic knots (4 pieces), a confirmed menu item.
+    "ROSELLA'S PIZZERIA": 420,
+    # Garment District adult-entertainment venue/steakhouse (50 West 33rd
+    # Street); confirmed a real food menu exists alongside the
+    # entertainment format; one Manhattan location, a small national
+    # "Rick's" chain but in-scope per the Manhattan-only-scope
+    # convention. Prix-fixe lunch menu, a confirmed menu item.
+    "RICK'S CABARET": 1500,
+    # Times Square hotel (Hotel Riu Plaza New York Times Square, 305 West
+    # 46th Street) combining its "Fashion Bar & Kitchen" and grab-and-go
+    # concepts in one DOHMH row; confirmed single location (a second
+    # DOHMH row for the same hotel's "Theatre Buffet" concept exists
+    # too, outside this batch's alphabetical range -- left for a future
+    # batch). Three-course lunch special, a confirmed menu item.
+    "RIU PLAZA (Fashion Bar & Kitchen, Grab & Go)": 1250,
+    # LES bar/restaurant, doing business as "Rochelle's" at an address
+    # commonly cited as 205 Chrystie Street (close enough to this DOHMH
+    # row's 19 Stanton Street registration to be normal source variance
+    # in the same block/building complex, not a wrong-business risk);
+    # confirmed single location. Slippery sliders, a confirmed menu
+    # item.
+    "ROCHELLE'S / 205 CLUB": 400,
 }
 
 

@@ -1829,9 +1829,45 @@ unverified surface:
    to exist at all under that name at that address (Revive). DB-verified
    totals after this batch: 1,080 independent businesses (1,355 priced
    spots).
-   **Left for batch 108:** "Rex" was the last "RE-" name in this slice --
-   query `name > 'REX'` to move into the "RI-" names, not yet
-   queried/researched.
+   **Batch 108 covered "RH-" through "Rosen's Cafe," pricing 41 of 80
+   candidates.** Caught two names the research fork's report never
+   addressed -- "Riverside Cafe" was in the fork's prompt but never
+   answered, "Rochelle's / 205 Club" was accidentally left out of the
+   prompt in the first place -- only found by cross-checking the
+   finished report against the original 80-name DB query; both were
+   then researched directly (Riverside Cafe is an Aramark-operated
+   Interchurch Center cafeteria, skipped per the corporate-cafeteria
+   ground; Rochelle's / 205 Club had a real priceable menu, priced).
+   The big find: "Roma Pizza" (5 Manhattan rows) turned out to have 7+
+   Manhattan locations per its own site, romapizzanyc.com, which also
+   explicitly names four "sister restaurant brands" under different
+   storefront names -- two of which, "Romano Pizza" and "Roma Pizzeria
+   & Restaurant," are also in this DB; all 7 rows skipped as one
+   group. Other confirmed real chains (skipped): "Rocco's Steakhouse"/
+   "Rocco Steakhouse" (2 Manhattan rows, same owners, former Wolfgang's
+   Steakhouse operators -- the separately-owned "Rocco's Pizza" was
+   priced individually); "Rosemary's" (2 Manhattan rows, Casa Nela
+   group -- the same group's single-location "Roey's" was priced
+   individually); "Rokstar Chicken" (2 Manhattan rows); "Rosa's Pizza"
+   (confirmed the same family brand as a second Manhattan row found
+   during this batch's near-duplicate sweep); "Rice to Riches" (2
+   Manhattan rows); "Rhythm Zero" (2 Manhattan rows). Two duplicate
+   DOHMH registrations for single physical businesses: "Romer Hell's
+   Kitchen"/"Romer's Hell's Kitchen Hotel" (851 8th Ave, same hotel,
+   neither priceable with a confirmable exact item so both skipped);
+   "Rita's"/"Ritas" (756 9th Ave, same now-closed restaurant). One
+   business the coordinator's own follow-up found couldn't be matched
+   to any real restaurant at its registered address: "Roscioli" (30
+   Vandam St) -- the real, famous "Roscioli NYC" is a different DOHMH
+   row (43 MacDougal St) already priced in an earlier batch. A 3-row
+   hotel cluster split on confirmability: the Riu Plaza Times Square
+   hotel's combined "Fashion Bar & Kitchen/Grab & Go" row had a
+   confirmable $12.50 lunch special and was priced, while the separate
+   Riu Plaza Manhattan Times Square hotel's two dining-concept rows had
+   no confirmable price and were both skipped. DB-verified totals after
+   this batch: 1,121 independent businesses (1,396 priced spots).
+   **Left for batch 109:** the DB slice starting after "Rosen's Cafe"
+   into the rest of the "RO-" names -- not yet queried/researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
