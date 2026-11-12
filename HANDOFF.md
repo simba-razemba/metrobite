@@ -1961,9 +1961,48 @@ unverified surface:
    a hand recount of its own 120-line report gives 48 (46 after the
    2 chain exclusions above). DB-verified totals after this batch:
    1,253 independent businesses (1,528 priced spots).
-   **Left for batch 112:** the 5 not-reached names above, plus the DB
-   slice continuing from "Shaxian Snacks" into the rest of the "SH-"
-   names -- not yet queried/researched.
+   **Batch 112 covered the 5 batch-111 carryovers plus the rest of the
+   "SH-" names (37 more candidates), 42 total.** Confirmed two genuine
+   Manhattan-only hidden-chain pairs via the fork's own research (no DB
+   second row for either, same "real chain invisible to the DB" pattern
+   as Rai Rai Ken/Mee Noodle Shop/Momentea/Saranda in earlier batches):
+   "Shin West" (registered DOHMH name for "Shinn West") and "Shinn East"
+   are sibling Hell's Kitchen/East Village locations of Ume Hospitality
+   Group; "Shoo Shoo" (UES) and "Shoo Shoo Nolita" are the same brand's
+   two Manhattan locations. Also skipped "Shogun Omakase" on the fork's
+   finding of a second Greenwich Village location under the same name,
+   and "Shun Lee" as a third sibling of the already-hand-checked "Shun
+   Lee Palace" (confirmed via a DB sweep: `%SHUN LEE%` returns both
+   rows). By contrast, kept "Shoo Loong Kan" (DOHMH's name for the
+   international "Xiaolongkan" hot-pot chain) despite its size, since a
+   DB sweep for `%LOONG KAN%`/`%XIAOLONGKAN%` found only this one
+   Manhattan row and its other US locations (Queens, NJ, TX, IL, NV) are
+   all outside Manhattan -- consistent with the Manhattan-only-scope
+   convention (Mastro's Steakhouse, Maxi's Noodle 3, Moonburger). 5
+   not-public-restaurant skips: the Sheraton New York Times Square's two
+   back-of-house "- Pantries"/"- Pastry Kitchen" DOHMH rows (confirmed
+   not public-facing), "Shearman Cafe" and "Shiseido" (both corporate
+   employee cafeterias), and "Shubert Theatre" (a Broadway theater-lobby
+   concession, not a walk-up public business). The Sheraton's own main
+   listing (Hudson Market, genuinely public) was left unpriced for lack
+   of a sourced dollar figure rather than excluded outright. 1 ambiguous
+   skip: "Shelly's" (99 Allen Street) -- possible identity overlap with
+   an unrelated Queens "Shelly's Cafe" and a "Shelly's Trattoria"
+   elsewhere, not confidently resolved. 7 more skipped for lack of a
+   confirmable price despite being real operating businesses (Sheraton
+   main listing, Sherwood To Go, Shibuya, Shmone, Short Stories,
+   Shukette, Shy Shy). 23 of the 42 priced, each confirmed via a direct
+   DB query (exact name, address, `count(*)=1`, `price_source='unknown'`)
+   before being added: Shabu Shabu Mayumon, Shabu Tatsu, Shade, Shades
+   of Green, Shaffer's, Shiki Omakase, Shima Sushi, Shin Takumi,
+   Shinbashi 72, Shinjuku Ramen, Shinpi Omakase, Shinsen, Shinzo
+   Omakase, Shiraz Kitchen, Sho Tse, Shoo Loong Kan, Shosh, Showa Era,
+   Shrine / Yatenga, Shrumz Cafe, Shu Jiao Fu Zhou, Shuka, Shuya.
+   DB-verified totals after this batch (direct re-run of
+   `independent_prices.py`): 1,276 independent businesses (1,551 priced
+   spots).
+   **Left for batch 113:** the DB slice starting right after "Shuya" --
+   not yet queried/researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

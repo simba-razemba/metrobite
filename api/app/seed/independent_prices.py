@@ -5244,6 +5244,28 @@ PRICES: dict[str, int] = {
     # location. Dessert (pumpkin cheesecake/tiramisu), the cheapest
     # confirmed menu item.
     "SFOGLIA RESTAURANT": 1854,
+    # Batch 112, carried over from batch 111 (not reached before that
+    # batch's web-search budget ran out). Chinatown omakase-only counter
+    # (115 Division Street); confirmed single location, no second Mayumon
+    # found. "Classic Course," its only price point.
+    "SHABU SHABU MAYUMON": 10800,
+    # Batch 112 carryover. East Village shabu-shabu restaurant (216 East
+    # 10th Street); confirmed single location (no Astoria/other-borough
+    # branch found). Bibim bap/roasted duck, the cheapest confirmed menu
+    # items.
+    "SHABU TATSU": 1300,
+    # Batch 112 carryover. West Village cafe ("Shade Bar Crepes," 241
+    # Sullivan Street); confirmed single location. Grilled sandwich, the
+    # cheapest confirmed menu item.
+    "SHADE": 900,
+    # Batch 112 carryover. Union Square Irish pub, open 30+ years at this
+    # address (125 East 15th Street); confirmed single location. Chili/
+    # French onion soup, the cheapest confirmed menu items.
+    "SHADES OF GREEN": 900,
+    # Batch 112 carryover. Chelsea sports bar (151 8th Avenue); confirmed
+    # single location. Buffalo wings, the cheapest confirmed menu item
+    # with a sourced price (smaller plates exist but no $ figure found).
+    "SHAFFER'S": 1700,
     # UES cocktail bar/restaurant (1113 1st Avenue); confirmed single
     # location. Guacamole, a confirmed menu item.
     "SHAKEN NOT STIRRED": 1400,
@@ -5274,6 +5296,89 @@ PRICES: dict[str, int] = {
     # Manhattan location found. Peanut butter rice noodle, a confirmed
     # menu item.
     "SHAXIAN SNACKS": 450,
+    # Batch 112. SoHo omakase counter (71 West Houston Street); confirmed
+    # single location. 12-course omakase, its only price point.
+    "SHIKI OMAKASE": 6500,
+    # Midtown East sushi spot (226 East 51st Street); confirmed single
+    # location -- site notes it succeeded a different-named predecessor
+    # ("Ooki Sushi"), not a second active Shima Sushi. Tuna roll, the
+    # cheapest confirmed menu item.
+    "SHIMA SUSHI": 800,
+    # West Village omakase counter (44 Greenwich Avenue); confirmed
+    # single location -- press notes sister restaurants under different
+    # brand names ("Sushi YOLO NYC," "Takumi Sushi"), not a second Shin
+    # Takumi. 12-course omakase, its only price point.
+    "SHIN TAKUMI": 5800,
+    # UWS sushi spot (218 West 72nd Street); confirmed single location.
+    # Spicy tuna mayo rice ball, the cheapest confirmed menu item.
+    "SHINBASHI 72": 500,
+    # Midtown ramen shop (58 West 56th Street); confirmed single location
+    # found this batch (a common name pattern worth re-checking in a
+    # future batch). Appetizer (age-dashi tofu/seaweed salad), the
+    # cheapest confirmed menu item -- the ramen itself starts at $19.25.
+    "SHINJUKU RAMEN": 850,
+    # Murray Hill omakase counter (121 Madison Avenue); confirmed single
+    # location, explicitly checked against the similarly-named Shinzo
+    # Omakase (also this batch) and confirmed unrelated. 15-piece
+    # omakase, its only price point.
+    "SHINPI OMAKASE": 13900,
+    # Bowery restaurant (44 Bowery); confirmed single location. Edamame/
+    # miso soup, the cheapest confirmed menu items.
+    "SHINSEN": 500,
+    # East Village omakase counter (89 East 2nd Street); confirmed single
+    # location -- an unrelated same-named restaurant in Singapore has
+    # different, unaffiliated ownership. 13-piece omakase, its only price
+    # point.
+    "SHINZO OMAKASE": 6900,
+    # Chelsea Persian restaurant ("Shiraz Kitchen & Wine Bar," 111 West
+    # 17th Street); confirmed single location. Feta stuffed dates, the
+    # cheapest confirmed menu item.
+    "SHIRAZ KITCHEN": 1600,
+    # West Village Ukrainian takeout spot (120 Christopher Street);
+    # confirmed single location. Marinated tomatoes, the cheapest
+    # confirmed menu item.
+    "SHO TSE": 799,
+    # Union Square hot pot restaurant (22 East 13th Street), DOHMH's
+    # name for the "Xiaolongkan" international chain. Its other US
+    # locations (Queens, NJ, TX, IL, NV) are all outside Manhattan, so
+    # per this project's Manhattan-only-scope convention (Mastro's
+    # Steakhouse, Maxi's Noodle 3) a single Manhattan presence doesn't
+    # disqualify it. Handmade noodle, the cheapest confirmed menu item.
+    "SHOO LOONG KAN": 599,
+    # West Village plant-based Mediterranean restaurant (41 Greenwich
+    # Avenue); confirmed single location. House bread, the cheapest
+    # confirmed menu item.
+    "SHOSH": 800,
+    # Hell's Kitchen izakaya ("Showa Era Izakaya," 767 9th Avenue);
+    # confirmed single location. Shishito pepper, the cheapest confirmed
+    # menu item.
+    "SHOWA ERA": 1000,
+    # Harlem combined listing for two co-located, same-owner concepts --
+    # Yatenga (French bistro) and Shrine (adjoining live-music venue/bar)
+    # sharing one address (2269 7th Avenue); confirmed single location,
+    # not multiple locations of one brand. Yatenga's 4-course prix fixe,
+    # its lowest confirmed price point.
+    "SHRINE / YATENGA": 2200,
+    # Chelsea cafe inside a fitness facility ("Gym U," 213 West 23rd
+    # Street per DOHMH -- some online sources list 215, close enough to
+    # be normal address-record variance, not a different business);
+    # confirmed single location, open to non-members via online
+    # ordering. Acai bowl, the cheapest confirmed menu item.
+    "SHRUMZ CAFE": 1100,
+    # Cash-only Fujianese spot on Grand Street (295 Grand Street);
+    # confirmed single location. Its famous $3 peanut noodles, the
+    # cheapest confirmed menu item.
+    "SHU JIAO FU ZHOU": 300,
+    # West Village restaurant (38 MacDougal Street); confirmed single
+    # location -- same ownership group (The Bowery Group, chef Ayesha
+    # Nurdjaja) as sibling concept Shukette (230 9th Avenue), but a
+    # different brand name, not a duplicate location. Whipped feta/house
+    # labne/taramasalata, the cheapest confirmed menu items.
+    "SHUKA": 1200,
+    # Murray Hill ramen shop (517 3rd Avenue); confirmed single location.
+    # Tebasaki (fried chicken wing), the cheapest confirmed menu item --
+    # the ramen itself starts at $20.00.
+    "SHUYA": 800,
 }
 
 
