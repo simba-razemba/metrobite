@@ -2076,13 +2076,36 @@ unverified surface:
    Sonnyboy, Soothr, Sophra Grill. DB-verified totals after this batch:
    1,327 independent businesses (1,602 priced spots; 2,433 total
    hand-checked spots including chains).
-   **Left for batch 115:** the 7 not-fully-resolved carryovers above
-   (Song Bo Yuan, Song E' Napule UWS, Song' E Napule, Sonnier & Castle,
-   Sonny's Pub, Soogil, Soom Soom), plus the DB slice continuing right
-   after "Sophra Grill" into the rest of the "SO-"/"SP-" names -- not
-   yet queried/researched. The status-recheck pile (Sidewalk Cafe,
-   Silver Apricot, Sip Coffee, Sip Sak from batch 113; Somtum Der NYC
-   from this batch) is also still open.
+   **Batch 115** resolved all 7 batch-114 carryovers plus 72 more
+   candidates from "Sopo" through "Stage Star Deli" (stopping before
+   the out-of-scope "Starbucks" cluster), pricing 40. Two same-brand
+   pairs skipped via real ownership research rather than a DB
+   row-count hit: Song' E Napule / Song E' Napule UWS (songenapule.us
+   confirms one brand, two Manhattan addresses), Stafili / Stafili Wine
+   Cafe (same brand, Tribeca + West Village). Kept two differently-
+   addressed "Spiga" restaurants (Upper West Side "Spiga Trattoria" vs.
+   Upper East Side "Spiga Ristorante & Cocktail Bar") as unrelated
+   businesses despite the identical short name. Also skipped: SourAji /
+   SourAji West (same $100-omakase brand, East Village + Chelsea),
+   Souvlaki GR (3 Manhattan locations), Spicy Moon (3 Manhattan
+   locations), SPiN (2 Manhattan ping-pong-bar locations), Spitfire
+   Coffee & Sandwich (same operator as a second "Spitfire Cheese &
+   Sundry" spot), Spot Dessert Bar (2+ Manhattan locations),
+   Springbone Kitchen (12-location NYC mini-chain), plus a cluster of
+   non-qualifying venues (billiards/karaoke/ping-pong lounges with
+   bar-snack-only menus, a strip club, private catering and corporate
+   cafeterias, a dinner-cruise boat, hotels with no public restaurant,
+   a members-only club, theater concessions, a dive bar with no food).
+   Southgate Restaurant (JW Marriott Essex House) confirmed closed,
+   added to the status-recheck pile. DB-verified totals after this
+   batch: 1,367 independent businesses (1,642 priced spots; 2,473
+   total hand-checked spots including chains).
+   **Left for batch 116:** the DB slice continuing right after "Stage
+   Star Deli" (past the out-of-scope "Starbucks" cluster) -- not yet
+   queried/researched. The status-recheck pile (Sidewalk Cafe, Silver
+   Apricot, Sip Coffee, Sip Sak from batch 113; Somtum Der NYC from
+   batch 114; Southgate Restaurant from batch 115) is also still open
+   -- no code path exists yet to flip a spot's `status` to closed.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

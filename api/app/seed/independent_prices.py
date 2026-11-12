@@ -5586,6 +5586,166 @@ PRICES: dict[str, int] = {
     # location. Adana kebab (wrap or with home bread), the cheapest
     # confirmed menu item.
     "SOPHRA GRILL": 1350,
+    # Batch 115 (2026-11-12): carryovers from batch 114 plus the DB slice
+    # "Sopo" through "Stage Star Deli."
+    # Chinatown spot (36 Eldridge Street); confirmed single location.
+    # Stir-fried rice vermicelli, the cheapest confirmed menu item.
+    "SONG BO YUAN": 795,
+    # Bryant Park-area pub (16 East 41st Street); confirmed single
+    # location. Scotch egg, the cheapest confirmed menu item.
+    "SONNY'S PUB": 1500,
+    # East Village Korean spot (108 East 4th Street); confirmed single
+    # location. Mung-bean Korean pancake, the cheapest confirmed savory
+    # item (tasting menus run $75-$90, not the "typical meal" here).
+    "SOOGIL": 1000,
+    # Midtown East falafel counter (1108 Lexington Avenue); a second
+    # location once existed nearby but is now closed, confirmed single
+    # active location. Side of falafel, the cheapest confirmed item.
+    "SOOM SOOM": 625,
+    # Chelsea Korean spot (463 7th Avenue); confirmed single location.
+    # Baked tofu plate, the cheapest confirmed menu item.
+    "SOPO": 1249,
+    # Koreatown spot (2 West 32nd Street); confirmed single location.
+    # Tteokbokki, the cheapest confirmed menu item.
+    "Sorimmara": 1499,
+    # Greenwich Village Italian spot (56 University Place); confirmed
+    # single location. Bruschetta la classica, the cheapest confirmed
+    # menu item.
+    "SORSO": 1600,
+    # West Village Italian spot (140 West 13th Street); confirmed single
+    # location. Caesar/arugula salad, the cheapest confirmed menu item.
+    "SOTTO 13": 1600,
+    # Harlem pizzeria (227 Lenox Avenue); this is the only Manhattan
+    # Sottocasa -- the brand's other location is in Boerum Hill,
+    # Brooklyn, outside this project's Manhattan-only scope. Marinara
+    # pizza, the cheapest confirmed menu item.
+    "SOTTOCASA PIZZERIA": 1690,
+    # East Village macrobiotic spot (326 East 6th Street); prior UWS and
+    # Park Slope locations have closed, confirmed single active
+    # location. Macro plate, the cheapest confirmed menu item.
+    "SOUEN": 1500,
+    # SoHo music venue (200 Varick Street); confirmed single location.
+    # Calamari frite or trio of beef sliders, the cheapest confirmed
+    # food item.
+    "SOUNDS OF BRAZIL (SOB'S)": 1500,
+    # "The Original Soup Kitchen," Midtown spot (259 West 55th Street);
+    # a 2006 expansion plan didn't result in lasting additional
+    # locations, confirmed single active location. Minestrone/lentil/
+    # tomato basil soup, the cheapest confirmed menu item.
+    "SOUP KITCHEN": 700,
+    # Lower East Side billiards/ping-pong lounge with a real small food
+    # menu (110 Delancey Street); confirmed single location. Gourmet
+    # cheese panini or sandwich of the day, the cheapest confirmed item.
+    "SOUR MOUSE": 800,
+    # West Village Yunnan spot (16 West 8th Street); confirmed single
+    # location. Stir-fried rice noodle, the cheapest confirmed menu
+    # item.
+    "SOUTH OF THE CLOUDS": 1399,
+    # Midtown West Japanese spot (19 West 45th Street); confirmed single
+    # location. Mentaiko pasta, the cheapest confirmed menu item.
+    "SOZAI": 1700,
+    # Lower East Side Italian spot (231 Eldridge Street); confirmed
+    # single location. Caprese salad, the cheapest confirmed standalone
+    # item (pastas start at $24).
+    "SPAGHETTI INCIDENT": 1400,
+    # East Village wine bar with a real food menu (413 East 12th
+    # Street); confirmed single location. One-selection cheese/salumi
+    # board, the cheapest confirmed item (pastas start at $29).
+    "SPES": 1300,
+    # Upper West Side Chinese hot pot spot (928 Amsterdam Avenue);
+    # confirmed single location. Shrimp summer rolls, the cheapest
+    # confirmed app (AYCE hot pot is $34, not the "typical meal" here).
+    "SPICE LAMB": 1095,
+    # Midtown East Indian spot (1047 2nd Avenue); confirmed single
+    # location despite nearby-neighborhood name collisions elsewhere in
+    # the city. Samosa, the cheapest confirmed menu item.
+    "SPICE MANTRA": 750,
+    # Upper West Side Italian spot, "Spiga Trattoria" (57 West 84th
+    # Street); a separate, unrelated business from "Spiga Restaurant"
+    # below despite the shared short name -- no shared-ownership
+    # evidence found. Soup of the day, the cheapest confirmed menu
+    # item.
+    "SPIGA": 1495,
+    # Upper East Side Italian spot, "Spiga Ristorante & Cocktail Bar"
+    # (808 Lexington Avenue); a separate, unrelated business from
+    # "Spiga" above. Shrimp cocktail, the cheapest confirmed antipasto
+    # item.
+    "SPIGA RESTAURANT": 2100,
+    # East Village bakery (137 1st Avenue); confirmed single location.
+    # Original cinnamon roll, the cheapest confirmed menu item.
+    "SPIRALS": 1100,
+    # Washington Heights Chinese spot (2038 Amsterdam Avenue); confirmed
+    # single location, unrelated to the defunct Florida theme park of
+    # the same name. Roast pork egg roll (1 pc), the cheapest confirmed
+    # menu item.
+    "SPLENDID CHINA": 200,
+    # Financial District wine bar with a real food menu (40 Exchange
+    # Place); confirmed single location. Marinated olives or smashed
+    # cucumber salad, the cheapest confirmed menu item.
+    "SPLIT EIGHTS": 900,
+    # Chinatown bakery (121 Baxter Street); confirmed single location.
+    # Original sponge cake, the cheapest confirmed menu item.
+    "SPONGIES CAFE": 100,
+    # Murray Hill pizzeria (587 3rd Avenue); confirmed single location.
+    # Cheese pizza slice, the cheapest confirmed menu item.
+    "SPOTO PIZZA": 472,
+    # Chinatown spot (153 Centre Street); confirmed single location,
+    # distinct from "Spring Cafe Aspen" below despite the similar name
+    # (different menu/branding, no shared-ownership evidence). Braised
+    # tofu skin bao bun, the cheapest confirmed menu item.
+    "SPRING CAFE": 750,
+    # West Village spot (14 West 4th Street); confirmed single location,
+    # distinct from "Spring Cafe" above. Coconut macaroon, the cheapest
+    # confirmed item (mains start at $12+).
+    "SPRING CAFE ASPEN": 450,
+    # West Village pizzeria (65 Carmine Street); confirmed single
+    # location. 9" plain pizza, the cheapest confirmed menu item.
+    "SPUNTO": 1500,
+    # Midtown rooftop bar inside the Archer Hotel (45 West 38th Street);
+    # confirmed single location. Bacon-wrapped jalapenos, the cheapest
+    # confirmed food item (most apps run $21-22, burger $26).
+    "SPYGLASS ROOFTOP": 1500,
+    # Tribeca diner (33 Leonard Street); confirmed single location.
+    # Pizza burger, the cheapest confirmed menu item.
+    "SQUARE DINER": 975,
+    # Financial District diner (80 Beekman Street); confirmed single
+    # location. Pancakes or French toast, the cheapest confirmed menu
+    # item.
+    "SQUIRE'S DINER": 850,
+    # Times Square hotel dining operation inside the Knickerbocker
+    # Hotel (1466 Broadway); confirmed single location for this combined
+    # St. Cloud Rooftop / Charlie Palmer operation. Chips & dip, the
+    # cheapest confirmed item (Charlie Palmer breakfast items start at
+    # $22).
+    "ST. CLOUD, CHARLIE PALMER AT THE KNICK": 1800,
+    # East Village pub (117 Avenue A); confirmed single location.
+    # French onion soup, the cheapest confirmed item (burgers/mains
+    # $10+).
+    "ST. DYMPHNA'S": 400,
+    # West Village coffee shop (74 7th Avenue South); confirmed single
+    # location. Mini baguette or focaccia sandwich, the cheapest
+    # confirmed menu item.
+    "ST. GEORGE COFFEE": 600,
+    # West Village wine bar with a real food menu (183 West 10th
+    # Street); confirmed single location. Marinated olives, the
+    # cheapest confirmed savory item.
+    "ST. JARDIM": 600,
+    # Midtown West pub, "St. Pat's Bar & Grill" (22 West 46th Street);
+    # confirmed single location. French onion soup, the cheapest
+    # confirmed menu item.
+    "ST. PATRICK'S BAR AND GRILL": 700,
+    # West Village spot (302 West 4th Street); confirmed single
+    # location, no other "St. Tropez" NYC restaurant identified. PEI
+    # oyster (each), the cheapest confirmed standalone item (burger is
+    # $24).
+    "ST. TROPEZ": 250,
+    # Financial District deli (26 Vesey Street); confirmed single
+    # location. French toast or three-pancake breakfast, the cheapest
+    # confirmed menu item.
+    "STAGE DOOR DELI": 625,
+    # Midtown deli (105 West 55th Street); confirmed single location.
+    # Grilled cheese, the cheapest confirmed menu item.
+    "STAGE STAR DELI": 675,
 }
 
 
