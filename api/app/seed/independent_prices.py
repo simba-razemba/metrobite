@@ -5379,6 +5379,86 @@ PRICES: dict[str, int] = {
     # Tebasaki (fried chicken wing), the cheapest confirmed menu item --
     # the ramen itself starts at $20.00.
     "SHUYA": 800,
+    # Bakery/pizza sister concepts sharing one Tribeca address (94
+    # Greenwich Street); confirmed single location for each, same
+    # co-located-sibling pattern as Shrine/Yatenga. Pan au chocolat (the
+    # bakery side), the cheapest confirmed item.
+    "SIENA BAKEHOUSE / SIENA PIZZA": 600,
+    # Upper East Side Italian spot (1580 3rd Avenue); confirmed single
+    # location. Arancini (4 pc), the cheapest confirmed menu item.
+    "SIENA CAFE": 1300,
+    # Chinatown spot (30 Mott Street); confirmed single location. Spring
+    # roll, the cheapest confirmed menu item.
+    "SILK ROAD CAFE": 275,
+    # Washington Heights Chinese takeout spot (3438 Broadway); confirmed
+    # single location. Wonton soup, the cheapest confirmed menu item.
+    "SILVER PALACE": 199,
+    # Long-running Hamilton Heights Chinese takeout spot (1430 Saint
+    # Nicholas Avenue); confirmed single location. The DB's duplicate
+    # "SILVER PAPLACE CHINESE FOOD" row at the same address is the same
+    # physical restaurant under a misspelled second DOHMH registration
+    # (same phone number, matching "silverpalacechinesefood.com" domain)
+    # -- priced once here, not twice. Won ton soup, the cheapest
+    # confirmed menu item.
+    "SILVER PALACE CHINESE RESTAURANT": 199,
+    # Upper East Side burger spot (311 East 76th Street); confirmed
+    # single location. Fries, the cheapest confirmed menu item -- the
+    # burgers themselves start at $12.99.
+    "SIN CITY BURGER": 500,
+    # East Village spot opened 2026 (15 Avenue A); confirmed single
+    # location. Kaya toast, the cheapest confirmed menu item.
+    "SINGAPORE SOCIAL": 810,
+    # Speakeasy-style bar/restaurant above 17 East 13th Street; confirmed
+    # single location. Money bag (2 fried wontons), the cheapest
+    # confirmed menu item.
+    "SINGLISH": 1400,
+    # Kosher Upper East Side spot opened Dec 2023 (1599 York Avenue);
+    # confirmed single location. Falafel in pita, the cheapest confirmed
+    # menu item.
+    "SIP & SIZZLE": 1599,
+    # Midtown cafe near Central Park South (41 West 58th Street);
+    # confirmed single location. Egg and cheese, the cheapest confirmed
+    # menu item.
+    "SIP + CO": 848,
+    # Theater District spot (795 8th Avenue); confirmed single location.
+    # Margherita flatbread, the cheapest confirmed menu item.
+    "SIR HENRYS": 1700,
+    # East Harlem Caribbean spot since 1995, also seen as "Sister's
+    # Cuisine" (1931 Madison Avenue); confirmed single location. Cod
+    # fish cake (a la carte), the cheapest confirmed menu item.
+    "SISTERS": 200,
+    # Washington Heights Thai spot (3609 Broadway); confirmed single
+    # location. Tom yum soup, the cheapest confirmed menu item.
+    "SITA THAI RESTAURANT": 795,
+    # Four co-located concepts inside the Park South Hotel (125 East
+    # 27th Street), same hospitality group; confirmed single location
+    # for the group at this address, same co-located-sibling pattern as
+    # Shrine/Yatenga. Hummus (Skewr's mezze), the cheapest confirmed
+    # menu item.
+    "SKEWR / BREWR / STONE & SOIL / ROSEHILL ROOFTOP": 1000,
+    # Lower East Side wine bar (76 Orchard Street); confirmed single
+    # location. Sourdough bread, the cheapest confirmed menu item.
+    "SKIN CONTACT": 700,
+    # FiDi rooftop spot at the Elevated Acre (55 Water Street); confirmed
+    # single location. Creme brulee, the cheapest confirmed food item --
+    # no appetizer under $16.00 was found.
+    "SKY55 BAR AND GRILL": 1000,
+    # Hell's Kitchen diner since 1996 (402 West 34th Street); confirmed
+    # single location. Matzoh ball soup, the cheapest confirmed menu
+    # item.
+    "SKYLIGHT DINER": 695,
+    # Murray Hill pub since 2006 (8 East 36th Street); confirmed single
+    # location. Potato skins, the cheapest confirmed menu item.
+    "SLATTERY'S MIDTOWN PUB": 1395,
+    # Independently-named pizzeria (700 3rd Avenue) -- not the nationwide
+    # "Slice" ordering platform, just a single pizzeria that happens to
+    # share the word; confirmed single location. Plain cheese slice, the
+    # cheapest confirmed menu item.
+    "SLICE PIZZA": 200,
+    # West Village pizzeria (30 Carmine Street); confirmed single
+    # location. Slice, the cheapest confirmed menu item -- full pies run
+    # $31.00-$48.00.
+    "SLICEHAUS PIZZERIA": 600,
 }
 
 

@@ -2001,8 +2001,44 @@ unverified surface:
    DB-verified totals after this batch (direct re-run of
    `independent_prices.py`): 1,276 independent businesses (1,551 priced
    spots).
-   **Left for batch 113:** the DB slice starting right after "Shuya" --
-   not yet queried/researched.
+   **Batch 113** covered the "SI-" through "SL-" names right after
+   "Shuya" (46 candidates, Sicily Osteria through Slicehaus Pizzeria).
+   Caught one genuine duplicate DOHMH registration confirmed both by the
+   DB and by outside research: "Silver Palace Chinese Restaurant" and
+   "Silver Paplace Chinese Food" share the exact same address (1430
+   Saint Nicholas Avenue) and the same phone number/misspelled website
+   domain -- the same physical restaurant under two rows, priced once.
+   Skipped several real multi-location brands the DB's single Manhattan
+   row would otherwise have hidden: Sid Gold's Request Room (also
+   Nashville/DC), Sideway Tacos (storefront plus several branded food
+   trucks across Manhattan), Sido Falafel & More (ambiguous
+   related-brand evidence), Sigiri NY (an Edison, NJ location under the
+   same name is still active), Sing NYC (really "Sing Choi Kee," a
+   Hong Kong chain with Flushing/West Nyack/Malden locations), Sip &
+   Scoop (a separately-run multi-location concept across several US
+   states), Skinny Cantina (a second Long Island City location), and
+   Slate Cafe / Slate Coffee + Kitchen (same "Blank Slate" brand, three
+   Manhattan locations under near-identical names). Also skipped four
+   businesses that turned out to read as CLOSED on current review sites
+   despite the DB's `status='active'` -- Sidewalk Cafe, Silver Apricot,
+   Sip Coffee, Sip Sak -- flagged here for a DB status re-check rather
+   than silently dropped; not yet acted on. Kept "Skewr / Brewr / Stone
+   & Soil / Rosehill Rooftop," four co-located concepts inside the Park
+   South Hotel under one hospitality group, consistent with this
+   project's Shrine/Yatenga co-located-sibling precedent. 20 of the 46
+   candidates priced, each confirmed via a direct DB query (exact name,
+   address, `count(*)=1`, `price_source='unknown'`) before being added:
+   Siena Bakehouse / Siena Pizza, Siena Cafe, Silk Road Cafe, Silver
+   Palace, Silver Palace Chinese Restaurant, Sin City Burger, Singapore
+   Social, Singlish, Sip & Sizzle, Sip + Co, Sir Henrys, Sisters, Sita
+   Thai Restaurant, Skewr / Brewr / Stone & Soil / Rosehill Rooftop,
+   Skin Contact, Sky55 Bar and Grill, Skylight Diner, Slattery's
+   Midtown Pub, Slice Pizza, Slicehaus Pizzeria. DB-verified totals
+   after this batch: 1,296 independent businesses (1,571 priced spots;
+   2,402 total hand-checked spots including chains).
+   **Left for batch 114:** the DB slice starting right after
+   "Slicehaus Pizzeria" (the next unqueried names begin around "Smacking
+   Burger"/"Smash House").
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
