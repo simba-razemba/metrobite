@@ -5951,6 +5951,37 @@ PRICES: dict[str, int] = {
     # location. Two-slices-and-a-drink special, the cheapest confirmed
     # menu item.
     "SUPREME EATS PIZZA & PASTA": 699,
+    # Batch 117 (2026-11-12, partial -- session WebSearch budget ran
+    # out after 7 of ~95 candidates; most of the "SUSHI *" cluster plus
+    # "Surf City Pizzeria III" through "Szechuan Gourmet" carried over
+    # to a future batch, see AI_LOG.md/HANDOFF.md for the full list).
+    # East Harlem pizzeria, "Supreme Pizza NY" (200 East 116th Street);
+    # confirmed single location. Cheese pizza slice, the cheapest
+    # confirmed menu item.
+    "SUPREME PIZZA": 225,
+    # Chinatown Shanghainese restaurant (100 Mott Street); confirmed
+    # single location. Scallion pancake, the cheapest confirmed menu
+    # item.
+    "SUPREME RESTAURANT": 595,
+    # Chelsea sushi spot (174 7th Avenue); confirmed single location.
+    # Chicken teriyaki roll, the cheapest confirmed real food item
+    # (miso soup is a side, not used as the "typical meal" here).
+    "SUSHI 21": 795,
+    # SoHo sushi spot (295 Mercer Street); confirmed single location.
+    # California roll, the cheapest confirmed menu item.
+    "SUSHI 295 MERCER": 995,
+    # Garment District sushi spot (224 West 35th Street); confirmed
+    # single location. Yellowtail scallion roll, the cheapest confirmed
+    # menu item.
+    "SUSHI 35 WEST": 900,
+    # West Village omakase-only BYOB sushi counter (456 Hudson Street,
+    # no a la carte roll menu); confirmed single location. Spicy tuna
+    # (single piece), the cheapest confirmed item.
+    "SUSHI 456": 1200,
+    # Upper East Side sushi spot, "Sushi 88 of NYC" (1680 1st Avenue);
+    # confirmed single location. Salmon avocado roll, the cheapest
+    # confirmed menu item.
+    "SUSHI 88": 900,
 }
 
 

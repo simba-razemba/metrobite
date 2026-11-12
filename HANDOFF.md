@@ -2121,13 +2121,39 @@ unverified surface:
    different address under the same ownership. DB-verified totals
    after this batch: 1,414 independent businesses (1,689 priced
    spots; 2,520 total hand-checked spots including chains).
-   **Left for batch 117:** the DB slice continuing right after
-   "Supreme Eats Pizza & Pasta" into the rest of the "SU-"/"SW-"/"SY-"
-   names -- not yet queried/researched. The status-recheck pile grows
-   by one (Star on 18th Diner Cafe, confirmed closed) alongside the
-   existing items (Sidewalk Cafe, Silver Apricot, Sip Coffee, Sip Sak
-   from batch 113; Somtum Der NYC from batch 114; Southgate Restaurant
-   from batch 115) -- no code path exists yet to flip a spot's
+   **Batch 117 (partial)** hit this project's recurring shared-session
+   WebSearch-budget wall (documented in batches 61-65 and 73) almost
+   immediately -- the research fork exhausted the session's 200-call
+   allowance after fully researching only 12 of ~95 candidates from
+   "Supreme Pizza" through "Szechuan Gourmet" (a batch dominated by a
+   long run of individually-named sushi restaurants), confirmed by a
+   direct test call afterward. Rather than grind through the remaining
+   ~83 candidates with a degraded WebFetch-only fallback (the batch-73
+   lesson), this session stopped and priced only the 7 of 12 that were
+   solidly sourced: Supreme Pizza ($2.25 slice), Supreme Restaurant
+   ($5.95 scallion pancake), Sushi 21 ($7.95 teriyaki roll), Sushi 295
+   Mercer ($9.95 California roll), Sushi 35 West ($9.00 scallion
+   roll), Sushi 456 ($12.00 spicy tuna piece), Sushi 88 ($9.00 avocado
+   roll). Skipped "Sushi & Bento by Mr Lim" (both DB rows, a confirmed
+   3+ Manhattan-location food-hall brand) and "Susan's Kitchen
+   Catering and Events" (confirmed catering-only). DB-verified totals
+   after this batch: 1,421 independent businesses (1,696 priced spots;
+   2,527 total hand-checked spots including chains).
+   **Left for batch 118 -- needs a genuinely new Claude Code session,
+   not just a new fork in this one, per the batch 65/73 precedent:**
+   3 not-fully-resolved candidates ("Suram - Serano" -- two co-tenant
+   businesses sharing one DOHMH name, needs disentangling; "Surf City
+   Pizzeria III" -- confirmed Manhattan-only-scope-eligible but no
+   price found yet; "Suross Thai Bistro" -- only a vague price found),
+   plus the entire unresearched remainder of the "Sushi Akira" through
+   "Szechuan Gourmet" slice (~80 names, including several
+   known-brand-pattern candidates flagged for careful multi-location
+   checking: Sushi by Bou, Sushi of Gari, Sushi Lab, Sushi Sasabune,
+   Sweet Rehab, Sushiro Times Square, Szechuan Gourmet). The
+   status-recheck pile is unchanged this batch -- still Sidewalk Cafe,
+   Silver Apricot, Sip Coffee, Sip Sak (batch 113), Somtum Der NYC
+   (batch 114), Southgate Restaurant (batch 115), Star on 18th Diner
+   Cafe (batch 116) -- no code path exists yet to flip a spot's
    `status` to closed. "Star's Cafe (Westin Hotel)" and "Star Pizza"
    were left unpriced on a weaker, separate basis -- an unresolved
    business-identity question, not a confirmed-closed claim -- worth
