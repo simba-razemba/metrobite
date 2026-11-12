@@ -1927,8 +1927,43 @@ unverified surface:
    25-guest minimum), and 17 more skipped for no confirmable per-item
    price. DB-verified totals after this batch: 1,207 independent
    businesses (1,482 priced spots).
-   **Left for batch 111:** the DB slice starting after "Sao Mai" into
-   the rest of the "SA-"/"SE-" names -- not yet queried/researched.
+   **Batch 111 covered "Sao Mai" through "Shaxian Snacks," pricing 46 of
+   120 candidates.** Caught two real chains the research fork itself
+   missed, both only via direct DB/web verification after pricing
+   looked plausible: "Saperavi" has 3 Manhattan DOHMH rows under the
+   exact same name (245 East 14th St, 1712 2nd Ave, 410 Amsterdam
+   Ave) -- the fork's address-scoped research never saw the other two
+   rows; "Sasabune Express New York" is a confirmed second Manhattan
+   location of the "Sasabune" brand, whose flagship (401 East 73rd
+   St) is registered under a plain "Sasabune" name absent from this
+   dataset entirely -- the same "real chain invisible to the DB"
+   pattern as Rai Rai Ken/Mee Noodle Shop/Momentea in earlier batches.
+   Both excluded. Three of the fork's flagged ambiguities were
+   resolved by direct follow-up research: "Saranda Cafe" was re-priced
+   at its real $4.00 plain-coffee price instead of the fork's $5.50
+   promo-combo figure; "Sarita's Mac & Cheese" was confirmed to simply
+   be S'MAC's full DOHMH name (no hidden second location) and priced
+   normally; "Shan Dong Dumpling" (106 Mosco St) was confirmed to be
+   DOHMH's registered name for the Chinatown institution "Fried
+   Dumpling" at that same address -- priced using the real business's
+   real price (13 dumplings for $5) rather than the fork's guessed
+   figure. "Scruffy Duffy's" was priced despite a confirmed November
+   29, 2026 closing announcement, since it's still open now -- flagged
+   for a status re-check on any future reseed near that date. 4 of the
+   fork's flagged ambiguities (Sardi's Restaurant, Set L.E.S. -- both
+   "TEMP. CLOSED" on Yelp; Senn Thai Comfort Food, Shawarma Bay --
+   conflicting open/closed signals) were left skipped rather than
+   guessed either way. 5 candidates (Shabu Shabu Mayumon, Shabu
+   Tatsu, Shade, Shades of Green, Shaffer's) weren't reached before
+   the fork's web-search budget ran out -- left for batch 112, not a
+   data-quality skip. The fork's own summary tally was wrong again
+   (same mistake as batch 109) -- it claimed "68 priced / 47 skipped,"
+   a hand recount of its own 120-line report gives 48 (46 after the
+   2 chain exclusions above). DB-verified totals after this batch:
+   1,253 independent businesses (1,528 priced spots).
+   **Left for batch 112:** the 5 not-reached names above, plus the DB
+   slice continuing from "Shaxian Snacks" into the rest of the "SH-"
+   names -- not yet queried/researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

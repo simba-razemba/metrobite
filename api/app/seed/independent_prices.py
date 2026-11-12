@@ -5105,6 +5105,175 @@ PRICES: dict[str, int] = {
     # East Village Vietnamese restaurant (203 1st Avenue); confirmed
     # single location. Pho ga, a confirmed menu item.
     "SAO MAI": 900,
+    # Batch 111 (2026-11-11): "SAO MAI" through "SHAXIAN SNACKS." "SAPERAVI"
+    # (3 Manhattan rows under the exact same name) and "SASABUNE EXPRESS NEW
+    # YORK" (a confirmed second Manhattan location, "Sasabune," at 401 East
+    # 73rd Street, under a differently-worded name not in this dataset --
+    # the same "real chain invisible to the DB" pattern as Rai Rai Ken/Mee
+    # Noodle Shop in earlier batches) were both researched but excluded as
+    # confirmed multi-Manhattan-location chains, not added below.
+    #
+    # Thai restaurant (240 West 14th Street); confirmed single location.
+    # Thai iced tea/coffee, a confirmed menu item.
+    "SAPPE": 800,
+    # UWS Japanese restaurant (2888 Broadway); confirmed single location.
+    # Takoyaki, a confirmed menu item.
+    "SAPPS UWS": 1200,
+    # Mediterranean coffee shop (330 West 38th Street); confirmed single
+    # location. Hot coffee (the plain, non-combo price), a confirmed menu
+    # item.
+    "SARANDA CAFE": 400,
+    # Kosher-style deli/diner (548 3rd Avenue); confirmed single location.
+    # French fries, the cheapest confirmed menu item (no items under $9).
+    "SARGE'S": 995,
+    # East Village mac-and-cheese restaurant (197 1st Avenue), full DOHMH
+    # name for the business branded "S'MAC"; confirmed single location (a
+    # former second, Macy's-based outpost has since closed). Nosh-size mac
+    # and cheese, a confirmed menu item.
+    "SARITA'S MAC & CHEESE": 625,
+    # Food-court Japanese counter (77 Chambers Street); a national
+    # food-court-chain format, but only one active Manhattan location
+    # found. California roll, a confirmed menu item.
+    "SARKU JAPAN": 849,
+    # Midtown East sushi spot (223 East 74th Street); confirmed single
+    # location (no "Sashimi Express" sibling found in this dataset or on
+    # the web, despite the "II" in its name). Bubble tea, a confirmed menu
+    # item.
+    "SASHIMI EXPRESS II": 450,
+    # Himalayan/Indian restaurant (216 3rd Avenue); confirmed single
+    # location. Lentil soup, a confirmed menu item.
+    "SATHI": 699,
+    # Thai restaurant (45 West 39th Street); confirmed single location.
+    # Fried tofu with sweet chili sauce, a confirmed menu item.
+    "SAWAAN THAI": 1400,
+    # UES Italian restaurant (201 East 61st Street); confirmed single
+    # location. Calamari alla griglia, a confirmed menu item.
+    "SCALINATELLA": 1650,
+    # Irish pub (508 9th Avenue); confirmed single location. Irish meatloaf
+    # dinner, the cheapest confirmed menu item.
+    "SCALLYWAG'S IRISH PUB & REST": 1900,
+    # East Village restaurant, the NYC sibling of a Barcelona bar; confirmed
+    # single NYC location (97 1st Avenue). Crushed potatoes, a confirmed
+    # menu item.
+    "SCHMUCK": 1700,
+    # Hell's Kitchen sports bar (639 10th Avenue); confirmed single
+    # location. Announced it will close permanently on November 29, 2026,
+    # per press coverage -- still open as of this pricing, so included;
+    # worth a status check on any future reseed. Wings, a confirmed menu
+    # item.
+    "SCRUFFY DUFFY'S": 1600,
+    # Mediterranean restaurant (1123 1st Avenue); confirmed single
+    # location. Spanakopita, a confirmed menu item.
+    "SEA SALT": 1400,
+    # UES cafe (1685 1st Avenue); confirmed single location. Croissant, a
+    # confirmed menu item.
+    "Sebastian's Cafe & Creamery": 300,
+    # 6-seat East Village omakase counter (199 East 3rd Street); confirmed
+    # single location. Omakase tasting menu, its only pricing format
+    # (same precedent as Muje, Mitani New York, Mori).
+    "SECCHU YOKOTA": 14500,
+    # Times Square pizzeria (1627 Broadway); confirmed single location.
+    # Mozzarella fritto, a confirmed menu item.
+    "SEE NO EVIL PIZZA": 1600,
+    # Washington Heights cafe (408 Fort Washington Avenue); confirmed
+    # single location. Hot tea, a confirmed menu item.
+    "SEE SHARP CAFE": 275,
+    # UES pub, "The Sefton" (1373 1st Avenue); confirmed single location.
+    # Chicken tacos, a confirmed menu item.
+    "SEFTON": 1400,
+    # Hell's Kitchen restaurant (465 West 51st Street); confirmed single
+    # location. Papas fritas, a confirmed menu item.
+    "SEGUIDILLA DOMINICAN BISTRO": 450,
+    # Garment District restaurant (158 West 38th Street); confirmed single
+    # location. Edamame dumplings (6pc), a confirmed menu item.
+    "SEI LESS": 1600,
+    # Tiny SoHo omakase counter (96 West Houston Street); confirmed single
+    # location. Omakase tasting menu, its only pricing format (same
+    # precedent as Secchu Yokota above).
+    "SEKAI OMAKASE": 10800,
+    # UWS Italian restaurant (164 West 75th Street); confirmed single
+    # location. Whipped ricotta bruschetta, a confirmed menu item.
+    "SEMPRE OGGI": 1800,
+    # Vegan Vietnamese restaurant (150 East Broadway); confirmed single
+    # location. Vietnamese-coriander chili tofu, a confirmed menu item.
+    "SEN SAIGON": 700,
+    # Nikkei restaurant (28 West 44th Street); confirmed single location.
+    # Miso soup, a confirmed menu item.
+    "SEN SAKANA": 1000,
+    # Sushi restaurant (876 6th Avenue); confirmed single location.
+    # Nigiri (sea bream/ocean trout), a confirmed menu item.
+    "SENDO": 440,
+    # FiDi ramen shop (100 Pearl Street); confirmed single location.
+    # Takoyaki, a confirmed menu item.
+    "SENSHI RAMEN": 800,
+    # Vegan Mexican restaurant (37 West 19th Street); confirmed single
+    # location. Birria tacos, the cheapest confirmed menu item (no items
+    # under $20).
+    "SENTIR": 2700,
+    # Korean restaurant (55 West 27th Street); confirmed single location.
+    # Crispy mushrooms/Seoul sliders, a confirmed menu item.
+    "SEOUL BAP": 1700,
+    # Korean restaurant/bar (20 West 33rd Street); confirmed single
+    # location. Mala pork sliders, a confirmed menu item.
+    "SEOUL SALON": 1400,
+    # Korean dessert cafe (308 5th Avenue); confirmed single location.
+    # Gaesung yak-gwa, the cheapest confirmed menu item.
+    "SEOUL SWEETS": 355,
+    # Wine bar (1268 2nd Avenue); confirmed single location. Caesar
+    # salad, the cheapest confirmed menu item.
+    "SERENA'S": 1700,
+    # Rooftop restaurant inside Eataly Flatiron (200 5th Avenue); Eataly
+    # itself is multi-city, but this specific rooftop concept is
+    # Flatiron-only. Fried potatoes, a confirmed menu item.
+    "SERRA BY BIRRERIA (EATALY)": 900,
+    # UES Italian restaurant (969 Lexington Avenue); confirmed single
+    # location. Salad (rucola/chicory/beet), the cheapest confirmed menu
+    # category.
+    "SETTE MEZZO": 1650,
+    # Hudson Square cafe (175 Varick Street); confirmed single location.
+    # Cappuccino/iced americano, a confirmed menu item.
+    "SEVEN GRAMS CAFFE": 649,
+    # Gramercy sports bar (293 3rd Avenue); confirmed single location.
+    # French toast, a confirmed menu item.
+    "SEVEN SINS": 1800,
+    # West Village Spanish restaurant, one of the city's oldest; confirmed
+    # single location (62 Charles Street). Croquetas, a confirmed menu
+    # item.
+    "SEVILLA": 1375,
+    # UES Italian restaurant (1402 Lexington Avenue); confirmed single
+    # location. Dessert (pumpkin cheesecake/tiramisu), the cheapest
+    # confirmed menu item.
+    "SFOGLIA RESTAURANT": 1854,
+    # UES cocktail bar/restaurant (1113 1st Avenue); confirmed single
+    # location. Guacamole, a confirmed menu item.
+    "SHAKEN NOT STIRRED": 1400,
+    # Chinatown dumpling counter (106 Mosco Street); DOHMH's registered
+    # name for the storefront universally known and operated as "Fried
+    # Dumpling" (same address, no competing DB row under either name).
+    # Pork fried dumplings, 13 for $5, a confirmed menu item.
+    "SHAN DONG DUMPLING": 500,
+    # Chinatown restaurant (21 Mott Street); confirmed single location.
+    # Scallion pancakes, a confirmed menu item.
+    "SHANGHAI 21": 800,
+    # UES restaurant, storefront branded simply "Shanghai" (1388 2nd
+    # Avenue); confirmed single location. Spring rolls/wonton soup, the
+    # cheapest confirmed menu item.
+    "SHANGHAI CHINESE RESTAURANT": 150,
+    # UWS restaurant, "Shanghai Dumplings Fusion," opened 2025 (158 West
+    # 72nd Street); confirmed single location. Scallion pancake, a
+    # confirmed menu item.
+    "SHANGHAI DUMPLINGS": 825,
+    # Koreatown restaurant (30 West 32nd Street); confirmed single
+    # location. Kimchi, the cheapest confirmed menu item.
+    "SHANGHAI MONG": 500,
+    # Shanghainese restaurant (273 West 38th Street); confirmed single
+    # location. Scallion pancake with beef brisket, a confirmed menu item.
+    "SHANGHAI TIME": 1195,
+    # Chinese fast-food counter (94 East Broadway); a China-origin
+    # franchise with Queens/Brooklyn locations too, but only one active
+    # Manhattan location found. Peanut butter rice noodle, a confirmed
+    # menu item.
+    "SHAXIAN SNACKS": 450,
 }
 
 
