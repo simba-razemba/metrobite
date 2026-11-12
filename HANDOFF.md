@@ -1798,8 +1798,40 @@ unverified surface:
    DB-verified beforehand and swept for near-duplicates afterward with
    no new concerns found. DB-verified totals after this batch: 1,060
    independent businesses (1,335 priced spots).
-   **Left for batch 107:** the DB slice starting after "Ready to Eat"
-   into the rest of the "RE-" names -- not yet queried/researched.
+   **Batch 107 closed out the rest of the "RE-" names (Red Beard through
+   Rex), pricing 20 of 63 candidates.** Caught a research-fork
+   fabrication before it was committed: the fork reported an identical
+   "$3.00 Glass of Milk / Hot Tea" cheapest-item line for two unrelated
+   East Village cafes, "Red Beard" and "Red Gate Bakery" -- that exact
+   duplication was itself the tell, and a direct follow-up search found
+   neither business's real menu has a "glass of milk" item at all (Red
+   Beard's actual cheapest item is a pastel de nata, Red Gate Bakery's
+   is a confetti cookie, both coincidentally also $3.00). Both priced
+   with the real, verified item instead. Skipped a run of confirmed real
+   chains: "Red Poke" (2 Manhattan rows, matching menus), "RedFarm /
+   Decoy" (a 2nd Manhattan "RedFarm" at 2170 Broadway), "Reserve Cut" (2
+   Manhattan rows, same kosher-steakhouse brand), "Regular NYC" (2
+   Manhattan rows, same coffee brand), "Regina's Grocery" (3 Manhattan
+   rows of a 5-location chain), "Remi Flower & Coffee" + "Remi43 Flower
+   & Coffee" (4 Manhattan rows, same brand per Remi43's own site),
+   "Refried Beans" (27+ Manhattan-area rows), "Regal Cinemas" (4
+   Manhattan rows across 3 name spellings), and "Rex"/"Rex Coffee" (2
+   Manhattan rows, same site). Also skipped: 3 confirmed-closed
+   businesses (Red Bamboo, Red Eye Grill, Red Mango); 3 not-public-access
+   venues (Restaurant 555, a private club at 711 5th Ave; all 3
+   Residence Inn hotel rows, guest-only breakfast amenity, extending the
+   corporate-cafeteria exclusion ground to hotels); "Reif's Tavern"
+   (kitchen confirmed closed, BYO-food-only -- a step further than a
+   merely drinks-centric-bar skip since no food menu exists at all); 2
+   no-confirmable-food-price venues (Red Eye NY, Revision); 1 ambiguous-
+   identity skip (Red Room, conflicting sourcing, same shape as
+   Proletariat/Third Kingdom); and 1 business that couldn't be confirmed
+   to exist at all under that name at that address (Revive). DB-verified
+   totals after this batch: 1,080 independent businesses (1,355 priced
+   spots).
+   **Left for batch 108:** "Rex" was the last "RE-" name in this slice --
+   query `name > 'REX'` to move into the "RI-" names, not yet
+   queried/researched.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

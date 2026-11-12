@@ -4560,6 +4560,92 @@ PRICES: dict[str, int] = {
     # confirmed menu item (delivery-platform price; in-store price may
     # differ slightly).
     "READY TO EAT": 2593,
+    # East Village Turkish coffee shop/bakery (194 1st Avenue); confirmed
+    # single location. Pastel de nata, a confirmed menu item.
+    "RED BEARD": 300,
+    # Bryant Park Winter Village seasonal kiosk (42 West 42nd Street), a
+    # Brooklyn-based ("Red Hook," flagship 284 Van Brunt Street) small
+    # chain with sister spots outside NYC but only this one Manhattan
+    # presence, confirmed eligible per this project's Manhattan-only-
+    # scope convention; open for its seasonal Oct-Jan run as of this
+    # batch. Lobster bisque (cup), a confirmed menu item.
+    "RED HOOK LOBSTER POUND": 850,
+    # East Village bakery (68 East 1st Street); confirmed single
+    # location. Confetti cookie, a confirmed menu item.
+    "RED GATE BAKERY": 300,
+    # Hamilton Heights/Harlem sandwich shop (701 Saint Nicholas Avenue);
+    # confirmed single location. Egg & cheese sandwich, a confirmed menu
+    # item.
+    "RED KUP": 690,
+    # East Village Indian restaurant (277 East 10th Street); confirmed
+    # single location, unrelated to any other similarly-generic-named
+    # Indian restaurant. Naan, a confirmed menu item.
+    "RED ONION": 695,
+    # Harlem Chinese takeout counter (112 East 116th Street); confirmed
+    # single Manhattan DB row under this exact name -- "Red Star" is a
+    # common generic Chinese-takeout name and no shared ownership with
+    # any other same-named Harlem storefront was confirmed, so priced
+    # individually per the same not-confirmed-as-the-same-brand
+    # reasoning used for RA Broadway Famous Pizza (batch 105) and Profit
+    # Chinese Restaurant (batch 103). Lake Tung Ting shrimp, the
+    # cheapest confirmed menu item found.
+    "RED STAR CHINESE FOOD": 1075,
+    # LES ramen shop (201 Allen Street), a Boston-founded chain with a
+    # Studio City/LA location too, but only this one Manhattan presence,
+    # confirmed eligible per the Manhattan-only-scope convention. No. 3
+    # garlic miso ramen, a confirmed menu item.
+    "REDWHITE BONELESS RAMEN": 1795,
+    # Midtown hotel rooftop bar (63 West 38th Street); confirmed single
+    # location. Fries, a confirmed menu item.
+    "REFINERY ROOFTOP": 900,
+    # Midtown German beer hall (5 West 37th Street); confirmed single
+    # location. Oktoberfest pretzel, a confirmed menu item.
+    "REICHENBACH HALL": 999,
+    # Hell's Kitchen pizzeria (288 8th Avenue); confirmed single
+    # location. Cheese pizza slice, a confirmed menu item.
+    "RELATE PIZZA": 250,
+    # LES diner (245 East Houston Street); confirmed single location.
+    # Banana cream pie, a confirmed menu item.
+    "REMEDY DINER": 395,
+    # Times Square hotel bar inside the Marriott Marquis, doing business
+    # as "Bowtie Bar" (714 7th Avenue); confirmed single location.
+    # Parmesan fries, a confirmed menu item.
+    "RENAISSANCE TIMES SQUARE, MANAGED BY MERRITT HOSPITALITY LLC": 1500,
+    # Inwood rooftop lounge (160 Dyckman Street); confirmed single
+    # location. Chicharron de pollo, a confirmed menu item.
+    "REPUBLICA": 1500,
+    # Greenwich Village old-school bar/grill (70 University Place);
+    # confirmed single location. Beer-battered onion rings, a confirmed
+    # menu item.
+    "RESERVOIR": 795,
+    # Washington Heights Ecuadorian restaurant (538 West 207th Street);
+    # confirmed single Manhattan DB row under this exact name -- a
+    # similarly-named Ecuadorian restaurant at a different Washington
+    # Heights address has no confirmed shared ownership, so priced
+    # individually. Soup, the cheapest confirmed menu item.
+    "RESTAURANTE ECUATORIANO GENESIS": 1000,
+    # Washington Heights Mexican restaurant (1969 Amsterdam Avenue);
+    # confirmed single location, unrelated to a same-named Bronx
+    # business. Taco, a confirmed menu item.
+    "RESTAURANTE LA ROSA": 520,
+    # Midtown East Japanese restaurant open since 1963 (155 East 52nd
+    # Street); confirmed single location. House salad, a confirmed menu
+    # item.
+    "RESTUARANT NIPPON": 700,
+    # SoHo nonprofit ghost-kitchen restaurant (116 West Houston Street)
+    # whose proceeds fund food-insecurity meals; its only public price
+    # point is a fixed-price tasting menu, no a la carte option --
+    # extending the Muje/Mitani New York/Mori/Rainbow Room tasting-menu-
+    # only-price-point precedent. $100 tasting menu.
+    "RETHINK FOOD @ CHEFSCAPE": 10000,
+    # Times Square hotel restaurant/bar complex inside the Marriott
+    # Marquis, doing business as "Revel & Rye" (1535 Broadway); confirmed
+    # single location. Yogurt parfait, a confirmed menu item.
+    "REVEL & RYE / BROADWAY LOUNGE / M CLUB": 900,
+    # SoHo luncheonette, a sister concept to Raoul's (179 Prince Street);
+    # confirmed single location. Crinkle-cut fries, a confirmed menu
+    # item.
+    "REVELIE LUNCHEONETTE": 600,
 }
 
 
