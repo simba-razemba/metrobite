@@ -6241,6 +6241,201 @@ PRICES: dict[str, int] = {
     # Tribeca pub, "Smyth Tavern" (85 West Broadway); confirmed single
     # location. Warm baguette, the cheapest confirmed menu item.
     "SYMTH TAVERN": 500,
+    # Batch 119 (2026-11-12): the DB slice "T & J Jamaican Flava"
+    # through "TAQ," continuing past batch 118's "Szechuan Gourmet"
+    # cutoff. Two candidates were excluded on address mismatches too
+    # large to trust: "Tacos 1986 / Mixteca" (sourced to 1 Cornelia
+    # St; our DB row is 162 West 4th Street -- a different address
+    # entirely, likely a different "Tacos 1986" location or an
+    # unrelated business) and "Tallow Steakhouse" (sourced to 436 5th
+    # Avenue; our DB row is 424 5th Avenue -- a 12-number gap on the
+    # same avenue, excluded out of caution per the Mira/Sushi Tokyo NYC
+    # precedent rather than assumed close enough).
+    # Upper East Side Jamaican restaurant (1257 Park Avenue); confirmed
+    # single location. Cornmeal (breakfast item), the cheapest
+    # confirmed menu item.
+    "T & J JAMAICAN FLAVA": 550,
+    # Midtown East Middle Eastern/kosher restaurant, "Tbites" (844 2nd
+    # Avenue); confirmed single location. Falafel (hot appetizer), the
+    # cheapest confirmed item (no cheaper standalone item found).
+    "T BITES": 2150,
+    # Midtown hotel restaurant inside the Hyatt Centric Times Square,
+    # "T45 Market" (135 West 45th Street); genuinely public, not a
+    # private/ticketed venue; confirmed single location. Small salad,
+    # the cheapest confirmed menu item.
+    "T- 45": 600,
+    # Midtown entertainment venue with a public bar/food menu (7 East
+    # 42nd Street); confirmed single location. Candied bacon and
+    # popcorn, the cheapest confirmed food item.
+    "T-SQUARED SOCIAL": 2200,
+    # Midtown Uzbek/kosher restaurant (41 West 47th Street); confirmed
+    # single location. Samsa (meat), the cheapest confirmed menu item.
+    "TAAM TOV RESTAURANT": 850,
+    # Upper East Side Japanese restaurant/yakitori bar (1435 2nd
+    # Avenue); confirmed single location -- a same-named ramen business
+    # once at a different address (540 9th Avenue) is confirmed closed,
+    # not the same operation. Homemade gyoza, the cheapest confirmed
+    # menu item.
+    "TABATA": 1200,
+    # Garment District steakhouse-sushi spot (315 West 36th Street);
+    # confirmed single location. Classic maki roll, the cheapest
+    # confirmed menu item.
+    "TABERNACLE STEAKHOUSE": 2100,
+    # East Village Japanese restaurant (131 Avenue A); confirmed single
+    # location. Gyoza, the cheapest confirmed menu item.
+    "TABETOMO": 1000,
+    # Upper East Side French bistro, "Table d'Hote" (44 East 92nd
+    # Street); confirmed single location. Bouchot mussels, the cheapest
+    # confirmed menu item.
+    "TABLE D'HOTE": 1600,
+    # Midtown East deli/cafe (20 East 42nd Street); confirmed single
+    # location. Plain bagel, the cheapest confirmed menu item.
+    "TABLETIME": 100,
+    # Chelsea bar with a real food menu (408 8th Avenue); confirmed
+    # single location, distinct from an unrelated Queens "Taboo
+    # Astoria." Mozzarella sticks, the cheapest confirmed food item.
+    "TABOO LOUNGE": 800,
+    # Union Square-area falafel/Middle Eastern spot (30 East 13th
+    # Street); confirmed single location -- a planned 2021 franchise
+    # expansion never materialized. Side falafel (3pcs), the cheapest
+    # confirmed menu item.
+    "TABOONETTE": 300,
+    # Inwood restaurant/cafe/wine bar, "Tabu" (227 Dyckman Street);
+    # confirmed single location, distinct from an unrelated Brooklyn
+    # "Tabu Williamsburg" under a different concept. Empanada trio, the
+    # cheapest confirmed menu item.
+    "TABU": 800,
+    # Theater District omakase counter (339 West 44th Street);
+    # confirmed single location. 9-course omakase, the cheapest
+    # confirmed format.
+    "TACHI": 2800,
+    # East Harlem taco spot (1884 Park Avenue); confirmed single active
+    # location -- a second address (3210 Broadway) is confirmed closed.
+    # Pinto bean tortilla, the cheapest confirmed menu item.
+    "TACO HUT": 239,
+    # Washington Heights taco spot (1495 Saint Nicholas Avenue);
+    # confirmed single location. Regular taco, the cheapest confirmed
+    # menu item.
+    "TACO INN": 350,
+    # Greenwich Village taco spot (15 East 13th Street); confirmed
+    # single location. Taco, the cheapest confirmed menu item.
+    "TACO LANE": 550,
+    # Upper East Side taco spot (1742 2nd Avenue); confirmed single
+    # location. Single taco, the cheapest confirmed menu item.
+    "TACOS & TEQUILA": 425,
+    # Upper West Side taco spot (968 Amsterdam Avenue); confirmed single
+    # location. Taco, the cheapest confirmed menu item.
+    "TACOS CANO": 500,
+    # East Village taco spot (438 East 9th Street); confirmed single
+    # location. Taco, the cheapest confirmed menu item.
+    "TACOS CUAUTLA MORELOS": 600,
+    # Midtown East taco spot (711 2nd Avenue); confirmed single
+    # location, no common ownership with the similarly-named "Tacos
+    # Times Square" confirmed. Tacos al pastor (3pcs), the cheapest
+    # confirmed menu item.
+    "TACOS GRAND CENTRAL": 1400,
+    # Washington Heights taco spot (3887 Broadway); confirmed single
+    # location. Tacos dorados (4pc), the cheapest confirmed menu item.
+    "TACOS HEAVEN": 1500,
+    # Chinatown spot (11 Pell Street); confirmed single location. Sweet
+    # mung bean soup, the cheapest confirmed menu item.
+    "TAIWAN BEAR HOUSE": 699,
+    # Chinatown spot (3 Doyers Street); confirmed single location.
+    # Marinated egg (1pc), the cheapest confirmed menu item.
+    "TAIWAN PORK CHOP HOUSE": 150,
+    # Chinatown taiyaki shop (119 Baxter Street); confirmed single
+    # active location -- a Williamsburg (Brooklyn) location is
+    # confirmed closed. Traditional taiyaki, the cheapest confirmed
+    # menu item.
+    "TAIYAKI NYC": 450,
+    # Hell's Kitchen pizzeria (787 9th Avenue); confirmed single
+    # location. Cheese slice, the cheapest confirmed menu item.
+    "TAJ PIZZA": 399,
+    # Financial District restaurant (85 Greenwich Street); confirmed
+    # single location. One taco, the cheapest confirmed menu item.
+    "TAJIN": 650,
+    # Tribeca bakery (25 Murray Street); confirmed single Manhattan
+    # location -- a Bushwick (Brooklyn) location doesn't disqualify
+    # under the Manhattan-only-scope convention. Regular croissant, the
+    # cheapest confirmed menu item.
+    "TAKAHACHI BAKERY": 350,
+    # Murray Hill spot, "Take31" (15 East 31st Street); confirmed
+    # single location. Yuzu crab meat salad, the cheapest confirmed
+    # menu item.
+    "TAKE 31": 995,
+    # Midtown East hotel restaurant inside the Shelburne Sonesta Hotel
+    # (303 Lexington Avenue); genuinely public, not a private/ticketed
+    # venue; confirmed single location. Toasted sourdough or bagel, the
+    # cheapest confirmed menu item.
+    "TAKE CARE": 600,
+    # Upper East Side sushi spot (1143/1147 2nd Avenue); confirmed
+    # single location. Edamame, the cheapest confirmed menu item.
+    "TAKE SUSHI & BOWL": 500,
+    # Lower East Side omakase counter (181 Essex Street); confirmed
+    # single location. 15-course omakase, the cheapest confirmed
+    # format.
+    "TAKUMI OMAKASE": 8900,
+    # Chelsea Market taco counter (75 9th Avenue); confirmed single
+    # active location -- two other Manhattan addresses under this name
+    # (230 Park Avenue/Urbanspace Vanderbilt, 570 Lexington Avenue) are
+    # both confirmed closed. Taco, the cheapest confirmed menu item.
+    "TAKUMI TACO": 600,
+    # Upper West Side steakhouse, "Talia's Steakhouse & Grill" (668
+    # Amsterdam Avenue); confirmed single location. Falafel (side), the
+    # cheapest confirmed item.
+    "TALIA'S STEAKHOUSE": 750,
+    # Chelsea bakery/cafe (156 West 20th Street); confirmed single
+    # location. Brown butter chocolate chunk cookie, the cheapest
+    # confirmed menu item.
+    "TALL POPPY": 400,
+    # Midtown West Thai restaurant (58 West 56th Street); confirmed
+    # single location. Spring roll (3pcs), the cheapest confirmed menu
+    # item.
+    "TAM MAI THAI": 1000,
+    # Midtown East Thai restaurant (331 Lexington Avenue); confirmed
+    # single active location -- a second address (230 7th Avenue) is
+    # confirmed closed. Papaya salad, the cheapest confirmed menu item.
+    "TAM SANG THAI KITCHEN": 1000,
+    # East Harlem tamale spot (154B East 112th Street); confirmed
+    # single location. Tamale, the cheapest confirmed menu item.
+    "TAMALES LUPITA": 200,
+    # Midtown East restaurant, "tan by Chef Richard Sandoval" (209 East
+    # 49th Street); confirmed single location. Kale salad, the cheapest
+    # confirmed menu item.
+    "TAN": 1900,
+    # Upper East Side Indian restaurant (175 East 83rd Street);
+    # confirmed single location. Vegetable samosa, the cheapest
+    # confirmed menu item.
+    "TANDOOR OVEN": 695,
+    # Upper East Side dumpling spot (1442 3rd Avenue); confirmed single
+    # location. Five soup dumplings, the cheapest confirmed menu item.
+    "TANG BY MR. SUN": 1300,
+    # Midtown West Chinese restaurant (65 West 55th Street); confirmed
+    # single location. Hot and sour soup, the cheapest confirmed menu
+    # item.
+    "TANG PAVILION": 395,
+    # Midtown West restaurant/bar (204 West 55th Street); confirmed
+    # single location. Warm banana bread, the cheapest confirmed menu
+    # item.
+    "TANNER SMITH'S": 900,
+    # Lower East Side/Bowery bakery (79 Chrystie Street); confirmed
+    # single Manhattan location -- a Jersey City location doesn't
+    # disqualify under the Manhattan-only-scope convention. Hot dog
+    # bun, the cheapest confirmed menu item.
+    "TAO HONG BAKERY": 100,
+    # Murray Hill bar, "Tap Haus 33" (14 East 33rd Street); confirmed
+    # single location. Old fashioned fries, the cheapest confirmed menu
+    # item.
+    "TAP HAUS": 1300,
+    # Midtown West wine room (401 West 54th Street); confirmed single
+    # location. Cassava brava, the cheapest confirmed menu item.
+    "TAPAS 54": 800,
+    # Flatiron thin-crust pizzeria (32 East 21st Street); confirmed
+    # single location. Plain slice, the cheapest confirmed menu item.
+    "TAPPO": 300,
+    # Tribeca taqueria/restaurant/bar (81 Warren Street); confirmed
+    # single location. Taco, the cheapest confirmed menu item.
+    "TAQ": 600,
 }
 
 

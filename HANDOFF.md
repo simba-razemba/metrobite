@@ -2195,6 +2195,51 @@ unverified surface:
    using its $130 signature omakase. DB-verified totals after this
    batch: 1,483 independent businesses (1,758 priced spots; 2,589 total
    hand-checked spots including chains).
+   **Batch 119** covered the DB slice right after "Szechuan Gourmet,"
+   "T & J Jamaican Flava" through "TAQ," stopping there on the same
+   shared-session WebSearch-budget wall (200/200) documented since
+   batch 61 -- this time hit partway through a single continuous batch
+   rather than at the start. Priced 48 of the researched candidates.
+   Excluded two on address mismatches caught during the DB cross-check:
+   "Tacos 1986 / Mixteca" (fork sourced 1 Cornelia Street; our DB row
+   is 162 West 4th Street, a different address entirely) and "Tallow
+   Steakhouse" (fork sourced 436 5th Avenue; our DB row is 424 5th
+   Avenue, a 12-number gap too large to trust, unlike the smaller
+   Moc Mac/Tabu-style gaps accepted elsewhere). Skipped several
+   confirmed multi-location/closed businesses: T-Swirl Crepe (3+
+   locations), Tacombi at Fonda Nolita (7+ "Tacombi" group locations),
+   Taco Tek Mexican Grill (2 locations), Tacos Del Barrio (2
+   locations), Tacos Time Square (2 addresses), Tacovision (closed),
+   Tada (Yelp "CLOSED" tag), Tadhana (closed, relocating), Takahachi /
+   Takahachi Tribeca (2-location sushi group -- note "Takahachi Bakery"
+   is a separate single-Manhattan-location business under the same
+   broader brand and was priced), Tal Bagel (5 addresses), Tal Korean
+   Bistro (closed indefinitely), Talea Beer / Talea Beer Co. (same
+   brewery, 4+ locations), Talkin' Tacos (2 locations), Tamarind
+   Tribeca (same ownership as Tamarind Flatiron, both active), Tanoshi
+   Sushi Sake Bar / Tanoshi Tei (same ownership, adjacent addresses),
+   Tao Downtown/Tao Nightclub / Tao Uptown (TAO Group, 2 locations).
+   Also skipped for non-qualifying reasons: Taboga (no itemized food
+   menu), Taiwanese Yummy (no fixed address, appears to be a pop-up
+   vendor), Tao Sushi/Fratelli (in-arena MSG concession, ticket-only),
+   Tap Room Grab & Go (inside the private New York Athletic Club),
+   Tap-A-Keg (dive bar, no priced food), Tapas on Lex (no confirmable
+   public menu). "Tamashii Ramen" was left unresolved -- every location
+   the fork found online is in Queens, but our DB row's address (2905
+   Broadway) is genuinely a Manhattan address (Morningside Heights,
+   near Columbia) -- the fork's web research may simply have missed a
+   real Manhattan location rather than this being a wrong-address
+   case; worth a dedicated re-search in a future batch rather than
+   guessing either way. DB-verified totals after
+   this batch: 1,531 independent businesses (1,806 priced spots; 2,637
+   total hand-checked spots including chains).
+   **Left for batch 120:** the unresearched remainder of this slice --
+   Taqueria 86, Taqueria By El Prieto NYC, Taqueria Condesa, Taqueria
+   Diana, Taqueria El Chato, Taqueria Gramercy, Taqueria Guadalupe,
+   Taqueria San Pedro, Taqueria Santa Fe, Taqueria Sol Maya, Taqueria
+   St. Marks Pl, Taqueria Y Paleteria, Tara Kitchen, Tara Rose, Tartina,
+   Tartine -- plus "Tamashii Ramen"'s address-verification question
+   above.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
