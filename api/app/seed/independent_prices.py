@@ -6830,6 +6830,71 @@ PRICES: dict[str, int] = {
     # confirmed single location. Marinated olives, the cheapest
     # confirmed food item.
     "THE CAMPBELL": 900,
+    # Midtown East speakeasy inside "The Hugh" food hall (601 Lexington
+    # Avenue); confirmed single location. Cheeseburger, the cheapest
+    # confirmed menu item.
+    "THE BOARDROOM": 3300,
+    # Chelsea sports bar (202 9th Avenue); confirmed single location.
+    # Grilled chicken Caesar salad, the cheapest confirmed menu item.
+    "THE CANUCK": 1600,
+    # Upper East Side counter-service Greek restaurant (821 2nd
+    # Avenue); confirmed single location. Gyro platter, the cheapest
+    # confirmed menu item.
+    "THE CASUAL GREEK": 2800,
+    # Nolita chai/tea counter (156 Mott Street); confirmed single
+    # location. Butter chai plus a vegetable samosa, the realistic
+    # "meal" at a tea-and-light-snacks counter.
+    "THE CHAI SPOT": 1400,
+    # Midtown hotel bar inside The Plaza (768 5th Avenue); confirmed
+    # single location, unique to this hotel. Wagyu burger, the
+    # cheapest confirmed food item -- upscale hotel bar.
+    "THE CHAMPAGNE BAR / THE ROSE CLUB": 4100,
+    # Washington Heights coffee shop (3610 Broadway); confirmed single
+    # location. Chicken salad toast, the cheapest confirmed menu item.
+    "THE CHIPPED CUP": 1799,
+    # Lower East Side seafood counter (77 Chrystie Street); confirmed
+    # single location. Seafood boil combo, the cheapest confirmed menu
+    # item.
+    "THE CHUBBY CRAB": 3350,
+    # West Village restaurant (420 Hudson Street); confirmed single
+    # location. Spaghetti & clams, the cheapest confirmed menu item --
+    # upscale seafood restaurant.
+    "THE CLAM": 2900,
+    # Financial District cafe inside The Cloud One Hotel-Downtown (133
+    # Greenwich Street); confirmed single location (the hotel itself,
+    # "The Cloud Hotel," isn't a separate restaurant and wasn't priced
+    # to avoid double-counting). "The One" signature burger, the
+    # cheapest confirmed menu item.
+    "THE CLOUD ONE DELI": 1900,
+    # Midtown East coffee shop (1314 1st Avenue); confirmed single
+    # location. Bacon, egg and cheese sandwich, the cheapest confirmed
+    # menu item.
+    "THE COFFEE INN": 850,
+    # Midtown East diner (214 East 45th Street); confirmed single
+    # location. Eggs Benedict, the cheapest confirmed menu item.
+    "THE COMFORT DINER": 1600,
+    # West Village tavern (50 Commerce Street, chefs Rita Sodi/Jody
+    # Williams); confirmed single location. Half roast chicken with
+    # fried potatoes, the cheapest confirmed menu item.
+    "THE COMMERCE INN": 3200,
+    # Lower East Side restaurant inside the Metrograph cinema complex
+    # (7 Ludlow Street, a real sit-down public restaurant with
+    # reservations, not a theater concession stand); confirmed single
+    # location. Spaghetti pomodoro, the cheapest confirmed menu item.
+    "THE COMMISSARY AT METROGRAPH": 1800,
+    # Chelsea cafe (128 7th Avenue); confirmed single location. Chicken
+    # Caesar wrap, the cheapest confirmed menu item.
+    "THE COMMONS CHELSEA": 1300,
+    # West Village Italian cafe (171 West 4th Street); a same-named
+    # cafe also appears in Jersey City, NJ, but that's a different
+    # state entirely, not a Manhattan location -- doesn't disqualify
+    # under the Manhattan-only-scope convention. Crudo panini, the
+    # cheapest confirmed menu item.
+    "THE COPPOLA CAFE": 999,
+    # Hell's Kitchen restaurant (698 9th Avenue); confirmed single
+    # location. General Tso's chicken, the cheapest confirmed menu
+    # item.
+    "THE CORNER CHINESE RESTAURANT": 1800,
 }
 
 

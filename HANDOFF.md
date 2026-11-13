@@ -2308,11 +2308,37 @@ unverified surface:
    worth a cleanup pass in a future batch. DB-verified totals after
    this batch: 1,637 independent businesses (1,912 priced spots;
    2,743 total hand-checked spots including chains).
-   **Left for batch 122:** the two fork-omitted carryovers (Terminal
-   5, The Boardroom) plus continuing alphabetically from the DB row
-   right after "The Campbell" -- no pre-built candidate list yet
-   beyond that; derive one fresh from the DB the way every prior batch
-   has.
+   **Batch 122** resolved the two batch-121 carryovers (Terminal 5 --
+   confirmed no-food concert venue, skipped; The Boardroom -- priced
+   $33.00) plus the next 26 names ("The Canuck" through "The Corner
+   Chinese Restaurant," 9 more pre-filtered as already `count(*) > 1`:
+   The Capital Grille, The Consulate, The Copper Still, The Famous
+   Jimbo's Hamburger Palace, The Flatiron Room, The Grey Dog, The Gyro
+   Project, The Hummus & Pita Co., The Kati Roll Company). Pricing 16
+   of 28 researched before this session's shared WebSearch budget hit
+   its 200/200 cap again (the same recurring wall since batches
+   61-65/73/117), confirmed exhausted with a direct one-query test
+   before writing this up. Three estimated/unconfirmed prices rejected
+   per the no-fabrication rule: The Celtic Rail NYC, The Churchill
+   Tavern (vague price ranges, no exact confirmed item), The Coffee
+   Haus (one combo component itself an estimate). One double-counting
+   catch: The Cloud Hotel is the hotel itself, not a separate
+   restaurant from its own "The Cloud One Deli" (priced separately).
+   Six not-a-public-restaurant/no-food skips: The Carnegie Cigar Club
+   and Lounge, The Century Association, The Club, The Club @ 9 West,
+   The Cock, The Cornell Center of New York (likely "The Cornell
+   Club," membership-restricted), The Corner (JPMorgan HQ employee
+   amenity). Two ambiguous-sourcing skips: The Clock, The Concord /
+   Sistem. One multi-location skip: The Capital Grille #8074 (same
+   chain, store-number suffix). DB-verified totals after this batch:
+   1,653 independent businesses (1,928 priced spots; 2,759 total
+   hand-checked spots including chains).
+   **Left for batch 123 -- needs a genuinely new Claude Code session,
+   not just a new fork in this one, per the batch 65/73/117
+   precedent:** the ~115 unresearched names from "The Corner Deli / La
+   Esquina Cantina" through "The Junction," plus deriving a fresh
+   slice from the DB row right after "The Junction" once that
+   remainder is cleared.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
