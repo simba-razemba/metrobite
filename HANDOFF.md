@@ -2260,9 +2260,59 @@ unverified surface:
    missed. DB-verified totals after this batch: 1,543 independent
    businesses (1,818 priced spots; 2,649 total hand-checked spots
    including chains).
-   **Left for batch 121:** continue alphabetically from the DB row
-   right after "Tartine" -- no pre-built candidate list yet; derive one
-   fresh from the DB the way every prior batch has.
+   **Batch 121** covered "Tasca" through "The Campbell" (150
+   candidates, 11 pre-filtered as already `count(*) > 1`), pricing 90
+   of the remaining 139. Several Manhattan-only-scope calls: Tea Leaf
+   & Creamery (GA/AZ/FL locations, 1 Manhattan), Teppanyaki One
+   (Brooklyn sibling, 1 Manhattan), Teriyaki Madness (national chain,
+   confirmed 1 Manhattan location), TFS Burger Works (NJ + a planned
+   Brooklyn location, 1 Manhattan). Kept two borderline-venue
+   judgment calls: The Cafe @ Cornell Tech (Roosevelt Island campus
+   cafe confirmed open to the general public, unlike the Ritz-Carlton/
+   Shearman/Shiseido cafeteria skips in earlier batches) and The Bronx
+   Brewery (a Hudson Yards mall taproom/concession, genuinely public).
+   Two price-variance flags kept with the lower/restaurant-sourced
+   figure: The Bar Room ($19 own listing vs. $19-28.50 on delivery
+   platforms), The Bread Factory Cafe ($12.95 mid-range vs. $7.79-
+   $16.84 across sources). 12 skipped on confirmed real
+   multi-Manhattan-location grounds: Tasti D-Lite, Tasty Picks #3,
+   Ten Thousand/Ten Thousand Coffee (3 Manhattan locations), Terravita/
+   Terravita Bar & Kitchen (same group), Texas Chicken/Texas Chicken &
+   Burgers/Texas Fried Chicken (same "Tex's Chicken & Burgers" brand,
+   7 locations), Texas Rotisserie, The Ainsworth Midtown, The Bistro
+   (Courtyard)/The Bistro at the Courtyard & Residence Inn (same
+   generic Marriott house-restaurant concept, two properties), The
+   Boil, The Butcher's Daughter. Also skipped: Teamakers (ambiguous
+   chain affiliation), Thai Market (confirmed closed, Dec. 2025 fire --
+   added to the status-recheck pile), Tastings (rebrand/ambiguous
+   current name), TB Common and The Cafe At Bob (couldn't confirm
+   either business currently exists at its DOHMH address), five
+   not-a-public-restaurant skips (Taste NY Bistro, Temple Court Events
+   Kitchen, The Big Apple, The Bowery Ballroom, The Box), five
+   no-food-menu/drinks-only skips (Tawny, Temple Bar, The Auction
+   House, The Back Room, The Bitter End, The Boiler Room), one
+   private-club skip (The Brook), one ambiguous-pop-up skip (The Boiis
+   Co), one ferry-access/seasonal skip (The Art Center Cafe, Governors
+   Island), and one relocated/ambiguous-status skip (The Cafe At
+   Fotografiska). **Five estimated/unconfirmed prices rejected rather
+   than used, per the standing no-fabrication rule (same bar as Mt.
+   Shootao Hot Pot/Blue Ribbon Fried Chicken):** Tatte Bakery & Cafe,
+   Ten Ren's Tea Time, Terrace Café, Terremoto Coffee, The Blue
+   Lobster -- each had only a vague range or unconfirmed estimate, no
+   actual sourced single-item price. Terminal 5 and The Boardroom were
+   in the dispatched candidate list but the fork's report never
+   addressed either -- left as carryovers, not a data-quality skip.
+   Also surfaced (not acted on, outside this batch's alphabetical
+   range): two pre-existing duplicate dict keys, "Sushi Nakazawa" and
+   "Sylvia's," each appearing twice in `independent_prices.py` --
+   worth a cleanup pass in a future batch. DB-verified totals after
+   this batch: 1,637 independent businesses (1,912 priced spots;
+   2,743 total hand-checked spots including chains).
+   **Left for batch 122:** the two fork-omitted carryovers (Terminal
+   5, The Boardroom) plus continuing alphabetically from the DB row
+   right after "The Campbell" -- no pre-built candidate list yet
+   beyond that; derive one fresh from the DB the way every prior batch
+   has.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

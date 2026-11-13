@@ -6489,6 +6489,347 @@ PRICES: dict[str, int] = {
     # location. Creme brulee, the cheapest confirmed menu item (cheaper
     # than its French onion soup or BLT sandwich).
     "TARTINE": 1000,
+    # Upper West Side restaurant (505 Columbus Avenue); confirmed single
+    # location. Suprema de ave entree, the cheapest confirmed menu item.
+    "TASCA": 2900,
+    # Kips Bay restaurant (102 Lexington Avenue); confirmed single
+    # location. Chicken biryani, the cheapest confirmed menu item.
+    "TASTE FROM EVEREST": 1999,
+    # Garment District restaurant (316 West 36th Street); confirmed
+    # single location. Chicken lo mein, the cheapest confirmed menu
+    # item.
+    "TASTE KITCHEN": 1875,
+    # Chinatown food-court stall (447 Broadway); confirmed single
+    # location. Build-your-own 3-entree combo with rice and water, the
+    # realistic "meal" at a food-court counter.
+    "TASTE POINT DIM SUM HOUSE": 1495,
+    # Washington Heights deli (4020 Broadway); confirmed single
+    # location. "The Gunner" sandwich, the cheapest confirmed menu item.
+    "TASTY DELI": 1625,
+    # Chinatown dumpling counter (42 Mulberry Street); confirmed single
+    # location. Chives and pork boiled dumpling plate (10 pieces), the
+    # cheapest confirmed menu item.
+    "TASTY DUMPLING": 725,
+    # Tribeca sushi restaurant (3 Lispenard Street); confirmed single
+    # location. Sushi dinner, the cheapest confirmed menu item.
+    "TATAKI": 3000,
+    # Lincoln Center restaurant (132 West 65th Street); confirmed single
+    # location. Trini doubles, the cheapest confirmed menu item --
+    # upscale restaurant, priced like Cafe Boulud/Hangawi/Estela.
+    "TATIANA BY KWAME ONWUACHI": 1200,
+    # Hell's Kitchen omakase counter (354 West 44th Street); confirmed
+    # single location. 13-course lunch omakase, the cheapest confirmed
+    # tier -- upscale, priced like Tempura Matsui/Mori.
+    "TATSUDA OMAKASE": 7500,
+    # NoMad restaurant (47 East 29th Street); confirmed single location.
+    # Tavern 29 burger, the cheapest confirmed menu item.
+    "TAVERN 29": 1900,
+    # West Village restaurant (31 8th Avenue, near Jane Street);
+    # confirmed single location. Turkey burger, the cheapest confirmed
+    # menu item.
+    "TAVERN ON JANE": 2200,
+    # Tribeca restaurant (59 Reade Street); confirmed single location.
+    # Tavern burger, the cheapest confirmed menu item.
+    "TAVERN ON READE": 1695,
+    # Lower East Side restaurant (175 Ludlow Street); confirmed single
+    # location. Carbonara, the cheapest confirmed menu item.
+    "TAVERNA DI BACCO": 3000,
+    # Hell's Kitchen restaurant (488 9th Avenue); confirmed single
+    # location. Gnocchi or spaghetti with meatballs, the cheapest
+    # confirmed menu item.
+    "TAVOLA": 2395,
+    # Upper East Side restaurant (116 East 60th Street); confirmed
+    # single location. Chicken milanese, the cheapest confirmed menu
+    # item.
+    "TBAR": 3800,
+    # West Village restaurant (108 Greenwich Avenue); confirmed single
+    # location. Bangers, bacon and beans, the cheapest confirmed menu
+    # item.
+    "TEA & SYMPATHY": 1995,
+    # Greenwich Village boba shop (147 Sullivan Street); confirmed
+    # single location. Classic boba tea, the realistic "meal" at a
+    # drinks-only counter.
+    "TEA ART": 675,
+    # East Village boba shop (33 Saint Marks Place); a real multi-city
+    # brand (Georgia, Arizona, Florida locations) but only this one
+    # Manhattan location -- Manhattan-only-scope convention. Bubble
+    # milk tea, the realistic "meal" at a drinks-only counter.
+    "TEA LEAF & CREAMERY": 750,
+    # Morningside Heights boba shop (2878 Broadway); confirmed single
+    # location. Brown sugar milk tea, the realistic "meal" at a
+    # drinks-only counter.
+    "TEA MAGIC": 800,
+    # Chinatown/Lower East Side boba shop (145D Hester Street);
+    # confirmed single location. Matcha milk tea with boba, the
+    # realistic "meal" at a drinks-only counter.
+    "TEADO TEA SHOP": 675,
+    # Tribeca restaurant (345 Greenwich Street, a renamed/rebranded
+    # business at an address previously known as "Thalay"); confirmed
+    # single location. Pad thai noodles, the cheapest confirmed menu
+    # item.
+    "TEAKWOOD THAI CHOPHOUSE": 2200,
+    # Murray Hill tavern (523 3rd Avenue); confirmed single location.
+    # Herbed chicken pita sandwich, the cheapest confirmed menu item.
+    "TED'S CORNER TAVERN": 2000,
+    # East Harlem restaurant (2171 2nd Avenue); confirmed single
+    # location. Teddy's burger, the cheapest confirmed menu item.
+    "TEDDYS F&B": 1675,
+    # Flatiron/Chelsea cafe (107 West 18th Street); confirmed single
+    # location. Bacon egg and cheese, the cheapest confirmed menu item.
+    "TELEGRAPHE CAFE": 830,
+    # Upper West Side restaurant (2672 Broadway); confirmed single
+    # location. Chicken souvlaki, the cheapest confirmed menu item.
+    "TELIO": 2800,
+    # NoMad handroll bar (32 West 28th Street); confirmed single
+    # location. 3-handroll set, the realistic "meal" at a handroll
+    # counter.
+    "TEMAKASE HANDROLL BAR": 2000,
+    # Financial District restaurant inside the Beekman Hotel (5 Beekman
+    # Street); confirmed single location. Market lettuces, the cheapest
+    # confirmed starter -- upscale restaurant.
+    "TEMPLE COURT": 2700,
+    # Hell's Kitchen kosher sushi restaurant (511 9th Avenue); confirmed
+    # single location. Jalapeno bullets, the cheapest confirmed menu
+    # item.
+    "TEMPURA": 2000,
+    # Murray Hill omakase restaurant (222 East 39th Street, 1 Michelin
+    # star); confirmed single location. Omakase lunch course, the
+    # cheapest confirmed tier -- upscale, priced like Tatsuda
+    # Omakase/Mori.
+    "TEMPURA MATSUI": 16800,
+    # East Village restaurant (121 Saint Marks Place); confirmed single
+    # location. Charcuterie board (3 cheeses/meats), the cheapest
+    # confirmed menu item.
+    "TEN DEGREES": 2800,
+    # Inwood restaurant (3864 10th Avenue); confirmed single location.
+    # Beef with broccoli dinner combo platter, the cheapest confirmed
+    # menu item.
+    "TEN TAN CHINESE RESTAURANT": 1450,
+    # Harlem restaurant (2923 8th Avenue); confirmed single location.
+    # Sesame chicken platter, the cheapest confirmed menu item.
+    "TENG DRAGON CHINESE RESTAURANT": 1150,
+    # Garment District restaurant (144 West 37th Street); confirmed
+    # single location. Beef lagman, the cheapest confirmed menu item.
+    "TENGRI TAGH UYGHUR CUISINE": 2099,
+    # Flatiron ramen restaurant (25 West 23rd Street); confirmed single
+    # location. Tokyo tonkotsu ramen, the cheapest confirmed menu item.
+    "TENJOU NEW YORK": 2400,
+    # Midtown East/Sutton Place cafe (1069 1st Avenue); confirmed single
+    # location. Ham & swiss croissant, the cheapest confirmed menu item.
+    "TENPA'S COFFEE": 650,
+    # Midtown East restaurant (222 East 51st Street); confirmed single
+    # location. Niku udon, the cheapest confirmed menu item.
+    "TENSAI": 1698,
+    # Chinatown/Little Italy restaurant (119 Baxter Street); confirmed
+    # single location. Combination pho, the cheapest confirmed menu
+    # item.
+    "TENTEN": 1750,
+    # East Harlem restaurant (1912 3rd Avenue); a Brooklyn sibling
+    # location exists but this is the only Manhattan location --
+    # Manhattan-only-scope convention. Chicken & shrimp teriyaki, the
+    # cheapest confirmed menu item.
+    "TEPPANYAKI ONE": 1369,
+    # Midtown East ramen restaurant (159 East 55th Street); confirmed
+    # single location. Teppen miso ramen, the cheapest confirmed menu
+    # item.
+    "TEPPEN RAMEN": 2100,
+    # Chelsea restaurant (358 West 23rd Street); confirmed single
+    # location. Chimichangas, the cheapest confirmed menu item.
+    "TEQUILA CHITO'S MEXICAN GRILL": 2195,
+    # Lower East Side coffee shop (41 Essex Street); confirmed single
+    # location. Classic coffee omakase, the cheapest confirmed tier --
+    # upscale-style coffee bar, priced like Tera's omakase-format peers.
+    "TERA NYC": 4500,
+    # Midtown East food-hall stall (601 Lexington Avenue); confirmed
+    # single location (the building's "153 East 53rd Street" address
+    # used by some sources is the same physical building/entrance).
+    # Custom grilled chicken bowl, the cheapest confirmed menu item.
+    "TERANGA": 1750,
+    # East Harlem restaurant (203 East 125th Street); a national chain,
+    # but confirmed to have only this one active Manhattan location --
+    # Manhattan-only-scope convention. Two-protein bowl (large), the
+    # cheapest confirmed menu item.
+    "TERIYAKI MADNESS": 2049,
+    # Midtown West restaurant (150 West 49th Street); confirmed single
+    # location. Chicken teriyaki, the cheapest confirmed menu item.
+    "TERIYAKI R US": 1599,
+    # Tribeca restaurant (225 West Broadway); confirmed single location.
+    # Tagliatelle bolognese, the cheapest confirmed menu item.
+    "TERRA": 1900,
+    # Chelsea restaurant (124 7th Avenue); confirmed single location.
+    # Crispy chicken bowl, the cheapest confirmed menu item.
+    "TERRA MEDITERRANIA": 1795,
+    # East Village restaurant (518 East 6th Street); confirmed single
+    # location. Pad thai, the cheapest confirmed menu item.
+    "TERRA THAI": 1400,
+    # Financial District restaurant (77 Pearl Street); confirmed single
+    # location. Fish sandwich, the cheapest confirmed menu item.
+    "TERRACE FISH & CHIPS": 1099,
+    # East Harlem restaurant (2131 3rd Avenue); confirmed single
+    # location. 5-piece wings special with fries and soda, the cheapest
+    # confirmed menu item.
+    "TERRIFIC WINGS TACOS 'N' THINGS": 699,
+    # Tribeca restaurant (24 Harrison Street); confirmed single
+    # location. Korean fried chicken wings, the cheapest confirmed menu
+    # item.
+    "TERROIR TRIBECA": 2000,
+    # Chelsea restaurant inside the Hotel Chelsea (222 West 23rd
+    # Street); confirmed single location. Wagyu, the cheapest confirmed
+    # food item -- upscale restaurant.
+    "TERUKO": 2300,
+    # Upper West Side restaurant (349 Amsterdam Avenue); confirmed
+    # single location. Burrata, the cheapest confirmed menu item.
+    "TESSA": 2100,
+    # Hamilton Heights coffee shop (741 Saint Nicholas Avenue, takeout/
+    # cash-only); confirmed single location. Bacon egg and cheese
+    # breakfast sandwich, the cheapest confirmed menu item.
+    "TEXAS STAR COFFEE SHOP": 625,
+    # Midtown East/Sutton Place burger restaurant (401 East 50th
+    # Street); NJ locations and a planned Brooklyn location exist, but
+    # this is the only Manhattan location -- Manhattan-only-scope
+    # convention. "Fill'r Up" burger, the cheapest confirmed menu item.
+    "TFS BURGER WORKS": 1195,
+    # Upper East Side restaurant (1553 2nd Avenue); confirmed single
+    # location. Pad thai, the cheapest confirmed menu item.
+    "THA PHRAYA": 2000,
+    # Upper East Side restaurant (1244 Lexington Avenue); confirmed
+    # single location. Pad thai, the cheapest confirmed menu item.
+    "THAI @ LEX": 1700,
+    # Upper West Side restaurant (128 West 72nd Street); confirmed
+    # single location. Pad thai, the cheapest confirmed menu item.
+    "THAI 72": 1600,
+    # East Harlem restaurant (2021 Lexington Avenue; distinct from the
+    # unrelated "BKK New York" at 238 West 56th Street); confirmed
+    # single location. Pad thai, the cheapest confirmed menu item.
+    "THAI BKK": 1595,
+    # Gramercy/East Village restaurant (175 3rd Avenue); confirmed
+    # single location. Pad thai, the cheapest confirmed menu item.
+    "THAI DELIGHT": 1799,
+    # Nolita restaurant (186 Mott Street); confirmed single location.
+    # Phat thai, the cheapest confirmed menu item.
+    "THAI DINER": 2400,
+    # Times Square restaurant (750 8th Avenue, operates online as "Thai
+    # Eats Times Square"); confirmed single location. Pad kra pao, the
+    # cheapest confirmed menu item.
+    "THAI EATS": 1800,
+    # Murray Hill restaurant (625 2nd Avenue; the same business
+    # operates under the name "Maison Thai" at this address, not a
+    # separate second location); confirmed single location. Red curry
+    # with jasmine rice, the cheapest confirmed menu item.
+    "THAI FOOD NEAR ME": 2199,
+    # East Village restaurant (32 East 7th Street); confirmed single
+    # location. Pad thai, the cheapest confirmed menu item.
+    "THAI FOR THOUGHT": 1800,
+    # Midtown restaurant (24 West 56th Street); confirmed single
+    # location. Pad thai, the cheapest confirmed menu item.
+    "THAI PAVILION": 1900,
+    # Upper East Side restaurant (1406 Madison Avenue); confirmed
+    # single location. Pad thai, the cheapest confirmed menu item.
+    "THAI PEPPERCORN": 1695,
+    # Chinatown restaurant (89 Baxter Street); confirmed single
+    # location. Pho ga nuong (grilled chicken pho), the cheapest
+    # confirmed menu item.
+    "THAI SON VIETNAMESE CUISINE": 1850,
+    # East Harlem restaurant (166 East 118th Street); confirmed single
+    # location. Pad thai, the cheapest confirmed menu item.
+    "THAI SUPER": 1595,
+    # East Village restaurant (349 East 12th Street); confirmed single
+    # location. Pad thai noodle, the cheapest confirmed menu item.
+    "THAI TERMINAL": 1695,
+    # Gramercy restaurant (219 East 23rd Street); confirmed single
+    # location. Pad thai noodles, the cheapest confirmed menu item.
+    "THAI TIME": 1600,
+    # Flatiron restaurant (5 East 19th Street); confirmed single
+    # location. Pad thai, the cheapest confirmed menu item.
+    "THAI VILLA": 2000,
+    # Lower East Side restaurant (71 Clinton Street); confirmed single
+    # location. Pad thai, the cheapest confirmed menu item.
+    "THAILICIOUS": 1990,
+    # Midtown East food-hall stall, "The Hugh" (601 Lexington Avenue);
+    # confirmed single location. Pad thai, the cheapest confirmed menu
+    # item.
+    "THANK YOU, COME AGAIN": 1600,
+    # Garment District/Times Square restaurant, "The Addison" (214 West
+    # 39th Street, newly opened sports lounge/supper club); confirmed
+    # single location. 28-day dry-aged burger, the cheapest confirmed
+    # menu item.
+    "The Addison": 2800,
+    # Upper East Side restaurant (406 East 64th Street); confirmed
+    # single location. Alvin's burger, the cheapest confirmed menu item.
+    "THE ALVIN": 1800,
+    # Midtown East bakery (122 East 55th Street); confirmed single
+    # location. Spinach pie, the cheapest confirmed menu item.
+    "THE BAKERY ROOM": 900,
+    # Upper East Side restaurant (117 East 60th Street); confirmed
+    # single location. Bar Room burger -- sourcing shows some variance
+    # ($19-28.50) across delivery platforms vs. the restaurant's own
+    # listing; used the restaurant's own OpenTable-listed menu price,
+    # the cheapest confirmed figure.
+    "THE BAR ROOM": 1900,
+    # NoMad restaurant inside the Ritz-Carlton (25 West 28th Street,
+    # same building as the separately-run "Bazaar Meat" concept);
+    # confirmed single location under this exact name. Croquetas de
+    # pollo, the cheapest confirmed menu item -- upscale restaurant.
+    "THE BAZAAR DINING ROOM BY JOSE ANDRE": 1400,
+    # West Village bar (118 Christopher Street); confirmed single
+    # location. "BG's Famous Burger," the cheapest confirmed menu item.
+    "THE BEER GARAGE": 1800,
+    # Financial District restaurant (55 Stone Street); confirmed single
+    # location. "The Bedford Plank Burger," the cheapest confirmed menu
+    # item.
+    "THE BEDFORD STONE STREET": 2200,
+    # Financial District restaurant (150 Water Street); confirmed
+    # single location. Chopped cheese hero, the cheapest confirmed menu
+    # item.
+    "THE BEST OF NEW YORK FOOD": 1495,
+    # Murray Hill restaurant (593 3rd Avenue); confirmed single
+    # location. Chicken fingers, the cheapest confirmed menu item.
+    "THE BLACK SHEEP": 1700,
+    # Garment District/Penn Station pub (410 8th Avenue); confirmed
+    # single location. Blarney burger, the cheapest confirmed menu item.
+    "THE BLARNEY STONE PUB & RESTAURANT": 1600,
+    # Midtown East restaurant (1085 2nd Avenue); confirmed single
+    # location. Fish & chips, the cheapest confirmed menu item.
+    "THE BLASKET": 2000,
+    # Hamilton Heights restaurant (1813 Amsterdam Avenue); confirmed
+    # single location. Oxtail, the cheapest confirmed menu item.
+    "THE BLEU ROOM": 2000,
+    # Lower East Side sandwich shop (97 Stanton Street); confirmed
+    # single location. Muffuletta, the cheapest confirmed menu item.
+    "THE BORING SANDWICH": 1600,
+    # East Village/NoHo hotel bar at the Bowery Hotel (335 Bowery, food
+    # sourced from the hotel's adjoining "Gemma" kitchen); confirmed
+    # single location. Egg sandwich, the cheapest confirmed menu item.
+    "THE BOWERY HOTEL BAR": 1800,
+    # Theater District tavern (356 West 44th Street); confirmed single
+    # location. Brazen nachos, the cheapest confirmed menu item.
+    "THE BRAZEN TAVERN": 1700,
+    # Garment District cafe (470 7th Avenue); Philly cheesesteak --
+    # sourcing shows wide variance ($7.79-$16.84) across platforms;
+    # used the mid-range confirmed figure. Confirmed single location.
+    "THE BREAD FACTORY CAFE": 1295,
+    # Hudson Yards mall brewery taproom/food concession (20 Hudson
+    # Yards); confirmed single location. OG chopped cheese empanadas
+    # (4 pieces), the cheapest confirmed menu item.
+    "THE BRONX BREWERY": 1500,
+    # West Village restaurant (552 Hudson Street); confirmed single
+    # location. Croque monsieur, the cheapest confirmed menu item.
+    "THE C CAFE & WINE": 1900,
+    # East Village restaurant (649 East 9th Street); confirmed single
+    # location. Tamale, the cheapest confirmed menu item.
+    "THE CABINET": 650,
+    # Roosevelt Island cafe on the Cornell Tech campus (2 West Loop
+    # Road, open to the general public, not an employee-only
+    # cafeteria); confirmed single location. Sandwich, the cheapest
+    # confirmed menu item.
+    "THE CAFE @ CORNELL TECH": 1100,
+    # Upper West Side restaurant (949 Columbus Avenue); confirmed single
+    # location. "Big Game" nachos, the cheapest confirmed menu item.
+    "THE CALAVERAS": 2200,
+    # Grand Central Terminal restaurant (15 Vanderbilt Avenue);
+    # confirmed single location. Marinated olives, the cheapest
+    # confirmed food item.
+    "THE CAMPBELL": 900,
 }
 
 
