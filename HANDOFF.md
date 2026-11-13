@@ -2366,10 +2366,30 @@ unverified surface:
    verified totals after this batch: 1,672 independent businesses
    (1,947 priced spots; 2,778 total hand-checked spots including
    chains).
-   **Left for batch 124:** no pre-built candidate list -- continue
-   alphabetically from the DB row right after "The Famous Cozy Soup 'N
-   Burger," deriving a fresh slice from the DB the way every prior
-   batch has.
+   **Batch 124** covered "The Fancy Kook" through "The Half Pint /
+   Ernie's Bar" (41 candidates, 4 more pre-filtered as already
+   `count(*) > 1`: The Famous Jimbo's Hamburger Palace, The Flatiron
+   Room, The Grey Dog, The Gyro Project). Priced 27 of 41, zero
+   address mismatches among the priced set. One hidden-chain pair
+   confirmed via ownership research: The Grisly Pear / The Grisly
+   Pear Midtown (same comedy-club group, 2 active Manhattan
+   locations) -- both skipped. One address mismatch caught by the
+   fork's own research: The Fulton (sourced as Jean-Georges' "The
+   Fulton by Jean-Georges" at 89 South Street, but the DB row is 95
+   South Street, a different business a few doors down). Skips:
+   The Guthrie Inn (drinks-only), The Friends Experience (ticketed
+   attraction), The Georgian Suite Kitchen (private residents-only
+   dining), The Great Cabin (contradictory open/closed status across
+   sources, same bar as batch 123's Famous Cozy Soup 'N Burger), and
+   six no-confirmable-price skips (The Fancy Kook, The Fitch Coffee
+   Bar, The Fountain Bookshop, The Foyer at New York Vintners, The
+   Francis Kite Club, The Gaf West, The Garrett). DB-verified totals
+   after this batch: 1,699 independent businesses (1,974 priced
+   spots; 2,805 total hand-checked spots including chains).
+   **Left for batch 125:** no pre-built candidate list -- continue
+   alphabetically from the DB row right after "The Half Pint / Ernie's
+   Bar," deriving a fresh slice from the DB the way every prior batch
+   has.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

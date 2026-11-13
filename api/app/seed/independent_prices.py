@@ -6976,6 +6976,128 @@ PRICES: dict[str, int] = {
     # location. Koreatown Fried Chicken Wings, the cheapest confirmed
     # menu item (tied with Loaded Tots).
     "THE EMPIRE ROOFTOP": 1600,
+    # Boutique hotel restaurant (250 5th Avenue, The Fifth Avenue
+    # Hotel, Jean-Georges' "Cafe Carmellini"); confirmed single
+    # location. Zucchini Blossom Fritti, the cheapest confirmed menu
+    # item.
+    "THE FIFTH AVENUE HOTEL & CAFE CARMELLINI": 2400,
+    # Midtown East hotel restaurant inside the Fitzpatrick Manhattan
+    # Hotel (687 Lexington Avenue; the Fitzpatrick Grand Central's own
+    # restaurant is separately branded "The Wheeltapper Pub");
+    # confirmed single location. Weekday lunch special, the cheapest
+    # confirmed menu item.
+    "THE FITZ": 1299,
+    # Upper East Side bar (1586 York Avenue; a same-named "Five Lamps
+    # Tavern" at 2756 Broadway is permanently closed and under
+    # different, unrelated ownership); confirmed single location.
+    # Chicken Tenders, the cheapest confirmed menu item.
+    "THE FIVE LAMPS": 1100,
+    # Hell's Kitchen diner (893 9th Avenue); confirmed single
+    # location. Bagel with cream cheese, the cheapest confirmed menu
+    # item.
+    "THE FLAME DINER": 595,
+    # Chelsea hotel venue cluster inside the Moxy Chelsea (105 West
+    # 28th Street); confirmed single Manhattan location of the Luchini
+    # Italian concept (a Las Vegas opening doesn't disqualify under
+    # the Manhattan-only-scope convention; priced via Luchini
+    # specifically since the shared "Cafe d'Avignon" concept operates
+    # at 2 Manhattan Moxy hotels and would otherwise be a
+    # multi-location concern). New Yorker pizza slice, the cheapest
+    # confirmed menu item.
+    "THE FLEUR ROOM / LUCHINI / CAFE D'AVIGNON / LOBBY BAR": 500,
+    # Lower East Side restaurant (107 Eldridge Street; an Austin
+    # location and a discussed-but-unopened expansion don't
+    # disqualify under the Manhattan-only-scope convention); confirmed
+    # single current Manhattan location. Fries, the cheapest confirmed
+    # menu item.
+    "THE FLOWER SHOP": 600,
+    # Murray Hill bar (497 3rd Avenue); confirmed single location.
+    # House Cut Fries, the cheapest confirmed menu item.
+    "THE FLYING COCK": 1100,
+    # NoHo restaurant (92 West Houston Street); confirmed single
+    # location. House Cut French Fries, the cheapest confirmed menu
+    # item.
+    "THE FOLLY": 1000,
+    # Washington Heights deli (808 West 181st Street); confirmed
+    # single location. Honey Turkey Sandwich, the cheapest confirmed
+    # menu item.
+    "THE FORT WASHINGTON BAKERY AND DELI": 575,
+    # West Village bar (165 West 4th Street; a same-named Jersey City
+    # bar is a different state entirely, doesn't disqualify); confirmed
+    # single active Manhattan location. Cheese 'n Pretzels, the
+    # cheapest confirmed menu item.
+    "THE FOUR FACED LIAR": 1575,
+    # Financial District pub (160 Pearl Street); confirmed single
+    # location. French Onion Soup, the cheapest confirmed menu item.
+    "THE FULL SHILLING": 600,
+    # Flatiron restaurant ("The Gallery by Odo," 17 West 20th Street);
+    # confirmed single location. Fried Chicken Wings, the cheapest
+    # confirmed menu item.
+    "THE GALLERY": 1600,
+    # Murray Hill bar (375 3rd Avenue); confirmed single location (a
+    # "523 2nd Ave" mention resolved to an unrelated playground, not a
+    # second location). Soup of the Day, the cheapest confirmed menu
+    # item.
+    "THE GEM SALOON": 800,
+    # Upper West Side bar (442 Amsterdam Avenue); confirmed single
+    # location. Chips and Salsa, the cheapest confirmed menu item.
+    "THE GIN MILL": 499,
+    # Midtown bar (11 East 36th Street; a Greenwich, CT sibling
+    # doesn't disqualify under the Manhattan-only-scope convention);
+    # confirmed single Manhattan location. Basket of Kettle Cooked
+    # Chips, the cheapest confirmed menu item.
+    "THE GINGER MAN": 300,
+    # West Village restaurant (314 West 11th Street; unrelated
+    # same-named restaurants exist only in Vancouver); confirmed
+    # single location. Deviled Eggs, the cheapest confirmed menu item.
+    "THE GOLDEN SWAN": 1600,
+    # Upper East Side restaurant (1694 Park Avenue); confirmed single
+    # location. Crispy Seasoned Fries, the cheapest confirmed menu
+    # item.
+    "THE GOOD GOOD": 1000,
+    # East Village pub (126 1st Avenue); confirmed single location.
+    # Pommes Frites, the cheapest confirmed menu item.
+    "THE GRAFTON PUBLIC HOUSE": 800,
+    # Upper West Side restaurant (854 Amsterdam Avenue); confirmed
+    # single location. Buffalo wings, the cheapest confirmed menu
+    # item.
+    "THE GRAND FEAST": 1000,
+    # Upper East Side bar (983 1st Avenue; a Long Island City, Queens
+    # location of the same name doesn't disqualify); confirmed single
+    # Manhattan location. Pretzel (PM food menu), the cheapest
+    # confirmed menu item.
+    "THE GREATS OF CRAFT": 650,
+    # Hell's Kitchen restaurant (889 10th Avenue; confirmed a
+    # different business from the unrelated "Greek Kitchen Gyro
+    # Souvlaki" Brooklyn/Queens chain); confirmed single Manhattan
+    # location. Dolmades, the cheapest confirmed menu item.
+    "THE GREEK KITCHEN": 1200,
+    # Financial District restaurant (105 Broad Street); confirmed
+    # single location. Greek Salad, the cheapest confirmed menu item.
+    "THE GREEN ORGANIC": 799,
+    # Midtown East restaurant cluster inside the Seagram Building (99
+    # East 52nd Street, Major Food Group); confirmed single location.
+    # Chopped Salad (via "The Pool" concept), the cheapest confirmed
+    # menu item.
+    "THE GRILL / THE POOL": 1900,
+    # Financial District pizzeria ("Grotto Pizzeria & Ristorante," 69
+    # New Street; unrelated to the Delaware "Grotto Pizza" chain);
+    # confirmed single Manhattan location. Cheese pizza slice, the
+    # cheapest confirmed menu item.
+    "THE GROTTO PIZZA": 350,
+    # Lower East Side bar (242 Broome Street; the flagship "The
+    # Gutter" bowling alley is in Brooklyn, doesn't disqualify);
+    # confirmed single Manhattan location. Garlic Parm Fries, the
+    # cheapest confirmed menu item.
+    "THE GUTTER L.E.S.": 900,
+    # East Village bar (28 Avenue B); confirmed single location.
+    # French Fries, the cheapest confirmed menu item.
+    "THE HAIRY LEMON": 600,
+    # West Village bar (234 Thompson Street, the same corner building
+    # as 76 West 3rd Street, operated by "Half Pint on Thompson LLC");
+    # confirmed single location. Bavarian Pretzel Bites, the cheapest
+    # confirmed menu item.
+    "THE HALF PINT / ERNIE'S BAR": 1400,
 }
 
 
