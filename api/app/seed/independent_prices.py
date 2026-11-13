@@ -6436,6 +6436,59 @@ PRICES: dict[str, int] = {
     # Tribeca taqueria/restaurant/bar (81 Warren Street); confirmed
     # single location. Taco, the cheapest confirmed menu item.
     "TAQ": 600,
+    # Upper West Side taqueria (210 West 94th Street); confirmed single
+    # location. Cholula chicken tinga taco, the cheapest confirmed
+    # menu item.
+    "TAQUERIA 86": 995,
+    # Chelsea taqueria (139 West 28th Street); the brand has two
+    # San Diego-area locations but only this one Manhattan location --
+    # Manhattan-only-scope convention. Taco de adobada/asada, the
+    # cheapest confirmed menu item.
+    "TAQUERIA BY EL PRIETO NYC": 707,
+    # Hell's Kitchen taqueria (824 9th Avenue); confirmed single
+    # location. Taco, the cheapest confirmed menu item.
+    "TAQUERIA CONDESA": 500,
+    # East Harlem taqueria (1743 Lexington Avenue); confirmed single
+    # location. Cheese quesadilla, the cheapest confirmed non-drink
+    # menu item.
+    "TAQUERIA GUADALUPE": 750,
+    # Washington Heights taqueria (3662 Broadway); confirmed single
+    # location. Camaron/lengua taco, the cheapest confirmed menu item.
+    "TAQUERIA SAN PEDRO": 525,
+    # East Harlem taqueria (2248 1st Avenue); a real 3-location chain
+    # (Sunnyside Queens, Bushwick Brooklyn, this East Harlem spot) but
+    # only one active Manhattan location -- Manhattan-only-scope
+    # convention. Grilled steak taco, the cheapest confirmed menu item.
+    "TAQUERIA SANTA FE": 700,
+    # East Harlem taqueria (246 East 106th Street); confirmed single
+    # location under this exact name (a separate sibling business,
+    # "Sol Maya Restaurant," exists at a different East Harlem address
+    # but isn't a duplicate of this name). Al pastor/bistec taco, the
+    # cheapest confirmed menu item.
+    "TAQUERIA SOL MAYA": 475,
+    # Inwood taqueria (1630 Saint Nicholas Avenue); confirmed single
+    # location -- "La Michoacana" is a generic name shared by many
+    # unrelated NYC counters, not a franchise, same category as the
+    # dollar-slice shops above. Taco de camaron, the cheapest confirmed
+    # non-drink menu item.
+    "TAQUERIA Y PALETERIA": 475,
+    # Tribeca restaurant (253 Church Street); a real multi-location
+    # brand (Capital Region NY, Wildwood NJ, Hyderabad India) but only
+    # this one Manhattan location -- Manhattan-only-scope convention.
+    # Marinated olives, the cheapest confirmed menu item.
+    "TARA KITCHEN": 900,
+    # Murray Hill restaurant (384 3rd Avenue); confirmed single
+    # location. Greek fries, the cheapest confirmed menu item.
+    "TARA ROSE": 1100,
+    # Harlem/Morningside Heights restaurant (1034 Amsterdam Avenue);
+    # confirmed single location -- a vague secondhand mention of
+    # "multiple locations" turned up no specific second address.
+    # Tiramisu, the cheapest confirmed menu item.
+    "TARTINA": 800,
+    # West Village restaurant (253 West 11th Street); confirmed single
+    # location. Creme brulee, the cheapest confirmed menu item (cheaper
+    # than its French onion soup or BLT sandwich).
+    "TARTINE": 1000,
 }
 
 

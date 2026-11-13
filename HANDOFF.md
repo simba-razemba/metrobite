@@ -2233,13 +2233,36 @@ unverified surface:
    guessing either way. DB-verified totals after
    this batch: 1,531 independent businesses (1,806 priced spots; 2,637
    total hand-checked spots including chains).
-   **Left for batch 120:** the unresearched remainder of this slice --
-   Taqueria 86, Taqueria By El Prieto NYC, Taqueria Condesa, Taqueria
-   Diana, Taqueria El Chato, Taqueria Gramercy, Taqueria Guadalupe,
-   Taqueria San Pedro, Taqueria Santa Fe, Taqueria Sol Maya, Taqueria
-   St. Marks Pl, Taqueria Y Paleteria, Tara Kitchen, Tara Rose, Tartina,
-   Tartine -- plus "Tamashii Ramen"'s address-verification question
-   above.
+   **Batch 120** finished the 16-candidate remainder left over from
+   batch 119 (Taqueria 86 through Tartine) and closed out the "Tamashii
+   Ramen" carryover question. Priced 12: Taqueria 86 ($9.95), Taqueria
+   By El Prieto NYC ($7.07), Taqueria Condesa ($5.00), Taqueria
+   Guadalupe ($7.50), Taqueria San Pedro ($5.25), Taqueria Santa Fe
+   ($7.00), Taqueria Sol Maya ($4.75), Taqueria Y Paleteria ($4.75),
+   Tara Kitchen ($9.00), Tara Rose ($11.00), Tartina ($8.00), and
+   Tartine ($10.00). Two of these were Manhattan-only-scope calls
+   consistent with Mastro's/Maxi's Noodle 3: Taqueria By El Prieto NYC
+   (2 San Diego-area locations, 1 Manhattan) and Taqueria Santa Fe (a
+   real 3-borough chain -- Sunnyside Queens, Bushwick Brooklyn, this
+   East Harlem spot -- but only one active Manhattan location). Skipped
+   four on confirmed real multi-Manhattan-location grounds the fork's
+   explicit per-candidate check caught: Taqueria Diana (2 active
+   Manhattan addresses, Hell's Kitchen + East Village), Taqueria El
+   Chato (2 active Manhattan presences, West Village + a Time Out
+   Market Union Square stall), and a same-ownership-group pair,
+   Taqueria Gramercy / Taqueria St. Marks Pl (both active Manhattan
+   locations of one brand). "Tamashii Ramen" was resolved and
+   excluded outright, not just left unpriced: its DOHMH address
+   "2905 Broadway" turned out to be a borough-tagging artifact of the
+   real address "29-05 Broadway, Astoria, Queens" -- an actual Queens
+   business mistagged as Manhattan in this seed data, not a real
+   Manhattan location the earlier batch's web research had simply
+   missed. DB-verified totals after this batch: 1,543 independent
+   businesses (1,818 priced spots; 2,649 total hand-checked spots
+   including chains).
+   **Left for batch 121:** continue alphabetically from the DB row
+   right after "Tartine" -- no pre-built candidate list yet; derive one
+   fresh from the DB the way every prior batch has.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
