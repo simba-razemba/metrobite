@@ -6895,6 +6895,87 @@ PRICES: dict[str, int] = {
     # location. General Tso's chicken, the cheapest confirmed menu
     # item.
     "THE CORNER CHINESE RESTAURANT": 1800,
+    # East Harlem bar/bistro (32 East 130th Street); confirmed single
+    # location. Corner Fries (garlic chili aioli), the cheapest
+    # confirmed menu item. ("The Corner Deli / La Esquina Cantina" was
+    # excluded as a differently-named row of the 4-location "La
+    # Esquina" chain.)
+    "THE CORNER LOUNGE": 900,
+    # SoHo pizzeria (475 West Broadway, from the Catch Hospitality
+    # Group but a distinct, non-duplicated name); confirmed single
+    # location. Five Cheese Pizza Rolls, the cheapest confirmed menu
+    # item.
+    "THE CORNER STORE": 1995,
+    # Morningside Heights breakfast spot (3155 Broadway); confirmed
+    # single location. All Day Breakfast Egg Sandwich, the cheapest
+    # confirmed menu item.
+    "THE CRAFTSMAN": 800,
+    # SoHo hotel bar inside the Firmdale Crosby Street Hotel (79
+    # Crosby Street); confirmed single location, walk-in welcome, not
+    # members-only. Grilled Chicken BLT / Croque Monsieur, the
+    # cheapest confirmed menu item.
+    "THE CROSBY BAR": 1700,
+    # Bowery hotel rooftop (50 Bowery, 21st floor); confirmed single
+    # location. Small vegetable dumplings, the cheapest confirmed menu
+    # item.
+    "THE CROWN": 1000,
+    # Midtown restaurant/lounge (44 East 32nd Street); confirmed
+    # single location, publicly open, not ticket-only. Chicken wings,
+    # the cheapest confirmed menu item.
+    "THE CUTTING ROOM": 1400,
+    # Upper West Side bar (53 West 72nd Street); confirmed single
+    # location. 3 Fish/Chicken Tacos, the cheapest confirmed menu
+    # item.
+    "THE DAKOTA BAR": 1500,
+    # Upper West Side bar (450 Amsterdam Avenue); confirmed single
+    # location. Hot dog, the cheapest confirmed menu item.
+    "THE DEAD POET": 275,
+    # Financial District tavern (30 Water Street); confirmed single
+    # NYC location (a DC expansion doesn't disqualify under the
+    # Manhattan-only-scope convention). Happy-hour chips, the cheapest
+    # confirmed menu item.
+    "THE DEAD RABBIT": 900,
+    # Midtown restaurant (214 West 39th Street); confirmed single
+    # location. Loaded Nachos, the cheapest confirmed menu item.
+    "THE DEAN NYC": 1500,
+    # Hell's Kitchen bar (783 8th Avenue); confirmed single location.
+    # Cauliflower Bites, the cheapest confirmed menu item.
+    "THE DICKENS": 1900,
+    # Meatpacking District dining room inside the RH Guesthouse (55
+    # Gansevoort Street, RH's first such property); confirmed single
+    # location. Rotisserie Chicken Salad, the cheapest confirmed menu
+    # item.
+    "THE DINING ROOM / THE CHAMPAGNE & CAVIAR BAR AT RH GUESTHOUSE": 2200,
+    # Upper East Side restaurant (1679 3rd Avenue, distinct from
+    # unrelated same-named businesses elsewhere); confirmed single
+    # location. Mac N' Cheese, the cheapest confirmed menu item.
+    "THE DISTRICT": 1200,
+    # Upper East Side Indian restaurant (338 East 92nd Street);
+    # confirmed single active location (a West Village sibling at 31
+    # Cornelia Street no longer operates, per the business's own FAQ
+    # page). Naan, the cheapest confirmed menu item.
+    "THE DRUNKEN MUNKEY": 400,
+    # Harlem restaurant (101 Edgecombe Avenue -- "The Edge Harlem",
+    # not the unrelated ticketed Hudson Yards observation deck of the
+    # same short name); confirmed single location. Fish & Chips, the
+    # cheapest confirmed menu item.
+    "THE EDGE": 2000,
+    # West Village restaurant at the former Chumley's site (86 Bedford
+    # Street); confirmed single location, unique concept. Hokkaido
+    # Sardine "Escabeche", the cheapest confirmed menu item.
+    "THE EIGHTY SIX": 1900,
+    # Midtown restaurant (64 West 48th Street); confirmed single
+    # location. Turkey Sandwich, the cheapest confirmed menu item.
+    "THE ELGIN": 1600,
+    # Upper West Side restaurant (2745 Broadway); confirmed single
+    # active location (a former 936 Amsterdam Avenue location is
+    # closed, doesn't disqualify). Truffle Fries, the cheapest
+    # confirmed menu item.
+    "THE ELLINGTON": 1100,
+    # Empire Hotel rooftop bar (44 West 63rd Street); confirmed single
+    # location. Koreatown Fried Chicken Wings, the cheapest confirmed
+    # menu item (tied with Loaded Tots).
+    "THE EMPIRE ROOFTOP": 1600,
 }
 
 

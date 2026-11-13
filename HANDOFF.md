@@ -2333,12 +2333,43 @@ unverified surface:
    chain, store-number suffix). DB-verified totals after this batch:
    1,653 independent businesses (1,928 priced spots; 2,759 total
    hand-checked spots including chains).
-   **Left for batch 123 -- needs a genuinely new Claude Code session,
-   not just a new fork in this one, per the batch 65/73/117
-   precedent:** the ~115 unresearched names from "The Corner Deli / La
-   Esquina Cantina" through "The Junction," plus deriving a fresh
-   slice from the DB row right after "The Junction" once that
-   remainder is cleared.
+   **Batch 123** ran in a genuinely new Claude Code session (per the
+   batch 65/73/117/122 precedent) and covered "The Corner Deli / La
+   Esquina Cantina" through "The Famous Cozy Soup 'N Burger" (35
+   candidates, 2 more pre-filtered as already `count(*) > 1`: The
+   Famous Jimbo's Hamburger Palace, The Flatiron Room). Priced 19 of
+   35. The research fork's first run returned instantly with zero
+   tool calls (the same "echoed the brief back without doing the
+   work" failure mode first seen in batch 118) -- caught immediately
+   and resent before it did any real research. Two skips went beyond
+   what the fork itself flagged: The Expat (fork-sourced address, 64
+   Tiemann Place, doesn't match the DB row's 195 Claremont Avenue --
+   same neighborhood, different street, Mira/Morgan Cafe-style
+   caution) and The Famous Cozy Soup 'N Burger (inconsistent sourced
+   price range plus a contradictory open/closed signal across
+   sources). The Donut Pub (the "THE" variant) was confirmed the same
+   2-location brand as the already-excluded "Donut Pub" from batch
+   69. The Corner Deli / La Esquina Cantina was confirmed a
+   differently-named row of the 4-location "La Esquina" chain; The
+   Dawson a sibling of "Dawson 39." The Crooked Knife, The East Pole
+   (3-location group), and The Elk / The Elk on Mott (2-location,
+   same owner) were each confirmed real multi-location chains despite
+   independently reading `count(*) = 1`. Three private-club/non-public
+   skips: The Cosmopolitan Club, The Faculty Club (Columbia
+   University), The Faculty House (Columbia University). Two
+   no-confirmable-price skips (vague ranges only): The Dancer, The
+   Eighth. Two no-food/no-sourceable-menu skips: The Duplex
+   (drinks-only), The Delancey (third-party vendor, no public
+   pricing). A first draft of the dict insertion silently dropped "The
+   Dakota Bar" -- caught by cross-checking the seed script's matched-
+   name list against all 19 intended names before committing. DB-
+   verified totals after this batch: 1,672 independent businesses
+   (1,947 priced spots; 2,778 total hand-checked spots including
+   chains).
+   **Left for batch 124:** no pre-built candidate list -- continue
+   alphabetically from the DB row right after "The Famous Cozy Soup 'N
+   Burger," deriving a fresh slice from the DB the way every prior
+   batch has.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
