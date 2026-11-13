@@ -2158,6 +2158,43 @@ unverified surface:
    were left unpriced on a weaker, separate basis -- an unresolved
    business-identity question, not a confirmed-closed claim -- worth
    a fresh look in a future batch.
+   **Batch 118** ran in a genuinely new Claude Code session as
+   prescribed, and the WebSearch budget held up for the entire ~85-name
+   remainder of the slice with no exhaustion this time. Priced 63 new
+   businesses, nearly all individually-named sushi/omakase counters:
+   Surf City Pizzeria III, Suross Thai Bistro, and 61 "Sushi"/"S"-named
+   spots including several flat-priced omakase formats ($45-$250)
+   consistent with the Mori/Studio 151 convention for tasting-menu-only
+   businesses. One hidden-chain cluster already suspected from batch
+   117 was confirmed and skipped: Sushi of Gari / Sushi of Gari 46 /
+   Sushi of Gari, Upper East Side (same restaurant group, multiple
+   active Manhattan locations). Also newly skipped on confirmed
+   multi-location/closed grounds: Suram - Serano (3-location chain),
+   Sushi by Bou (both DB rows, 5+ locations), Sushi Counter Limited
+   (3 locations), Sushi King (2+ locations plus a separate unrelated
+   same-named business), Sushi Lab - East Village (confirmed closed
+   July 2026), Sushi on Jones (DB address itself shows a Yelp "CLOSED"
+   tag, too risky to price), Sushi Tokoro (2 active addresses), Suteishi
+   (2 active addresses), Swagat (2 active locations), Sweet Rehab /
+   Sweet Rehab Pastry Shop (2 active addresses, same brand), Szechuan
+   Gourmet (2 active locations). "Sweetie" was skipped for lack of an
+   itemized menu price (cocktail bar). Two candidates were excluded on
+   address mismatches too large to trust despite the fork reporting a
+   price: "Sushi Tokyo NYC" (fork sourced 121 W 19th St, a Chelsea
+   address; our DB row for this name is 660 Amsterdam Avenue, Upper
+   West Side -- a different neighborhood entirely, almost certainly a
+   different business under a coincidentally identical name) and
+   "Sushi Makoto" (fork sourced 208 West 14th Street; our DB row is 204
+   West 14th Street -- a small but unexplained number mismatch on the
+   same block, excluded out of caution per the Mira/Morgan Cafe
+   precedent rather than assumed close enough). One spelling mismatch
+   was resolved in the other direction and kept: "Sushi Katsui" (DOHMH
+   spelling) shares its exact DB address (357 6th Avenue) with the
+   "Sushi Katsuei" name used by every outside source, confirming the
+   same business despite the differently-spelled registration -- priced
+   using its $130 signature omakase. DB-verified totals after this
+   batch: 1,483 independent businesses (1,758 priced spots; 2,589 total
+   hand-checked spots including chains).
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

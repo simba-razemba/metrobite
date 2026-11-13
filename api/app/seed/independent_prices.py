@@ -5982,6 +5982,265 @@ PRICES: dict[str, int] = {
     # confirmed single location. Salmon avocado roll, the cheapest
     # confirmed menu item.
     "SUSHI 88": 900,
+    # Batch 118 (2026-11-12): the remainder of batch 117's DB slice,
+    # "Surf City Pizzeria III" through "Szechuan Gourmet," carried over
+    # after the prior batch's WebSearch budget ran out on "Sushi 88."
+    # Dense cluster of individually-named sushi restaurants; two
+    # candidates ("Sushi Tokyo NYC" sourced to 121 W 19th St vs our DB
+    # row's 660 Amsterdam Avenue -- a different neighborhood entirely;
+    # "Sushi Makoto" sourced to 208 W 14th St vs our DB row's 204 West
+    # 14th Street) were excluded on address mismatches too large to
+    # trust, same caution as Mira (batch 77) and Morgan Cafe (batch 80).
+    # Upper East Side pizzeria (1140 1st Avenue), the first Manhattan
+    # outpost of a Brooklyn-based mini-chain -- only one Manhattan
+    # location, eligible per the Manhattan-only-scope convention.
+    # Regular cheese slice, the cheapest confirmed menu item.
+    "SURF CITY PIZZERIA III": 416,
+    # Washington Heights Thai spot (4131 Broadway); confirmed single
+    # location. Curry puff empanada (4pc), the cheapest confirmed menu
+    # item.
+    "SUROSS THAI BISTRO": 695,
+    # Upper East Side omakase counter (317 East 75th Street); confirmed
+    # single location. 19-course omakase, the cheapest confirmed format
+    # (flat-priced, same convention as Mori/Studio 151).
+    "SUSHI AKIRA": 22000,
+    # Midtown East sushi spot (38 East 51st Street); confirmed single
+    # location. Cooked squid legs nigiri (1pc), the cheapest confirmed
+    # menu item.
+    "SUSHI ANN": 250,
+    # Union Square-area omakase counter (15 East 15th Street); confirmed
+    # single location. 16-course omakase, the cheapest confirmed format.
+    "SUSHI AOZORA": 16500,
+    # Midtown sushi counter inside the Empire State Building (15 West
+    # 33rd Street); confirmed single location. Classic omakase, the
+    # cheapest confirmed format.
+    "SUSHI BEAUU": 10000,
+    # Chelsea sushi spot (334 8th Avenue); confirmed single location.
+    # Chef's Selection tasting, the cheapest confirmed format.
+    "SUSHI BLOSSOMS": 8500,
+    # Flatiron-area omakase counter (922 Broadway); part of the
+    # national "Scratch Restaurants" group (other outposts in LA/Vegas/
+    # etc.) but confirmed only one NYC/Manhattan location. Tasting menu,
+    # the cheapest confirmed format.
+    "SUSHI BY SCRATCH": 24500,
+    # Midtown sushi counter; DOHMH still lists it at a pre-move address
+    # (167 Madison Avenue) though the business relocated to 28 East
+    # 33rd Street in Feb 2025, confirmed the same single-location
+    # business. Cucumber roll, the cheapest confirmed menu item.
+    "SUSHI BY WOO": 600,
+    # Gramercy-area omakase counter (208 3rd Avenue); confirmed single
+    # location. Lunch omakase, the cheapest confirmed format.
+    "SUSHI DAIRO": 9500,
+    # Midtown West sushi/ramen combo spot (330 West 58th Street);
+    # confirmed single location -- "Damo Ramen" is a sub-menu of the
+    # same business, not a separate location. Gyoza, the cheapest
+    # confirmed menu item.
+    "SUSHI DAMO/ DAMO RAMEN": 980,
+    # Midtown (Diamond District) sushi spot (26 West 47th Street);
+    # confirmed single active location -- a second address under this
+    # name (224 West 35th Street) is confirmed closed per Yelp.
+    # Cucumber roll, the cheapest confirmed menu item.
+    "SUSHI FUSSION": 475,
+    # Upper East Side sushi spot (1403 2nd Avenue); confirmed single
+    # location. A.C. roll, the cheapest confirmed menu item.
+    "SUSHI GAMA": 650,
+    # Upper East Side sushi spot (1065 1st Avenue); confirmed single
+    # location, distinct from the unrelated "Sushi Ginza Onodera" and a
+    # same-named Brooklyn spot (outside Manhattan). California roll, the
+    # cheapest confirmed menu item.
+    "SUSHI GINZA": 1000,
+    # Upper East Side sushi spot (1576 3rd Avenue); confirmed single
+    # location. California roll, the cheapest confirmed menu item.
+    "SUSHI GODA": 1100,
+    # Lower East Side sushi spot (50 Eldridge Street); confirmed single
+    # location. Salmon roll, the cheapest confirmed menu item.
+    "SUSHI HATSUNE": 1300,
+    # Midtown East sushi spot (355 East 50th Street); confirmed single
+    # location. 14-course AYCE-style omakase, the cheapest confirmed
+    # format.
+    "SUSHI HAYASHI": 9800,
+    # SoHo omakase counter (135 Sullivan Street); confirmed single
+    # location. Lunch omakase, the cheapest confirmed format.
+    "SUSHI IKUMI": 15000,
+    # Upper East Side omakase counter (316 East 84th Street); confirmed
+    # single location. Tasting menu, the cheapest confirmed format.
+    "SUSHI JIN": 12000,
+    # Upper West Side omakase counter (244 West 72nd Street); confirmed
+    # single location. 15-course omakase, the cheapest confirmed
+    # format.
+    "SUSHI KAITO": 11500,
+    # West Village omakase counter (357 6th Avenue); most outside
+    # sources spell the business "Sushi Katsuei," but DOHMH's "Sushi
+    # Katsui" registration shares this exact address, confirming the
+    # same business. A separate Brooklyn location (210 7th Avenue)
+    # doesn't disqualify it under the Manhattan-only-scope convention.
+    # Signature omakase, the cheapest confirmed format.
+    "SUSHI KATSUI": 13000,
+    # Upper West Side sushi spot (163 West 71st Street); confirmed
+    # single location. Bluefin tuna don, the cheapest confirmed menu
+    # item.
+    "SUSHI KOYA": 5500,
+    # Inwood sushi spot (431 West 202nd Street); confirmed single
+    # location. "Mambo #5" roll, the cheapest confirmed menu item.
+    "SUSHI MAMBO": 1200,
+    # Upper West Side omakase counter (286 Columbus Avenue); confirmed
+    # single location. 12-course omakase, the cheapest confirmed
+    # format.
+    "SUSHI MASU": 5800,
+    # East Village omakase counter (130 Saint Marks Place); confirmed
+    # single location. 18-course omakase, the cheapest confirmed format
+    # (flat-priced, the only format offered).
+    "SUSHI MUMI": 25000,
+    # West Village dinner omakase counter (23 Commerce Street);
+    # confirmed single location. Dinner omakase, the cheapest confirmed
+    # format.
+    "SUSHI NAKAZAWA": 18000,
+    # Upper East Side sushi spot (304 East 62nd Street); confirmed
+    # single location. Salmon nigiri, the cheapest confirmed menu item.
+    "SUSHI NIKKEI": 450,
+    # Upper East Side omakase counter (181 East 78th Street); confirmed
+    # single location. "Ash Room" omakase, the cheapest confirmed
+    # format.
+    "SUSHI NOZ": 25000,
+    # Lower East Side omakase counter (22 Orchard Street); confirmed
+    # single location. "Dining Table" omakase, the cheapest confirmed
+    # format.
+    "SUSHI OKU": 8500,
+    # SoHo omakase counter (196 Prince Street); confirmed single
+    # location. 14-course omakase, the cheapest confirmed format.
+    "SUSHI OUJI": 14900,
+    # Upper East Side sushi spot spanning two adjacent addresses (1584-
+    # 1586 2nd Avenue); confirmed single combined operation, not two
+    # locations. Salmon nigiri, the cheapest confirmed menu item.
+    "SUSHI REN / OMAKASE SHIHOU": 900,
+    # Murray Hill sushi spot (216 East 39th Street); confirmed single
+    # location. Edamame, the cheapest confirmed menu item.
+    "SUSHI RYUSEI": 600,
+    # NoLIta omakase counter (301 Elizabeth Street); confirmed single
+    # location. 17-course omakase, the cheapest confirmed format.
+    "SUSHI SAIKOU": 12000,
+    # Upper East Side omakase counter (401 East 73rd Street); confirmed
+    # single location. Starting-tier omakase, the cheapest confirmed
+    # format.
+    "SUSHI SASABUNE NEW YORK": 7000,
+    # Midtown/Murray Hill sushi spot (30 East 33rd Street); confirmed
+    # single location. "Mango/Asparagus/Avocado" special roll, the
+    # cheapest confirmed menu item.
+    "SUSHI SEN-NIN": 500,
+    # Midtown omakase counter (3 East 41st Street); confirmed single
+    # location. Omakase, the cheapest confirmed format.
+    "SUSHI SHO": 45000,
+    # Upper East Side sushi spot, "Sushi Spot -- 78 Street" (226 East
+    # 78th Street); confirmed single location -- distinct from an
+    # unrelated same-named Brooklyn business. Shrimp avocado roll, the
+    # cheapest confirmed menu item.
+    "SUSHI SPOT": 695,
+    # Hell's Kitchen sushi spot (462 9th Avenue); confirmed single
+    # location. Spicy salmon roll, the cheapest confirmed menu item.
+    "SUSHI STAR": 900,
+    # Upper East Side sushi spot (1577 York Avenue); confirmed single
+    # location. Philadelphia roll, the cheapest confirmed menu item.
+    "SUSHI SUKI": 650,
+    # Midtown/Garment District sushi counter branded "Watami Japanese"
+    # (40 West 37th Street); confirmed single Manhattan location,
+    # unrelated to a same-named chain in Indianapolis/elsewhere. Omakase
+    # (10pc nigiri + roll), the cheapest confirmed format.
+    "SUSHI WATAMI": 4800,
+    # Upper West Side sushi spot (251 West 72nd Street); confirmed
+    # single location. Spicy tuna roll, the cheapest confirmed menu
+    # item.
+    "SUSHI YASAKA": 650,
+    # Midtown East sushi spot (204 East 43rd Street); confirmed single
+    # location. Miso soup, the cheapest confirmed standalone item
+    # (nigiri/sushi runs considerably higher).
+    "SUSHI YASUDA": 550,
+    # Midtown West omakase counter (348 West 57th Street); confirmed
+    # single location. 16-course omakase, the cheapest confirmed
+    # format.
+    "SUSHI YOLO": 10900,
+    # Midtown East omakase counter (246 East 51st Street); confirmed
+    # single location, distinct from an unrelated Queens "Sushi You"
+    # and Brooklyn "Sushi Yu." Omakase, the cheapest confirmed format.
+    "SUSHI YOU": 6000,
+    # Hell's Kitchen omakase counter (640 10th Avenue); confirmed single
+    # location. 12-course omakase, the cheapest confirmed format.
+    "SUSHIICHI": 9000,
+    # Times Square kaiten-sushi spot (667 8th Avenue); a massive
+    # international chain (hundreds of locations in Japan/Asia) but
+    # explicitly reported as its first and only US location, eligible
+    # per the Manhattan-only-scope convention. Bigeye tuna/shrimp 2pc
+    # plate, the cheapest confirmed menu item.
+    "SUSHIRO TIMES SQUARE": 500,
+    # Financial District ramen/sushi spot (34 Water Street); confirmed
+    # single location. Edamame or harumaki, the cheapest confirmed menu
+    # item.
+    "SUSUKINO RAMEN & SAKE": 500,
+    # Sutton Place-area bar with a real food menu (1074 1st Avenue);
+    # confirmed single location. Bar room fries, the cheapest confirmed
+    # menu item.
+    "SUTTON BAR ROOM": 990,
+    # Sutton Place-area cafe (1026 1st Avenue); confirmed single
+    # location. Toast, the cheapest confirmed menu item.
+    "SUTTON CAFE": 275,
+    # West Village Ukrainian restaurant (64 Carmine Street); confirmed
+    # single location. Borscht (lunch), the cheapest confirmed menu
+    # item.
+    "SVETA": 1000,
+    # Union Square-area cat cafe (21 East 17th Street); confirmed
+    # Queens locations (Flushing, Fresh Meadows) under the same brand,
+    # but only one Manhattan location, eligible per the Manhattan-only-
+    # scope convention. Plain-flavor ice cream, the cheapest confirmed
+    # menu item.
+    "SWEET CATS ARCADE": 600,
+    # Koreatown churro counter (11 West 32nd Street); confirmed single
+    # location. Regular churro, the cheapest confirmed menu item.
+    "SWEET CHURROS": 350,
+    # Lower East Side cafe (100 Orchard Street); confirmed single
+    # location. Americano, the cheapest confirmed menu item.
+    "SWEET DREAMS CAFE": 425,
+    # East Village wine bar with a real food menu (29 2nd Avenue);
+    # confirmed single location. Marinated olives, the cheapest
+    # confirmed menu item.
+    "SWEET LINDA": 800,
+    # Chinatown dessert shop (106 Mott Street); confirmed single
+    # location. Small bingsoo, the cheapest confirmed menu item.
+    "SWEET MOMENT": 800,
+    # Tribeca/Chinatown bakery (135 Walker Street); confirmed single
+    # location -- a differently-named "Sweets Bakery Cafe" in Queens is
+    # a different business, outside Manhattan. Cheese tart, the
+    # cheapest confirmed menu item.
+    "SWEETS BAKERY": 400,
+    # Chelsea/Garment District croffle shop (143 West 29th Street);
+    # confirmed single location. Single croffle, the cheapest confirmed
+    # menu item.
+    "SWEETS LABORATORY BY HANAMIZUKI": 950,
+    # East Village pub (34 East 4th Street); confirmed single location.
+    # Mac and cheese, the cheapest confirmed menu item.
+    "SWIFT HIBERNIAN LOUNGE": 700,
+    # Theater District jazz club (349 West 46th Street); confirmed
+    # single location. Nachos platter, the cheapest confirmed menu
+    # item.
+    "SWING 46 JAZZ AND SUPPER CLUB": 1600,
+    # NoMad mini-golf bar (35 West 29th Street); an international brand
+    # ("Swingers Crazy Golf," UK + other US cities) but confirmed only
+    # one Manhattan location. Waffle fries, the cheapest confirmed menu
+    # item.
+    "SWINGERS": 800,
+    # East Harlem West African restaurant (1664 Park Avenue); confirmed
+    # single location. Sweet plantain (alloco), the cheapest confirmed
+    # menu item.
+    "SYLLA": 850,
+    # Harlem institution (328 Lenox Avenue, aka Malcolm X Boulevard);
+    # confirmed single location, no branches. Side order, the cheapest
+    # confirmed menu item.
+    "SYLVIA'S": 450,
+    # Morningside Heights/Columbia-area Greek restaurant (544 West
+    # 113th Street); confirmed single location. Baklava, the cheapest
+    # confirmed menu item.
+    "SYMPOSIUM": 695,
+    # Tribeca pub, "Smyth Tavern" (85 West Broadway); confirmed single
+    # location. Warm baguette, the cheapest confirmed menu item.
+    "SYMTH TAVERN": 500,
 }
 
 
