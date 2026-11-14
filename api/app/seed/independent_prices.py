@@ -8427,6 +8427,87 @@ PRICES: dict[str, int] = {
     # confirmed via the restaurant's own menu. Confirmed single
     # location.
     "TZIKI": 1600,
+    # Koreatown udon restaurant (43 West 32nd Street); Plain Udon,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "UDON LAB": 1600,
+    # East Village udon restaurant (11 Saint Marks Place); Spicy Tuna
+    # Don, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "UDON ST MARKS": 1375,
+    # UES ice-cream-shop-by-day/speakeasy-bar-by-night (1707 2nd
+    # Avenue); a single scoop of ice cream, a real food item, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "UES.": 500,
+    # UES omakase counter (238 East 60th Street); its 10-course lunch
+    # omakase, the only dining format offered, confirmed via the
+    # restaurant's own site. A second location is reportedly planned
+    # but not yet open; only one established location currently.
+    "UKA OMAKASE": 3800,
+    # NoMad Italian restaurant (4 West 28th Street); Mortadella con
+    # Pistacchio, confirmed via a direct fetch of the restaurant's own
+    # menu (an exact item price, not a vague "starting at" range).
+    # Confirmed single location.
+    "ULIVO": 1000,
+    # East Village Asian restaurant (152 2nd Avenue); Scallion Pancake,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "ULUH": 700,
+    # West Village sushi counter (50 Greenwich Avenue); a
+    # Cucumber/Avocado Roll, confirmed via the restaurant's own-site
+    # price of $4.95 (vs. $5.95-$6.95 on delivery platforms) --
+    # own-site-over-delivery-markup convention. "Umami" is a common
+    # generic name; a same-named Long Island restaurant found is
+    # unrelated and outside Manhattan. Confirmed single location.
+    "UMAMI SUSHI": 495,
+    # UES Japanese restaurant (1154 1st Avenue); Miso Soup, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "UME": 550,
+    # Hell's Kitchen steakhouse (440 9th Avenue); French Onion Soup,
+    # confirmed via the restaurant's own menu. A real chain with a
+    # second location in Bayside, Queens (outside Manhattan) --
+    # Manhattan-only-scope convention, same logic as Tornado Crepes.
+    "UNCLE JACK'S STEAKHOUSE": 1600,
+    # Chinatown restaurant (73 Mulberry Street); HK-style Char Siu Lo
+    # Mein, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "UNCLE LOU": 850,
+    # Financial District pizzeria (70 Vanderbilt Avenue); a
+    # Neapolitan/Sicilian cheese slice, confirmed via the restaurant's
+    # own menu. Confirmed single location.
+    "UNCLE PAULS PIZZA NY": 425,
+    # Hell's Kitchen restaurant (790 9th Avenue); Hainanese Pork Chop,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "UNCLE RAY'S": 1680,
+    # Lower East Side pizzeria (17 Clinton Street); a cheese slice,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "UNCLE SAM PIZZA": 500,
+    # East Village Chinese restaurant (38 East 8th Street); pan-fried
+    # pork dumplings (6), confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "UNCLE TED'S": 1100,
+    # UWS pizzeria (1596 Amsterdam Avenue); a grandma slice, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "UNCLE TONY'S PIZZA": 415,
+    # FiDi pizzeria (2 William Street); a plain cheese slice, confirmed
+    # via the restaurant's own menu. A differently-named "Underground
+    # Pizza Company" found elsewhere is a separate, unrelated business.
+    # Confirmed single location.
+    "UNDERGROUND PIZZA": 450,
+    # UWS Thai restaurant (35 West 64th Street); Pia Goong (fried
+    # shrimp spring roll), confirmed via a direct fetch of the
+    # restaurant's own menu. Confirmed single location.
+    "UNGLO": 1700,
+    # Inwood restaurant (586 West 207th Street, registered DOHMH name
+    # for "Unique Fusion Restaurant" at the same address); steamed pork
+    # dumplings, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "UNIQUE RESTAURANT": 1000,
+    # Tribeca deli (177 Hudson Street); one egg on a roll, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "UNITED GROCERY & DELI": 400,
 }
 
 

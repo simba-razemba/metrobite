@@ -2738,6 +2738,64 @@ unverified surface:
    spots; 3,092 total hand-checked spots including chains).
    **Left for batch 136:** no carryovers -- derive a fresh slice from
    the DB row right after "Tziki."
+   **Batch 136 covered "Uber" through "Unlisted Rooftop Bar"** (27 of a
+   50-candidate slice actually researched before a WebSearch-budget
+   wall hit mid-batch; pre-filtered the mechanical `count(*) > 1`
+   duplicates -- Ubani, Union Bank of Switzerland, Unregular Pizza,
+   Upside Pizza (6 rows), Uptaco, Urban Backyard, Urbana Cafe &
+   Gallery, Utopia Bagels -- plus self-evident non-restaurant
+   registrations skipped without spending research budget: UBS EMA 10
+   West Catering, UBS EMA Cafe, UFT - Kitchen Works, UJA Federation,
+   Union Square Events, Upstein Food Court, Upside Pizza/Softside, and
+   the "Unit 1"-"Unit 9" registrations at 501 West 30th Street
+   confirmed to be Mercado Little Spain's individual vendor-kiosk
+   permits inside Hudson Yards). The research fork hit this session's
+   WebSearch budget wall (a known recurring constraint, see batches
+   61-64/73/74) but this time correctly stopped and reported back
+   instead of guessing on the rest, and -- unlike the batch-65/135
+   precedent -- honored the explicit no-commit instruction. Priced 19
+   of the 27 it reached: Udon Lab ($16.00 Plain Udon), Udon St Marks
+   ($13.75 Spicy Tuna Don), Ues. ($5.00 single scoop ice cream), Uka
+   Omakase ($38.00 10-course lunch omakase), Ulivo ($10.00 Mortadella
+   con Pistacchio), Uluh ($7.00 Scallion Pancake), Umami Sushi ($4.95
+   Cucumber/Avocado Roll, own-site price over a $5.95-6.95
+   delivery-platform listing), Ume ($5.50 Miso Soup), Uncle Jack's
+   Steakhouse ($16.00 French Onion Soup), Uncle Lou ($8.50 HK-style
+   Char Siu Lo Mein), Uncle Pauls Pizza NY ($4.25 cheese slice), Uncle
+   Ray's ($16.80 Hainanese Pork Chop), Uncle Sam Pizza ($5.00 cheese
+   slice), Uncle Ted's ($11.00 pan-fried pork dumplings), Uncle Tony's
+   Pizza ($4.15 grandma slice), Underground Pizza ($4.50 plain cheese
+   slice), Unglo ($17.00 Pia Goong fried shrimp spring roll), Unique
+   Restaurant ($10.00 steamed pork dumplings), United Grocery & Deli
+   ($4.00 one egg on a roll). One chain kept per the
+   Manhattan-only-scope convention: Uncle Jack's Steakhouse (2nd
+   location in Bayside, Queens, outside Manhattan). Eight skips: Uber
+   (confirmed Uber's own corporate HQ cafeteria), Umami Asian Wok and
+   Noodle (confirmed a JPMorgan Chase 270 Park Avenue tenant-cafeteria
+   vendor), Uncle Charlie (ambiguous identity, no confident price),
+   Uniqlo Coffee (confirmed beverage-only), United Chocolate Works
+   (appears to be a seasonal Bryant Park market-kiosk vendor, not a
+   fixed storefront here), United Palace (confirmed a theater venue,
+   concession snacks only), University Center Cafe (confirmed The New
+   School's own dining-commons facility, not confirmed public-access),
+   Unlisted Rooftop Bar (a real food menu exists but no specific priced
+   item found before the budget ran out). DB-verified totals after
+   this batch: 2,005 independent businesses (2,280 priced spots; 3,111
+   total hand-checked spots including chains).
+   **Left for batch 137:** 23 real carryover candidates the fork never
+   reached -- Upon the Palace, Upstairs / Bistango, Upstairs Bar,
+   Uptown Bourbon, Uptown Crepes, Uptown Crepes II, Uptown Juice & Veg,
+   Uptown Juice Bar, Uptown Poke, Uptown Wingz, Urban Cove Society &
+   Kitchen, Urban Vegan Kitchen, Urbani Truffles, Uris Blue Java
+   (Columbia University), USA Brooklyn Delicatessen, UT 47 Kitchen &
+   Bar, UT47 Manhattan, Utopia Diner, Utopia Kitchen & Lounge, Utsav
+   Festive India Restaurant, Utshob, Uva, Uva Next Door -- including
+   three still-unresolved near-identical-name pairs needing an
+   ownership check (Uptown Crepes/Uptown Crepes II; UT 47 Kitchen &
+   Bar/UT47 Manhattan; Uva/Uva Next Door). Per the batch-73 lesson,
+   don't retry WebSearch mid-session on these -- continue in a
+   genuinely fresh session, or fall back to WebFetch-only with extra
+   scrutiny if staying in this one.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
