@@ -2567,11 +2567,11 @@ PRICES: dict[str, int] = {
     # multiple independent secondhand delivery-menu listings since the
     # official site only sells whole cakes online.
     "VENIERO'S BAKERY": 800,
-    # East Village Ukrainian diner institution (since 1954); a
-    # six-pierogi vegetarian bowl, corroborated across two independent
-    # secondhand menu listings since the restaurant's own site only
-    # shows frozen-shipping prices, not dine-in prices.
-    "VESELKA": 1200,
+    # VESELKA (East Village, 144 Second Avenue) was priced here at
+    # $12.00 (a six-pierogi vegetarian bowl) in an early batch, but
+    # batch 138's research found a confirmed second active Manhattan
+    # location, Veselka Grand Central -- removed as a real
+    # multi-location chain the original research didn't catch.
     # Upper East Side Italian cafe; Lo Spazzino panino (roast pork,
     # arugula, provolone, caper sauce), a representative mid-range
     # specialty panino, confirmed directly on the restaurant's own
@@ -8567,6 +8567,163 @@ PRICES: dict[str, int] = {
     # Over Rice, confirmed via multiple delivery-platform menus.
     # Confirmed single location.
     "UTSHOB": 899,
+    # Morningside Heights/Columbia pizzeria (1024 Amsterdam Avenue); a
+    # Tossed Fresh Salad, confirmed via multiple delivery-platform
+    # menus. Confirmed single location.
+    "V & T PIZZERIA": 450,
+    # Times Square pizzeria (166 West 46th Street); a cheese slice,
+    # confirmed via Yelp's own menu listing. Confirmed single
+    # location.
+    "VAL PIZZA": 550,
+    # Bryant Park fine-dining Italian restaurant (126 West 42nd
+    # Street); Bucatini all'Amatriciana, confirmed via multiple review
+    # sites. Confirmed single location.
+    "VALBELLA AT THE PARK": 3500,
+    # Midtown New American restaurant (45 West 45th Street);
+    # Valerie's Classic (2 eggs, home fries, bacon, sausage, sourdough
+    # toast), confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "VALERIE": 1800,
+    # Hell's Kitchen beer bar (815 9th Avenue); a Grilled Hot Dog and
+    # Hand-Cut Fries, confirmed via multiple menu-aggregator listings.
+    # Confirmed single location.
+    "VALHALLA": 800,
+    # Hell's Kitchen elevated-Thai restaurant (641 10th Avenue);
+    # Chicken Satay, confirmed via the restaurant's own Toast ordering
+    # page. Confirmed single location.
+    "VALLA TABLE": 1200,
+    # Lower East Side Mexican/tiki restaurant (106 Norfolk Street);
+    # Tacos de Pollo, confirmed via a delivery-platform menu.
+    # Confirmed single location.
+    "VALLARTA TROPICAL": 1600,
+    # Chinatown cafe (243 Grand Street, cash-only); Shrimp Noodles,
+    # confirmed via a direct menu-price listing. Confirmed single
+    # location.
+    "VAN CAFE": 425,
+    # East Village Vietnamese restaurant (234 East 4th Street); Banh
+    # Beo (steamed rice cakes), confirmed via the restaurant's own
+    # menu. Confirmed single location.
+    "VAN DA": 800,
+    # Grand Central's Vanderbilt Market food hall (230 Park Avenue) --
+    # this DOHMH registration is specifically for one named vendor
+    # within the hall, Bello & Angelo Pizza, not the food hall itself;
+    # a Margherita cheese slice, confirmed via the vendor's own menu.
+    "VANDERBUILT MARKET  - BARS & EATERIES / BELLO ANGELO": 450,
+    # Kips Bay all-you-can-eat Gujarati vegetarian restaurant (409 3rd
+    # Avenue); the prix-fixe thali price, confirmed via the
+    # restaurant's own current pricing (a 2022 figure found is stale).
+    # Confirmed single location.
+    "VATAN": 4500,
+    # Midtown all-vegan restaurant (24 West 45th Street); Fries,
+    # confirmed via multiple delivery-platform menus. Confirmed single
+    # location.
+    "VEGAN ON THE FLY": 599,
+    # Washington Heights seafood restaurant (1053 Saint Nicholas
+    # Avenue); Shrimps Sweet Chilli Sauce (5), confirmed via a
+    # delivery-platform menu. Confirmed single location.
+    "VEGANO FISH MARKET & RESTAURANT": 900,
+    # UWS Western-themed bar (509 Amsterdam Avenue, same ownership as
+    # the former Jacob's Pickles in this space); every food item is a
+    # flat $5, confirmed via local press coverage of its opening.
+    # Confirmed single location.
+    "VELVET COWBOY": 500,
+    # Chelsea espresso bar (130 West 25th Street); a straight espresso,
+    # confirmed via local press coverage. Confirmed single location.
+    "VELVETTE ESPRESSO BAR": 350,
+    # Chelsea Mediterranean/French fine-dining restaurant (85 10th
+    # Avenue) -- a distinct business from the unrelated "Verde on
+    # Smith" in Brooklyn; Salmon Tartare, confirmed via its own
+    # website. Confirmed single location.
+    "VERDE": 2400,
+    # Lower East Side Pan-Asian bar (110 Rivington Street); Verlaine
+    # Summer Rolls, confirmed via multiple delivery-platform menus.
+    # Confirmed single location.
+    "VERLAINE": 700,
+    # Midtown cafe (48 West 46th Street); a Beef Hamburger, confirmed
+    # via a delivery-platform menu. Confirmed single location (no
+    # second Manhattan address found despite the "Veronica's Cafes"
+    # catering-site branding).
+    "VERONICA'S CAFE": 700,
+    # Hell's Kitchen queer bar (714 9th Avenue); Deviled Eggs,
+    # confirmed via multiple review sites. Confirmed single location.
+    "VERS": 800,
+    # Garment District American restaurant (218 West 35th Street); Hot
+    # Steel Cut Oat & Quinoa Cereal, confirmed via the restaurant's own
+    # breakfast menu. Confirmed single location.
+    "VERSA": 1000,
+    # Chelsea Market Taiwanese noodle stand (75 9th Avenue / 409 West
+    # 15th Street); Very Spicy Vegan Dan Dan, confirmed via the
+    # restaurant's own menu. Confirmed single location (no second NYC
+    # address found).
+    "VERY FRESH NOODLES": 1525,
+    # SoHo fine-dining restaurant inside The Dominick Hotel (246 Spring
+    # Street); a tuna appetizer served over a fish-shaped potato
+    # crisp, confirmed via multiple review sites. Confirmed single
+    # location.
+    "VESTRY": 1200,
+    # Murray Hill thin-crust pizzeria (178 Lexington Avenue); a 9"
+    # Plain pizza, confirmed via a delivery-platform menu. Confirmed
+    # single location.
+    "VEZZO": 1500,
+    # Hell's Kitchen Chinese-American restaurant (860 10th Avenue);
+    # Wonton Soup, confirmed via a delivery-platform menu. Confirmed
+    # single location.
+    "VFC KITCHEN CHINESE FOOD": 515,
+    # East Village Italian restaurant (87 East 4th Street); Bruschette
+    # Romana, confirmed via multiple delivery-platform menus. Confirmed
+    # single location.
+    "VIA DELLA PACE": 1000,
+    # Hell's Kitchen Italian restaurant (344 West 52nd Street); a
+    # Meatball appetizer, confirmed via Yelp's own menu listing.
+    # Confirmed single location.
+    "VIA TOSCANA": 1200,
+    # UWS deli (2130 Broadway); a Grilled Cheese sandwich, confirmed
+    # via the restaurant's own Toast ordering page. A separately
+    # registered "Viand Coffee Shop" (673 Madison Avenue) uses the
+    # same generic "Viand" diner name but no shared ownership was
+    # found -- priced independently.
+    "VIAND CAFE": 1325,
+    # UES diner, officially "Viand Coffee Shop of 61st St" (673 Madison
+    # Avenue); a plain Beefburger, confirmed via a delivery-platform
+    # menu. See VIAND CAFE for the shared-name note.
+    "VIAND COFFEE SHOP": 515,
+    # A genuine walk-in-welcome cafe/bar inside the Victoria's Secret
+    # 5th Avenue flagship store (640 5th Avenue, 2nd floor) -- same
+    # public-access logic as MO Lounge; an XL Chocolate Chip Cookie,
+    # confirmed via local press coverage of its menu.
+    "VICTORIA'S SECRET CHAMPAGNE BAR": 800,
+    # Hell's Kitchen Mexican restaurant (248 West 55th Street); Chips &
+    # Salsa, confirmed via multiple delivery-platform menus. Confirmed
+    # single location.
+    "VIDA VERDE": 1000,
+    # FiDi Vietnamese restaurant (99 Nassau Street, branded "Vietspot");
+    # Summer Rolls, confirmed via multiple delivery-platform menus.
+    # Confirmed single location.
+    "VIET SPOT": 750,
+    # UES Vietnamese restaurant (1700 2nd Avenue); a Shrimp Summer
+    # Roll, confirmed via a delivery-platform menu. Confirmed single
+    # location.
+    "VIETNAAM": 1156,
+    # The Marriott Marquis's revolving 48th-floor restaurant (1535
+    # Broadway); The View Burger, confirmed via multiple sources. "VIEW
+    # LOUNGE" at the identical address is this same revolving floor's
+    # bar/lounge side, not a second location -- priced once here.
+    "VIEW RESTAURANT": 3600,
+    # Port Authority Bus Terminal food-court pizzeria (625 8th Avenue);
+    # a Neapolitan cheese slice, confirmed via the chain's own ordering
+    # site. A real national mall-food-court chain, but this is its only
+    # active Manhattan location -- Manhattan-only-scope convention,
+    # same logic as Uncle Jack's Steakhouse.
+    "VILLA FRESH ITALIAN KITCHEN": 495,
+    # Greenwich Village Italian restaurant (69 MacDougal Street);
+    # Assorted Cold Antipasto, confirmed via multiple review sites.
+    # Confirmed single location.
+    "VILLA MOSCONI": 1000,
+    # Harlem fried-chicken restaurant (1739 Amsterdam Avenue, branded
+    # "Village Chicken & Burger"); 4 Chicken Wings with Fries,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location.
+    "VILLAGE CHICKEN AND BURGER": 699,
 }
 
 

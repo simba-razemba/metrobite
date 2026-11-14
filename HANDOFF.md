@@ -436,6 +436,22 @@ Stop-Process -Id <pid> -Force
    the DB will look empty/unpriced. `supabase migration up` would
    apply pending migrations without a full reset — worth switching to
    once there's more than one or two migrations to replay.
+10. **Six pre-existing duplicate keys in `independent_prices.py`'s
+    `PRICES` dict, found incidentally during batch 138, still
+    unresolved:** The Little Owl, The Odeon, The Polo Bar, The Russian
+    Tea Room, Sushi Nakazawa, Sylvia's are each defined twice with two
+    different prices (from two different, non-adjacent earlier
+    batches). Python's dict literal silently keeps only the last
+    occurrence and drops the other with no warning or error — so one
+    of each pair's two researched prices is currently being applied to
+    the DB and the other is dead code. Needs a dedicated pass: find
+    both occurrences of each name (`grep -n` for the literal key),
+    research which price is actually still correct today (the other
+    may be stale, or may have been the correct one all along), remove
+    the wrong one, and keep only a single entry per name — the same
+    process already done for the six V-range duplicates batch 138
+    found and fixed (Veniero's Bakery, Via Carota, Via Quadronno,
+    Vic's, Victor's Cafe, Villa Berulia).
 
 ## Next steps (weeks 10-12: polish, testing, docs, report)
 
@@ -2852,6 +2868,117 @@ unverified surface:
    green.
    **Left for batch 138:** no carryovers -- derive a fresh slice from
    the DB row right after "Utshob."
+   **Batch 138 covered "V & T Pizzeria" through "Village East Cinemas"**
+   (53 candidates, 10 pre-filtered as mechanical `count(*) > 1`
+   duplicates: Van Leeuwen Ice Cream, Vanessa's Dumpling House,
+   Vanguard Wine Bar, Vanilla Gorilla Cafe, Variety Coffee Roasters,
+   Vegan Grill, Venchi, Vesuvio Bakery, Village Creperie, Village
+   Square Pizza). Did the research directly in the main session again
+   (no background-dispatch attempt this batch, given batches 134/135/
+   137's track record). Priced 36, skipped 11 (updated net figures
+   below reflect two corrections made during this batch, not 36 raw
+   adds -- see next paragraph).
+   **This batch's candidate query had a bug that produced two real
+   data-correctness findings, not just research misses:** the query
+   selected every `count(*) = 1` name after "Utshob" without excluding
+   names already `price_source = 'hand_checked'` -- so six names
+   already priced in a much earlier (pre-alphabetical, "well-known
+   names") batch came up again as if new: Veniero's Bakery, Via
+   Carota, Via Quadronno, Vic's, Victor's Cafe, and Villa Berulia.
+   Fresh research produced different prices for all six (the original
+   entries are the correct ones to keep -- re-confirmed each is still
+   a real single confirmable item, just not the same item this
+   session's search happened to surface); the newly-added duplicate
+   dict keys were removed before committing, keeping the original
+   entries untouched (Python's dict literal would have silently kept
+   only the *last* occurrence, which would have overwritten a correct
+   existing price with an unrelated new one -- caught by grepping for
+   duplicate keys across the whole file before applying, not by
+   accident). Separately, Veselka -- also already priced from that
+   same early batch, at $12.00 -- turned out in this batch's research
+   to now have a second active Manhattan location (Veselka Grand
+   Central), which the original research never found. Removed the
+   stale entry and reset its DB row back to `price_source='unknown'`
+   rather than leaving a now-known-wrong price in place. **Lesson for
+   future batches:** the candidate-generation query must filter out
+   `price_source = 'hand_checked'` names, not just `count(*) = 1` --
+   otherwise already-priced businesses keep resurfacing as
+   "candidates," and a careless merge could silently overwrite a
+   correct price with a worse one. **Also discovered, not caused, this
+   batch and left unfixed (out of scope for today, flagged for a
+   future batch):** a `grep` for duplicate dict keys across the whole
+   file turned up six *pre-existing* duplicates unrelated to the V
+   range -- The Little Owl, The Odeon, The Polo Bar, The Russian Tea
+   Room, Sushi Nakazawa, Sylvia's -- each defined twice with two
+   different prices, meaning the dict literal is silently using
+   whichever occurrence comes last and ignoring the other. Needs a
+   dedicated pass to determine which of each pair's two prices is
+   correct (same kind of check just done for the six V-range
+   duplicates above) before trusting either one.
+   **Of the 11 skips:** three ownership-group chain confirmations (Veeray
+   Da Dhaba and Veerays share the same ownership group per The
+   Infatuation's own description of Veerays as "from the people behind
+   Veeray Da Dhaba" -- skipped both, same same-group-different-brand
+   logic as the Masseria cluster in batch 76; Venchi Chocolate & Gelato
+   is the same global Venchi chain already excluded under the plain
+   "VENCHI" name); one duplicate-registration case resolved the same
+   way as UT47 in batch 137 (View Lounge and View Restaurant share the
+   identical 1535 Broadway address -- the Marriott Marquis's revolving
+   48th-floor restaurant and its bar/lounge side, one venue registered
+   twice -- priced once as View Restaurant); Veselka (see above); and
+   five skips for ambiguous identity or no confirmable food price: V
+   Belveoere (conflicting listings -- a "Belvedere Lounge" shown
+   closed at the same address alongside a differently-named sushi
+   bar/restaurant corporation, no reliable single business/price to
+   use), Verve (853 Broadway resolves to a Capital One Cafe that pours
+   Verve-brand coffee, not a standalone restaurant named Verve), Vested
+   (resolves to a PR/marketing firm at that address, not a restaurant),
+   Victoria! (a cocktail bar with no food item found), Victory Cafe
+   (Armory Track) and Village East Cinemas (no specific confirmable
+   item price found for either, despite both having some real food
+   service).
+   **Of the 36 priced:** V & T Pizzeria ($4.50 Tossed Fresh Salad), Val
+   Pizza ($5.50 cheese slice), Valbella At The Park ($35.00 Bucatini
+   all'Amatriciana), Valerie ($18.00 Valerie's Classic breakfast),
+   Valhalla ($8.00 Grilled Hot Dog and Hand-Cut Fries), Valla Table
+   ($12.00 Chicken Satay), Vallarta Tropical ($16.00 Tacos de Pollo),
+   Van Cafe ($4.25 Shrimp Noodles), Van Da ($8.00 Banh Beo), Vanderbuilt
+   Market - Bars & Eateries / Bello Angelo ($4.50 Margherita cheese
+   slice -- this DOHMH row is specifically the Bello & Angelo Pizza
+   vendor inside the Vanderbilt Market food hall, not the food hall as
+   a whole), Vatan ($45.00 current all-you-can-eat prix fixe), Vegan On
+   The Fly ($5.99 fries), Vegano Fish Market & Restaurant ($9.00
+   Shrimps Sweet Chilli Sauce), Velvet Cowboy ($5.00 flat, every food
+   item), Velvette Espresso Bar ($3.50 straight espresso), Verde
+   ($24.00 Salmon Tartare -- a distinct business from the unrelated
+   Verde on Smith in Brooklyn), Verlaine ($7.00 Summer Rolls),
+   Veronica's Cafe ($7.00 Beef Hamburger), Vers ($8.00 Deviled Eggs),
+   Versa ($10.00 Hot Steel Cut Oat & Quinoa Cereal), Very Fresh Noodles
+   ($15.25 Very Spicy Vegan Dan Dan), Vestry ($12.00 tuna appetizer),
+   Vezzo ($15.00 9" plain pizza), VFC Kitchen Chinese Food ($5.15
+   Wonton Soup), Via Della Pace ($10.00 Bruschette Romana), Via Toscana
+   ($12.00 Meatball appetizer), Viand Cafe ($13.25 Grilled Cheese) and
+   Viand Coffee Shop ($5.15 plain Beefburger -- a separately registered
+   "Viand"-branded diner at a different UES address with no shared
+   ownership found, priced independently), Victoria's Secret Champagne
+   Bar ($8.00 XL Chocolate Chip Cookie -- a genuine walk-in-welcome
+   cafe/bar inside the 5th Avenue flagship store, same public-access
+   logic as MO Lounge in batch 78), Vida Verde ($10.00 Chips & Salsa),
+   Viet Spot ($7.50 Summer Rolls), Vietnaam ($11.56 Shrimp Summer
+   Roll), Villa Fresh Italian Kitchen ($4.95 Neapolitan cheese slice --
+   a real national mall-food-court chain, but its only active
+   Manhattan location, matching the Port Authority Bus Terminal
+   address exactly -- Manhattan-only-scope convention, same logic as
+   Uncle Jack's Steakhouse), Villa Mosconi ($10.00 Assorted Cold
+   Antipasto), Village Chicken and Burger ($6.99 4 Chicken Wings with
+   Fries). DB-verified totals after this batch: 2,052 independent
+   businesses (2,327 priced spots; 3,158 total hand-checked spots
+   including chains, net of the Veselka removal). 46 pytest still
+   green.
+   **Left for batch 139:** no carryovers -- derive a fresh slice from
+   the DB row right after "Village East Cinemas," and this time filter
+   the candidate query by `price_source != 'hand_checked'` from the
+   start.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
