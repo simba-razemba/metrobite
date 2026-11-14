@@ -818,10 +818,6 @@ PRICES: dict[str, int] = {
     # Rockefeller Center French brasserie; Steak Frites (NY strip),
     # confirmed directly on the restaurant's own current dinner menu.
     "LE ROCK": 6000,
-    # West Village American bistro; the daily grilled & filleted fish, a
-    # representative dinner entree, from the restaurant's own posted
-    # menu.
-    "THE LITTLE OWL": 3900,
     # NoHo French brasserie & bakery (Lafayette Grand Cafe & Bakery);
     # Skirt Steak Au Poivre, confirmed directly on the restaurant's own
     # current dinner menu.
@@ -2300,9 +2296,6 @@ PRICES: dict[str, int] = {
     # across two independent secondhand sources ($5-$5.50) since no
     # official pricing page was found.
     "ODDFELLOWS ICE CREAM CO.": 500,
-    # Tribeca French-American bistro (since 1980); the Odeon Burger,
-    # confirmed directly on the restaurant's own current dinner menu.
-    "THE ODEON": 2900,
     # Tribeca New American restaurant in a townhouse; the tasting menu,
     # confirmed directly on the restaurant's own current menu.
     "ONE WHITE STREET": 12500,
@@ -2353,18 +2346,10 @@ PRICES: dict[str, int] = {
     # pilaf, confirmed directly on the restaurant's own current dinner
     # menu.
     "PYLOS": 3400,
-    # Ralph Lauren's Upper East Side restaurant; the signature Polo Bar
-    # Burger, confirmed directly on the restaurant's own current dinner
-    # menu PDF.
-    "THE POLO BAR": 3800,
     # Upper East Side/Carnegie Hill Italian restaurant; breaded chicken
     # breast with arugula and tomato salad (Petto di Pollo Milanese),
     # confirmed directly on the restaurant's own current menu.
     "PAOLA'S": 3800,
-    # Historic Midtown restaurant next to Carnegie Hall; Chicken Kiev,
-    # their classic signature dish, corroborated across two independent
-    # searches.
-    "THE RUSSIAN TEA ROOM": 3800,
     # Upper West Side modern Chinese/dim sum restaurant; "Pac Man" Shrimp
     # Dumplings (4pcs), confirmed on the restaurant's own online ordering
     # menu for this specific (2170 Broadway) location -- other RedFarm
@@ -2434,14 +2419,6 @@ PRICES: dict[str, int] = {
     # sangria, one main course), confirmed directly on the restaurant's
     # own current site.
     "SAN MARZANO": 5800,
-    # West Village omakase sushi restaurant (chef Daisuke Nakazawa, of
-    # "Jiro Dreams of Sushi"); the 21-course counter omakase, confirmed
-    # via a recent, reputable food-press review.
-    "SUSHI NAKAZAWA": 19000,
-    # Legendary Harlem soul food restaurant; Waffle with Harlem Style
-    # Fried Chicken, confirmed directly on the restaurant's own current
-    # menu page.
-    "SYLVIA'S": 2400,
     # West Village Michelin-starred South Indian restaurant; Dindigul
     # Biryani (goat), a representative mid-range main (menu mains range
     # $36-$54, plus one $145 shared crab special), confirmed directly on

@@ -436,22 +436,19 @@ Stop-Process -Id <pid> -Force
    the DB will look empty/unpriced. `supabase migration up` would
    apply pending migrations without a full reset — worth switching to
    once there's more than one or two migrations to replay.
-10. **Six pre-existing duplicate keys in `independent_prices.py`'s
-    `PRICES` dict, found incidentally during batch 138, still
-    unresolved:** The Little Owl, The Odeon, The Polo Bar, The Russian
-    Tea Room, Sushi Nakazawa, Sylvia's are each defined twice with two
-    different prices (from two different, non-adjacent earlier
-    batches). Python's dict literal silently keeps only the last
-    occurrence and drops the other with no warning or error — so one
-    of each pair's two researched prices is currently being applied to
-    the DB and the other is dead code. Needs a dedicated pass: find
-    both occurrences of each name (`grep -n` for the literal key),
-    research which price is actually still correct today (the other
-    may be stale, or may have been the correct one all along), remove
-    the wrong one, and keep only a single entry per name — the same
-    process already done for the six V-range duplicates batch 138
-    found and fixed (Veniero's Bakery, Via Carota, Via Quadronno,
-    Vic's, Victor's Cafe, Villa Berulia).
+10. ~~Six pre-existing duplicate keys in `independent_prices.py`'s
+    `PRICES` dict~~ — **resolved** (session after batch 143, see
+    AI_LOG.md). The Little Owl, The Odeon, The Polo Bar, The Russian
+    Tea Room, Sushi Nakazawa, and Sylvia's each had a leftover older
+    entry (pre-dating the project's "cheapest confirmed item,
+    address-verified" convention) removed, keeping only the
+    already-active later entry per name (2,208 keys, zero collisions,
+    AST-verified). **Not yet re-verified against a live DB** — this
+    session had no local Supabase/`uv` available; since the kept
+    entries were already the active prices (last-occurrence-wins), no
+    DB drift is expected, but the next batch that runs
+    `app.seed.independent_prices` for real should confirm the spot/
+    business counts are still exactly 2,483/2,208.
 
 ## Next steps (weeks 10-12: polish, testing, docs, report)
 
@@ -3104,6 +3101,17 @@ unverified surface:
    excluded only for a weak/missing price that a different search might
    now surface) is the most promising direction, not a fresh
    alphabetical tail.
+   **Next session (no new batch, a cleanup pass instead) resolved
+   open issue #10's six duplicate `PRICES` keys** (The Little Owl, The
+   Odeon, The Polo Bar, The Russian Tea Room, Sushi Nakazawa, Sylvia's)
+   rather than starting the non-alphabetical research strategy above —
+   a smaller, already-well-scoped item was available, so it was picked
+   up first. Business/spot counts unchanged (2,208/2,483) since the
+   kept entry in each pair was already the one being applied. See
+   AI_LOG.md for which entry was kept and why. **Still not re-verified
+   against a live DB** (no local Supabase/`uv` in that session) — the
+   non-alphabetical research pass above remains the next real
+   next-step.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
