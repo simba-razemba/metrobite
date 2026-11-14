@@ -7620,6 +7620,54 @@ PRICES: dict[str, int] = {
     # convention as Moc Mac); confirmed single location. Burrata
     # Bites, the cheapest confirmed menu item.
     "THE SKYLARK": 1800,
+    # Hell's Kitchen cafe (796 9th Avenue); confirmed single location.
+    # Drip coffee, the cheapest confirmed menu item.
+    "THE SOIREE": 400,
+    # West Village restaurant (190 West 4th Street); confirmed single
+    # location. Smash burger, the cheapest confirmed menu item.
+    "THE SPANIARD": 1700,
+    # Midtown East restaurant (16 East 52nd Street); confirmed single
+    # location. A raw-bar clam, a la carte, the cheapest confirmed
+    # single item (same per-piece convention as The Sea Fire Grill).
+    "THE SPLENDID": 300,
+    # Combo DOHMH registration, two concepts sharing one address (1154
+    # 1st Avenue); confirmed single location. Feltman's hot dog
+    # (Spotted Dog) and chili dog (Culture in a Bowl) tied at the
+    # cheapest confirmed price point.
+    "THE SPOTTED DOG / CULTURE IN A BOWL": 1200,
+    # East Village restaurant (211 Avenue A, corner of E 13th Street);
+    # confirmed single location. Empanadas (2), the cheapest confirmed
+    # menu item.
+    "THE SPOTTED OWL": 600,
+    # Garment District Korean restaurant (307 West 38th Street);
+    # confirmed single location. Tofu ssam, the cheapest confirmed
+    # menu item.
+    "THE SSAM": 1499,
+    # Union Square restaurant (116 East 16th Street); confirmed single
+    # location. "The Stand Burger," the cheapest confirmed menu item.
+    "THE STAND": 2400,
+    # The Standard, High Line hotel's in-house biergarten (848
+    # Washington Street); confirmed single location -- resolves the
+    # "two different Standard Hotel properties" risk flagged in batch
+    # 129 (see also THE STANDARD EAST VILLAGE below, a separate
+    # property/DB row). Giant Bavarian pretzel, the cheapest confirmed
+    # menu item.
+    "THE STANDARD BIERGARTEN / THE STANDARD GRILL / THE STANDARD SODA SHOP": 1200,
+    # The Standard, East Village hotel's in-house Cafe Standard (25
+    # Cooper Square); confirmed single location, a distinct property
+    # from the High Line Standard above. Corn dog off the late-night
+    # menu, the cheapest confirmed menu item.
+    "THE STANDARD EAST VILLAGE": 500,
+    # Kips Bay cafe (623 2nd Avenue); confirmed single location.
+    # Breakfast burrito, the cheapest confirmed menu item.
+    "THE STATION CAFÉ": 699,
+    # Theater District restaurant (306 West 44th Street); confirmed
+    # single location. Tomato basil bisque, the cheapest confirmed
+    # menu item.
+    "THE STINGER": 1600,
+    # Upper East Side bar (1454 2nd Avenue); confirmed single
+    # location. Fries or tater tots, the cheapest confirmed menu item.
+    "THE STUMBLE INN": 799,
 }
 
 

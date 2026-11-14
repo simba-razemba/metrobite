@@ -2506,10 +2506,32 @@ unverified surface:
    fork output. DB-verified totals after this batch: 1,804 independent
    businesses (2,079 priced spots; 2,910 total hand-checked spots
    including chains).
-   **Left for batch 130:** the 16 WebSearch-exhaustion carryovers (The
-   Soiree through The Stumble Inn, full list in AI_LOG.md's batch 129
-   entry) -- try a genuinely new Claude Code session rather than
-   another same-session fork, per the batches 65/117/122 precedent.
+   **Batch 130 resolved all 17 batch-129 carryovers** (The Soiree
+   through The Stumble Inn) in a fresh session, per that same
+   precedent -- the fresh session's WebSearch budget held for the
+   whole 17. Priced 12 of 17. One dispatch mishap caught before it
+   could cause harm: the first research fork returned instantly with
+   zero tool calls (silently did no work, no error) -- caught by
+   checking its usage stats before trusting its absent findings; a
+   second fork actually did the research. One encoding false alarm
+   resolved by checking actual codepoints rather than trusting a
+   terminal's mangled display: "THE STATION CAFÉ" looked
+   corrupted in a plain terminal but is a correctly-encoded "É" --
+   the dict key is the clean name, not a mangled one. One combo
+   DOHMH registration priced with a genuine tie (The Spotted Dog /
+   Culture in a Bowl, two concepts at one address). The "two different
+   Standard Hotel properties" risk flagged in batch 129 resolved
+   cleanly -- both are separate DB rows, both priced (The Standard
+   Biergarten/Grill/Soda Shop at the High Line property, The Standard
+   East Village at the separate East Village property). Five skips:
+   The Spa Club (guest-only spa cafeteria), The Spring Lounge
+   (drinks-only), The Square/ Club 5X (private members' club), The
+   Stayton Room and The Stonewall Inn (both no-exact-price). DB-
+   verified totals after this batch: 1,816 independent businesses
+   (2,091 priced spots; 2,922 total hand-checked spots including
+   chains).
+   **Left for batch 131:** no carryovers -- derive a fresh slice from
+   the DB row right after "The Stumble Inn."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
