@@ -8044,6 +8044,189 @@ PRICES: dict[str, int] = {
     # Street); Patatas Bravas, the cheapest confirmed tapa, confirmed
     # via the restaurant's own menu. Confirmed single location.
     "TOMINO - TABERNA GALLEGA": 1100,
+    # Flatiron chain-brand cafe/market (551 5th Avenue); Chicken
+    # Tortilla Soup, confirmed via the restaurant's own menu. Confirmed
+    # only one NYC location despite being a national brand.
+    "TOMMY BAHAMA RESTAURANT & BAR": 600,
+    # SoHo sushi restaurant (172 Thompson Street); Spicy Snow Crab
+    # Roll, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TOMO21 SUSHI": 2100,
+    # East Village juice bar (75 East 4th Street); a single-ingredient
+    # juice (Greens/Grapefruit/Pineapple/Celery), confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TOMS JUICE": 800,
+    # Midtown ramen restaurant (13 West 36th Street); Tokyo Ramen,
+    # confirmed via the restaurant's own Toast ordering page. Real
+    # Japan/LA/Brooklyn chain, but this is its only Manhattan location
+    # -- Manhattan-only-scope convention, same logic as Toastique,
+    # Mastro's Steakhouse.
+    "TONCHIN NEW YORK": 2300,
+    # Chinatown rice-noodle counter (83 Bayard Street); plain rice
+    # noodle, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TONII'S RICE NOODLE": 450,
+    # Lower East Side wing spot (109 Eldridge Street); 6 wings,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TOP WINGS": 1125,
+    # Midtown West ramen restaurant (366 West 52nd Street); Toribro
+    # Paitan, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TORIBRO RAMEN": 1800,
+    # Little Italy/Nolita Japanese restaurant (292 Elizabeth Street);
+    # Shio Ramen, the cheapest non-omakase item, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TORIEN": 1800,
+    # Lower East Side Japanese restaurant (178 Stanton Street); Curry
+    # Udon lunch special, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "TORIYA": 1000,
+    # West Village yakitori restaurant (282 Bleecker Street); Yakitori
+    # Don/Tokusei Don, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "TORIZAKU": 1750,
+    # Washington Heights creperie (4767 Broadway); a classic crepe,
+    # confirmed via the restaurant's own menu. Other Tornado Crepes
+    # locations are in Bushwick/Ridgewood (Brooklyn/Queens, outside
+    # Manhattan) -- Manhattan-only-scope convention.
+    "TORNADO CREPES": 1050,
+    # UWS sushi counter (103 West 70th Street); Yellowtail
+    # Scallion/Philadelphia Roll, confirmed via the restaurant's own
+    # menu. Confirmed single location.
+    "TORO 7 SUSHI": 750,
+    # FiDi cocktail bar with a real food menu (15 Stone Street);
+    # Quesadilla, confirmed via the restaurant's own Toast ordering
+    # page at $15.00 -- a follow-up check found other listings up to
+    # $17.60 (delivery-platform markup), used the lower own-site
+    # figure, same own-site-over-delivery-markup convention as Toast
+    # (batch 133). Confirmed single location.
+    "TORO LOCO": 1500,
+    # UWS Mexican restaurant (2002 Amsterdam Avenue); Chilaquiles,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TORTILLERIA ROSTICERIA EL GUERRERENSE": 1260,
+    # Midtown East Italian restaurant (143 East 49th Street); Insalata
+    # Cesare, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TOSCANA 49": 1600,
+    # Murray Hill Korean ginseng-chicken-soup restaurant (14 East 33rd
+    # Street); Dweji Gukbab (pork soup), confirmed via the restaurant's
+    # own menu. Confirmed this is the Tosokchon brand's only US
+    # location.
+    "TOSOKCHON NYC": 2200,
+    # NoMad Japanese restaurant (36 West 26th Street); a 3-roll set,
+    # confirmed via the restaurant's own menu. A separate "Cospa Ramen"
+    # value menu at the same address is a different concept, not used.
+    # Confirmed single location.
+    "TOWA": 2100,
+    # East Village diner (696 2nd Avenue); single egg sandwich,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TOWNHOUSE DINER": 650,
+    # Midtown East bar-kitchen (236 East 58th Street); single egg
+    # sandwich, a real food item (not a drink), confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TOWNHOUSE OF NY": 500,
+    # Midtown West bubble-tea shop (330 West 58th Street); TP Egg Cake,
+    # a food item (not a bubble-tea drink), confirmed via the
+    # restaurant's own menu. Large chain, but confirmed only one NYC
+    # store.
+    "TP TEA": 750,
+    # FiDi deli (22 Beaver Street); egg & cheese sandwich, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "TRADER'S EXPRESS DELI": 425,
+    # UES diner (1079 1st Avenue); 2 eggs any style, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TRAMWAY DINER": 1325,
+    # Lower East Side outpost of the Rome-founded Trapizzino chain (144
+    # Orchard Street); the signature trapizzino sandwich, confirmed via
+    # the restaurant's own menu. Confirmed only one NYC location.
+    "TRAPIZZINO": 975,
+    # Chelsea Italian restaurant (481 8th Avenue); Caesar Salad,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TRATTORIA BIANCA": 1100,
+    # UWS Italian restaurant (625 Columbus Avenue); Cesare Insalata,
+    # confirmed via the restaurant's own menu. A rebrand of "Pesce &
+    # Pasta" at the same address, not a chain issue. Confirmed single
+    # location.
+    "TRATTORIA IL GUSTO": 1400,
+    # West Village Italian restaurant (262 Bleecker St Bsmt & 1/Fl);
+    # Caesar Salad, confirmed via the restaurant's own menu. Confirmed
+    # single location -- a different, unrelated business from Trattoria
+    # Il Gusto above despite the similarly generic Italian name.
+    "TRATTORIA PESCHE PASTA": 1200,
+    # East Harlem Italian restaurant (173 East 99th Street); a lunch
+    # special, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TRATTORIA PIACERE MIO": 1249,
+    # Midtown West Italian restaurant (254 West 47th Street);
+    # Minestrone, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TRATTORIA TRE COLORI": 1200,
+    # Flatiron outpost of the Bronx-founded Zero Otto Nove chain (15
+    # West 21st Street); Pizza Napoletana, confirmed via the
+    # restaurant's own menu. Other locations are in the Bronx/Armonk/
+    # Tuckahoe NY (outside Manhattan) -- this is its only Manhattan
+    # location, Manhattan-only-scope convention.
+    "TRATTORIA ZERO OTTO NOVE II": 1900,
+    # Chelsea cafe/bar (457 6th Avenue); Smoked Salmon Cornetto,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TRAVELERS POETS & FRIENDS": 1200,
+    # Lower East Side Italian restaurant (173 Ludlow Street); Grilled
+    # Bread Scarpetta, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "TRE": 1300,
+    # Greenwich Village Italian restaurant (548 LaGuardia Place);
+    # Burrata Pizza lunch item, confirmed via the restaurant's own menu.
+    # Now rebranded "3 Giovani" at the same address, same business.
+    # Confirmed single location.
+    "TRE GIOVANI": 1800,
+    # Tribeca Italian restaurant (61 Reade Street); Penne al
+    # Pesto/Vodka, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TRE SORELLE": 1995,
+    # Battery Park City co-located bar/restaurant (301 South End
+    # Avenue); Crispy Chicken Wings (7pc), confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TREADWELL PARK / BLACK HOUND": 1900,
+    # UWS Mexican taco counter (2017 Amsterdam Avenue); a taco,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TRES COLORES MEX": 450,
+    # Chinatown diner (22 Chatham Square); two eggs with bacon
+    # sandwich, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TRIA DINER": 650,
+    # Tribeca bagel shop (374 Canal Street); plain bagel, confirmed via
+    # the restaurant's own menu. Confirmed single location.
+    "TRIBECA BAGELS": 125,
+    # FiDi bar/restaurant (115 Broadway); soup of the day, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "TRINITY PLACE BAR & RESTAURANT": 1200,
+    # Inwood Mexican taco counter (147 Post Avenue); a taco, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "TROCITOS DE MEXICO": 450,
+    # East Harlem rotisserie-chicken counter (2419 2nd Avenue); 1/4
+    # chicken plain, confirmed via the restaurant's own menu (verified
+    # directly: a rice-and-beans combo of the same item is $6.00,
+    # corroborating the plain $2.50 figure as real rather than a
+    # fabrication). Confirmed single location.
+    "TROPICAL GRILL": 250,
+    # UWS rotisserie-chicken counter (953 Amsterdam Avenue); a lunch
+    # special (1/4 chicken, rice, beans), confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TROPICAL SENSATION": 600,
+    # Washington Heights Spanish/Dominican restaurant (3771 Broadway);
+    # a lunch special, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "TROPICAL SPANISH CUISINE": 500,
+    # UWS ice cream shop (975 Columbus Avenue); a single-dip cone,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TRUDY'S ICE CREAM": 600,
 }
 
 

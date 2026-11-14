@@ -2659,6 +2659,48 @@ unverified surface:
    3,010 total hand-checked spots including chains).
    **Left for batch 134:** no carryovers -- derive a fresh slice from
    the DB row right after "Tomino - Taberna Gallega."
+   **Batch 134 covered "Tomiz Cafe" through "Trufa Cafe"** (62
+   candidates, 7 pre-filtered as already `count(*) > 1`: Tompkins
+   Square Bagels, Tony's Di Napoli, Top Thai, Toraji, Tous Les Jours,
+   Traditas Pizza, Triona's). Priced 43 of 62. First research-fork
+   dispatch returned only a restated task summary with no real
+   research (caught before trusting it, not committed); a retry
+   stalled and failed outright after 600s; a second retry completed
+   for real. Caught a candidate the fork priced on an unverifiable
+   number: Tonchinette's reported $17.00 "classic ramen bowl" traced
+   only to an inference from its parent chain Tonchin's own $21-24
+   prices, not any real listing for Tonchinette itself -- removed,
+   same caution as Tina Lounge (batch 133). One price corrected to the
+   restaurant's own-site figure over a higher delivery-platform
+   number: Toro Loco's Quesadilla is $15.00 on its own Toast ordering
+   page vs. up to $17.60 on third-party delivery -- same
+   own-site-over-delivery-markup convention as Toast (batch 133). One
+   suspiciously-low price verified rather than assumed wrong: Tropical
+   Grill's $2.50 "1/4 Chicken Plain" is corroborated by the same
+   menu's $6.00 rice-and-beans combo of the same item. Four real
+   hidden-chain/cluster skips confirmed via the fork's own ownership
+   research: Tradicionale/Tradisyon (same ownership, AJC Hospitality),
+   Tri Dim Shanghai/Tri Dim West (sister restaurants, 2 Manhattan
+   locations), Trufa Cafe (sister restaurant to Trufa Pizzeria, 2
+   Manhattan locations), Top One Noodle (2 Manhattan locations, same
+   phone number). Two chain confirmations kept per the
+   Manhattan-only-scope convention: Tonchin New York (LA/Brooklyn
+   chain, only 1 Manhattan address) and Trattoria Zero Otto Nove II
+   (Bronx/Armonk/Tuckahoe chain, only 1 Manhattan address); Tornado
+   Crepes similarly kept (other locations are Brooklyn/Queens only).
+   Thirteen more skips: Tomiz Cafe (drink-only pricing), Tongkatsu
+   (confirmed closed), Top Hops Beer Shop (no priced item found), Top
+   Secret Comedy Club (no kitchen), Toparepa (confirmed closed),
+   Treasure Club (confirmed a cocktail bar/lounge, no food menu),
+   Triad Theater (not currently serving food), Tribeca Rooftop
+   (private event-rental venue), Trinity Public House (drinks-only,
+   no food menu), Troop Wings (no business listing found), Tropilyz
+   (confirmed multiple active Manhattan locations), Trouble's Trust
+   (confirmed closed). DB-verified totals after this batch: 1,947
+   independent businesses (2,222 priced spots; 3,053 total
+   hand-checked spots including chains).
+   **Left for batch 135:** no carryovers -- derive a fresh slice from
+   the DB row right after "Trufa Cafe."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
