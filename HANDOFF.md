@@ -2530,8 +2530,35 @@ unverified surface:
    verified totals after this batch: 1,816 independent businesses
    (2,091 priced spots; 2,922 total hand-checked spots including
    chains).
-   **Left for batch 131:** no carryovers -- derive a fresh slice from
-   the DB row right after "The Stumble Inn."
+   **Batch 131 covered "The Summit" through "The Warren"** (39
+   candidates, 1 pre-filtered as already `count(*) = 3`: The
+   University Club of the City of New York). Priced 25 of 38. WebSearch
+   budget held for the whole batch. Two risk flags resolved in the
+   priced businesses' favor: The Tuck Room / iPic Theaters is a
+   standalone restaurant, not ticket-gated despite iPic being a
+   ticketed-cinema chain; The View (10/1 Battery Place, same
+   close-enough convention as Moc Mac) is confirmed unrelated to the
+   similarly-named Times Square Marriott Marquis revolving restaurant.
+   One downgrade from the fork's own "priced" verdict: The Up & Up's
+   sourced figure was a price-range floor, not a named item, so moved
+   to skipped per the standing no-fabrication rule. **One
+   address/identity mismatch worth a separate data-integrity look, not
+   just a pricing skip:** The Tiny Cupboard Comedy Club's DB row
+   geocodes to Inwood, Manhattan, but the only real business under
+   that name is confirmed in Bushwick, Brooklyn -- should likely have
+   been caught by the 2026-11-04 Manhattan-only pivot; skipped rather
+   than priced, flagged here for whoever next audits borough/geocoding
+   data. One sub-venue catch: The Tap Room is the University Club's
+   own bar at the same address, skipped on the same basis as that
+   already-pre-filtered club. Ten more skips: The Terrace, The Terrace
+   / Paradise Club / Lobby Bar, The Tipsy Baker, The Tool Box, The Trie
+   Cafe, The Uncommons, The Union Club of the City of New York, The
+   Union League Club, The View at Centerview Partners, The Village
+   Tavern. DB-verified totals after this batch: 1,841 independent
+   businesses (2,116 priced spots; 2,947 total hand-checked spots
+   including chains).
+   **Left for batch 132:** no carryovers -- derive a fresh slice from
+   the DB row right after "The Warren."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

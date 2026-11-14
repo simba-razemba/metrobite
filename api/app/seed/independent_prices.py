@@ -7668,6 +7668,102 @@ PRICES: dict[str, int] = {
     # Upper East Side bar (1454 2nd Avenue); confirmed single
     # location. Fries or tater tots, the cheapest confirmed menu item.
     "THE STUMBLE INN": 799,
+    # Alphabet City restaurant (133 Avenue C); confirmed single
+    # location. BBQ grilled chicken / cubano panini (tied), the
+    # cheapest confirmed menu item.
+    "THE SUMMIT": 1000,
+    # Upper East Side restaurant (1647 2nd Avenue); confirmed single
+    # location. French onion soup, the cheapest confirmed menu item.
+    "THE SUPPLY HOUSE": 1300,
+    # Upper East Side ice cream shop (404 East 73rd Street); confirmed
+    # single location. Vanilla bean ice cream, the starting/cheapest
+    # confirmed price point.
+    "THE SWEET SHOP NYC": 500,
+    # Chelsea pub (505 8th Avenue); confirmed single location. French
+    # onion soup, the cheapest confirmed menu item.
+    "THE TAILOR PUBLIC HOUSE": 800,
+    # Upper West Side restaurant (920 Amsterdam Avenue); confirmed
+    # single location. Scallion pancake, the cheapest confirmed menu
+    # item.
+    "THE TANG": 800,
+    # Lower East Side restaurant (247 Broome Street); confirmed single
+    # location. Marinated mixed olives / papas bravas (tied), the
+    # cheapest confirmed menu item.
+    "THE TEN BELLS": 500,
+    # Hell's Kitchen restaurant (832 8th Avenue); confirmed single
+    # location. Guacamole and tortilla chips, the cheapest confirmed
+    # menu item.
+    "THE THREE MONKEYS": 1500,
+    # Upper West Side bar (710 Amsterdam Avenue); confirmed single
+    # location. Mozzarella sticks, the cheapest confirmed menu item.
+    "THE THROWBACK": 1200,
+    # Chelsea cafe (680 8th Avenue); confirmed single location.
+    # Doughnut, the cheapest confirmed menu item.
+    "THE TIMES EATERY": 425,
+    # Chelsea Market bar (75 9th Avenue); confirmed single location.
+    # Spiced nuts, the cheapest confirmed menu item.
+    "THE TIPPLER": 400,
+    # Upper East Side cafe (1669 Lexington Avenue); confirmed single
+    # location. Iced coffee, the cheapest confirmed menu item.
+    "THE TOWNHOUSE CAFE": 425,
+    # Chelsea bar (271 West 23rd Street); confirmed single location.
+    # Grilled cheese on Texas toast, the cheapest confirmed menu item.
+    "THE TRAILER PARK LOUNGE": 1195,
+    # Financial District restaurant inside the iPic Theaters building
+    # (11 Fulton Street); confirmed single location and confirmed a
+    # standalone restaurant, not gated behind a movie ticket. Buttermilk
+    # fried chicken, the cheapest confirmed menu item.
+    "THE TUCK ROOM / IPIC THEATERS": 1400,
+    # Combo DOHMH registration, two concepts sharing one address (1
+    # Howard Street); confirmed single location. Phnom Penh fried
+    # chicken, the cheapest confirmed menu item.
+    "THE TYGER / SOUTH SOHO BAR": 1800,
+    # Upper West Side bar (1207 Amsterdam Avenue); confirmed single
+    # location. French fries, the cheapest confirmed menu item.
+    "THE U BAR AND GRILL": 840,
+    # Upper West Side restaurant (588 Amsterdam Avenue); confirmed
+    # single location. Chicken tenders / pigs in a blanket / tater
+    # tots / waffle fries / WC sliders (five-way tie), the cheapest
+    # confirmed menu item.
+    "THE UPSIDE": 600,
+    # Washington Heights bar (821 West 181st Street); confirmed single
+    # location. French fries, the cheapest confirmed menu item.
+    "THE UPTOWN GARRISON": 800,
+    # Washington Heights pub (3473 Broadway); confirmed single
+    # location, standing menu (not a happy-hour special). Tomato
+    # bisque / corn chowder (tied), the cheapest confirmed menu item.
+    "THE VALE PUBLIC HOUSE": 1000,
+    # Upper West Side diner (517 Columbus Avenue); confirmed single
+    # location. Coffee, the cheapest confirmed menu item.
+    "THE VIAND": 395,
+    # Harlem restaurant inside the Renaissance New York Harlem Hotel
+    # (233 West 125th Street); confirmed single location and confirmed
+    # a standalone public restaurant, not the separate ticketed
+    # historic theater under redevelopment at the same complex. Petite
+    # salad, the cheapest confirmed menu item.
+    "THE VICTORIA THEATER": 1000,
+    # Battery Park waterfront restaurant (sourced "1 Battery Place" vs.
+    # the DOHMH row's "10 Battery Place" -- same waterfront complex,
+    # normal source variance per the Moc Mac convention); confirmed a
+    # genuinely separate, unrelated business from the Times Square
+    # Marriott Marquis's similarly-named revolving restaurant; confirmed
+    # single location. Fried calamari, the cheapest confirmed menu item.
+    "THE VIEW": 1600,
+    # Soho bar (12 Spring Street); confirmed single location. Hummus
+    # plate, the cheapest confirmed menu item.
+    "THE VIG BAR": 1200,
+    # West Village cafe (162 West 13th Street); confirmed single
+    # location. Macchiato, the cheapest confirmed menu item.
+    "THE WALKERS ESPRESSO": 450,
+    # The Wallace Hotel's in-house piano bar (242 West 76th Street),
+    # same hotel-restaurant naming convention as The Mark; confirmed
+    # single location. Truffle potato croquette / Baja chipotle
+    # cauliflower tacos (tied), the cheapest confirmed menu item.
+    "THE WALLACE LOUNGE": 1800,
+    # West Village restaurant (131 Christopher Street); confirmed
+    # single location. Shishito peppers, the cheapest confirmed menu
+    # item.
+    "THE WARREN": 1700,
 }
 
 
