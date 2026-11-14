@@ -7329,6 +7329,91 @@ PRICES: dict[str, int] = {
     # East Side diner since 1945; confirmed single location. Organic
     # Rustic Sourdough Toast, the cheapest confirmed menu item.
     "THE MANSION": 350,
+    # Times Square Irish party bar (266 West 47th Street, part of
+    # PMac's Hospitality Group alongside other differently-named
+    # bars); confirmed single location. Shoestring Fries, the
+    # cheapest confirmed menu item.
+    "THE MEAN FIDDLER": 1000,
+    # Hotel lounge inside the Michelangelo Hotel (152 West 51st
+    # Street, Starhotels Collezione); confirmed single location.
+    # Crostino Caprese, the cheapest confirmed menu item.
+    "THE MICHELANGELO": 1700,
+    # Midtown East deli (140 East 52nd Street); confirmed single
+    # location. Cream Cheese Bagel, the cheapest confirmed menu item.
+    "THE MILL": 235,
+    # East Village Irish gastropub, established 2014 (1754 2nd
+    # Avenue); confirmed single location. Molten Chocolate Cake / Red
+    # Velvet Cake (tied), the cheapest confirmed menu item.
+    "THE MILTON": 1000,
+    # MoMA-adjacent restaurant's casual Bar Room (commonly addressed
+    # as 9 West 53rd Street -- same museum building complex as the
+    # DOHMH row's 11 West 53rd Street, treated as the same
+    # close-enough case as Moc Mac in an earlier batch); confirmed
+    # single Danny Meyer/Union Square Hospitality location. Carrot
+    # Rillettes / Tarte Flambee (tied), the cheapest confirmed menu
+    # item.
+    "THE MODERN": 1500,
+    # Irish pub near Penn Station (402 8th Avenue); confirmed single
+    # location. Zucchini Sticks, the cheapest confirmed full dish
+    # (cheaper soups excluded per the broth-base convention).
+    "THE MOLLY WEE PUB": 1495,
+    # Washington Heights bar/grill (589 Fort Washington Avenue);
+    # confirmed single location. Empanadas, the cheapest confirmed
+    # menu item.
+    "THE MONKEY ROOM": 880,
+    # Lincoln Square bakery/cafe (222 Columbus Avenue); confirmed
+    # single location. Plain Bagel, the cheapest confirmed menu item.
+    "THE MUFFIN CAFE": 175,
+    # Michelin-listed Nolita restaurant (265 Elizabeth Street);
+    # confirmed single location. Breads & Spreads, the cheapest
+    # confirmed menu item.
+    "THE MUSKET ROOM": 1800,
+    # Midtown East restaurant (922 3rd Avenue, part of Real McCoy
+    # Hospitality Group alongside other differently-named sister
+    # venues including The Flying Cock and The Horny Ram, already
+    # hand-checked elsewhere in this file); confirmed single location
+    # under this exact name. Avocado Smash & Chips, the cheapest
+    # confirmed menu item.
+    "THE NAKED PIG": 1400,
+    # West Village pizza restaurant (626 Hudson Street); confirmed
+    # single location. Gemelli Carbonara, the cheapest confirmed menu
+    # item.
+    "THE NEIGHBORS": 1400,
+    # Harlem supper club (271 West 119th Street); confirmed single
+    # location. Mac & Cheese, the cheapest confirmed menu item.
+    "THE NEPHEW": 1500,
+    # West Village restaurant, "The Noortwyck" (289 Bleecker Street);
+    # confirmed single location. Seeded Parker House Rolls, the
+    # cheapest confirmed menu item.
+    "THE NOORT WYCK": 1200,
+    # Iconic Tribeca restaurant open since 1980 (145 West Broadway);
+    # confirmed single location. Sourdough Toast, the cheapest
+    # confirmed named dish (an odd standalone "Banana $5.00" line item
+    # was also found but judged too ambiguous to treat as a real menu
+    # dish).
+    "THE ODEON": 700,
+    # "The Office Public House" (1744 2nd Avenue; a differently-named,
+    # unrelated speakeasy "The Office NYC" at the Mandarin Oriental is
+    # a distinct business under the same TV-show-homage naming trend,
+    # not the same brand); confirmed single location under this exact
+    # name. French Fries, the cheapest confirmed menu item.
+    "THE OFFICE": 500,
+    # East Village speakeasy-style sushi counter, reservation-only via
+    # Tock (120 Saint Marks Place; a differently-named sibling concept
+    # "The Parcels of Mr. Moto" at a different address may share
+    # ownership but is a distinct DOHMH-registerable business);
+    # confirmed single location under this exact name. Standard
+    # Chirashi Don, the cheapest confirmed menu item.
+    "THE OFFICE OF MR. MOTO": 2800,
+    # Hamilton Heights coffee/home shop, "The Oma Shop I Coffee +
+    # Home" (1707 Amsterdam Avenue); confirmed single location. Iced
+    # Coffee, the cheapest confirmed item (no baked-goods price was
+    # sourceable).
+    "THE OMA": 408,
+    # Upper West Side cocktail parlor (215 West 75th Street);
+    # confirmed single location. Shrimp Dumplings, the cheapest
+    # confirmed named menu item.
+    "THE OWL'S TAIL": 1600,
 }
 
 

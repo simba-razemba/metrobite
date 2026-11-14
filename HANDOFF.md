@@ -2439,8 +2439,33 @@ unverified surface:
    DB-verified totals after this batch: 1,751 independent businesses
    (2,026 priced spots; 2,857 total hand-checked spots including
    chains).
-   **Left for batch 127:** no carryovers -- derive a fresh slice from
-   the DB row right after "The Mayfly."
+   **Batch 127 covered "The Mean Fiddler" through "The Owl's Tail"**
+   (38 candidates, 2 pre-filtered as already `count(*) > 1`: The
+   Mermaid Inn, The Oasis Cafe). Priced 18 of 38. Two hidden-chain
+   risks flagged in advance were both confirmed correct by the fork's
+   own research: The Mountain House (23 Saint Marks Place) is the same
+   address as the already-excluded "Szechuan Mountain House" chain
+   under a truncated DOHMH name; The Noodle (370 Malcolm X Boulevard)
+   is the same address as "The Handpulled Noodle | Central Harlem,"
+   the chain already excluded in batch 125 -- both skipped. One real
+   multi-location catch the fork made unprompted: The Migrant Kitchen
+   (3 active NYC locations) despite reading `count(*) = 1` here. One
+   add-on item overridden against the fork's own pricing: The Milling
+   Room's $6.00 bread-service starter was excluded as not a full dish,
+   same convention that already sank a potato side (The Leopard at des
+   Artistes) and individual cheese pieces (The Lavaux). One address
+   nuance kept rather than treated as a mismatch: The Modern's
+   commonly-cited "9 West 53rd Street" is one door from the DOHMH row's
+   "11 West 53rd Street," same MoMA-adjacent building, same
+   close-enough call as Moc Mac (batch 78). Two Met Museum cafes were
+   skipped on the same ticketed-admission basis as other ticketed
+   attractions, even though one had a sourceable price -- a judgment
+   call worth revisiting if museum cafes should be treated
+   differently. DB-verified totals after this batch: 1,768 independent
+   businesses (2,043 priced spots; 2,874 total hand-checked spots
+   including chains).
+   **Left for batch 128:** no carryovers -- derive a fresh slice from
+   the DB row right after "The Owl's Tail."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
