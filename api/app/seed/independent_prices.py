@@ -7543,6 +7543,83 @@ PRICES: dict[str, int] = {
     # Grill portion priced); confirmed single location for the priced
     # portion. Oat-Currant Scone, the cheapest confirmed menu item.
     "THE REGENCY BAR & GRILL / SANT AMBROEUS": 600,
+    # Upper West Side restaurant by Bruce/Eric Bromberg (20 West 72nd
+    # Street; unrelated to the Bromberg brothers' separate "Blue
+    # Ribbon" chain despite the shared name/owners); confirmed single
+    # location under this exact name. Caesar Salad, the cheapest
+    # confirmed menu item.
+    "THE RIBBON": 1700,
+    # TAO Group venue inside the Dream Midtown hotel (210 West 55th
+    # Street); confirmed single location -- the brand name "The
+    # Rickey" itself has no other locations found. Truffle Parmesan
+    # Popcorn (regular menu price, not the $1 happy-hour grilled
+    # cheese promo), the cheapest confirmed standing-menu item.
+    "THE RICKEY": 700,
+    # One-off bar collaboration (Emily Bode / Green River Projects)
+    # (102 Bayard Street); confirmed single location. Silver Service
+    # Hot Dog, the cheapest confirmed full dish (cheaper snack/side
+    # items like potato chips and spiced nuts excluded as add-ons).
+    "THE RIVER": 800,
+    # Chelsea Peruvian restaurant (160 West 25th Street); confirmed
+    # single location. Single empanada, the cheapest confirmed menu
+    # item.
+    "THE ROSE": 600,
+    # Tribeca hotel's cocktail bar, The Django, inside The Roxy Hotel
+    # (sourced address "2 Avenue of the Americas" is the hotel's
+    # other street frontage/corner from the DOHMH row's 32 White
+    # Street -- same building, same corner-building convention as The
+    # Hawksmoor in an earlier batch; a third named venue, Paul's
+    # Cocktail Lounge, is described as private and not priced);
+    # confirmed single location. Mac & Cheese, the cheapest confirmed
+    # menu item.
+    "THE ROXY HOTEL / THE DJANGO / PAUL'S COCKTAIL LOUNGE": 1800,
+    # Hell's Kitchen bar (228 West 47th Street); confirmed single
+    # location. Grass-fed beef hot dog, the cheapest confirmed menu
+    # item.
+    "THE RUM HOUSE": 1000,
+    # Iconic single-location Midtown restaurant (150 West 57th
+    # Street); confirmed no chain locations. Pickled Vegetables, an a
+    # la carte appetizer, the cheapest confirmed single item (a $40
+    # prix fixe excluded as not a single-item price).
+    "THE RUSSIAN TEA ROOM": 2000,
+    # "The Rutherford" sports bar across from Madison Square Garden,
+    # part of Host Restaurants group (1 Penn Plaza; DB's exact name
+    # has a typo, "The Rutherord," matched here verbatim since the
+    # seed script requires an exact string match); confirmed single
+    # location under this exact brand. Crispy Deviled Eggs, the
+    # cheapest confirmed menu item.
+    "The Rutherord": 1400,
+    # Lower East Side sandwich shop (115 Eldridge Street); confirmed
+    # single location. Mala Tsangwich / Tres Golpes (tied), the
+    # cheapest confirmed menu item.
+    "THE SANDWICH BOARD": 1550,
+    # Midtown East seafood restaurant (160 East 48th Street -- sourced
+    # address was 158 East 48th Street, close enough on the same
+    # block to be normal source variance per the Moc Mac convention);
+    # confirmed single location -- an unrelated same-named restaurant
+    # in Yonkers, NY is a different, unconnected listing, not a
+    # confirmed chain. Little Neck clam, an a la carte raw-bar item,
+    # the cheapest confirmed single item (a $45 prix fixe lunch
+    # excluded as not a single-item price).
+    "THE SEA FIRE GRILL": 300,
+    # Murray Hill restaurant (24 East 39th Street); confirmed single
+    # location. Scotch Egg / Welsh Rarebit (tied), the cheapest
+    # confirmed a la carte item (a $20 prix fixe excluded).
+    "THE SHAKESPEARE": 1600,
+    # Upper West Side restaurant (635 Amsterdam Avenue); confirmed
+    # single location. Fried Calamari, the cheapest confirmed menu
+    # item.
+    "THE SHELL": 1700,
+    # Lower East Side bar, "The Skinny Bar & Lounge" (174 Orchard
+    # Street); confirmed single location. Sliders, the cheapest
+    # confirmed menu item.
+    "THE SKINNY BAR": 1075,
+    # Rooftop bar sourced at 200 West 39th Street, same block/building
+    # complex as the DOHMH row's 530 Fashion Avenue (7th Avenue runs
+    # the same corridor between 38th and 39th -- same close-enough
+    # convention as Moc Mac); confirmed single location. Burrata
+    # Bites, the cheapest confirmed menu item.
+    "THE SKYLARK": 1800,
 }
 
 

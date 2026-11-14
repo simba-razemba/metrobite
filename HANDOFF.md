@@ -2486,8 +2486,30 @@ unverified surface:
    website -- skipped. DB-verified totals after this batch: 1,791
    independent businesses (2,066 priced spots; 2,897 total
    hand-checked spots including chains).
-   **Left for batch 129:** no carryovers -- derive a fresh slice from
-   the DB row right after "The Restaurant at Gilder."
+   **Batch 129 covered "The Ribbon" through "The Skylark"** (39
+   candidates, 1 pre-filtered as already `count(*) > 1`: The Smith).
+   The research fork hit the shared-session WebSearch-budget wall
+   after 23 of 39 names, pricing 14. A second fork dispatched to test
+   whether the budget had recovered within the same session (per the
+   batch 74 precedent) found it still exhausted immediately -- this
+   constraint is not always within-session recoverable. One address
+   nuance worth noting: "The Rutherord" is the DOHMH data's own typo
+   for "The Rutherford" -- matched verbatim in the dict since the
+   seed script requires an exact string match. Two corner-building
+   calls kept (The Roxy Hotel/The Django, The Sea Fire Grill, The
+   Skylark), same convention as The Hawksmoor/Moc Mac. **One
+   self-caught omission, not a fork's this time:** my own first dict
+   edit silently dropped "The Rose" due to a copy-paste error (a
+   stray duplicated comment, no key) -- caught by cross-checking the
+   seed script's matched-name list against the batch's intended names
+   before writing this up, same discipline previously applied only to
+   fork output. DB-verified totals after this batch: 1,804 independent
+   businesses (2,079 priced spots; 2,910 total hand-checked spots
+   including chains).
+   **Left for batch 130:** the 16 WebSearch-exhaustion carryovers (The
+   Soiree through The Stumble Inn, full list in AI_LOG.md's batch 129
+   entry) -- try a genuinely new Claude Code session rather than
+   another same-session fork, per the batches 65/117/122 precedent.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
