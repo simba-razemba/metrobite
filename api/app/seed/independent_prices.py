@@ -8904,6 +8904,144 @@ PRICES: dict[str, int] = {
     # convention, same logic as Wayback Burgers' peers (Mastro's
     # Steakhouse, Toastique).
     "WAYBACK BURGERS": 779,
+    # Lower East Side Thai counter (100 Forsyth Street); Peek Gai Tod
+    # (fried chicken wings) at the Little Wayla counter, confirmed via
+    # the restaurant's own site. Also has a Dumbo/Brooklyn (Time Out
+    # Market) location -- only one active Manhattan location,
+    # Manhattan-only-scope convention. Confirmed open.
+    "WAYLA / LITTLE WAYLA": 1600,
+    # Kips Bay noodle shop (134 East 27th Street); Scallion Pancake,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WE NOODLE": 799,
+    # Tribeca cocktail bar (159 Duane Street); happy-hour oysters at
+    # $1 each, confirmed via the bar's own site. Has a Prospect
+    # Heights, Brooklyn sibling, but only one active Manhattan
+    # location. Confirmed open.
+    "WEATHER UP": 100,
+    # Theater District cafe (407 West 42nd Street); WBC's Famous
+    # Risotto Balls, confirmed via a delivery-platform menu. Confirmed
+    # single location, confirmed open.
+    "West Bank Cafe": 1400,
+    # Chinatown Malaysian restaurant (69 Bayard Street); Roti Canai,
+    # confirmed via extensive review coverage. Confirmed single
+    # location, confirmed open.
+    "WEST NEW MALAYSIA RESTAURANT": 695,
+    # Morningside Heights restaurant (1288 Amsterdam Avenue); lunch
+    # special, confirmed via a delivery-platform menu. Confirmed
+    # single location, confirmed open.
+    "WEST PLACE": 1000,
+    # Chinatown rice-roll counter (124 Hester Street); Plain Rice
+    # Roll, confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WEST RICE ROLL KING": 450,
+    # West Village 24-hour deli (84 7th Avenue South); Arizona
+    # Wrap/panini, confirmed via a delivery-platform menu. Confirmed
+    # single location, confirmed open.
+    "WEST VILLAGE FINEST": 1095,
+    # West Village restaurant (242 West 10th Street); Hamachi crudo,
+    # its cheapest confirmed item, via a delivery-platform menu.
+    # Confirmed single location, confirmed open.
+    "WEST10WEST": 2500,
+    # Upper West Side restaurant (174 West 72nd Street); Standard
+    # Fries, confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WESTLAND ROE": 900,
+    # Upper West Side diner (2020 Broadway); Matzoh Ball Soup,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WESTSIDE RESTAURANT": 650,
+    # Chelsea tavern (360 West 23rd Street); Hummus with Pita,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WESTSIDE TAVERN": 1200,
+    # Upper West Side sushi spot (691 Amsterdam Avenue); Vegetable Egg
+    # Roll, confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WESTSIDE WOK / KONATA SUSHI BAR": 400,
+    # Greenwich Village falafel counter (124 MacDougal Street);
+    # Hummus, confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WHAT THE FALAFEL": 690,
+    # Chinatown/Little Italy tavern (79 Baxter Street); Bowl O'
+    # Pickles, confirmed via the bar's own menu. Confirmed single
+    # location, confirmed open.
+    "WHISKEY TAVERN": 600,
+    # East Village bar (29 East 3rd Street); Ferris Deluxe Mixed Nuts
+    # from the "Snack Attack" menu, confirmed via the bar's own site.
+    # Confirmed single location, confirmed open.
+    "WHISKEY TOWN": 300,
+    # Chelsea Venezuelan restaurant (228 West 18th Street); Tequenos,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WHITE MAIZE": 1200,
+    # Greenwich Village tavern (21 Waverly Place); Caesar Salad,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location (owner's other restaurants are differently named, not
+    # additional White Oak Tavern locations). Confirmed open.
+    "WHITE OAK TAVERN": 1500,
+    # Midtown whoopie-pie shop (42 West 42nd Street); Milk Chocolate
+    # Favourite whoopie pie, confirmed via the shop's own site. "WHOOPS!"
+    # shares this exact address with no independent business found
+    # under that name -- treated as a duplicate DOHMH registration of
+    # this same shop, not priced separately. Confirmed single
+    # location, confirmed open.
+    "WHOOPIE COMPANY": 1100,
+    # Greenwich Village bar (149 Bleecker Street); Fried Mozzarella,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WICKED WILLY'S": 800,
+    # West Village restaurant (535 Hudson Street); Avocado Toast,
+    # confirmed via a delivery-platform menu. Small 3-location
+    # mini-chain (West Village, Williamsburg, Park Slope), but only
+    # one active Manhattan location -- Manhattan-only-scope
+    # convention. Confirmed open.
+    "WILD": 1200,
+    # Soho vegan restaurant (380 Broome Street); Spring Rolls,
+    # confirmed via a delivery-platform menu. Now trades as "LuAnne's
+    # Wild Ginger All-Asian Vegan" at the same address -- same
+    # business under a newer trade name, priced under the DOHMH-
+    # registered name. Confirmed single location, confirmed open.
+    "WILD GINGER VEGETARIAN KITCHEN": 690,
+    # Chelsea restaurant (505 West 23rd Street); Sweet Potato Tater
+    # Tots, confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WILDFLOWER": 1300,
+    # East Village bakery (23 2nd Avenue); Millet Mochi Donut,
+    # confirmed via a delivery-platform menu. Original Win Son is in
+    # Williamsburg, Brooklyn, but this is the only active Manhattan
+    # location -- Manhattan-only-scope convention. Confirmed open.
+    "WIN SON BAKERY": 500,
+    # Hell's Kitchen wine bar (405 West 44th Street); Hummus,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WINE ESCAPE": 900,
+    # NoMad wine bar (41 East 30th Street); Pan Fried Cigars,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WINE:30": 1000,
+    # East Harlem restaurant (2109 1st Avenue); Beef or Shrimp Chow
+    # Mein, confirmed via a delivery-platform menu. Now shows storefront
+    # signage as "Wing Gong I Kitchen"/"New Wing Gong" at the same
+    # address -- same business, minor name drift, priced under the
+    # DOHMH-registered name. Confirmed single location, confirmed open.
+    "WING GONG RESTAURANT": 425,
+    # East Harlem restaurant (159 East 116th Street); BBQ Burger
+    # Sandwich, confirmed via a delivery-platform menu. Now operates
+    # as "American Wing Company"/"American Wing - Wing Plus" at the
+    # same address -- same business, minor name drift, priced under
+    # the DOHMH-registered name. Confirmed single location, confirmed
+    # open.
+    "WING PLUS": 799,
+    # East Harlem restaurant (2308 1st Avenue); Roast Pork Egg Roll,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WING WAH": 235,
+    # Hamilton Heights restaurant (1624 Amsterdam Avenue); Chicken
+    # Scraps, a regular-menu item (not the kids' menu), confirmed via
+    # a delivery-platform menu. Confirmed single location, confirmed
+    # open.
+    "WINNIE SAID": 1200,
 }
 
 

@@ -3010,9 +3010,33 @@ unverified surface:
    entry. DB-verified totals after this batch: 2,094 independent
    businesses (2,369 priced spots; 3,200 total hand-checked spots
    including chains). 46 pytest still green.
-   **Left for batch 140:** no carryovers -- derive a fresh slice from
-   the DB row right after "Wayback Burgers," continuing to filter by
-   `price_source != 'hand_checked'`.
+   **Batch 140 covered "Wayla / Little Wayla" through "Winnie's Bar,"
+   pricing 30 of 64 candidates.** Local Supabase had stopped between
+   sessions, restarted before querying. A background research fork
+   completed normally this time (batch 139's fork had failed on an
+   account-wide rate limit). A dense cluster of 10 corporate/law-firm
+   employee-dining registrations were skipped outright: Weil Catering
+   Kitchen, Weil Gotshal & Manges, three Durst-brand registrations
+   (Well & By Durst (Store #151)/Cafe 64/plain), three Wells Fargo
+   bank-branch registrations, two White & Case registrations, and
+   Wilmer Hale. One duplicate-DOHMH-registration case (Whoopie Company
+   / Whoops!, identical 42 West 42nd Street address -- priced once).
+   One chain confirmed across two separate DB rows: Whitman's and
+   Whitmans are the same burger chain (3 Manhattan locations including
+   one not in our DB at all) -- both skipped despite each
+   independently reading `count(*) = 1`. Two address-mismatch skips
+   (White Olive, White Noise), same caution as Mira/Massawa/Morgan
+   Cafe. Wetzel's Pretzels was skipped despite being a real,
+   Manhattan-only-scope-eligible chain location, because the only
+   price found was a hedged range ($5.99-$7.49), not one confirmed
+   number -- this project treats a range as a guess, not a confirmed
+   price. Full detail in AI_LOG.md's batch-140 entry. DB-verified
+   totals after this batch: 2,124 independent businesses (2,399 priced
+   spots; 3,230 total hand-checked spots including chains). 46 pytest
+   still green.
+   **Left for batch 141:** no carryovers -- derive a fresh slice from
+   the DB row right after "Winnie's Bar," continuing to filter by
+   `price_source != 'hand_checked'` and whole-table `count(*) = 1`.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
