@@ -3074,13 +3074,35 @@ unverified surface:
    totals after this batch: 2,191 independent businesses (2,466 priced
    spots; 3,297 total hand-checked spots including chains). 46 pytest
    still green.
-   **Left for batch 143:** no carryovers -- derive a fresh slice from
-   the DB row right after "Zara Express," continuing to filter by
-   `price_source != 'hand_checked'` and whole-table `count(*) = 1`.
-   This batch's range already reached into the Z's, so the next
-   candidate query may return fewer than 64 names if the alphabet
-   runs out -- at that point this slow pass needs a new strategy
-   (e.g. re-scanning skipped/ambiguous names) rather than a fresh
+   **Batch 143 covered "Zara Pizza" through "ZZ Clam Bar," pricing 17
+   of 37 candidates -- the alphabet's final tail, exactly as batch 142
+   predicted.** Context had been cleared between sessions again;
+   reconstructed cold from this file's and AI_LOG.md's carryover notes.
+   Three same-brand-name clusters flagged in advance were all resolved
+   via real ownership research, same pattern as Momoya/Mole (batches
+   78-79): Zia Maria/Zia Maria Little Italy (same brand site markets
+   both as "Two Locations, One Family"), Zutto/Zutto Japanese American
+   Bar (same chef/owner pair, the second a 2022 expansion of the
+   first), and Zoi Mediterranean Cuisine/Zoi Mediterranean Cuisine-Ten
+   11 Lounge (same ownership group, plus the 2nd Ave location
+   independently closed) -- all six skipped. One judgment call against
+   the research fork's own recommendation: Zinc (a historic Greenwich
+   Village jazz club/bar) does serve a real priced food item, but the
+   fork itself flagged a cover charge and drink minimum -- excluded per
+   the standing Vivid Cabaret (batch 139) convention that a cover/
+   drink-minimum requirement isn't standard walk-in access even when
+   food is technically served. Full detail in AI_LOG.md's batch-143
+   entry. DB-verified totals after this batch: 2,208 independent
+   businesses (2,483 priced spots; 3,314 total hand-checked spots
+   including chains). 46 pytest still green.
+   **This closes out the alphabetical pass -- no candidates remain
+   after "ZZ Clam Bar."** The slow single-location-independent pass
+   (open issue #1) needs a new, non-alphabetical strategy for any
+   future batch: re-scanning skipped/ambiguous names from earlier
+   batches (duplicate-registration calls, flagged-but-unresolved
+   owner-cluster risks like Moonstruck Eatery from batch 80, or names
+   excluded only for a weak/missing price that a different search might
+   now surface) is the most promising direction, not a fresh
    alphabetical tail.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting

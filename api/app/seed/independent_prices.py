@@ -9334,6 +9334,87 @@ PRICES: dict[str, int] = {
     # wrap, confirmed via DoorDash/the restaurant's own site. Confirmed
     # single location, confirmed open.
     "ZARA EXPRESS": 1275,
+    # Chinatown/Lower East Side pizzeria (84 Hester Street); cheese
+    # slice, confirmed via Slice/the restaurant's own site. Confirmed
+    # single location, confirmed open.
+    "ZARA PIZZA": 300,
+    # Midtown East Turkish grill (862 2nd Avenue); hummus appetizer,
+    # confirmed via DoorDash/UberEats/Postmates. Part of a ~5-location
+    # regional "Zara" group, but this is the only active Manhattan
+    # location (the others are Staten Island/Queens) -- eligible per
+    # Manhattan-only-scope convention. Confirmed open.
+    "ZARA TERRACE": 1100,
+    # Tribeca/FiDi border American spot (104 Greenwich Street); plain
+    # toast, confirmed via DoorDash/Toast. Confirmed single location
+    # (an unconfirmed second Midtown spot is still unopened), confirmed
+    # open.
+    "ZAZA GREENWICH ST": 356,
+    # Upper West Side cafe (2661 Broadway); Bavarian croissant,
+    # confirmed via UberEats/Postmates. Confirmed single location,
+    # confirmed open.
+    "ZELMA'S CAFFE": 475,
+    # Garment District ramen/sushi spot (150 West 36th Street); weekday
+    # cash lunch special roll, confirmed via the restaurant's own site.
+    # Confirmed single location since 2013, confirmed open.
+    "ZEN RAMEN & SUSHI": 1099,
+    # Lower East Side omakase counter (235 Eldridge Street); akami
+    # (lean tuna) a la carte nigiri, confirmed via a menu
+    # aggregator/Tripadvisor. Confirmed single location, confirmed
+    # open.
+    "ZEN SUSHI OMAKASE": 800,
+    # Garment District Italian bakery (499 7th Avenue, DOHMH-listed as
+    # "Fashion Avenue"); ham and cheese pizza slice, confirmed via
+    # DoorDash/PriceListo. Brand has Las Vegas/Dallas locations but
+    # only this one Manhattan location, per its own locations page.
+    # Confirmed open.
+    "ZEPPOLA ITALIAN BAKERY": 695,
+    # Lower East Side Moroccan spot in Essex Market (88 Essex Street);
+    # hummus with pita, confirmed via DoorDash. Confirmed single
+    # location, confirmed open.
+    "ZERZA": 875,
+    # Chinatown/Nolita cafe (98 Mott Street); sesame ball, confirmed
+    # via DoorDash. Confirmed single location, confirmed open.
+    "ZHEN PIN CAFE": 175,
+    # Murray Hill Korean spot (542 3rd Avenue); fried dumplings,
+    # confirmed via DoorDash/UberEats. Brand ("Ziggle Tofu & Grill")
+    # has Long Island City/Flushing locations but only this one
+    # Manhattan location. Confirmed open.
+    "ZIGGLE K-FOOD": 1095,
+    # Chinatown spot (147 Mott Street); braised quail eggs, confirmed
+    # via UberEats. "Ziyan Baiwei Chicken" is an international chain
+    # with a Flushing location but only this one Manhattan location.
+    # Confirmed open.
+    "ZIYAN CHICKEN": 900,
+    # Upper West Side grab-and-go Ethiopian spot (973 Columbus Avenue);
+    # injera, confirmed via the business's own site. A prior "Zoma"
+    # Harlem restaurant (different address) closed during the pandemic
+    # and isn't currently operating, so this 2025 standalone concept
+    # has no active sibling location. Confirmed open.
+    "ZOMA EXPRESS": 200,
+    # Tribeca mezcaleria (353 Greenwich Street); nachos, confirmed via
+    # Allmenus/DoorDash. Confirmed single location, confirmed open.
+    "ZONA TRIBECA MEZCALERIA": 1300,
+    # Hell's Kitchen Thai spot (460 9th Avenue); spring roll, confirmed
+    # via Menupages/the restaurant's own site. Owned by a family that
+    # also runs separately-branded concepts (Aura Thai, Aceluck, Q2),
+    # not multiple "Zoob Zib" locations. Confirmed open.
+    "ZOOB ZIB THAI NOODLE BAR": 895,
+    # Hell's Kitchen Caribbean spot (449 West 51st Street); fried
+    # plantains (tostones), confirmed via Restaurantguru/Zmenu.
+    # Confirmed single location, confirmed open.
+    "ZORALIE": 300,
+    # Hudson Yards-area Mediterranean spot (438 West 33rd Street); raw
+    # oyster (per piece), confirmed via the restaurant's own lunch
+    # menu. Run by the Quality Branded restaurant group (Don Angie, Bad
+    # Roman, ...) but this is their only Zou Zou's location. Confirmed
+    # open.
+    "ZOU ZOU'S": 500,
+    # Upper West Side Middle Eastern spot (2715 Broadway, formerly
+    # "Jerusalem Restaurant" at the same address); falafel sandwich,
+    # confirmed via DoorDash (the restaurant's own site lists a higher
+    # $7.50 -- using the lower, corroborated delivery-platform price).
+    # Confirmed single location, confirmed open.
+    "ZURNA": 650,
 }
 
 
