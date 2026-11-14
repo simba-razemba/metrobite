@@ -9042,6 +9042,149 @@ PRICES: dict[str, int] = {
     # a delivery-platform menu. Confirmed single location, confirmed
     # open.
     "WINNIE SAID": 1200,
+    # Midtown jazz club/bar inside the Refinery Hotel (63 West 38th
+    # Street); Ramen Spiced Shishitos, confirmed via the venue's own
+    # menu -- genuinely no cover charge/drink minimum, open to
+    # walk-ins. Confirmed single location, confirmed open.
+    "WINNIE'S JAZZ BAR": 1400,
+    # Garment District Korean tteokbokki shop (330 7th Avenue);
+    # Topokki, confirmed via a delivery-platform menu. Confirmed
+    # single location, confirmed open.
+    "WITCH TOPOKKI": 1295,
+    # Chinatown diner (15 Mott Street); Fried Rice with Vegetable &
+    # Egg, confirmed via a delivery-platform menu. A separate
+    # storefront/business from the famous "Wo Hop" at 17 Mott Street,
+    # not a duplicate. Confirmed single location, confirmed open.
+    "WO HOP NEXT DOOR": 1295,
+    # Upper East Side Chinese restaurant (1570 3rd Avenue); Egg Roll,
+    # confirmed via a delivery-platform menu. "Wok 88"/"Hot Wok 88" is
+    # used by unrelated restaurants in other states, but only one
+    # active Manhattan location found. Confirmed open.
+    "WOK 88": 225,
+    # Tribeca restaurant (181 Duane Street); "Duane Sampler" (three
+    # appetizers), confirmed via the restaurant's own site. Confirmed
+    # single location, confirmed open.
+    "WOK IN DUANE": 1900,
+    # Chinatown Malaysian/Southeast Asian restaurant (11 Mott Street);
+    # Roti Canai, confirmed via current review/menu sourcing. Confirmed
+    # single location, confirmed open.
+    "WOK WOK RESTAURANT": 549,
+    # Midtown East kosher steakhouse (16 East 48th Street); 100%
+    # Natural Grass-Fed Beef Burger, confirmed via the restaurant's own
+    # menu. A Brooklyn sibling closed during Covid -- only one active
+    # location remains. Confirmed open.
+    "WOLF & LAMB STEAKHOUSE": 1600,
+    # Financial District cafe (213 Pearl Street); 4 Spring Rolls,
+    # confirmed via a delivery-platform menu. Shares its exact address
+    # with "Yao Modern Cantonese Cuisine" below, but confirmed to be a
+    # genuinely different business (a lower-floor cafe vs. a 2nd-floor
+    # fine-dining restaurant), not a duplicate registration. Confirmed
+    # single location, confirmed open.
+    "WOLF FOREST": 725,
+    # Upper East Side Vietnamese restaurant (1716 1st Avenue); Coconut
+    # Cake, confirmed via current menu sourcing. Confirmed single
+    # location, confirmed open.
+    "WONDER PHO": 720,
+    # East Village cocktail bar (96 2nd Avenue); Hi There Cold Noodles,
+    # a real food item alongside its drinks menu, confirmed via the
+    # bar's own site. Confirmed single location, confirmed open.
+    "WONDERLAND BAR": 1100,
+    # Chinatown soy/tofu shop (230 Grand Street); a small bag of tofu
+    # puffs, confirmed via current menu sourcing. Confirmed single
+    # location, confirmed open.
+    "WONG SUN HING LUNG": 300,
+    # Chinatown noodle shop (56 Mott Street); Pan Fried Bun, confirmed
+    # via a delivery-platform menu. Confirmed single location,
+    # confirmed open.
+    "WONTON NOODLE 1978": 875,
+    # Chelsea/Garment District Korean fusion bar (371 7th Avenue);
+    # Fried Spam, confirmed via a delivery-platform menu. Confirmed
+    # single location, confirmed open.
+    "WOOGA": 1200,
+    # Koreatown grab-and-go cafeteria (12 West 32nd Street); Kimchi
+    # Fried Rice with Fried Egg, confirmed via current menu sourcing.
+    # Confirmed single location, confirmed open.
+    "WOORIJIP": 500,
+    # Upper East Side deli/grill (1125 Lexington Avenue); a muffin,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "WRAP N RUN GRILL": 375,
+    # Morningside Heights Chinese-and-bagels cafe (2897 Broadway); Egg
+    # + Cheese Sandwich, confirmed via a delivery-platform menu.
+    # Commonly also styled "Nussbaum & Wu," the same business.
+    # Confirmed single location, confirmed open.
+    "WU & NUSSBAUM": 700,
+    # Midtown West Sichuan restaurant (36 West 48th Street); Szechuan
+    # Pork Dumpling with Roasted Chili Vinaigrette, confirmed via
+    # current menu sourcing. Confirmed single location, confirmed
+    # open.
+    "WU LIANG YE": 795,
+    # Midtown East pizzeria (163 East 52nd Street); cheese slice,
+    # confirmed via current menu sourcing. Confirmed single location,
+    # confirmed open.
+    "XENO'S PIZZA": 425,
+    # East Harlem Chinese restaurant (2331 1st Avenue); Egg Roll,
+    # confirmed via a delivery-platform menu. A 15+ year neighborhood
+    # spot. Confirmed single location, confirmed open.
+    "XIANG DRAGON": 100,
+    # Hell's Kitchen crab house (650 9th Avenue, business formally
+    # "Xie Bao"); Crab Roe Willow Leaf Bun, confirmed via a
+    # delivery-platform menu. Chain has locations in Flushing and
+    # Edison, NJ, but this is its only active Manhattan location --
+    # Manhattan-only-scope convention. Confirmed open.
+    "XIEBAO CRAB HOUSE": 375,
+    # East Harlem Chinese restaurant (305 East 115th Street); Egg Roll,
+    # confirmed via current menu sourcing. Confirmed single location,
+    # confirmed open.
+    "XING DRAGON": 300,
+    # Chinatown Cantonese BBQ/roast-meats shop (89 East Broadway);
+    # Roast Pork on Rice, confirmed via current menu sourcing.
+    # Confirmed single location, confirmed open.
+    "XING WONG BBQ": 475,
+    # Chinatown Chinese/cafe-grill (41 Elizabeth Street); Steamed
+    # Shrimp and Pork Dumpling, confirmed via a delivery-platform menu.
+    # Confirmed single location, confirmed open.
+    "XO TASTE": 695,
+    # East Village Japanese restaurant, 2nd floor (225 East 14th
+    # Street); Spicy Tuna Roll, confirmed via current menu sourcing.
+    # Confirmed single location, confirmed open.
+    "YAKI SUSHI": 1295,
+    # Chelsea Japanese BBQ restaurant (37 West 17th Street); Edamame,
+    # its cheapest confirmed item on a high-end menu, via current menu
+    # sourcing. Confirmed single location, confirmed open.
+    "YAKINIKU FUTAGO": 900,
+    # Midtown yakitori counter (118 Madison Avenue, business formally
+    # "Nonono"); a chicken skewer (Thigh Yakitori), confirmed via a
+    # delivery-platform menu. Confirmed single location, confirmed
+    # open.
+    "YAKITORI NO NO NO": 300,
+    # Midtown West yakitori restaurant (251 West 55th Street); Mizore
+    # Gake (deep-fried eggplant & mochi), confirmed via current menu
+    # sourcing. Confirmed single location, confirmed open.
+    "YAKITORI TOTTO": 900,
+    # Midtown West restaurant (60 West 48th Street, business formally
+    # "Yama Ramen and Sushi Bar"); California Roll, confirmed via a
+    # delivery-platform menu. Confirmed single location, confirmed
+    # open.
+    "YAMA RAMEN": 800,
+    # Chinatown stall (98 Mott Street); Frozen Hot Bean Curd (tofu
+    # pudding/douhua), confirmed via current NYC delivery listing.
+    # First US outpost of a Hong Kong chain, but only one NYC location.
+    # Confirmed open.
+    "YAN WO DOU BUN": 375,
+    # Washington Heights restaurant (816 West 187th Street, business
+    # formally "Yang Garden"); Crab Rangoon Triangle (6pc), confirmed
+    # via current menu sourcing. Confirmed single location, confirmed
+    # open.
+    "YANG 816 GARDEN CHINESE RESTAURANT": 750,
+    # Chelsea coffee shop (96 7th Avenue); Espresso, confirmed via
+    # current menu sourcing. Confirmed single location, confirmed
+    # open.
+    "YANNI'S COFFEE": 300,
+    # Midtown East Lebanese restaurant (319 East 53rd Street); Labneh,
+    # its cheapest confirmed mezze item, via current menu sourcing.
+    # Confirmed single location, confirmed open.
+    "YARA": 1400,
 }
 
 

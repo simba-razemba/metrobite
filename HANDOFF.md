@@ -3034,8 +3034,30 @@ unverified surface:
    totals after this batch: 2,124 independent businesses (2,399 priced
    spots; 3,230 total hand-checked spots including chains). 46 pytest
    still green.
-   **Left for batch 141:** no carryovers -- derive a fresh slice from
-   the DB row right after "Winnie's Bar," continuing to filter by
+   **Batch 141 covered "Winnie's Jazz Bar" through "Yara," pricing 32
+   of 64 candidates.** Confirmed several chain clusters hiding behind
+   near-identical or same-exact names: Wogies/Wogies Bar & Grill (2
+   Manhattan locations), Xing Fu Tang EDGE/Ktown (2 locations, a
+   well-known bubble-tea chain), Wondeen Stroopwafels/Wondereen
+   Stroopwaffels (same brand, a seasonal pop-up plus a permanent Grand
+   Central location), Wokuni (2 Manhattan locations despite one
+   exact-name row reading `count(*) = 1`), and Xe May/Xe May Sandwich
+   Shop (2 locations) -- all skipped. One shared-ownership
+   multi-storefront case (Wondee Siam/Wondee Curry & Noodle) skipped
+   out of the same caution as the Momoya/Mole clusters. One
+   name-discrepancy skip (Yan Kee Beefjerky now operates as "Ling Kee
+   Beef Jerky" at the same address -- not confirmed closely enough to
+   trust). One drink-only-price skip (Wolfe Tone's Pub & Kitchen's only
+   confirmed price was a beer, no food item found, consistent with the
+   project's "must be food" rule). One shared-address pair confirmed as
+   two genuinely unrelated businesses rather than a duplicate
+   registration: Wolf Forest (cafe) and Yao Modern Cantonese Cuisine
+   (fine dining) both sit at 213 Pearl Street. Full detail in
+   AI_LOG.md's batch-141 entry. DB-verified totals after this batch:
+   2,156 independent businesses (2,431 priced spots; 3,262 total
+   hand-checked spots including chains). 46 pytest still green.
+   **Left for batch 142:** no carryovers -- derive a fresh slice from
+   the DB row right after "Yara," continuing to filter by
    `price_source != 'hand_checked'` and whole-table `count(*) = 1`.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
