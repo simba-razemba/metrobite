@@ -2701,6 +2701,43 @@ unverified surface:
    hand-checked spots including chains).
    **Left for batch 135:** no carryovers -- derive a fresh slice from
    the DB row right after "Trufa Cafe."
+   **Batch 135 covered "Trump Bar" through "Tziki"** (58 candidates, 5
+   pre-filtered: Trufa Pizzeria as the already-known batch-134 sibling
+   chain, plus 4 more already `count(*) > 1`: Twentyonegrains, Two
+   Boots Pizza, Two Hands, Two Perrys). Priced 39 of 58. The
+   background-agent dispatch path failed twice this session (one
+   returned only a restated summary, a retry stalled after 600s), so
+   the research for this batch ran directly in the main session
+   instead. Two near-identical-name pairs were checked for shared
+   ownership on request and cleared rather than skipped: Tu
+   Cachapa/Tu Cachapa y Mas (separately incorporated, different
+   websites) and Tulcingo Azteca/Tulcingo del Valle (no shared
+   ownership found; "Tulcingo" is a common unrelated Mexican
+   town-name brand) -- all four priced independently. One real
+   hidden-chain cluster confirmed via ownership research: Turntable
+   Chicken & Rock, Turntable Chicken Jazz, and Turntable LP Bar &
+   Karaoke are all owned by the same person (Kiyoung Lee) -- all three
+   skipped. Two more chains caught despite a lone `count(*) = 1` DB
+   row each: Tsumo/Tsumo Omakase (same brand, UWS + Kips Bay) and Two
+   Hands Tribeca (a confirmed 2nd Manhattan location of the
+   already-excluded Two Hands chain); Two Boots West Village similarly
+   confirmed as a 3rd Manhattan Two Boots location. One chain kept per
+   the Manhattan-only-scope convention: Tsurutontan Udon Noodle
+   Brasserie's only other Manhattan location (Union Square) is
+   confirmed closed, leaving one active address. Fourteen more skips:
+   Trump Bar (no distinct food item beyond drinks), TSQ Food Court
+   (confirmed multi-vendor food court), Tu Sonrisa (no fixed menu),
+   Tudor City Marketplace (no sourced item price), Tuti Lounge & Bar /
+   One One Four / Balcon Rooftop (no confirmable item price, ambiguous
+   access), Twenty-Sevens (only a one-day special found), Twisted Knot
+   Cafe & Lounge (no confirmable item price), Two Doors Down (confirmed
+   drinks-only bar), Two Sisters (no confirmable business/price match),
+   Two Tablespoons (confirmed closed), Ty's (confirmed drinks-only
+   bar), Typhoon Cafe (drinks-only, no food item). DB-verified totals
+   after this batch: 1,986 independent businesses (2,261 priced
+   spots; 3,092 total hand-checked spots including chains).
+   **Left for batch 136:** no carryovers -- derive a fresh slice from
+   the DB row right after "Tziki."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

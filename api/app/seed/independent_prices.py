@@ -8227,6 +8227,206 @@ PRICES: dict[str, int] = {
     # confirmed via the restaurant's own menu. Confirmed single
     # location.
     "TRUDY'S ICE CREAM": 600,
+    # Trump Tower grab-and-go counter (725 5th Avenue); Tower Burger,
+    # confirmed via allmenus (matches the restaurant's own posted
+    # pricing). A distinct food-serving concept from the hotel's
+    # "Trump Bar"/"45 Wine and Whiskey" at the same address (skipped
+    # separately for drinks-only pricing). Confirmed single location.
+    "TRUMP CAFE & GRILL": 1225,
+    # Inwood gastropub (4740 Broadway); Tomato Soup Bowl, the cheapest
+    # confirmed named food item, via the restaurant's own Toast
+    # ordering page. Confirmed single location.
+    "TRYON PUBLIC HOUSE": 1000,
+    # Harlem Ethiopian/Middle Eastern restaurant (763 Saint Nicholas
+    # Avenue); Injera Chips, the cheapest confirmed named food item
+    # (not the $4 Cafe Latte drink), corroborated across several
+    # listings. Confirmed single location.
+    "TSION CAFE & BAKERY": 800,
+    # Tribeca kaiseki-inspired omakase counter (11 Park Place); its
+    # single 18-20 course tasting menu, confirmed via press coverage
+    # and the restaurant's own site. Confirmed single location, same
+    # omakase-only convention as Mori ($125), Mitani ($700).
+    "TSUBAME": 25000,
+    # Lenox Hill seafood/sushi bistro (354 East 66th Street); Spicy
+    # Tuna Roll, the cheapest confirmed named roll, confirmed via
+    # multiple menu listings. Confirmed single location.
+    "TSUBOMI": 1050,
+    # East Village Michelin-starred kaiseki counter (228 East 10th
+    # Street); its single 12-course Chef's Seasonal Tasting Menu,
+    # confirmed via the restaurant's own listing. Confirmed single
+    # location, same omakase-only convention as Tsubame.
+    "TSUKIMI": 25000,
+    # Midtown East izakaya (357 East 50th Street); its 6-course
+    # omakase, the only dining format offered, confirmed via multiple
+    # listings. Confirmed single location.
+    "TSUKUSHI": 6600,
+    # Midtown udon brasserie (64 West 48th Street); Chicken Udon, the
+    # cheapest confirmed udon bowl, confirmed via the restaurant's own
+    # menu. A real multi-location Japan/US chain, but its Union Square
+    # Manhattan sibling is confirmed permanently closed, leaving this
+    # as the only active Manhattan location.
+    "TSURUTONTAN UDON NOODLE BRASSERIE": 2100,
+    # Midtown East sushi restaurant (210 East 44th Street); Avocado
+    # Roll, the cheapest confirmed named roll, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TSUSHIMA": 750,
+    # Washington Heights Venezuelan cachapa counter (4195 Broadway,
+    # "Tu Cachapa Inc"); a build-your-own cachapa, the cheapest
+    # confirmed named item, confirmed via the restaurant's own menu. A
+    # separately incorporated business from Tu Cachapa y Mas below
+    # (different corporate entity, different website) despite the
+    # similar generic Venezuelan-food name -- not a shared-ownership
+    # cluster. Confirmed single location.
+    "TU CACHAPA": 750,
+    # Washington Heights Venezuelan/Dominican counter (1573 Saint
+    # Nicholas Avenue, "Tu Cachapa Y Mas Inc"); an empanada, the
+    # cheapest confirmed named item, confirmed via the restaurant's own
+    # menu. See note on Tu Cachapa above re: separate ownership.
+    # Confirmed single location.
+    "TU CACHAPA Y MAS": 289,
+    # Washington Heights Latin American restaurant (1579 Saint
+    # Nicholas Avenue); "Two Hits" breakfast combo, confirmed via the
+    # restaurant's own ordering page -- this is the same business as
+    # "Tu Cocina Latina" (confirmed only one location, same address,
+    # via the brand's own locations page), just a rebranded display
+    # name. Confirmed single location.
+    "TU COCINA RESTAURANT": 1118,
+    # Washington Heights Latin American bowl counter (1635 Saint
+    # Nicholas Avenue); the Chiki Bowl, the cheapest confirmed named
+    # item, confirmed via the restaurant's own Toast ordering page.
+    # Confirmed single location.
+    "TU GUSTO": 799,
+    # Washington Heights Dominican restaurant (3881 Broadway); Lomo
+    # Saltado, the cheapest confirmed full dish (cheaper than its
+    # fajita/rotisserie items), confirmed via the restaurant's own
+    # menu. Confirmed single location.
+    "TU SABOR LATINO": 1095,
+    # Inwood tavern (4946 Broadway); French Onion Soup, the cheapest
+    # confirmed named food item, confirmed via the restaurant's own
+    # Toast ordering page. Confirmed single location.
+    "TUBBY HOOK TAVERN": 1100,
+    # Greenwich Village upscale Italian restaurant (643 Broadway);
+    # Spaghetti Pomodoro, the cheapest confirmed primi, confirmed via
+    # the restaurant's own menu (part of NYC Restaurant Week).
+    # Confirmed single location. Priced as genuinely cheapest item
+    # regardless of the restaurant's upscale tier, same convention as
+    # Campagnola, Cafe Boulud.
+    "TUCCI": 3100,
+    # Midtown East steakhouse (45 Tudor City Place); Fried Calamari,
+    # the cheapest confirmed named appetizer, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TUDOR CITY STEAKHOUSE": 2295,
+    # Midtown East diner/market cafe at 5 Tudor City Place (also
+    # listed as "Tudor Cafe"/"Tudor City Cafe," same address); a
+    # build-your-own bagel, the cheapest confirmed named food item,
+    # confirmed via multiple menu listings. Confirmed single location.
+    "TUDOR MINI MARKET CAFE": 200,
+    # West Village Thai restaurant (3 Greenwich Avenue); its $9 lunch
+    # special (entree + appetizer + salad + drink), confirmed via
+    # multiple listings. Confirmed single location.
+    "TUE THAI FOOD": 900,
+    # Harlem Mexican restaurant (2798 8th Avenue); Chilaquiles Con 2
+    # Huevos, the cheapest confirmed full dish, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TULCIMEXICO RESTAURANT": 1495,
+    # Inwood Mexican restaurant (3861 10th Avenue, in business 48
+    # years); 3 Bistec Tacos, the cheapest confirmed named item,
+    # confirmed via the restaurant's own menu. No confirmed shared
+    # ownership with Tulcingo Del Valle below -- both are independently
+    # owned despite the shared "Tulcingo" town-name branding (a common
+    # unrelated naming pattern for Mexican restaurants named after the
+    # town Tulcingo de Valle, Puebla). Confirmed single location.
+    "TULCINGO AZTECA": 750,
+    # Hell's Kitchen Mexican restaurant (665 10th Avenue, opened 2001
+    # by Jesus and Irma Verdejo); Chalupas Con Carne (5), the cheapest
+    # confirmed named item, confirmed via the restaurant's own menu.
+    # See note on Tulcingo Azteca above re: separate, unrelated
+    # ownership. Confirmed single location.
+    "TULCINGO DEL VALLE": 895,
+    # Hell's Kitchen Peruvian restaurant (689 9th Avenue); Empanadas,
+    # the cheapest confirmed named item, confirmed via the restaurant's
+    # own menu. Confirmed single location.
+    "TUMI": 1000,
+    # Washington Heights Thai restaurant (561 West 169th Street); Pad
+    # Thai, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TUNG THONG THAI RESTAURANT": 1695,
+    # East Village Michelin-starred contemporary American restaurant
+    # (536 East 5th Street); its cheapest small plate (Egg/Broccoli/
+    # Rice, all $15), confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "TUOME": 1500,
+    # Hell's Kitchen Mediterranean/Turkish restaurant (604 9th Avenue);
+    # Falafel Sandwich, the cheapest confirmed full sandwich item,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TURCO": 1450,
+    # Hell's Kitchen Turkish restaurant (631 9th Avenue); Lentil Soup,
+    # the cheapest confirmed named food item, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TURKISH CUISINE": 1095,
+    # West Village Turkish wine bar (323 West 11th Street); Kasarli
+    # Tost, a hot sandwich, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "TURKS & FROGS": 700,
+    # Hell's Kitchen Turkish restaurant (310 West 53rd Street); Red
+    # Lentil Soup, the cheapest confirmed named food item, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "TURKUAZ": 1200,
+    # NoMad sports bar with a real kitchen menu (119 East 27th Street);
+    # Corn Fritters, the cheapest confirmed named food item, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "TURNMILL": 600,
+    # Midtown East tavern (975 2nd Avenue); Classic Caesar Salad, the
+    # cheapest confirmed full dish (cheaper than sides like Smoked
+    # Olives/Tavern Fries), confirmed via the restaurant's own Toast
+    # ordering page. Confirmed single location.
+    "TURTLE BAY TAVERN": 1600,
+    # Greenwich Village Middle Eastern restaurant (56 MacDougal
+    # Street); Shakshuka, the cheapest confirmed named dish with a
+    # precise sourced price, confirmed via multiple menu listings.
+    # Confirmed single location.
+    "TWELVE CHAIRS": 1900,
+    # NoHo Korean fried chicken counter (250 Broome Street); Snowman
+    # Rice Cake Gangjung, the cheapest confirmed named food item,
+    # confirmed via DoorDash's own posted menu. Confirmed single
+    # location.
+    "TWIG'M": 950,
+    # Columbus Circle Southeast Asian restaurant (10 Columbus Circle);
+    # Banh Khot, the cheapest confirmed regular-menu dish (excluding a
+    # temporary Restaurant Week deal), confirmed via the restaurant's
+    # own menu. Confirmed single location. Priced as genuinely cheapest
+    # item regardless of upscale tier, same convention as Tucci.
+    "TWIN TAILS": 3200,
+    # East Village Chinese/Asian-fusion restaurant (110 1st Avenue,
+    # despite the "Lounge" name); Cucumber Salad w/ Garlic Sauce, the
+    # cheapest confirmed named food item, confirmed via the
+    # restaurant's own Toast ordering page -- a real food menu, not a
+    # drinks-only lounge. Confirmed single location.
+    "TWILIGHT LOUNGE": 1000,
+    # UWS Vietnamese restaurant (426 Amsterdam Avenue); Fresh Summer
+    # Roll, the cheapest confirmed named main-dish-category item,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TWO WHEELS": 1095,
+    # Chelsea Basque/Spanish tapas restaurant (240 9th Avenue);
+    # Kroketas, the cheapest confirmed named food item (excluding plain
+    # olives), confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TXIKITO": 500,
+    # Four Seasons Hotel bar/lounge (57 East 57th Street); Marcona
+    # Stuffed Olives, the cheapest confirmed named food item, confirmed
+    # via multiple menu listings -- a genuine walk-in-welcome hotel bar
+    # with a real food menu, not guest-only, same public-access
+    # convention as MO Lounge (batch 78). Confirmed single location.
+    "TY BAR": 1000,
+    # Chelsea Greek restaurant (209 7th Avenue); a Souvlaki (Chicken
+    # Breast Skewer/Grilled Halloumi/Pork Shoulder, all $16), the
+    # cheapest confirmed full dish (cheaper items like Tziki Tzatziki
+    # and Side of Fries are sides/dips, not standalone meals),
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TZIKI": 1600,
 }
 
 
