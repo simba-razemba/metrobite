@@ -7414,6 +7414,135 @@ PRICES: dict[str, int] = {
     # confirmed single location. Shrimp Dumplings, the cheapest
     # confirmed named menu item.
     "THE OWL'S TAIL": 1600,
+    # Historic South Street Seaport institution, est. 1873 (119 South
+    # Street); confirmed single location. Mac N Cheese House, the
+    # cheapest confirmed menu item.
+    "THE PARIS CAFE": 400,
+    # West Village gastropub (182 West 4th Street); confirmed single
+    # location. Sausage Roll (tied with Welsh Rarebit / Jacket Potato
+    # / Corn Ribs), the cheapest confirmed menu item.
+    "THE PARKGATE": 1400,
+    # Midtown cocktail bar (70 West 36th Street; sister establishment
+    # to The Ragtrader / Bo Peep in the same building, different unit
+    # -- same pattern as a single address hosting multiple distinct
+    # DOHMH-registered dining concepts, same as the Miss Korea/Jin/Sun
+    # floor cluster from an earlier batch, not a duplicate
+    # registration); confirmed single location. Kale Caesar Salad,
+    # the cheapest confirmed menu item.
+    "THE PARLOUR ROOM": 1320,
+    # Peninsula New York hotel (700 5th Avenue); confirmed single
+    # location -- the Peninsula is a global hotel brand, but its
+    # in-house Clement restaurant and Gotham Lounge are unique to this
+    # property, same convention as other hotel-restaurant entries in
+    # this file. Clement Pastry Basket, the cheapest confirmed item
+    # across the hotel's venues (the separately DOHMH-registered
+    # "Sant Ambroeus" portion of a later combined entry is a known
+    # chain and excluded there, unrelated to this entry).
+    "THE PENINSULA NEW YORK, CLEMENT/ THE GOTHAM LOUNGE/ PENT TOP": 2200,
+    # East Village bar (103 3rd Avenue; a separately DOHMH-registered
+    # "THE PENNY FARTHING / LINEN HALL" at the same address is the
+    # same business under a co-branded name -- priced once here,
+    # skipped as the duplicate). Buffalo Wings, the cheapest confirmed
+    # menu item.
+    "THE PENNY FARTHING": 800,
+    # Upper East Side restaurant (1590 2nd Avenue); confirmed single
+    # location. Mac & Cheese, the cheapest confirmed menu item.
+    "THE PENROSE": 1200,
+    # Vietnamese restaurant, "The Pho Lexington" (788 Lexington
+    # Avenue; no confirmed common ownership with the similarly-named
+    # "THE PHO 2" below despite near-identical menu pricing --
+    # Vietnamese banh mi/pho price points are broadly standardized
+    # across many unrelated NYC restaurants); confirmed single
+    # location. Banh Mi (any protein), the cheapest confirmed menu
+    # item.
+    "THE PHO": 1100,
+    # Chelsea Vietnamese restaurant (273 8th Avenue; owner confirmed
+    # via press coverage as Xiaozhou Qian, also behind Sushi Blossom
+    # -- an unrelated business to "THE PHO" above, ruling out the
+    # suspicious-name-pattern concern); confirmed single location.
+    # Beef Banh Mi, the cheapest confirmed menu item.
+    "THE PHO 2": 1100,
+    # Midtown sandwich shop (65 West 37th Street); confirmed single
+    # location. Turkey and Swiss Sandwich, the cheapest confirmed full
+    # dish (a $6.99 lentil soup and $7.00 hummus snack excluded as
+    # non-meal items).
+    "THE PICNIC BASKET": 1550,
+    # Chinatown pizza counter (83 Baxter Street); confirmed single
+    # location. Mushroom or Vodka Sauce slice, the cheapest confirmed
+    # menu item.
+    "THE PIE GUY PIZZA": 525,
+    # East Village cocktail bar/restaurant, walk-ins welcome despite
+    # the name (509 East 6th Street); confirmed single location. Jerk
+    # Fried Chicken Sando, the cheapest confirmed full dish (a $10.00
+    # French fries side excluded as a side, not a dish).
+    "THE PINEAPPLE CLUB": 2000,
+    # West Village pizza shop (176 Bleecker Street); confirmed single
+    # location. Old School "NY Cheese" pizza / Mushroom Pizza Red
+    # (tied), the cheapest confirmed menu item.
+    "THE PIZZA BOX": 1700,
+    # Washington Heights espresso bar, opened 2022 (502 West 167th
+    # Street); confirmed single location. Latte, the cheapest
+    # confirmed menu item.
+    "THE PLUG": 400,
+    # Ralph Lauren's restaurant, phone-reservation public (not
+    # members/customers-only) (1 East 55th Street); confirmed single
+    # location -- no other "Polo Bar" restaurant locations found.
+    # Pigs In a Blanket, the cheapest confirmed menu item.
+    "THE POLO BAR": 1400,
+    # Upper East Side bar, open since 2009/2011 (1444 1st Avenue; a
+    # sibling Hell's Kitchen location at 637 10th Avenue is confirmed
+    # closed, same "closed sibling doesn't disqualify" convention as
+    # Max Brenner/Moonlight in earlier batches); confirmed only
+    # location now active. Famous Double-Fried Wings (5-piece), the
+    # cheapest confirmed full dish (a $9.00 fries side excluded).
+    "THE PONY BAR": 1200,
+    # Bryant Park's sponsor-branded outdoor lounge, operated year to
+    # year by Bryant Park Corporation under periodically-changing
+    # sponsor names (41 West 40th Street); confirmed single location
+    # matching the DOHMH registration. Classic Grilled Cheese & Tomato
+    # Soup, the cheapest confirmed menu item.
+    "THE PORCH": 1680,
+    # Lower East Side cafe (57 Clinton Street); confirmed single
+    # location. Chicken Caesar Wrap, the cheapest confirmed full dish
+    # (a lentil soup, protein muffins, and standalone grilled chicken
+    # excluded as non-meal/add-on items).
+    "THE PROTEIN SHOP": 1700,
+    # Upper West Side bar (1717A Broadway); confirmed single location.
+    # Wings, the cheapest confirmed menu item.
+    "THE QUEEN MAEVE": 1800,
+    # Midtown garment-district restaurant, "Bo Peep" (70 West 36th
+    # Street; sister establishment to The Parlour Room in the same
+    # building, different unit -- see note on that entry); confirmed
+    # single location. Mac N Cheese, the cheapest confirmed full dish
+    # (a $3 gelato/sorbet scoop excluded as a side).
+    "THE RAGTRADER / BO PEEP": 1500,
+    # Restored 1924 Murray Hill townhouse cocktail bar (24 East 39th
+    # Street; "Raines Law Room" is a brand name used at other,
+    # differently-addressed NYC cocktail bars under distinct full
+    # names -- no evidence this exact "at The William" location is
+    # duplicated elsewhere); confirmed single location under this
+    # exact name. Crispy Goat Cheese, the cheapest confirmed menu
+    # item.
+    "THE RAINES LAW ROOM @ THE WILLIAM": 1600,
+    # Hudson Yards restaurant (10 Hudson Yards); confirmed single
+    # location. Gilda skewer, a standalone Spanish tapa (not a side or
+    # bread-service add-on), the cheapest confirmed menu item.
+    "THE RAMBLE": 400,
+    # Upper East Side Mexican restaurant (1701 2nd Avenue); confirmed
+    # single location. Elote, the cheapest confirmed prepared dish (a
+    # flan and tres leches excluded as desserts).
+    "THE RED GRILL MEXICAN RESTAURANT": 699,
+    # West Village pizzeria (151 Bleecker Street); confirmed single
+    # location. Classic Margherita Pizza, the cheapest confirmed menu
+    # item.
+    "THE RED LION": 1400,
+    # Loews Regency Hotel restaurant (540 Park Avenue; the separately
+    # DOHMH-registered "Sant Ambroeus" half of this combined entry is
+    # the well-known multi-location NYC/Hamptons/Palm Beach/Milan
+    # Italian cafe chain -- excluded; only the non-chain Regency Bar &
+    # Grill portion priced); confirmed single location for the priced
+    # portion. Oat-Currant Scone, the cheapest confirmed menu item.
+    "THE REGENCY BAR & GRILL / SANT AMBROEUS": 600,
 }
 
 

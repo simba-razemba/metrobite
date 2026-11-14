@@ -2464,8 +2464,30 @@ unverified surface:
    differently. DB-verified totals after this batch: 1,768 independent
    businesses (2,043 priced spots; 2,874 total hand-checked spots
    including chains).
-   **Left for batch 128:** no carryovers -- derive a fresh slice from
-   the DB row right after "The Owl's Tail."
+   **Batch 128 covered "The Palace" through "The Restaurant at
+   Gilder"** (38 candidates, 4 pre-filtered as already `count(*) > 1`
+   or an obvious chain franchise: The Pastry Box, The Perfect Pint,
+   The Smith, a Dunkin' Donuts franchise under a combo DOHMH name).
+   Priced 24 of 38. A suspicious "2"-suffix name pair (The Pho / The
+   Pho 2) was chased down rather than guessed either way -- press
+   coverage named The Pho 2's owner as unrelated to The Pho
+   Lexington's, and the near-identical menu pricing turned out to be
+   standard Vietnamese-menu convention, not a hidden-chain signal --
+   both kept. A same-address pair (The Parlour Room / The Ragtrader /
+   Bo Peep, both at 70 West 36th Street) was confirmed via press
+   coverage as genuine "sister establishments" sharing a building at
+   different units with different concepts, the same floor-cluster
+   pattern as Miss Korea/Jin/Sun from an earlier batch -- both priced
+   rather than one skipped as a duplicate. The Pony Bar's Hell's
+   Kitchen sibling is confirmed closed (Yelp "CLOSED" tag) -- same
+   closed-sibling convention as Max Brenner/Moonlight -- kept. One
+   real hidden-chain catch: The Parisian Tea Room has a second
+   location in Morganville, NJ sharing the same phone number and
+   website -- skipped. DB-verified totals after this batch: 1,791
+   independent businesses (2,066 priced spots; 2,897 total
+   hand-checked spots including chains).
+   **Left for batch 129:** no carryovers -- derive a fresh slice from
+   the DB row right after "The Restaurant at Gilder."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
