@@ -2975,10 +2975,44 @@ unverified surface:
    businesses (2,327 priced spots; 3,158 total hand-checked spots
    including chains, net of the Veselka removal). 46 pytest still
    green.
-   **Left for batch 139:** no carryovers -- derive a fresh slice from
-   the DB row right after "Village East Cinemas," and this time filter
+   **Batch 139 covered "Village Square Pizza - Upper West Side"
+   through "Wayback Burgers," pricing 42 of 64 candidates.** Filtering
    the candidate query by `price_source != 'hand_checked'` from the
-   start.
+   start (the batch-138 fix) worked -- zero already-priced names
+   resurfaced. A background research fork failed outright on an
+   account-wide rate limit before doing any research; the research was
+   done directly in the main session instead, same fallback as batches
+   136-138. One genuine duplicate-DOHMH-registration case: "Wano" (a
+   casual izakaya) and "sushi AMANE" (a Michelin-starred omakase
+   counter) are two real, unrelated, currently-operating businesses
+   sharing one DOHMH row at 245 East 44th Street -- priced once, under
+   the cheaper/more-accessible Wano side. One sibling-closure case:
+   "Wat's On Your Plate" (513 W 145th St) is confirmed closed; its
+   sibling "Wat's On Your Plate 2" (641 Malcolm X Blvd) is still active
+   -- priced the survivor only. One spelling-variant match, same
+   close-enough convention as Moc Mac (batch 78): "Viva La Crepes &
+   Café" (our DOHMH spelling) resolves to the identical 958 Lexington
+   Avenue address as "Vive La Crepe" on delivery platforms. One real
+   chain confirmed and skipped: Village Square Pizza - Upper West Side
+   / Village Square Pizza II (5+ Manhattan locations). One chain kept
+   per the Manhattan-only-scope convention: Wayback Burgers (295 7th
+   Avenue is its only active Manhattan location). Notable venue-type
+   skips: Village Vanguard (confirmed no food service in 25 years),
+   two Virgin Hotel event/bar spaces, Virgo (nightclub, cover charge,
+   no food), Viva Events & Catering (catering company, no storefront),
+   Vivid Cabaret (has a real priced food menu but is an
+   admission/cover-charge adult venue, not standard walk-in access),
+   Walter Kerr Theatre (concessions only), Watches of Switzerland (a
+   retail jewelry store, not a food business), Wall and Water Lounge
+   (confirmed closed), W - Times Square (Employee Dining) (employee
+   cafeteria), plus several confirmed drinks-only bars and a couple of
+   no-confirmable-match names. Full detail in AI_LOG.md's batch-139
+   entry. DB-verified totals after this batch: 2,094 independent
+   businesses (2,369 priced spots; 3,200 total hand-checked spots
+   including chains). 46 pytest still green.
+   **Left for batch 140:** no carryovers -- derive a fresh slice from
+   the DB row right after "Wayback Burgers," continuing to filter by
+   `price_source != 'hand_checked'`.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

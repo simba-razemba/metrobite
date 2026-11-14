@@ -8724,6 +8724,186 @@ PRICES: dict[str, int] = {
     # confirmed via a delivery-platform menu. Confirmed single
     # location.
     "VILLAGE CHICKEN AND BURGER": 699,
+    # Greek taverna (81 University Place); Tzatziki, confirmed via
+    # multiple delivery-platform menus. Confirmed single location.
+    "VILLAGE TAVERNA": 1295,
+    # The Lotte New York Palace hotel's breakfast restaurant (455
+    # Madison Avenue); Steel Cut Oatmeal, confirmed via the hotel's
+    # own listing. A hotel restaurant, but genuinely open to the
+    # public, not guests-only.
+    "VILLARD": 1800,
+    # Harlem Mediterranean/Spanish restaurant (2211 Frederick Douglass
+    # Boulevard); Tuscan kale Caesar salad, confirmed via multiple
+    # review sites. Confirmed single location.
+    "VINATERIA": 1300,
+    # Little Italy restaurant since 1904 (119 Mott Street); Stuffed
+    # Mushrooms appetizer, confirmed via the restaurant's own site.
+    # Confirmed single location.
+    "VINCENT'S": 1300,
+    # Chelsea Italian chophouse (31 West 17th Street); Half Dozen
+    # Oysters, confirmed via multiple sources. Confirmed single
+    # location.
+    "VINILE ITALIAN CHOPHOUSE": 2100,
+    # Hell's Kitchen gluten-free Italian kitchen (658 9th Avenue);
+    # Gluten-Free Crispy Tender and Fries Combo, confirmed via a
+    # delivery-platform menu. Confirmed single location.
+    "Vinny's gluten free kitchen": 1395,
+    # Murray Hill rooftop lounge (303 Lexington Avenue, 16th floor);
+    # House Salad, a real food item alongside its cocktail-forward
+    # menu, confirmed via the venue's own site. Confirmed single
+    # location.
+    "VINTAGE GREEN ROOFTOP": 1400,
+    # Chelsea steakhouse (35 West 19th Street); Classic Caesar,
+    # confirmed via multiple review sites. Confirmed single location.
+    "VINYL STEAKHOUSE": 1800,
+    # Times Square barbecue restaurant (152 West 44th Street); Candied
+    # Bacon appetizer, confirmed via the restaurant's own site.
+    # Confirmed single location.
+    "VIRGIL'S BBQ": 1795,
+    # East Village American restaurant (200 East 3rd Street); French
+    # Fries, confirmed via a delivery-platform menu. Confirmed single
+    # location.
+    "VIRGINIA'S": 1200,
+    # East Village Sicilian bakery/cafe (86 East 7th Street); Sicilian
+    # Scramble breakfast item, confirmed via the restaurant's own
+    # site. Confirmed single location.
+    "VISIT SICILY NYC": 700,
+    # Garment District pizzeria (464 9th Avenue); cheese slice,
+    # confirmed via the restaurant's own site. Confirmed single
+    # location.
+    "VITO'S SLICES AND ICES": 420,
+    # Hell's Kitchen Thai restaurant and bar, branded "V{IV}" (717 9th
+    # Avenue); Chicken Satay, confirmed via multiple sources.
+    # Confirmed single location.
+    "VIV THAI RESTAURANT": 1700,
+    # Lower East Side birria-taco counter (153 Ludlow Street); a Red
+    # Taco with consome, confirmed via the restaurant's own site.
+    # Confirmed single location.
+    "VIVA BIRRIA": 500,
+    # Upper East Side crepe cafe (958 Lexington Avenue); Sugar & Lemon
+    # Crepe, confirmed via a delivery-platform menu under the
+    # differently-spelled name "Vive La Crepe" at the identical
+    # address -- same business, a DOHMH/public-facing spelling
+    # mismatch rather than a different one.
+    "VIVA LA CREPES & CAFÉ": 1121,
+    # Flatiron acai/poke bowl spot (303 Park Avenue South); Yuzu Fresh
+    # Shrimp Bowl, confirmed via a delivery-platform menu. Confirmed
+    # single location.
+    "VIVIBOWL": 1480,
+    # Greenwich Village Belgian beer bar (148 West 4th Street);
+    # Belgian pommes frites, a real food item alongside its
+    # beer-forward menu, confirmed via the bar's own site. Confirmed
+    # single location.
+    "VOL DE NUIT": 1000,
+    # Financial District coffee shop (110 William Street); drip
+    # coffee, confirmed via the cafe's own site. Confirmed single
+    # location.
+    "VOYAGER ESPRESSO": 250,
+    # Greenwich Village noodle house (144 West 4th Street); Egg Roll
+    # (Pork), confirmed via the restaurant's own site. Confirmed
+    # single location.
+    "W4 NOODLE HOUSE": 375,
+    # Upper East Side Sichuan restaurant, branded "Wa Jeal Sichuan
+    # Chili House" (1588 2nd Avenue); Dan Dan Noodles with
+    # Chili-minced Pork, confirmed via multiple sources. Confirmed
+    # single location.
+    "WA JEAL": 895,
+    # Lower East Side Chinese restaurant (557 Grand Street); a
+    # weekday lunch special (Chicken w/ Broccoli), confirmed via the
+    # restaurant's own site. Confirmed single location.
+    "WA LUNG KITCHEN": 600,
+    # Lower East Side hand-roll sushi bar (115 Essex Street); Nori
+    # Edamame, confirmed via multiple sources. Confirmed single
+    # location.
+    "WABI NORI": 750,
+    # East Village waffle-bowl/acai cafe (229 East 14th Street);
+    # Avocado Toast, confirmed via a delivery-platform menu. Confirmed
+    # single location.
+    "WAFFEE": 899,
+    # Washington Heights diner (3915 Broadway); Pancakes, confirmed
+    # via a delivery-platform menu. Confirmed single location.
+    "WAHI DINER": 975,
+    # Upper East Side American tavern (1278 3rd Avenue); Little Gem
+    # Caesar, confirmed via the restaurant's own site. Confirmed
+    # single location.
+    "WAINWRIGHT'S TAVERN": 1800,
+    # Tribeca tavern + pub (16 North Moore Street); 8 oz Sirloin
+    # Burger lunch special, confirmed via multiple sources. Confirmed
+    # single location.
+    "WALKER'S": 1175,
+    # Financial District kosher steakhouse, branded "Wall Street Grill
+    # by Bordeaux" (128 Pearl Street); Fire Dragon Roll, its cheapest
+    # confirmed item, via the restaurant's own site. Confirmed single
+    # location.
+    "WALL STREET GRILL": 2400,
+    # Chelsea Thai restaurant, branded "Wan Waan" (200 8th Avenue);
+    # Crab Rangoon, confirmed via the restaurant's own site. Confirmed
+    # single location.
+    "WAN WAAN": 1400,
+    # Flatiron Thai restaurant, branded "Wanglang" (49 West 24th
+    # Street); Som Tum Thai (papaya salad), confirmed via multiple
+    # sources. Confirmed single location.
+    "WANGLANG": 1600,
+    # Midtown East DOHMH registration shared by two distinct
+    # restaurants at 245 East 44th Street -- the casual "Wano"
+    # izakaya and the Michelin-starred "sushi AMANE" omakase counter
+    # (confirmed two separate active businesses, not a chain).
+    # Priced as the more accessible Wano side: Cucumber Salad,
+    # confirmed via a delivery-platform menu.
+    "WANO/ SUSHI AMANE": 1000,
+    # Greenwich Village bubble-tea shop (37 East 8th Street); Luye
+    # Biluochun Green Tea, its cheapest item, confirmed via a
+    # delivery-platform menu. A tea shop, same drink-as-food
+    # convention as a coffee shop.
+    "WANPO TEA SHOP": 575,
+    # Financial District grab-and-go pasta counter inside the Oculus
+    # (185 Greenwich Street); a half-size pasta, confirmed via the
+    # restaurant's own site. Confirmed single location.
+    "WANT ITALY PASTA & GO": 999,
+    # Tribeca restaurant inside the Warren Street Hotel (86 Warren
+    # Street); Caesar Salad, its cheapest confirmed item, via
+    # multiple sources. Confirmed single location.
+    "WARREN STREET BAR & RESTAURANT": 2400,
+    # Tribeca cocktail bar with a Mediterranean-ish food menu (77
+    # Warren Street); Fried Oysters, confirmed via multiple sources.
+    # Confirmed single location.
+    "WARRENPEACE": 1800,
+    # Financial District fast-casual sushi/bento counter (185
+    # Greenwich Street); Spicy Tuna, confirmed via the restaurant's
+    # own site. Confirmed single location.
+    "WASABI SUSHI & BENTO": 1205,
+    # West Village diner (150 West 4th Street); Plain Beef Burger,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location.
+    "WASHINGTON SQUARE DINER": 1295,
+    # South Street Seaport waterfront bar (78 South Street, Pier 15);
+    # French Fries, a real food item alongside its bar-forward menu,
+    # confirmed via the bar's own site. Confirmed single location.
+    "WATERMARK BAR": 500,
+    # Hamilton Heights juice bar (1705 Amsterdam Avenue); a muffin,
+    # its cheapest food item, confirmed via a delivery-platform menu.
+    # Confirmed single location.
+    "WATERMELON WORLD JUICES": 300,
+    # Harlem Jamaican restaurant (641 Malcolm X Boulevard); Jerk
+    # Chicken Meal, confirmed via a delivery-platform menu. "WAT'S ON
+    # YOUR PLATE" (no "2") at 513 West 145th Street is this same
+    # brand's other Manhattan registration, now confirmed closed --
+    # priced only the surviving location.
+    "WAT'S ON YOUR PLATE 2": 800,
+    # Greenwich Village diner (385 6th Avenue); Grilled Cheese,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location.
+    "WAVERLY DINER": 995,
+    # SoHo Indonesian restaurant (20 Spring Street); Avocado Gado
+    # Toast, its cheapest confirmed item, via multiple sources.
+    # Confirmed single location, Michelin-recognized.
+    "WAYAN": 2000,
+    # Chelsea fast-food burger chain location (295 7th Avenue); Craft
+    # Your Own Single burger. A real small national chain, but this
+    # is its only active Manhattan location -- Manhattan-only-scope
+    # convention, same logic as Wayback Burgers' peers (Mastro's
+    # Steakhouse, Toastique).
+    "WAYBACK BURGERS": 779,
 }
 
 
