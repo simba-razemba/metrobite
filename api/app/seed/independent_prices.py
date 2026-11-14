@@ -7903,6 +7903,147 @@ PRICES: dict[str, int] = {
     # all of its fried chicken sandwiches are flat-priced at $5.00).
     # Confirmed single location.
     "TIKI CHICK": 500,
+    # Theater District deli/cafe (158 West 44th Street); Turkey Breast
+    # Sandwich, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TIMES DELI & CAFE": 575,
+    # Theater District diner (807 8th Avenue); 2 Eggs Any Style (with
+    # potatoes and toast), confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "TIMES SQUARE DINER & GRILL": 1645,
+    # Chinatown restaurant (148 Hester Street); Wonton Noodle Soup,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TIN WONG": 800,
+    # Washington Heights tapas restaurant/wine bar (209 Pinehurst
+    # Avenue); Patatas con Trufa, the cheapest confirmed tapa,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TINTO TAPAS RESTAURANT & WINE BAR": 1000,
+    # Theater District subway-concourse coffee shop; a drip coffee,
+    # the cheapest drink per this project's coffee-shop convention,
+    # confirmed via the restaurant's own menu. DOHMH's "1627 Broadway"
+    # is the same Broadway/50th Street corner as the shop's commonly
+    # cited "210 West 50th Street" concourse-entrance address -- same
+    # close-enough convention as Moc Mac/The Modern. Confirmed single
+    # location.
+    "TINY DANCER COFFEE SHOP": 300,
+    # Inwood Venezuelan restaurant (501 West 214th Street); Venezuelan
+    # Tequenos, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TINY TAPAS & BITES": 1200,
+    # TriBeCa restaurant/bar (135 West Broadway); Meatballs & Cavatelli,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TINY'S & THE BAR UPSTAIRS": 2800,
+    # Harlem Latin tapas restaurant (421 Malcolm X Boulevard); Chicken
+    # Quesadilla, confirmed via the restaurant's own menu (also
+    # operates under the name "Tio's Bistro" at the same address --
+    # same business, confirmed via matching address and cuisine across
+    # multiple listings). Confirmed single location.
+    "TIO LUCA": 1600,
+    # Greenwich Village Spanish restaurant (168 West 4th Street);
+    # Guacamole & Chips, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "TIO PEPE": 1600,
+    # East Village rotisserie-chicken restaurant (250 East 14th
+    # Street); a quarter Rotisserie Chicken, the cheapest confirmed
+    # item, confirmed via the restaurant's own menu. Confirmed single
+    # Manhattan location.
+    "TIO PIO": 550,
+    # Inwood Dominican restaurant (177 Sherman Avenue); Pechuga
+    # Empanizada (breaded chicken), confirmed via the restaurant's own
+    # menu. Confirmed single location.
+    "TIPICO56": 1599,
+    # NoMad sandwich/bar spot (37 East 28th Street); Chicken Parmesan
+    # Sandwich, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TIPSY NOMAD": 1200,
+    # Midtown East sports bar (1003 2nd Avenue); 12 Jumbo Grilled
+    # Wings, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TIPSY TURTLE": 1500,
+    # Lower East Side Thai restaurant (213 East Broadway); Pad Thai,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TIPTARA THAI": 1595,
+    # Penn Station-area Irish pub (254 West 31st Street); Fish and
+    # Chips, confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TIR NA NOG": 2300,
+    # Washington Heights bakery (1493 Saint Nicholas Avenue); a Tres
+    # Leches slice, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TITAS CAKE CORP": 500,
+    # East Village empanada counter (130 East 7th Street); a corn
+    # empanada (Carne Mechada), confirmed via the restaurant's own
+    # menu. Confirmed single location.
+    "TITI'S EMPANADAS": 400,
+    # Financial District Irish pub (77 Fulton Street); Shepherd's Pie,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TJ BYRNES": 1995,
+    # Morningside Heights bar/restaurant (3157 Broadway, ~20 years in
+    # the neighborhood); Toast Beef Burger, confirmed on the
+    # restaurant's own ordering page (a DoorDash listing showed a
+    # higher, delivery-marked-up figure for the same item -- own-site
+    # price used per this project's convention). Confirmed single
+    # location.
+    "TOAST": 1900,
+    # Flatiron toast/cafe chain (445 5th Avenue); Avocado Smash Toast,
+    # confirmed via the restaurant's own menu. A 65+-location national
+    # franchise, but this is its only Manhattan location (opened 2025)
+    # -- Manhattan-only-scope convention applies.
+    "TOASTIQUE": 1700,
+    # Chinatown-area Korean restaurant (96 Bowery); Seafood Soon Tofu,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TOFU TOFU": 1999,
+    # Midtown wagyu restaurant (37 West 37th Street); Wagyu Don, the
+    # cheapest confirmed a la carte item, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TOGYUSHI": 3500,
+    # Onigiri sando counter (177 Lafayette Street); a Kani-Yuzu-Crunch
+    # or Chicken Karaage Onigiri Sando (tied), confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TOKIODELIC": 1000,
+    # UES sushi/omakase restaurant (1022 Madison Avenue); a tuna
+    # avocado roll, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TOKUGAWA": 1400,
+    # Greenwich Village omakase/record bar (127 MacDougal Street); the
+    # 7-course Omakase, the only menu option per the restaurant's own
+    # FAQ, same tasting-menu-only convention as Mori/Studio 151.
+    # Confirmed single location.
+    "TOKYO RECORD BAR": 8800,
+    # East Village taiyaki counter (9 Saint Marks Place); a Classic Red
+    # Bean Taiyaki, the cheapest confirmed item, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TOKYO TAIYAKI": 595,
+    # Murray Hill Spanish restaurant (6 East 36th Street); Spanish
+    # Croquetas, the cheapest confirmed item, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TOLEDO": 1295,
+    # Chinatown/Lower East Side restaurant (28 Canal Street); Salt &
+    # Pepper Tofu, the cheapest confirmed item, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "TOLO": 1470,
+    # Morningside Heights diner (2880 Broadway), the "Seinfeld" diner;
+    # a Cheeseburger, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "TOM'S RESTAURANT": 875,
+    # UWS sandwich shop (930 Columbus Avenue); a San Daniele sandwich,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TOMAS SANDWICH SHOP": 1650,
+    # Midtown East jazz club/izakaya (239 East 53rd Street); Okonomiyaki,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TOMI JAZZ": 1800,
+    # Chinatown/Lower East Side Galician tapas restaurant (192 Grand
+    # Street); Patatas Bravas, the cheapest confirmed tapa, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "TOMINO - TABERNA GALLEGA": 1100,
 }
 
 

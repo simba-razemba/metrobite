@@ -2603,8 +2603,62 @@ unverified surface:
    not public, skipped without spending search budget). DB-verified
    totals after this batch: 1,872 independent businesses (2,147 priced
    spots; 2,978 total hand-checked spots including chains).
-   **Left for batch 133:** no carryovers -- derive a fresh slice from
-   the DB row right after "Tiki Chick."
+   **Batch 133 covered "Times Deli & Cafe" through "Tomino - Taberna
+   Gallega"** (60 candidates, 4 pre-filtered as already `count(*) > 1`:
+   Tipsy Shanghai, Toasties, Toby's Estate, Toloache; 3 more already
+   researched and skipped in batch 132 as drinks-only bars: Tile Bar,
+   Time Again, Timeout Bar & Coffee). Priced 32 of 53 remaining.
+   WebSearch budget held for the whole batch. Caught a fabricated-
+   looking price before committing: the fork reported Toast's beef
+   burger at an oddly precise $20.33, but the restaurant's own Toast
+   ordering page shows $19.00 for that exact item (the $20.33 figure
+   traced to a delivery-platform markup) -- corrected to the real
+   own-site price, same own-site-over-delivery-markup convention as
+   Tikal Mayan (batch 132). One candidate downgraded from the fork's
+   "priced" verdict after my own follow-up research couldn't pin down
+   a reliable price: Tina Lounge -- the fork treated it as the same
+   business as "El Tina Fish Market"/"Euros El Tina Restaurant Lounge"
+   at the same address (a real same-address identity match, confirmed
+   across multiple listings), but the specific $18 "fried fish combo"
+   figure didn't match any sourced price found on a follow-up check
+   (individual fried fish $15, a 2pc-whiting item $11, a combo platter
+   $37-38.60) -- no single reliable number, skipped rather than guessed.
+   Two identity/address questions resolved in the priced businesses'
+   favor on my own follow-up research: Tio Luca is confirmed the same
+   business as "Tio's Bistro" at the identical address (just a
+   rebrand/signage change over time, not a different business); Tiny
+   Dancer Coffee Shop's DOHMH address (1627 Broadway) is the same
+   Broadway/50th Street corner as its commonly-cited subway-concourse
+   address (210 West 50th Street) -- same close-enough convention as
+   Moc Mac/The Modern. One real hidden-chain cluster confirmed via the
+   fork's own ownership research, exactly as flagged going in: Tina's /
+   Tina's Cuban Cuisine / Tina's Cuban Cuisine Restaurant are 3 of 4
+   Manhattan locations of the same restaurant group -- all skipped.
+   Also confirmed via ownership research: Tokuyama Cafe /
+   Tokuyamatcha & Onigirazu Bar / Tokuyamatcha & Onigirazu Bar NYC (3
+   Manhattan locations, same "Tokuyama Salon" ownership) -- all
+   skipped. Toasties / Humbowl and Toby's Estate Coffee were confirmed
+   as further locations of the already-excluded Toasties/Toby's Estate
+   chains, and Tipsy Scoop was confirmed a national/international
+   chain well beyond Manhattan-only scope. Toastique was kept despite
+   being a 65+-location national franchise, since this is its only
+   Manhattan location (opened 2025) -- Manhattan-only-scope convention.
+   Nine more skips: Times Square Cafe and Times Square Market (both
+   unconfirmable as standalone single-menu businesses at a shared hotel
+   address -- Times Square Market reads as a multi-vendor food-hall
+   listing, not one restaurant), Times Square Tower Cafe
+   (tenant-exclusive office-tower cafe, not public), Tinos and Tinto
+   (real restaurants with no sourceable named-item price), Tiro a Segno
+   of New York (confirmed private Italian-American social club), Tito
+   Murphy's (confirmed closed), TNT Fried Chicken (no menu posted
+   anywhere), Toad Hall (only stale/unreliable archived pricing found,
+   current site has no menu), Todd Haimes Theatre (a Broadway theater
+   lobby concession, not standalone), and Tom & Jerry's (real menu
+   categories found but no specific item price). DB-verified totals
+   after this batch: 1,904 independent businesses (2,179 priced spots;
+   3,010 total hand-checked spots including chains).
+   **Left for batch 134:** no carryovers -- derive a fresh slice from
+   the DB row right after "Tomino - Taberna Gallega."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
