@@ -2796,6 +2796,62 @@ unverified surface:
    don't retry WebSearch mid-session on these -- continue in a
    genuinely fresh session, or fall back to WebFetch-only with extra
    scrutiny if staying in this one.
+   **Batch 137 hit a new failure mode before any research happened:**
+   the background-agent dispatch returned a completed task with zero
+   tool calls and a response that just restated the task back ("I'll
+   apply and commit the results once it reports back") instead of
+   doing any research -- the same silent-no-op pattern noted as a risk
+   in batch 135's session. Didn't retry the dispatch; did the research
+   directly in the main session instead (fresh session, no WebSearch-
+   budget issues). All 23 carryover candidates were resolved. All
+   three flagged ownership pairs turned out to be genuine single-
+   ownership clusters -- skipped all six: Uptown Crepes/Uptown Crepes
+   II (the "II" naming itself, plus identical branding across delivery
+   platforms, taken as sufficient evidence of one brand, two
+   addresses); Uva/Uva Next Door (confirmed via East Side Feed/Patch
+   coverage -- both owned by Massimo Lusardi, sister restaurants);
+   and UT 47 Kitchen & Bar/UT47 Manhattan, which turned out to be a
+   different shape than the other two pairs -- not two locations of
+   one brand, but the *same single restaurant* registered twice under
+   two different DOHMH addresses for the same corner building (683 9th
+   Avenue and 358 West 47th Street meet at the same corner; same owner
+   Mi Young Yu, identical "since 2018" history and description on
+   every source) -- priced once under UT 47 Kitchen & Bar, skipped the
+   UT47 Manhattan registration as the duplicate. A fourth hidden-chain
+   pair surfaced that wasn't one of the three originally flagged:
+   Uptown Juice & Veg (52 E 125th St) and Uptown Juice Bar (2524 Adam
+   Clayton Powell Jr Blvd) are both run by the same Harlem
+   juice-bar operator (David/Davie Simmons, per Crain's and Harlem
+   EatUp coverage) -- both skipped. Two more skips on venue-type/
+   confirmability grounds, not chain concerns: Uris Blue Java
+   (Columbia University's own campus dining facility, same reasoning
+   as University Center Cafe in batch 136) and Urbani Truffles (a
+   ticketed truffle-tasting-room/test-kitchen concept, not a walk-in
+   restaurant with a standing menu). Three more skipped for lacking
+   any confirmable food-item price: Upstairs Bar (a karaoke bar with
+   food mentioned in reviews but no specific priced item found),
+   Uptown Bourbon ("little to no menu" per its own coverage). Priced
+   the other 12: Upon the Palace ($16.00 Pork Dumplings -- some
+   delivery platforms still carry an older "Mogao Palace" slug for the
+   same 319 Greenwich Street address, a 2024 rebrand per Tribeca
+   Citizen, but the current-name listings corroborate the price),
+   Upstairs / Bistango ($11.00 Romano Salad, pricing the ground-floor
+   Bistango side of this single two-concept registration), Uptown Poke
+   ($13.99 Veggie Sunset bowl), Uptown Wingz ($10.99 6pc wings a la
+   carte), Urban Cove Society & Kitchen ($14.00 Marinated Olives &
+   Feta), Urban Vegan Kitchen ($15.00 Garlic Broccoli -- its sister
+   Urban Vegan Roots is in Queens, kept per the Manhattan-only-scope
+   convention, same logic as Uncle Jack's Steakhouse), USA Brooklyn
+   Delicatessen ($7.95 Sicilian Margherita Pizza slice), UT 47 Kitchen
+   & Bar ($22.95 Turkey Bacon Eggs Benedict), Utopia Diner ($11.70
+   Grilled Cheese Sandwich), Utopia Kitchen & Lounge ($12.00 Caribbean
+   Chicken Wings), Utsav Festive India Restaurant ($9.00 vegetarian
+   lunch box), and Utshob ($8.99 Chicken Over Rice). DB-verified totals
+   after this batch: 2,017 independent businesses (2,292 priced spots;
+   3,123 total hand-checked spots including chains). 46 pytest still
+   green.
+   **Left for batch 138:** no carryovers -- derive a fresh slice from
+   the DB row right after "Utshob."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

@@ -8508,6 +8508,65 @@ PRICES: dict[str, int] = {
     # Tribeca deli (177 Hudson Street); one egg on a roll, confirmed
     # via the restaurant's own menu. Confirmed single location.
     "UNITED GROCERY & DELI": 400,
+    # Tribeca upscale Chinese/sushi restaurant (319 Greenwich Street,
+    # a 2024 opening per Tribeca Citizen -- some delivery-platform
+    # listings still carry an older "Mogao Palace" slug for the same
+    # address); Pork Dumplings, confirmed via multiple delivery
+    # platforms under the current name. Confirmed single location.
+    "UPON THE PALACE": 1600,
+    # Midtown East restaurant (145 East 50th Street) -- "Bistango" is
+    # the ground-floor Italian restaurant and "Upstairs" the same
+    # building's rooftop lounge (Kimberly Hotel), one DOHMH
+    # registration covering both concepts; Romano Salad, confirmed via
+    # Bistango's own delivery-platform menu. Confirmed single location.
+    "UPSTAIRS / BISTANGO": 1100,
+    # UWS poke/sushi restaurant (506 Amsterdam Avenue); Veggie Sunset
+    # bowl, confirmed via multiple delivery-platform menus. Confirmed
+    # single location.
+    "UPTOWN POKE": 1399,
+    # Harlem wing restaurant (1461 Amsterdam Avenue); a 6-piece wings
+    # order (a la carte), confirmed via multiple delivery-platform
+    # menus. Confirmed single location.
+    "UPTOWN WINGZ": 1099,
+    # Seaport hotel restaurant (33 Peck Slip, inside the 33 Hotel);
+    # Marinated Olives & Feta (dinner shareable), confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "URBAN COVE SOCIETY & KITCHEN": 1400,
+    # Chelsea all-vegan restaurant (265 West 23rd Street); Garlic
+    # Broccoli, confirmed via the restaurant's own menu. A sister
+    # restaurant, Urban Vegan Roots, is in Queens -- Manhattan-only-
+    # scope convention, same logic as Uncle Jack's Steakhouse.
+    "URBAN VEGAN KITCHEN": 1500,
+    # Midtown deli (200 West 57th Street); a Sicilian Margherita Pizza
+    # slice, confirmed via multiple delivery-platform menus. Confirmed
+    # single location.
+    "USA BROOKLYN DELICATESSEN": 795,
+    # Hell's Kitchen Korean-fusion brunch restaurant (683 9th Avenue,
+    # at the corner of West 47th Street); Turkey Bacon Eggs Benedict,
+    # confirmed via multiple review-site menus. "UT47 MANHATTAN" (358
+    # West 47th Street, the same corner building's other-street
+    # address) is a second DOHMH registration of this same restaurant
+    # -- same owner (Mi Young Yu), same since-2018 story, identical
+    # description on every source -- not a second location; priced
+    # once here.
+    "UT 47 KITCHEN & BAR": 2295,
+    # UWS diner (267 Amsterdam Avenue, operating as "Utopia"); a
+    # Grilled Cheese Sandwich, confirmed via a delivery-platform menu.
+    # Confirmed single location.
+    "UTOPIA DINER": 1170,
+    # Inwood Latin American restaurant (238A Sherman Avenue); Caribbean
+    # Chicken Wings, confirmed via multiple delivery-platform menus.
+    # Confirmed single location.
+    "UTOPIA KITCHEN & LOUNGE": 1200,
+    # Midtown Indian restaurant (1185 Avenue of the Americas, operating
+    # as "Utsav Indian Bar and Grill"); a vegetarian lunch box (to go),
+    # confirmed via the restaurant's own posted lunch pricing.
+    # Confirmed single location.
+    "UTSAV FESTIVE INDIA RESTAURANT": 900,
+    # East Village South Asian restaurant (130 1st Avenue); Chicken
+    # Over Rice, confirmed via multiple delivery-platform menus.
+    # Confirmed single location.
+    "UTSHOB": 899,
 }
 
 
