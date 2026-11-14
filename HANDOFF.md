@@ -2557,8 +2557,54 @@ unverified surface:
    Tavern. DB-verified totals after this batch: 1,841 independent
    businesses (2,116 priced spots; 2,947 total hand-checked spots
    including chains).
-   **Left for batch 132:** no carryovers -- derive a fresh slice from
-   the DB row right after "The Warren."
+   **Batch 132 covered "The Wayland" through "Tiki Chick"** (50
+   candidates, 1 pre-filtered as already `count(*) > 1`: Tiger Sugar).
+   Priced 31 of 49. WebSearch budget held for the whole batch. Caught
+   and corrected four drink-only verdicts the research fork reported
+   as "priced" that violated this project's long-standing
+   drinks-only-bar skip rule (first established at MacDougal Street
+   Alehouse, batch 73): Theory Lounge (Aperol Spritz), Tile Bar
+   (Miller Lite), Time Again (house wine), and Timeout Bar & Coffee (a
+   pint of lager) were all downgraded from priced to skipped since
+   none had a sourced *food* item, only a drink -- moved from this
+   batch's 35-priced tally to 31. Confirmed a real 3-location hidden
+   chain via the fork's own research: ThisBowl / ThisBowl NoHo /
+   ThisBowl NoMad (4 Manhattan locations total) -- all three skipped.
+   Also skipped Thompson New York Hotel's "Burger Joint" despite
+   confirming it's genuinely public walk-in dining (a famous
+   speakeasy-style counter, not a guest-only amenity) -- it still has
+   2 other active Manhattan locations (Central Park location, Moynihan
+   Food Hall), a real chain regardless of the public-access question.
+   Three Guys was kept despite a flagged second "3 Guys on 96th"
+   location, since that sibling is confirmed closed on Yelp -- only
+   one active location remains, same closed-sibling convention as Max
+   Brenner/Moonlight/The Pony Bar. One odd-looking price verified
+   rather than assumed wrong: Tikal Mayan's Chiles Rellenos de Pollo is
+   $14.56 on the restaurant's own site vs. $21.25 on DoorDash (delivery
+   markup) -- used the lower own-site figure per this project's
+   own-site-over-delivery-markup convention. One suspiciously-low price
+   also verified rather than assumed wrong: Tiki Chick's $5.00 fried
+   chicken sandwich was confirmed directly on the restaurant's own
+   Toast ordering page -- all of its sandwiches are flat-priced at
+   $5.00, not a fabrication. Two hotel-restaurant public-access calls
+   resolved in the priced businesses' favor (genuinely public,
+   OpenTable-bookable, not guest-only amenities): The Westin Hotel's
+   "THE LCL: Bar & Kitchen" and The Whitby Hotel's restaurant/bar.
+   Eight more skips: The Westbury (no sourced item price), The Yale
+   Club (private members' club), Theater (Fly) (MSG venue concession,
+   not standalone), Thierry Atlan (confirmed closed), Third North Cafe
+   (NYU dining hall, not public), Thread Lobby Bar (no sourced item
+   price, only vague cocktail-price mentions), Three Corners Cafe
+   (confirmed closed/replaced), Three Roosters (2nd Chinatown location
+   confirmed, real chain), Tick Tock Diner/Butcher and the Banker
+   (confirmed 2-location chain with a Clifton, NJ original, close
+   metro-area lineage disqualifies the usual outside-NYC-area
+   exception), and Tiffany and Co. (Employee Cafeteria) (self-evidently
+   not public, skipped without spending search budget). DB-verified
+   totals after this batch: 1,872 independent businesses (2,147 priced
+   spots; 2,978 total hand-checked spots including chains).
+   **Left for batch 133:** no carryovers -- derive a fresh slice from
+   the DB row right after "Tiki Chick."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an

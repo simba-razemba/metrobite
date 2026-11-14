@@ -7764,6 +7764,145 @@ PRICES: dict[str, int] = {
     # single location. Shishito peppers, the cheapest confirmed menu
     # item.
     "THE WARREN": 1700,
+    # East Village bar (700 East 9th Street); Pernil Romero Sandwich
+    # (Berkshire pork shoulder), confirmed via the restaurant's own
+    # menu. Confirmed single location.
+    "THE WAYLAND": 1500,
+    # Hell's Kitchen Tex-Mex spot (736 10th Avenue); Waylon Burger,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "THE WAYLON": 1700,
+    # Top of the Rock observation-deck restaurant/bar (30 Rockefeller
+    # Plaza); Grilled Cheese, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "The Weather Room": 1400,
+    # The Westin New York Grand Central's ground-floor restaurant/bar,
+    # THE LCL: Bar & Kitchen (212 East 42nd Street) -- genuinely
+    # public, OpenTable-bookable walk-in dining, not a guest-only
+    # amenity; Marinated Olives, confirmed via the restaurant's own
+    # menu. Confirmed single location.
+    "THE WESTIN HOTEL": 800,
+    # Grand Central-area Irish pub (141 East 44th Street); The Bare
+    # Essential Burger, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "THE WHEELTAPPER": 1300,
+    # The Whitby Hotel's (Firmdale) restaurant/bar (18 West 56th
+    # Street) -- genuinely public, OpenTable-bookable walk-in dining,
+    # not a guest-only amenity; Spiced Butternut Squash Soup, the
+    # cheapest confirmed a la carte item, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "THE WHITBY HOTEL": 2000,
+    # Chelsea/NoMad restaurant (132 West 27th Street); Fried Chicken
+    # Sandwich, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "THE WILSON": 1800,
+    # East Village gin house (243 East 14th Street); The Winslow
+    # Burger, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "THE WINSLOW": 1700,
+    # UWS burger spot (425 Amsterdam Avenue), Stout NYC Hospitality
+    # Group; Double Smash Burger, confirmed via the restaurant's own
+    # menu. Confirmed single location.
+    "THE WOLFE": 2100,
+    # Nolita cocktail bar/restaurant (390 Broome Street); Grilled Feta,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "THE WOOLY": 1500,
+    # Bowery bar (344 Bowery); Wren Burger, confirmed via the
+    # restaurant's own menu. Confirmed single location.
+    "THE WREN": 1900,
+    # Hell's Kitchen Irish pub (472 9th Avenue); The Yard's Smash
+    # Burger, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "THE YARD'S PUB": 2750,
+    # East Village burger spot (186 Avenue B); The York Burger,
+    # confirmed via the restaurant's own menu. A same-named "The York"
+    # exists in Syracuse NY and Los Angeles, but no shared ownership
+    # evidence found -- unrelated namesakes. Confirmed single
+    # Manhattan location.
+    "THE YORK": 900,
+    # Greenwich Village Indian street-food counter (112 MacDougal
+    # Street); Chicken Malai Roll, confirmed via the restaurant's own
+    # menu. Owner also runs Chola/Dhaba/Bhojan/Malai Marke, but those
+    # are separate distinct brands, not additional Thelewala locations.
+    # Confirmed single location.
+    "THELEWALA": 995,
+    # UES Thai restaurant (1439 2nd Avenue); Pad Thai, confirmed via
+    # the restaurant's own menu. Confirmed single location.
+    "THEP": 1800,
+    # Greenwich Village cookie shop (166 Bleecker Street); Build Your
+    # Own 6 cookies, confirmed via the restaurant's own menu. A second
+    # retail location exists in Hicksville, Long Island (outside
+    # Manhattan/NYC-area) -- Manhattan-only-scope convention applies,
+    # since it's the only Manhattan location.
+    "THIN COOKIES": 1100,
+    # UES ale house (1644 3rd Avenue); East Side Burger, confirmed via
+    # the restaurant's own menu. Confirmed single location.
+    "THIRD AVENUE ALE HOUSE": 1595,
+    # Greenwich Village coffee shop (240 Sullivan Street); an espresso,
+    # the cheapest drink per this project's coffee-shop convention,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "THIRD RAIL COFFEE": 375,
+    # East Village omakase counter (208 East 7th Street); Toro
+    # Handroll, the cheapest confirmed a la carte item, confirmed via
+    # the restaurant's own menu. Confirmed single location.
+    "THIRTEEN WATER": 1200,
+    # Hell's Kitchen Thai restaurant (789 9th Avenue); Pad Kra Pow,
+    # confirmed via the restaurant's own menu. A same-named but
+    # unrelated "Thonglor Thai Bistro" exists in Denville, NJ -- no
+    # shared ownership evidence found, coincidental naming. Confirmed
+    # single Manhattan location.
+    "THONGLOR NEW YORK": 1900,
+    # Yorkville diner (1746 2nd Avenue); Beef Burger Deluxe, confirmed
+    # via the restaurant's own menu. Confirmed single location.
+    "THREE DECKER RESTAURANT": 1795,
+    # UES restaurant (960 Madison Avenue); Caesar Salad, confirmed via
+    # the restaurant's own menu. A second "3 Guys on 96th" location
+    # (1381 Madison Ave) existed but is confirmed closed (Yelp) --
+    # confirmed single active location.
+    "THREE GUYS": 1395,
+    # East Village cafe/meditation-studio (5 East 3rd Street); an
+    # Americano, the cheapest drink per this project's coffee-shop
+    # convention, confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "THREE JEWELS": 500,
+    # Hell's Kitchen/Theater District Chinese BBQ counter (813 8th
+    # Avenue); Grilled Chicken Breast, confirmed via the restaurant's
+    # own menu. Confirmed single location.
+    "THREE KINGDOMS XITA BBQ": 1400,
+    # UWS Shanghainese restaurant (964 Amsterdam Avenue); Pork Soup
+    # Dumplings (6), confirmed via the restaurant's own menu. Confirmed
+    # single location.
+    "THREE TIMES": 1095,
+    # SoHo cafe counter inside the Thuma furniture flagship (99 Wooster
+    # Street); an oat latte, the cheapest drink per this project's
+    # coffee-shop convention, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "THUMA": 550,
+    # East Village Korean-fusion restaurant (424 East 9th Street);
+    # Edamame Dumpling, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "THURSDAY KITCEHN": 1200,
+    # Chelsea tapas restaurant (205 10th Avenue); Patatas Bravas,
+    # confirmed via the restaurant's own menu. Confirmed single
+    # location.
+    "TIA POL": 1400,
+    # Midtown kosher dairy restaurant (45 East 34th Street, since
+    # 2010); Classic Pizza, confirmed via the restaurant's own menu.
+    # Confirmed single location.
+    "TIBERIAS": 2400,
+    # UES Guatemalan/Mayan restaurant (1393A 2nd Avenue); Chiles
+    # Rellenos de Pollo, confirmed via the restaurant's own official
+    # site (a DoorDash listing shows a higher $21.25 delivery-markup
+    # price for the same item -- the restaurant's own site price used
+    # per this project's convention). Confirmed single location.
+    "TIKAL MAYAN": 1456,
+    # UWS tiki bar (517 Amsterdam Avenue); Hot Honey Chicken Sandwich
+    # ($5.00, confirmed on the restaurant's own online-ordering menu --
+    # all of its fried chicken sandwiches are flat-priced at $5.00).
+    # Confirmed single location.
+    "TIKI CHICK": 500,
 }
 
 
