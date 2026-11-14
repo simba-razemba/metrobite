@@ -9185,6 +9185,155 @@ PRICES: dict[str, int] = {
     # its cheapest confirmed mezze item, via current menu sourcing.
     # Confirmed single location, confirmed open.
     "YARA": 1400,
+    # Lower East Side speakeasy-style tapas bar (119 Orchard Street);
+    # White Rice, confirmed via a menu aggregator. Confirmed single
+    # location, confirmed open.
+    "YE'S APOTHECARY": 200,
+    # Midtown West Greek restaurant (209 West 57th Street); Baklava,
+    # confirmed via its Toast online-ordering menu. Confirmed single
+    # location, confirmed open.
+    "YEERO GREEK EATERY": 750,
+    # Financial District bao shop (38 Rector Street); Garlic Cucumber,
+    # confirmed via a delivery-platform menu. Confirmed single
+    # location, confirmed open.
+    "YEH'S BAO": 799,
+    # Gramercy Mexican spot (102 3rd Avenue); Bean & Cheese Taco,
+    # confirmed via a delivery-platform/Yelp menu. Confirmed single
+    # location, confirmed open.
+    "YELLOW ROSE": 1000,
+    # Midtown East Thai/Japanese izakaya (301 East 49th Street);
+    # Spring Roll (VG), confirmed via its Toast menu. Confirmed single
+    # location, confirmed open.
+    "YEZO THAI ISANKAYA": 1295,
+    # Chinatown noodle stall (88 Elizabeth Street); plain Steamed Rice
+    # Roll, confirmed via a menu aggregator. Confirmed single
+    # location, confirmed open.
+    "YI JI SHI MO NOODLE": 200,
+    # Upper East Side Greek cafe (404 East 69th Street, co-located
+    # with the separately-run York Coffee and Creperie kiosk at the
+    # same address, not a duplicate); Spanakopita, confirmed via
+    # Order.online/MenuPages. Confirmed single location, confirmed
+    # open.
+    "YIA YIA": 775,
+    # FiDi food court (18 Beaver Street); House Special Mixed
+    # Vegetable on White Rice, confirmed via Yelp/allmenus. Confirmed
+    # single location, confirmed open.
+    "YIP'S FOOD COURT": 475,
+    # Chinatown bakery/noodle stall (150 Mott Street, current signage
+    # reads "Yiwanmen," a close-enough match to the DOHMH-registered
+    # "Chong Qing Noodle" label at this same address); Pork Belly Bao,
+    # confirmed via a menu aggregator. Confirmed single location,
+    # confirmed open.
+    "YIWANMEN / CHONG QING NOODLE": 625,
+    # East Village sushi spot (84 East 2nd Street, unrelated to the
+    # defunct UK "YO! Sushi" chain); Yellowtail nigiri, confirmed via
+    # a delivery-platform menu. Confirmed single location, confirmed
+    # open.
+    "YO SUSHI": 350,
+    # Upper East Side Chinese restaurant (1407 Madison Avenue);
+    # Vegetable Noodle Soup, confirmed via a DoorDash menu. Confirmed
+    # single location, confirmed open.
+    "YOAN MING GARDEN": 475,
+    # East Village ramen bar (573 2nd Avenue); Pork Yaki-Gyoza (6pc),
+    # confirmed via UberEats/Yelp. Confirmed single location,
+    # confirmed open.
+    "YOI RAMEN & TEA": 700,
+    # East Village omakase counter (41 Avenue B); Spicy Scallop Roll
+    # (a la carte), confirmed via Postmates/UberEats. Reservation-only
+    # via Resy but not a private club. Confirmed single location,
+    # confirmed open.
+    "YOKOX OMAKASE": 800,
+    # Lower East Side restaurant (90 Clinton Street); Crunchy Pickled
+    # Cucumber starter, confirmed via its Toast menu. Confirmed single
+    # location, confirmed open.
+    "YONGCHUAN": 1400,
+    # Koreatown-area Korean BBQ (8 West 36th Street); an extra banchan
+    # side order, confirmed via a menu aggregator/PriceListo. Confirmed
+    # single location, confirmed open.
+    "YOON HAEUNDAE GALBI": 300,
+    # Upper East Side pizzeria (434 East 72nd Street); regular cheese
+    # slice, confirmed via Slice/Yelp. Confirmed single location,
+    # confirmed open.
+    "YORK AVE PIZZA": 350,
+    # Upper East Side cafe (404 East 69th Street, co-located with the
+    # separately-run Yia Yia at the same address, not a duplicate);
+    # butter croissant, confirmed via its Toast menu. Confirmed single
+    # location, confirmed open.
+    "YORK COFFEE AND CREPERIE": 400,
+    # Soho Korean spot (46 Grand Street); Beef Bulgogi Yubu (a la
+    # carte), confirmed via DoorDash/UberEats. Confirmed single
+    # location, confirmed open.
+    "YUBU SOHO": 400,
+    # Midtown West food-court stall (42 West 38th Street); Chicken
+    # with Scallions, confirmed via a delivery-platform menu. Confirmed
+    # single location, confirmed open.
+    "YUE DIAN XUAN": 1400,
+    # Two-table Chinatown bakery (137 East Broadway); baked pork bun,
+    # confirmed via a menu aggregator. Confirmed single location,
+    # confirmed open.
+    "YUE LAI BAKERY": 150,
+    # East Village Japanese restaurant (1557 2nd Avenue); Oshitashi
+    # (boiled spinach appetizer), confirmed via MenuPages/Tripadvisor.
+    # Confirmed single location, confirmed open.
+    "YUKA": 395,
+    # Upper West Side sushi restaurant (165 West 72nd Street, operates
+    # on-site as "Sushi Yuki"); avocado roll, confirmed via a menu
+    # aggregator. Confirmed single location, confirmed open.
+    "YUKI JAPANESE RESTAURANT": 600,
+    # Lower East Side sushi counter (37 Allen Street, now combined
+    # on-site with "O Ramen & Dim Sum"); taro buns, confirmed via a
+    # menu aggregator. Confirmed single location, confirmed open.
+    "YUKI SUSHI": 495,
+    # Vanderbilt Market stall, Midtown (230 Park Avenue); Set of 2
+    # Combo Yubu, confirmed via Yelp/UberEats. Confirmed single
+    # location, confirmed open.
+    "YUM YUBU": 1099,
+    # Hell's Kitchen Vietnamese restaurant (662 9th Avenue); Original
+    # Spring Rolls, confirmed via a menu aggregator. Confirmed single
+    # location, confirmed open.
+    "YUM YUM TOO": 700,
+    # Hell's Kitchen Italian spot (695 9th Avenue); Fettuccine Alfredo,
+    # confirmed via UberEats/DoorDash. Confirmed single location,
+    # confirmed open.
+    "YUMMY CHEESE PASTA": 990,
+    # Upper East Side Chinese restaurant (1557 Lexington Avenue);
+    # Mixed Chinese Vegetable (lunch), confirmed via a menu aggregator.
+    # Confirmed single location, confirmed open.
+    "YUMMY CITY": 500,
+    # Chelsea sushi-burrito spot (267 West 17th Street, also
+    # on-site-branded "Maru 2"); seaweed salad, confirmed via
+    # Yelp/checkle. Confirmed single location, confirmed open.
+    "YUMMY STICK": 400,
+    # Chinatown seafood restaurant (47 East Broadway); taro cake,
+    # confirmed via a TikTok food-review post citing menu prices,
+    # cross-checked against a Tripadvisor listing -- a weaker source
+    # than a direct menu, kept because corroborated. Confirmed single
+    # location, confirmed open.
+    "YUNG SUN SEAFOOD RESTAURANT": 70,
+    # Upper East Side cafe (1350 Madison Avenue); a mini sandwich
+    # (roast chicken/flounder/tuna), confirmed via Tripadvisor/allmenus.
+    # Confirmed single location, confirmed open.
+    "YURA": 525,
+    # Tribeca French bistro (385 Greenwich Street); pomme frites,
+    # confirmed via the restaurant's own site. Confirmed single
+    # location, confirmed open.
+    "YVES": 1000,
+    # Chelsea pizzeria (803 8th Avenue, operates on-site as "Z Grill
+    # Pizzeria"); Greek salad, confirmed via Slice/Yelp. Confirmed
+    # single location, confirmed open.
+    "Z-GRILL SALAD PIZZA": 1095,
+    # Upper West Side Middle Eastern restaurant (963 Amsterdam
+    # Avenue); baba ghanoush, confirmed via ezCater/Slice. Confirmed
+    # single location, confirmed open.
+    "ZAAD": 500,
+    # Lower East Side luncheonette (500 Grand Street); hamburger,
+    # confirmed via a menu aggregator. Confirmed single location,
+    # confirmed open.
+    "ZAFI'S LUNCHEONETTE": 425,
+    # Hell's Kitchen Mediterranean spot (580 9th Avenue); lamb gyro
+    # wrap, confirmed via DoorDash/the restaurant's own site. Confirmed
+    # single location, confirmed open.
+    "ZARA EXPRESS": 1275,
 }
 
 

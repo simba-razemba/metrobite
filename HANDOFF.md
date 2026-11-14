@@ -3056,9 +3056,32 @@ unverified surface:
    AI_LOG.md's batch-141 entry. DB-verified totals after this batch:
    2,156 independent businesses (2,431 priced spots; 3,262 total
    hand-checked spots including chains). 46 pytest still green.
-   **Left for batch 142:** no carryovers -- derive a fresh slice from
-   the DB row right after "Yara," continuing to filter by
+   **Batch 142 covered "Yard House #8389" through "Zara Express,"
+   pricing 35 of 64 candidates.** Context had been cleared between
+   sessions; the task was reconstructed cold from this file's and
+   AI_LOG.md's own carryover notes rather than from conversation
+   memory. Two shared-address pairs confirmed as genuinely separate
+   co-located businesses, same pattern as Wolf Forest/Yao (batch 141):
+   Yia Yia and York Coffee and Creperie both sit at 404 East 69th
+   Street. One weak-source price kept because corroborated: Yung Sun
+   Seafood Restaurant's $0.70 taro cake came from a TikTok food-review
+   post citing the menu, cross-checked against a Tripadvisor listing.
+   Several chain clusters confirmed and skipped, including two
+   same-brand near-spelling pairs (Yunnan Rice Noodle/Yunnan Rice
+   Noodle House; Yono Sushi/Yono Sushi by BondSt) and one restaurant
+   group membership (Yoko-Cho, part of the multi-location Suki Desu
+   group). Full detail in AI_LOG.md's batch-142 entry. DB-verified
+   totals after this batch: 2,191 independent businesses (2,466 priced
+   spots; 3,297 total hand-checked spots including chains). 46 pytest
+   still green.
+   **Left for batch 143:** no carryovers -- derive a fresh slice from
+   the DB row right after "Zara Express," continuing to filter by
    `price_source != 'hand_checked'` and whole-table `count(*) = 1`.
+   This batch's range already reached into the Z's, so the next
+   candidate query may return fewer than 64 names if the alphabet
+   runs out -- at that point this slow pass needs a new strategy
+   (e.g. re-scanning skipped/ambiguous names) rather than a fresh
+   alphabetical tail.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
