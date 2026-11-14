@@ -7206,6 +7206,129 @@ PRICES: dict[str, int] = {
     # on a real, confirmed single business rather than a
     # wrong-business risk) -- used the lowest sourced figure.
     "THE KING COLE BAR": 2500,
+    # Upper West Side whiskey bar (998 Amsterdam Avenue); confirmed
+    # single location. Devilled Eggs, the cheapest confirmed menu
+    # item. (Carryover from batch 125 -- that batch's research fork
+    # dropped this name from its report entirely without researching
+    # it; caught and priced this batch.)
+    "THE HAMILTON": 700,
+    # Hell's Kitchen beer/convenience spot near Port Authority (625
+    # 8th Avenue); confirmed single location. Hot Dog, the cheapest
+    # confirmed menu item.
+    "THE LAND OF BEER": 299,
+    # Restaurant inside Penn Station (1 Penn Plaza); confirmed single
+    # location. Roasted Squash Hummus, the cheapest confirmed menu
+    # item.
+    "THE LANDING": 1500,
+    # Historic Hell's Kitchen tavern (626 11th Avenue); confirmed
+    # single location. Soup du Jour, the cheapest confirmed menu item.
+    "THE LANDMARK TAVERN": 1150,
+    # East Village restaurant (231 2nd Avenue); confirmed single
+    # location. Crispy Shrimp, the cheapest confirmed menu item.
+    "THE LAURELS": 1600,
+    # West Village Swiss restaurant (630 Hudson Street); confirmed
+    # single location. Raclette / La Salade Fribourgeoise (tied), the
+    # cheapest confirmed full dish -- smaller a la carte cheese/
+    # charcuterie pieces excluded as add-ons, not full dishes.
+    "THE LAVAUX": 1800,
+    # Lower East Side coffee shop (72 East 1st Street); confirmed
+    # single location. Plain croissant, the cheapest confirmed menu
+    # item.
+    "THE LAZY LLAMA COFFEE BAR": 400,
+    # Upper West Side Italian restaurant (1 West 67th Street);
+    # confirmed single location. Arance & Noci antipasto, the
+    # cheapest confirmed full dish (a $10 potato side excluded as an
+    # add-on, not a dish).
+    "THE LEOPARD AT DES ARTISTES": 2600,
+    # Upper East Side restaurant/bar (1634 Lexington Avenue);
+    # confirmed single location. Empanada, the cheapest confirmed
+    # menu item.
+    "THE LEXINGTON SOCIAL": 450,
+    # Lower East Side ice cream shop (150 East Broadway); confirmed
+    # single location. Ice Cream Sandwich, the cheapest confirmed
+    # menu item.
+    "THE LITTLE ONE": 675,
+    # West Village restaurant (90 Bedford Street); confirmed single
+    # location (a separately DOHMH-registered "THE LITTLE OWL / CHEF'S
+    # ROOM" at the same address is a private event space, not public
+    # dining -- skipped). French Toast, the cheapest confirmed menu
+    # item.
+    "THE LITTLE OWL": 1600,
+    # SoHo French bistro (199 Prince Street); confirmed single
+    # location. French Onion Soup, the cheapest confirmed menu item.
+    "THE LITTLE PRINCE": 1700,
+    # South Street Seaport bakery (252 Front Street); confirmed
+    # single location. Croissant, the cheapest confirmed menu item.
+    "THE LITTLE SHOP": 350,
+    # West Village taco counter (246 West 4th Street); confirmed
+    # single location. Al Pastor Taco, the cheapest confirmed menu
+    # item.
+    "THE LITTLE TACO HOUSE": 500,
+    # Hotel bar/garden (518 West 27th Street); confirmed single
+    # location. Mezze item, the cheapest confirmed menu item.
+    "THE LOBBY BAR & GARDEN / CREATURES ROOFTOP / MUSIC FOR A WHILE": 1200,
+    # Murray Hill bar (58 East 34th Street); confirmed single
+    # location. Homemade Curry Chips, the cheapest confirmed menu
+    # item.
+    "THE LONG HALL": 1100,
+    # Midtown Irish bar (120 West 44th Street); confirmed single
+    # location. Sticky Tofu, the cheapest confirmed menu item.
+    "THE LONG ROOM": 1400,
+    # Nolita cafe/bar (398 Broome Street); confirmed single location.
+    # Ham & Cheese Croissant, the cheapest confirmed menu item.
+    "THE LOST DRAFT": 750,
+    # Upper East Side hotel (28 East 63rd Street); confirmed single
+    # location. Price sourced from Majorelle, the hotel's in-house
+    # public restaurant (same address) -- the DOHMH row is registered
+    # under the hotel's own name, not the restaurant's branded name,
+    # same convention as The Mark Restaurant/The Mark Hotel and The
+    # Manner/The Otter below. Salade Majorelle, the cheapest confirmed
+    # menu item.
+    "THE LOWELL": 3600,
+    # Walk-up halal/breakfast cart inside Paley Park (3 East 53rd
+    # Street); confirmed via its own owner-profile coverage to be
+    # unrelated to other similarly-named "Lunch Box" delis elsewhere
+    # in the city. Bagel Breakfast Sandwich, the cheapest confirmed
+    # menu item.
+    "THE LUNCH BOX": 350,
+    # Lower East Side / Chinatown coffee shop (113 Madison Street);
+    # confirmed single location. Drip Coffee / Babychino (tied), the
+    # cheapest confirmed menu item.
+    "THE MANDARIN": 400,
+    # SoHo hotel (58 Thompson Street); confirmed single location.
+    # Price sourced from The Otter, the hotel's in-house public
+    # restaurant (same address) -- in-room-dining-only items excluded
+    # as guest-only, not public. Extra Thick Rolled Oatmeal, the
+    # cheapest confirmed menu item.
+    "THE MANNER": 1600,
+    # Upper East Side hotel restaurant inside The Mark Hotel (25 East
+    # 77th Street); confirmed single location. Buttermilk Pancakes,
+    # the cheapest confirmed menu item.
+    "THE MARK RESTAURANT": 2500,
+    # Hell's Kitchen restaurant (628 10th Avenue); confirmed single
+    # location. Deviled Eggs, the cheapest confirmed menu item.
+    "THE MARSHAL": 1275,
+    # West Village restaurant (99 Bank Street); confirmed single
+    # location. Olive, Sweet Pepper and Oregano Focaccia, the
+    # cheapest confirmed menu item.
+    "THE MARY LANE": 700,
+    # Lower East Side bar (269 East Houston Street); confirmed single
+    # location. Mix Pickles, the cheapest confirmed menu item.
+    "THE MAYFLY": 500,
+    # Resolved from an initially-ambiguous name (several Manhattan
+    # "Lions"/"Lion" venues exist) by matching the DOHMH row's address
+    # (132 1st Avenue) to The Lions Bar & Grill, an East Village
+    # corner bar; confirmed single location. Mortadella Sandwich --
+    # sourced prices ranged $12-18 across listings (judged time-drift
+    # on a real, confirmed single business, same as The King Cole
+    # Bar above) -- used the lowest sourced figure.
+    "THE LIONS": 1200,
+    # Resolved from an initially-ambiguous name (at least two
+    # Manhattan restaurants share "Mansion") by matching the DOHMH
+    # row's address (1634 York Avenue) to Mansion Diner, an Upper
+    # East Side diner since 1945; confirmed single location. Organic
+    # Rustic Sourdough Toast, the cheapest confirmed menu item.
+    "THE MANSION": 350,
 }
 
 

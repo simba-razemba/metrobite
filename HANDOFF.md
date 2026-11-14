@@ -2409,11 +2409,38 @@ unverified surface:
    price sourced for any of them). DB-verified totals after this
    batch: 1,724 independent businesses (1,999 priced spots; 2,830
    total hand-checked spots including chains).
-   **Left for batch 126:** The Hamilton (dropped by the fork, never
-   researched), the 5 WebSearch-exhaustion carryovers (The Kunjip, The
-   Land of Beer, The Landing, The Landmark Tavern, The Langham), plus
-   a fresh slice from the DB row right after "The Langham" once those
-   are cleared.
+   **Batch 126 resolved every batch-125 carryover and the full fresh
+   slice in one pass** -- all 6 carryovers (The Hamilton, The Kunjip,
+   The Land of Beer, The Landing, The Landmark Tavern, The Langham)
+   plus "The Last Resort" through "The Mayfly" (39 more candidates, 2
+   pre-filtered as already `count(*) > 1`: The Little Beet, The Malt
+   House). This session's shared WebSearch budget held up for the
+   whole run -- no exhaustion wall this time. Priced 27 of the 45
+   researched. One address-mismatch catch beyond the fork's own
+   flagging: The Lobster Club (fork-sourced 98 E 53rd Street per Major
+   Food Group's own site vs. the DB row's 99 E 52nd Street, a
+   different block) -- excluded, same Mira/Morgan Cafe/Fulton caution,
+   despite the fork reporting it as cleanly priced with no concern.
+   Two hotel-restaurant naming calls consistent with existing
+   convention: The Lowell priced from its in-house restaurant
+   Majorelle's menu (same address, different DOHMH-registered name,
+   same pattern as The Mark Restaurant/The Mark Hotel), and newly The
+   Manner from its in-house restaurant The Otter. Three "ambiguous
+   name" skips the fork reported were instead resolved by matching the
+   DB row's address to one of the fork's own candidates: The Library
+   (confirmed drinks-only once disambiguated -- still skipped, now for
+   a confirmed reason), The Mansion (priced, $3.50 toast, matched to
+   the 1945 diner not the unrelated Italian restaurant), The Lions
+   (priced, $12.00 mortadella sandwich, matched to The Lions Bar &
+   Grill). Two more ambiguous names chased down to genuine skips: The
+   Living Room (Faena Hotel restaurant, but only a bundled tasting-menu
+   price found, no single-item price -- no-estimate rule), The Maze
+   (confirmed a members-only alcohol-free club, not public dining).
+   DB-verified totals after this batch: 1,751 independent businesses
+   (2,026 priced spots; 2,857 total hand-checked spots including
+   chains).
+   **Left for batch 127:** no carryovers -- derive a fresh slice from
+   the DB row right after "The Mayfly."
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
