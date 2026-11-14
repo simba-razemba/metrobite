@@ -7098,6 +7098,114 @@ PRICES: dict[str, int] = {
     # confirmed single location. Bavarian Pretzel Bites, the cheapest
     # confirmed menu item.
     "THE HALF PINT / ERNIE'S BAR": 1400,
+    # West Village bar (121 West 10th Street; Slowly Shirley is the
+    # same building's basement bar, not a second location); confirmed
+    # single location. Mac & Cheese Bites, the cheapest confirmed
+    # menu item.
+    "THE HAPPIEST HOUR": 1000,
+    # Flatiron steakhouse (287 Park Ave South / 109 E 22nd Street --
+    # the same corner building, UK/international locations don't
+    # disqualify under the Manhattan-only-scope convention); confirmed
+    # sole USA location. Triple-cooked Beef Fat Fries, the cheapest
+    # confirmed menu item.
+    "THE HAWKSMOOR": 800,
+    # East Village bar (99 1st Avenue); confirmed single location.
+    # Boneless Wings, the cheapest confirmed menu item.
+    "THE HEADLESS WIDOW": 1600,
+    # Washington Heights bar (2867 Broadway); confirmed single
+    # location. Heights Bowl / Kale Caesar Salad, the cheapest
+    # confirmed menu item.
+    "THE HEIGHTS BAR & GRILL": 1200,
+    # Lower East Side rooftop bar (145 Bowery, Moxy LES, TAO Group);
+    # confirmed single location. Bar snack trio, the cheapest
+    # confirmed menu item.
+    "THE HIGHLIGHT ROOM": 1400,
+    # Washington Heights bar (3604 Broadway); confirmed single
+    # location. Deviled Eggs (regular menu price), the cheapest
+    # confirmed menu item.
+    "THE HONEY WELL": 1000,
+    # Upper West Side bar (422 Amsterdam Avenue); confirmed single
+    # location. House-Made Potato Chips, the cheapest confirmed menu
+    # item.
+    "THE HOPTIMIST": 600,
+    # Upper East Side restaurant (951 2nd Avenue); confirmed single
+    # location. Sweet Potato Fries, the cheapest confirmed menu item.
+    "THE HORNY RAM": 1000,
+    # Morningside Heights bakery/cafe (1030 Amsterdam Avenue); a true
+    # NYC institution, confirmed single location, no other branch.
+    # Plain croissant, the cheapest confirmed menu item.
+    "THE HUNGARIAN PASTRY SHOP": 242,
+    # East Village bar (341 East 9th Street); confirmed single
+    # location. ("The Immigrant Tap Room" is the same physical
+    # business at the identical address -- one bar with a split
+    # beer-side/wine-side, two separate DOHMH registrations -- priced
+    # once here, not duplicated.) Greek olives, the cheapest confirmed
+    # menu item.
+    "THE IMMIGRANT WINE BAR": 600,
+    # Midtown restaurant (147 West 40th Street); confirmed single
+    # location. Cheddar pull-apart brioche (late-night menu), the
+    # cheapest confirmed menu item.
+    "THE INDEPENDENT": 1200,
+    # Lincoln Square cafe (61 West 62nd Street); confirmed single
+    # location, a genuinely different business from "The Independent"
+    # above despite the near-identical name. Avocado Toast / Yogurt &
+    # Granola, the cheapest confirmed menu item.
+    "THE INDEPENDENT CAFÉ": 900,
+    # Washington Heights restaurant (3508 Broadway); confirmed single
+    # location. Chick Inn Wings bites (3pc), the cheapest confirmed
+    # menu item.
+    "THE INN BY FUMO": 600,
+    # Inwood restaurant (600 West 218th Street); confirmed single
+    # location. Truffle Fries, the cheapest confirmed menu item.
+    "THE INWOOD FARM": 1150,
+    # Financial District bar (17 John Street); confirmed single
+    # location. Curry Fries, the cheapest confirmed menu item.
+    "THE IRISH AMERICAN": 1200,
+    # Flatiron restaurant (38 West 26th Street); confirmed single
+    # location. Chef's select oyster (each), the cheapest confirmed
+    # menu item.
+    "THE IVORY PEACOCK": 400,
+    # West Village coffee shop/bakery (31 Carmine Street); confirmed
+    # single location. Plain croissant, the cheapest confirmed menu
+    # item.
+    "THE IVY COFFEE & BAKERY": 375,
+    # East Village restaurant (326 East 6th Street); confirmed single
+    # location. Edamame / Addictive Cucumber, the cheapest confirmed
+    # menu item.
+    "THE IZAKAYA": 700,
+    # Upper East Side bar (311 East 60th Street); confirmed single
+    # location. Black Truffle Popcorn, the cheapest confirmed menu
+    # item.
+    "THE JEFFREY": 500,
+    # Hell's Kitchen restaurant (856 10th Avenue; confirmed unrelated
+    # to the Miss Korea / JIN-SUN-MEE floor cluster from an earlier
+    # batch despite the matching single-word name); confirmed single
+    # location. Vegetable Egg Fried Rice with Egg, the cheapest
+    # confirmed menu item.
+    "THE JIN": 1200,
+    # Hell's Kitchen coffee shop (515 West 47th Street); confirmed
+    # single location. Toasted bagel with salted butter, the cheapest
+    # confirmed menu item.
+    "THE JOLLY GOAT COFFEE BAR": 500,
+    # Midtown restaurant (315 West 39th Street); confirmed single
+    # location. Wild Mushroom and Ricotta Flatbread / Truffle
+    # Parmesan Fries, the cheapest confirmed menu item.
+    "THE JOYCE PUBLIC HOUSE": 1200,
+    # Midtown East restaurant (329 Lexington Avenue; a same-named bar
+    # in Roscoe, NY is a different, unrelated upstate town); confirmed
+    # single Manhattan location. Chicken wings, the cheapest confirmed
+    # menu item.
+    "THE JUNCTION": 950,
+    # Midtown restaurant (53 West 36th Street); confirmed single
+    # location. French Onion Soup Au Gratin, the cheapest confirmed
+    # menu item.
+    "THE KEG ROOM": 700,
+    # Midtown hotel bar inside the St. Regis New York (2 East 55th
+    # Street); confirmed single location. King Cole Burger -- sources
+    # ranged $25-36 across different menu snapshots (judged time-drift
+    # on a real, confirmed single business rather than a
+    # wrong-business risk) -- used the lowest sourced figure.
+    "THE KING COLE BAR": 2500,
 }
 
 

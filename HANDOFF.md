@@ -2386,10 +2386,34 @@ unverified surface:
    Francis Kite Club, The Gaf West, The Garrett). DB-verified totals
    after this batch: 1,699 independent businesses (1,974 priced
    spots; 2,805 total hand-checked spots including chains).
-   **Left for batch 125:** no pre-built candidate list -- continue
-   alphabetically from the DB row right after "The Half Pint / Ernie's
-   Bar," deriving a fresh slice from the DB the way every prior batch
-   has.
+   **Batch 125** covered "The Hamilton" through "The Langham" (43
+   candidates, 2 more pre-filtered as already `count(*) > 1`: The
+   Hummus & Pita Co., The Kati Roll Company). Priced 25 of 43 before
+   the shared WebSearch budget ran out again (same recurring wall as
+   batches 61-65/73/117/119/122). The fork also silently dropped "The
+   Hamilton" from its report entirely -- not priced, not skipped, not
+   flagged as a carryover, just absent -- caught by counting names
+   against the original list, the same omission pattern as Terminal
+   5/The Boardroom in batch 121. One real hidden-chain pair confirmed
+   via ownership research despite each independently reading
+   `count(*) = 1`: The Handfulled Noodle / The Handpulled Noodle (same
+   3-location chain under two DOHMH spellings). One duplicate-
+   registration skip: The Immigrant Tap Room (same business/address
+   as the priced The Immigrant Wine Bar). One same-corner-building
+   address call, kept: The Hawksmoor (109 E 22nd St sourced vs. 287
+   Park Ave South in the DB -- same corner). One address-mismatch
+   skip: The Irish Exit (sourced address on a different street
+   entirely). Two left genuinely unresolved rather than guessed: The
+   Hub (DB address doesn't match the only source found) and The
+   Jaguar (plausible address match among several candidates, but no
+   price sourced for any of them). DB-verified totals after this
+   batch: 1,724 independent businesses (1,999 priced spots; 2,830
+   total hand-checked spots including chains).
+   **Left for batch 126:** The Hamilton (dropped by the fork, never
+   researched), the 5 WebSearch-exhaustion carryovers (The Kunjip, The
+   Land of Beer, The Landing, The Landmark Tavern, The Langham), plus
+   a fresh slice from the DB row right after "The Langham" once those
+   are cleared.
    The full batch-by-batch research narrative —
    including the strategy shifts (alphabetical scan -> targeting
    well-known names -> a budget-first strategy from batch 47 -> an
