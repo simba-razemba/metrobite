@@ -234,8 +234,9 @@ problem for prices via a trigger instead — see Key decisions.
 
 ### Web pages (`web/src/app/*`)
 
-- `/` — stock Next.js starter page, never replaced with real content.
-  Low priority but worth a look before final submission/demo.
+- `/` — real MetroBite landing page (hero + CTA to `/search`/`/signup`,
+  a 3-step "how it works," a 3-feature summary), replacing the old
+  stock Next.js starter page.
 - `/login`, `/signup` — Supabase email/password auth, profile row
   created on signup.
 - `/search` — plain-English box → AI-parsed filters (reviewable) or
@@ -418,9 +419,11 @@ Stop-Process -Id <pid> -Force
    as the only symptom. Also redirect stderr away from the output
    file when regenerating (`supabase gen types typescript --local 2>/dev/null > file.ts`)
    or CLI log lines get mixed into the TypeScript.
-6. **The `/` homepage is still the stock Next.js starter page.**
-   Never replaced with real MetroBite content. Fine for dev, not fine
-   to demo or submit as-is.
+6. ~~The `/` homepage is still the stock Next.js starter page.~~ —
+   **resolved**, see AI_LOG.md. A static server component, no new
+   client state or API calls; `tsc`/`eslint` clean, verified live in
+   a browser (hero, how-it-works, features, header nav links all
+   render; CTA buttons route to `/search`/`/signup`).
 7. **Everything is local-only.** No real Supabase project, no Vercel
    or Render deployment yet, despite being in the proposal's tech
    stack. All testing so far (including the live browser QA pass in
@@ -3120,7 +3123,8 @@ unverified surface:
    non-Manhattan businesses found in batches 1-56/58/59) and every
    skip/no-price reason researchers hit along the way — lives entirely
    in `AI_LOG.md` now (one dated entry per batch), not duplicated here.
-5. Replace the stock `/` homepage with real MetroBite content.
+5. ~~Replace the stock `/` homepage with real MetroBite content.~~ —
+   done, see AI_LOG.md.
 6. Usability test with ~10 classmates per the proposal's success
    criteria; track pass/fail against all 5 stated criteria (speed,
    search accuracy ≥45/50, zero invented meal-plan places, report in

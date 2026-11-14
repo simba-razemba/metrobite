@@ -1,69 +1,91 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const FEATURES = [
+  {
+    title: "Search by station + budget",
+    body: "Type what you're after in plain English — \"vegan lunch under $10 near Union Square\" — and MetroBite proposes filters for you to review before anything runs, then ranks real nearby spots by distance, price, and health grade.",
+  },
+  {
+    title: "A weekly budget meal plan",
+    body: "Give it a station and a budget for each day of the week and it drafts a plan from real spots in the database — never an invented restaurant, never a place that isn't actually open near that stop.",
+  },
+  {
+    title: "Built by students, for students",
+    body: "Save favorites, flag a spot that's closed or wrong, and submit a price you actually paid — every submission helps fill in the roughly 10,000 Manhattan spots that don't have hand-checked pricing yet.",
+  },
+];
+
+const STEPS = [
+  { label: "1. Pick a station", body: "Tell us where you are, or where you're headed." },
+  { label: "2. Set a budget", body: "Per meal, or for the whole week." },
+  { label: "3. Eat for less", body: "Get ranked, real, walkable options — no guesswork." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="flex flex-1 flex-col">
+      <section className="border-b border-gray-200 px-4 py-16 sm:py-24">
+        <div className="mx-auto flex max-w-3xl flex-col items-start gap-6">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            Cheap, good food near your subway stop.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="max-w-xl text-lg text-gray-600">
+            MetroBite helps Manhattan students find a real meal they can afford, right by
+            the station they&rsquo;re already standing at — no more wandering, no more
+            guessing what&rsquo;s nearby and what it costs.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/search"
+              className="rounded bg-black px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-800"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Find food near a station
+            </Link>
+            <Link
+              href="/signup"
+              className="rounded border border-gray-300 px-5 py-2.5 text-sm font-medium hover:bg-gray-50"
             >
-              Learning
-            </a>{" "}
-            center.
+              Create a free account
+            </Link>
+          </div>
+          <p className="text-sm text-gray-500">
+            No account needed to search — sign up to save favorites, plan your week, and
+            report price changes.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="border-b border-gray-200 px-4 py-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-8 text-sm font-semibold uppercase tracking-wide text-gray-500">
+            How it works
+          </h2>
+          <ol className="grid gap-6 sm:grid-cols-3">
+            {STEPS.map((step) => (
+              <li key={step.label} className="rounded border border-gray-200 p-4">
+                <p className="font-medium">{step.label}</p>
+                <p className="mt-1 text-sm text-gray-600">{step.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="px-4 py-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-8 text-sm font-semibold uppercase tracking-wide text-gray-500">
+            What&rsquo;s in the app
+          </h2>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {FEATURES.map((feature) => (
+              <div key={feature.title} className="flex flex-col gap-2">
+                <h3 className="font-medium">{feature.title}</h3>
+                <p className="text-sm text-gray-600">{feature.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

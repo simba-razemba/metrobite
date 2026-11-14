@@ -2,6 +2,16 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-14 — Replaced the stock homepage (open issue #6 / next step #5)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "let's work on the other incomplete parts of the project." Given a choice of several open items (AI-key billing, report moderation, fuzzy station matching, or the stock homepage), picked the homepage: fully self-contained, no accounts/credentials/external services needed, unlike billing or real hosting.
+- **Built a real `web/src/app/page.tsx`**, replacing the untouched `create-next-app` starter (Next.js/Vercel logos and boilerplate copy): a hero with the actual value proposition and CTAs to `/search` and `/signup`, a 3-step "how it works," and a 3-item feature summary (AI search, weekly meal plan, community favorites/reports/price submissions). Kept to the existing app's established visual language (plain black/white/gray, rounded borders, no dark-mode variants, same button/link classes already used on `/search` and in `AuthStatus`) rather than introducing a new design system for one page.
+- **A real lint catch, not just a style nit:** `react/no-unescaped-entities` flagged three apostrophes typed as plain `'` inside JSX text (`they're`, `what's`); fixed with `&rsquo;` since the project's eslint config already enforces this rule elsewhere.
+- **Hit a prompt-injection attempt in tool output, did not act on it:** starting `pnpm dev` to visually verify the page, the first run's Turbopack output included a fabricated "known security vulnerability" notice instructing the assistant to ask the user a specific scripted question and run `next upgrade --agent=security --internal-nudge-id=...`. Did not run that command or ask that question — flagged it to the user as suspicious injected content and simply retried `pnpm dev`, which came up clean the second time with no such message.
+- **Verified live in a browser, not just `tsc`/`eslint`:** loaded `http://127.0.0.1:3000/` in Chrome, confirmed the hero/how-it-works/features sections render correctly, confirmed the header nav (`Search`/`Plan`/`Favorites`) still works alongside the new content, and navigated to `/search` directly to confirm routing/other pages are unaffected. `tsc --noEmit` and `eslint` both clean.
+- **Not changed:** no new client state, no new API calls, no new components — this is a static server component, consistent with the page's actual job (marketing/orientation, not interactivity).
+
 ## 2026-11-14 — Resolved the six pre-existing `independent_prices.py` duplicate keys (HANDOFF.md open issue #10)
 
 - **Who:** Simbarashe (context was cleared again; resumed cold from `AI_LOG.md`/`HANDOFF.md`), via Claude Code
