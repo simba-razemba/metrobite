@@ -20,7 +20,9 @@ SYSTEM_PROMPT = (
     "student using MetroBite. For each day you are given a fixed list of "
     "real candidate restaurants near that day's subway station, already "
     "filtered to the student's budget. Pick exactly one candidate per day "
-    "by its id. Prefer variety -- avoid repeating the same restaurant on "
+    "by its id. For the day_of_week field, echo back the exact day_of_week "
+    "integer given for that day -- it is not the day's position in this "
+    "list. Prefer variety -- avoid repeating the same restaurant on "
     "multiple days when other good options exist. Give a one-sentence "
     "reason for each pick (e.g. mentioning price, cuisine, or variety). "
     "You may only choose ids from the candidate list you were given for "
@@ -38,7 +40,15 @@ class MealPlanPicks(BaseModel):
     picks: list[MealPlanPick]
 
 
+WEEKDAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
 def _format_candidates_prompt(days_with_candidates: list[DayCandidates]) -> str:
+    # "Day {day_of_week}" alone is ambiguous: the model can read a bare "Day 1"
+    # as "the first (only) day in this list" rather than the literal 0=Monday
+    # index, and silently echo back 0 -- confirmed live, day_of_week=1 only,
+    # only when it's the sole day in the prompt. Naming the weekday removes the
+    # ambiguity instead of relying on validation to catch the wrong echo.
     day_blocks = []
     for day in days_with_candidates:
         budget = (
@@ -54,8 +64,8 @@ def _format_candidates_prompt(days_with_candidates: list[DayCandidates]) -> str:
                 f"  - id={c['id']} name={c['name']!r} cuisine={c['cuisine']!r} price={price_str}"
             )
         day_blocks.append(
-            f"Day {day.day_of_week} ({day.meal_label}) near {day.station['name']!r}, "
-            f"budget {budget}:\n" + "\n".join(spot_lines)
+            f"day_of_week={day.day_of_week} ({WEEKDAY_NAMES[day.day_of_week]}, {day.meal_label}) "
+            f"near {day.station['name']!r}, budget {budget}:\n" + "\n".join(spot_lines)
         )
     return "\n\n".join(day_blocks)
 

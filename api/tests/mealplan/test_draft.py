@@ -83,5 +83,5 @@ def test_only_sends_days_with_candidates_to_the_model() -> None:
 
     _, kwargs = mock_client.messages.parse.call_args
     prompt = kwargs["messages"][0]["content"]
-    assert "Day 0" in prompt
-    assert "Day 1" not in prompt
+    assert "day_of_week=0" in prompt
+    assert "day_of_week=1" not in prompt

@@ -389,12 +389,34 @@ Stop-Process -Id <pid> -Force
    single-location independents, via the `count(*) = 1` query pattern
    documented in next-step #4. That slow pass is ongoing, not
    exhaustive — plenty of true independents remain unpriced.
-2. **`ANTHROPIC_API_KEY` is set but unusable** (workspace has no
-   credits — see Environment setup above). Add billing, then
-   smoke-test `/search/parse` and `/meal-plan/draft` live and update
-   `AI_LOG.md` with what worked / what needed prompt fixes. This is
-   the single biggest untested surface in the app — the AI paths have
-   only ever been exercised through their fallback logic.
+2. ~~`ANTHROPIC_API_KEY` is set but unusable~~ — **resolved 2026-11-17**,
+   see AI_LOG.md. Created a proper workspace-scoped `sk-ant-svc-...` key
+   with billing on that workspace (the old `sk-ant-usr-...` key was
+   org-level, not workspace-scoped). Live-tested both AI endpoints for
+   real: `/search/parse` worked correctly first try; `/meal-plan/draft`
+   surfaced and fixed a real prompt bug (see below). **New gotcha found:**
+   `api/main.py` never actually loads `.env` itself (no `python-dotenv`
+   call despite it being a dependency) — `ANTHROPIC_API_KEY` and the other
+   vars must be exported into the shell before `uvicorn` starts
+   (`set -a && source .env && set +a`) or the app silently behaves as if
+   unconfigured, same symptom as a bad key. Worth fixing properly (load
+   `.env` in `main.py`) so the documented `uv run uvicorn app.main:app
+   --reload` command works on its own.
+   **Real bug found and fixed via this live test:** `_format_candidates_prompt`
+   in `api/app/mealplan/draft.py` labeled days as bare `"Day {day_of_week}"`;
+   for a single-day request with `day_of_week=1` (Tuesday), the model
+   reliably misread "Day 1" as "the first/only day in the list" and echoed
+   back `day_of_week=0` — confirmed wrong 4/4 times, every other day value
+   and every multi-day case was correct. The existing cross-day validation
+   caught the mismatch and fell back to the top-ranked candidate exactly as
+   designed (no wrong day was ever surfaced to a student), but the
+   underlying prompt ambiguity was real. Fixed by naming the weekday
+   explicitly (`day_of_week=1 (Tuesday, Lunch)`) and telling the model
+   explicitly to echo the literal integer, not infer it from list position
+   — re-verified 4/4 correct after the fix, confirmed end-to-end through
+   the real HTTP endpoint (`source: "ai"`, not `"fallback_top_ranked"`).
+   One existing unit test asserting the old `"Day 0"` string format was
+   updated to match. 46 pytest still green.
 3. **Community-reports UI is built (flag from `/search` and
    `/favorites`), but moderation is not.** `community_reports` still
    has no `update` RLS policy by design — a report can be filed but
@@ -455,13 +477,17 @@ Stop-Process -Id <pid> -Force
 
 ## Next steps (weeks 10-12: polish, testing, docs, report)
 
-Roughly in priority order, but AI-key billing (#2) is cheap to fix
-and should probably happen early since it's the single biggest
-unverified surface:
+Roughly in priority order:
 
-1. Add billing to the workspace behind the `ANTHROPIC_API_KEY` in
+1. ~~Add billing to the workspace behind the `ANTHROPIC_API_KEY` in
    `api/.env`, then live-test `/search/parse` and `/meal-plan/draft`
-   for real. Update `AI_LOG.md`.
+   for real.~~ — done 2026-11-17, see AI_LOG.md and Open issue #2. A
+   real prompt bug in `/meal-plan/draft` was found and fixed as a
+   direct result (single-day `day_of_week=1` requests). **New
+   lower-priority item from this session:** `api/.env` isn't
+   auto-loaded by the app (`main.py` has no `python-dotenv` call) —
+   fix that so the documented run command works without manually
+   exporting env vars first.
 2. ~~Build community reports~~ — done this session (`ReportButton`,
    see Current state and Open issue #3). **Still open:** the
    moderation side (resolving a report, deciding if/when it flips a
