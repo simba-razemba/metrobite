@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-17 — Added fuzzy station-name matching (open issue #4)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "push this commit and move on to the next item (station-name fuzzy matching)."
+- **Root cause, corrected from the issue's own prior wording:** `find_station` (`api/app/search/query.py`) only ever did a substring `ILIKE` match, so "Union Square" never matches the MTA's real "14 St-Union Sq". The issue text claimed the AI search parser "resolves real names" to bridge this for `/search` — checked `api/app/search/filters.py`'s prompt and that's not what it does; it extracts `station_query` verbatim from what the student typed. So `/search/results` had the exact same gap as `/plan`'s manual inputs, not just the latter as originally scoped.
+- **Fix:** added `pg_trgm` (new migration `20261117000000_station_fuzzy_match.sql`, a GIN trigram index on `subway_stations.name`) and made `find_station` fall back to `similarity()`-ranked trigram matching when substring matching finds nothing. Threshold picked empirically by querying real station names against both real free-text queries and nonsense ones directly in psql: 0.25 looked safe until a query merely containing the generic word "Station" scored exactly 0.25 against "34 St-Penn Station" with no real relation to it (caught by an existing test, `test_unknown_station_produces_an_error_not_a_crash`); 0.3 keeps every real fuzzy case checked (all >= 0.33) while excluding that false positive.
+- **Schema change meant a full local reset** (per the known "Applying a new migration locally" gotcha in Open issues): `supabase db reset`, then reseeded in the documented order (`app.seed.run`, `app.seed.hand_checked_prices`, `app.seed.independent_prices`) — one transient network error fetching the DOHMH dataset mid-run, fixed by just retrying `app.seed.run`.
+- **Live-verified end-to-end against the real reseeded DB, not just unit tests:** ran the actual API process and hit real HTTP endpoints — `GET /search/results?station_query=Union Square` now 200s with real ranked results (previously 404'd), `POST /meal-plan/draft` with `station_query: "Astor Place"` correctly resolves to the real "Astor Pl" station, and the old literal-substring case (`"Union Sq"`) still works unchanged.
+- Added `api/tests/search/test_query.py::test_find_station_fuzzy_matches_names_with_no_substring_overlap` (parametrized: Union Square, Columbus Circle, Herald Square, Astor Place). 62 pytest green with `DATABASE_URL` set (40 passed/22 skipped without it, same as before — the new tests are DB-integration ones following the existing skip convention).
+- **Still open:** the threshold is a manually-picked constant, not tuned against a real corpus of student queries; a borderline real case like "86th Street" (similarity ~0.29) now falls just under the 0.3 cutoff and won't fuzzy-match "86 St" — not covered by a test, worth revisiting if it comes up in usability testing.
+
 ## 2026-11-17 — Built community-report moderation (open issue #3 / next step #2)
 
 - **Who:** Simbarashe, via Claude Code

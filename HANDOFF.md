@@ -133,21 +133,22 @@ Repo: `C:\Users\simba\repos\metrobite`, pushed to
 
 ## Current state (all pushed to `master`, all green)
 
-### Schema (`supabase/migrations/20261012000000_init.sql`)
+### Schema (`supabase/migrations/`)
 
 Tables: `profiles`, `subway_stations`, `food_spots`,
 `spot_station_distances`, `favorites`, `community_reports`,
 `meal_plans`, `meal_plan_entries`, `price_submissions`. Full RLS on
 every table — reference data (`subway_stations`, `food_spots`,
 `spot_station_distances`) is public-read; everything else is
-own-row-only via `auth.uid()`. **Still relevant for the next
-moderation feature:** `community_reports` currently has
-`select`/`insert` policies for the reporter only — **no `update`
-policy exists**, so a report's `status` (`open`/`resolved`/`rejected`)
-can't be changed by anyone through client RLS as the schema stands;
-moderation would need the service role (bypasses RLS) or a new
-policy. `price_submissions` deliberately works around the equivalent
-problem for prices via a trigger instead — see Key decisions.
+own-row-only via `auth.uid()`. `community_reports` still only has
+`select`/`insert` policies for the reporter — **no `update`
+policy** — by design; resolving a report goes through the API's
+direct `DATABASE_URL` connection (bypasses RLS) instead, gated by
+`ADMIN_TOKEN` (see Open issue #3 and the API endpoints list below).
+`price_submissions` works around the equivalent problem for prices
+via a trigger instead — see Key decisions. `pg_trgm` is enabled
+(`20261117000000_station_fuzzy_match.sql`) for fuzzy station-name
+matching — see Open issue #4.
 
 ### Data (local Supabase, seeded, Manhattan-only)
 
@@ -258,7 +259,7 @@ problem for prices via a trigger instead — see Key decisions.
 
 ### Tests
 
-58 pytest (`api/tests/`, incl. `seed/`, `search/`, `mealplan/`,
+62 pytest (`api/tests/`, incl. `seed/`, `search/`, `mealplan/`,
 `moderation/` (`api/app/moderation/reports.py`, DB-integration tests),
 `test_moderation_auth.py` (the `ADMIN_TOKEN` gate, DB stubbed via
 `dependency_overrides`), and a top-level `test_price_submissions.py`
@@ -439,12 +440,19 @@ Stop-Process -Id <pid> -Force
    `spot_status` explicitly when resolving. See `api/app/moderation/reports.py`
    and the API endpoints list below. No admin UI yet — moderation is
    done via direct API calls.
-4. **Station-name matching is literal substring (`ILIKE`)**, not
-   fuzzy — "Union Square" doesn't match the MTA's actual
-   "14 St-Union Sq". The AI search parser is meant to bridge this for
-   free-text search (it resolves real names), but the `/plan` page's
-   manual day-by-day station inputs have no such help and will
-   confuse a student who doesn't know the MTA's exact station naming.
+4. ~~Station-name matching is literal substring (`ILIKE`), not
+   fuzzy~~ — **resolved 2026-11-17**, see AI_LOG.md. Correction to this
+   issue's own prior wording: the AI search parser extracts
+   `station_query` verbatim from what the student typed (e.g. "Union
+   Square") — it does *not* resolve real MTA names itself, so
+   `/search/results` had exactly the same gap as `/plan`'s manual
+   inputs, not just the latter. `find_station` (`api/app/search/query.py`)
+   now falls back to `pg_trgm` trigram similarity (migration
+   `20261117000000_station_fuzzy_match.sql`) when substring matching
+   finds nothing, with a threshold (0.3) picked by checking real
+   queries against real station names and against nonsense queries.
+   Live-verified through both `/search/results` and `/meal-plan/draft`
+   against the real DB, not just unit tests.
 5. **`web/src/lib/supabase/database.types.ts` needs manual patching
    after codegen.** `supabase gen types typescript --local` omits
    `__InternalSupabase: { PostgrestVersion }` from the generated

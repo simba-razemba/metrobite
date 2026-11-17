@@ -10,9 +10,26 @@ from app.search.scoring import rank_spots
 
 MAX_RESULTS = 25
 
+# Below this pg_trgm similarity, a fuzzy match is more likely noise than
+# signal -- picked from manually checking real station names against both
+# real queries ("Union Square" -> "14 St-Union Sq" scores ~0.42) and
+# nonsense ones. 0.25 looked safe until a query that merely contains the
+# generic word "Station" scored exactly 0.25 against "34 St-Penn
+# Station" with no real relation to it; 0.3 keeps every real fuzzy case
+# found so far (all >= 0.33) while excluding that one.
+FUZZY_MATCH_THRESHOLD = 0.3
+
 
 def find_station(conn: psycopg.Connection, station_query: str) -> dict | None:
-    """Best-effort match of free text to a subway station by name."""
+    """Best-effort match of free text to a subway station by name.
+
+    Tries an exact substring match first (handles a query that's already
+    using the MTA's own naming, e.g. "Union Sq" or "34 St-Penn Station").
+    Falls back to trigram similarity when that finds nothing -- the MTA's
+    real names often don't literally contain what a student naturally
+    types ("Union Square" has no substring match against "14 St-Union
+    Sq"), but share enough letter-sequences for similarity() to find it.
+    """
     with conn.cursor() as cur:
         cur.execute(
             """
@@ -25,6 +42,20 @@ def find_station(conn: psycopg.Connection, station_query: str) -> dict | None:
             {"pattern": f"%{station_query}%"},
         )
         row = cur.fetchone()
+
+        if row is None:
+            cur.execute(
+                """
+                select id, name, latitude, longitude, similarity(name, %(query)s) as sim
+                from public.subway_stations
+                where similarity(name, %(query)s) >= %(threshold)s
+                order by sim desc
+                limit 1
+                """,
+                {"query": station_query, "threshold": FUZZY_MATCH_THRESHOLD},
+            )
+            row = cur.fetchone()
+
         if row is None:
             return None
         return {"id": str(row[0]), "name": row[1], "latitude": row[2], "longitude": row[3]}

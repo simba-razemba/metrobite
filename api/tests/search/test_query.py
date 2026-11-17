@@ -47,6 +47,26 @@ def test_find_station_returns_none_for_nonsense_query(conn: psycopg.Connection) 
     assert search_query.find_station(conn, "Not A Real Station Name Xyz") is None
 
 
+@pytest.mark.parametrize(
+    ("query", "expected_substring"),
+    [
+        ("Union Square", "Union Sq"),
+        ("Columbus Circle", "Columbus Circle"),
+        ("Herald Square", "Herald Sq"),
+        ("Astor Place", "Astor Pl"),
+    ],
+)
+def test_find_station_fuzzy_matches_names_with_no_substring_overlap(
+    conn: psycopg.Connection, query: str, expected_substring: str
+) -> None:
+    # These don't contain the real MTA name as a substring (e.g. "Union
+    # Square" has no "Union Square" substring in "14 St-Union Sq") -- the
+    # bug this covers (HANDOFF.md open issue #4).
+    station = search_query.find_station(conn, query)
+    assert station is not None
+    assert expected_substring in station["name"]
+
+
 def test_search_near_station_returns_ranked_results_with_full_fields(
     conn: psycopg.Connection,
 ) -> None:
