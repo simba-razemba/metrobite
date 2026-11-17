@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { cuisineEmoji } from "@/components/SpotCard";
 import { createClient } from "@/lib/supabase/client";
 import {
   fetchMealPlanDraft,
@@ -166,127 +167,164 @@ export default function PlanPage() {
   }
 
   if (authState === "signed_out") {
-    return (
-      <main className="mx-auto max-w-2xl px-4 py-12">
-        <p className="text-sm text-gray-600">
-          <Link href="/login" className="underline">
-            Sign in
-          </Link>{" "}
-          to build a weekly meal plan.
-        </p>
-      </main>
-    );
+    return <SignInPrompt message="to build a weekly meal plan." />;
   }
 
+  const plannedDays = stations.filter((s) => s.trim()).length;
+
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="mb-2 text-2xl font-semibold">Your weekly lunch plan</h1>
-      <p className="mb-6 text-sm text-gray-600">
-        Enter the subway station you&apos;ll be near for lunch on each day you want a plan for.
-        Leave a day blank to skip it.
-      </p>
-
-      <div className="flex flex-col gap-3 rounded border border-gray-200 p-4">
-        {DAY_LABELS.map((label, day_of_week) => (
-          <label key={day_of_week} className="flex items-center gap-3 text-sm">
-            <span className="w-24 shrink-0">{label}</span>
-            <input
-              type="text"
-              autoComplete="off"
-              placeholder="e.g. 14 St-Union Sq"
-              value={stations[day_of_week]}
-              onChange={(e) => {
-                const next = [...stations];
-                next[day_of_week] = e.target.value;
-                setStations(next);
-              }}
-              className="flex-1 rounded border border-gray-300 px-3 py-1.5"
-            />
-          </label>
-        ))}
-
-        <label className="flex items-center gap-3 text-sm">
-          <span className="w-24 shrink-0">Weekly budget</span>
-          <input
-            type="number"
-            min="0"
-            step="1"
-            placeholder="dollars"
-            value={weeklyBudgetDollars}
-            onChange={(e) => setWeeklyBudgetDollars(e.target.value)}
-            className="flex-1 rounded border border-gray-300 px-3 py-1.5"
-          />
-        </label>
-
-        <label className="flex items-center gap-3 text-sm">
-          <span className="w-24 shrink-0">Dietary tags</span>
-          <input
-            type="text"
-            placeholder="comma-separated, optional"
-            value={dietaryTagsText}
-            onChange={(e) => setDietaryTagsText(e.target.value)}
-            className="flex-1 rounded border border-gray-300 px-3 py-1.5"
-          />
-        </label>
-
-        <button
-          type="button"
-          onClick={handleDraft}
-          disabled={loading}
-          className="mt-1 self-start rounded bg-black px-4 py-2 text-sm text-white disabled:opacity-50"
-        >
-          {loading ? "Drafting..." : "Draft my plan"}
-        </button>
+    <main className="mx-auto max-w-4xl px-4 py-10">
+      <div className="mb-8 flex flex-col gap-2">
+        <h1 className="text-3xl font-bold tracking-tight text-stone-900">Your weekly lunch plan</h1>
+        <p className="text-stone-600">
+          Enter the subway station you&apos;ll be near for lunch on each day you want a plan for.
+          Leave a day blank to skip it.
+        </p>
       </div>
 
-      {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+      <div className="card flex flex-col gap-6 p-6">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {DAY_LABELS.map((label, day_of_week) => (
+            <label
+              key={day_of_week}
+              className="flex items-center gap-3 rounded-xl border border-stone-200 bg-stone-50/60 p-2 pl-3 text-sm transition focus-within:border-brand-500 focus-within:bg-white"
+            >
+              <span aria-hidden="true" className="w-10 shrink-0 font-semibold text-stone-500">{label.slice(0, 3)}</span>
+              <input
+                aria-label={`${label} station`}
+                type="text"
+                autoComplete="off"
+                placeholder="e.g. 14 St-Union Sq"
+                value={stations[day_of_week]}
+                onChange={(e) => {
+                  const next = [...stations];
+                  next[day_of_week] = e.target.value;
+                  setStations(next);
+                }}
+                className="min-w-0 flex-1 bg-transparent px-1 py-1.5 outline-none placeholder:text-stone-400"
+              />
+            </label>
+          ))}
+        </div>
+
+        <div className="grid gap-5 border-t border-stone-200 pt-6 sm:grid-cols-2">
+          <label className="field-label">
+            Weekly budget
+            <div className="relative">
+              <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-stone-400">
+                $
+              </span>
+              <input
+                type="number"
+                min="0"
+                step="1"
+                placeholder="dollars"
+                value={weeklyBudgetDollars}
+                onChange={(e) => setWeeklyBudgetDollars(e.target.value)}
+                className="input pl-7"
+              />
+            </div>
+          </label>
+          <label className="field-label">
+            Dietary tags
+            <input
+              type="text"
+              placeholder="comma-separated, optional"
+              value={dietaryTagsText}
+              onChange={(e) => setDietaryTagsText(e.target.value)}
+              className="input"
+            />
+          </label>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" onClick={handleDraft} disabled={loading} className="btn-primary">
+            {loading ? "Drafting..." : "Draft my plan"}
+          </button>
+          <span className="text-sm text-stone-500">
+            {plannedDays === 0
+              ? "No days filled in yet"
+              : `${plannedDays} ${plannedDays === 1 ? "day" : "days"} to plan`}
+          </span>
+        </div>
+      </div>
+
+      {error && (
+        <p className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {error}
+        </p>
+      )}
 
       {draft && (
-        <div className="mt-6">
-          <p className="mb-3 text-sm text-gray-600">
-            Review your plan -- remove any day you don&apos;t want, then save.
-          </p>
+        <section className="mt-10">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-bold tracking-tight text-stone-900">Your draft</h2>
+              <p className="text-sm text-stone-600">
+                Review your plan &mdash; remove any day you don&apos;t want, then save.
+              </p>
+            </div>
+            <PlanTotal entries={draft.entries} removedDays={removedDays} />
+          </div>
           <ul className="flex flex-col gap-3">
             {draft.entries.map((entry: MealPlanEntry) => {
               const removed = removedDays.has(entry.day_of_week);
+              const price = entry.spot.typical_meal_price_cents;
               return (
                 <li
                   key={entry.day_of_week}
-                  className={`rounded border border-gray-200 p-3 ${removed ? "opacity-40" : ""}`}
+                  className={`card flex gap-4 p-4 transition ${removed ? "opacity-40" : ""}`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-medium">
+                  <div className="flex w-14 shrink-0 flex-col items-center gap-1">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-stone-400">
+                      {DAY_LABELS[entry.day_of_week].slice(0, 3)}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-2xl"
+                    >
+                      {cuisineEmoji(entry.spot.cuisine)}
+                    </span>
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="font-semibold text-stone-900">
                         {DAY_LABELS[entry.day_of_week]}: {entry.spot.name}
                       </p>
-                      <p className="text-sm text-gray-600">{entry.reason}</p>
-                      <p className="text-xs text-gray-400">
-                        Near {entry.station.name}
-                        {entry.spot.address ? ` — ${entry.spot.address}` : ""}
-                      </p>
-                      {entry.source === "fallback_top_ranked" && (
-                        <p className="mt-1 text-xs text-amber-600">
-                          AI assistant unavailable -- picked the top-ranked spot instead.
-                        </p>
+                      {price != null && (
+                        <span className="shrink-0 rounded-lg bg-stone-100 px-2 py-0.5 text-sm font-semibold text-stone-800">
+                          ~${(price / 100).toFixed(2)}
+                        </span>
                       )}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => toggleRemoved(entry.day_of_week)}
-                      className="shrink-0 rounded border border-gray-300 px-2 py-1 text-xs hover:bg-gray-50"
-                    >
-                      {removed ? "Undo" : "Remove"}
-                    </button>
+                    <p className="text-sm text-stone-600">{entry.reason}</p>
+                    <p className="truncate text-xs text-stone-400">
+                      🚇 Near {entry.station.name}
+                      {entry.spot.address ? ` — ${entry.spot.address}` : ""}
+                    </p>
+                    {entry.source === "fallback_top_ranked" && (
+                      <p className="mt-1 text-xs text-amber-700">
+                        AI assistant unavailable -- picked the top-ranked spot instead.
+                      </p>
+                    )}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleRemoved(entry.day_of_week)}
+                    className="btn-chip self-start"
+                  >
+                    {removed ? "Undo" : "Remove"}
+                  </button>
                 </li>
               );
             })}
             {draft.unresolved.map((u) => (
               <li
                 key={u.day_of_week}
-                className="rounded border border-dashed border-gray-300 p-3 text-sm text-gray-500"
+                className="rounded-2xl border border-dashed border-stone-300 p-4 text-sm text-stone-500"
               >
-                {DAY_LABELS[u.day_of_week]}: {u.error}
+                <span className="font-semibold text-stone-700">{DAY_LABELS[u.day_of_week]}:</span>{" "}
+                {u.error}
               </li>
             ))}
           </ul>
@@ -295,7 +333,7 @@ export default function PlanPage() {
             type="button"
             onClick={handleSave}
             disabled={saveState === "saving" || draft.entries.length === 0}
-            className="mt-4 rounded bg-black px-4 py-2 text-sm text-white disabled:opacity-50"
+            className="btn-primary mt-6"
           >
             {saveState === "saving"
               ? "Saving..."
@@ -303,8 +341,48 @@ export default function PlanPage() {
                 ? "Saved!"
                 : "Save plan"}
           </button>
-        </div>
+        </section>
       )}
+    </main>
+  );
+}
+
+function PlanTotal({
+  entries,
+  removedDays,
+}: {
+  entries: MealPlanEntry[];
+  removedDays: Set<number>;
+}) {
+  const kept = entries.filter((e) => !removedDays.has(e.day_of_week));
+  const priced = kept.filter((e) => e.spot.typical_meal_price_cents != null);
+  if (priced.length === 0) return null;
+  const totalCents = priced.reduce((sum, e) => sum + (e.spot.typical_meal_price_cents ?? 0), 0);
+  return (
+    <p className="rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-700">
+      Estimated total{" "}
+      <span className="font-bold">~${(totalCents / 100).toFixed(2)}</span>
+      {priced.length < kept.length && (
+        <span className="text-brand-600"> ({kept.length - priced.length} unpriced)</span>
+      )}
+    </p>
+  );
+}
+
+function SignInPrompt({ message }: { message: string }) {
+  return (
+    <main className="mx-auto max-w-md px-4 py-20">
+      <div className="card flex flex-col items-center gap-3 p-8 text-center">
+        <span className="text-4xl" aria-hidden="true">
+          🗓️
+        </span>
+        <p className="text-sm text-stone-600">
+          <Link href="/login" className="font-semibold text-brand-600 underline underline-offset-2">
+            Sign in
+          </Link>{" "}
+          {message}
+        </p>
+      </div>
     </main>
   );
 }

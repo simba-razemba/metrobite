@@ -44,11 +44,11 @@ export function AuthStatus() {
 
   if (email) {
     return (
-      <div className="flex items-center gap-3 text-sm">
-        <span className="text-gray-600">{email}</span>
+      <div className="flex items-center gap-2 text-sm">
+        <span className="hidden max-w-[12rem] truncate text-stone-500 md:inline">{email}</span>
         <button
           onClick={handleSignOut}
-          className="rounded border border-gray-300 px-3 py-1 hover:bg-gray-50"
+          className="rounded-lg border border-stone-300 px-3 py-1.5 font-medium text-stone-700 transition hover:bg-stone-50"
         >
           Sign out
         </button>
@@ -57,13 +57,16 @@ export function AuthStatus() {
   }
 
   return (
-    <div className="flex items-center gap-3 text-sm">
-      <Link href="/login" className="hover:underline">
+    <div className="flex items-center gap-1 text-sm">
+      <Link
+        href="/login"
+        className="rounded-lg px-3 py-1.5 font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900"
+      >
         Sign in
       </Link>
       <Link
         href="/signup"
-        className="rounded bg-black px-3 py-1 text-white hover:bg-gray-800"
+        className="rounded-lg bg-brand-600 px-3 py-1.5 font-semibold text-white transition hover:bg-brand-700"
       >
         Sign up
       </Link>

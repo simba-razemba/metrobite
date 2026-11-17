@@ -32,10 +32,8 @@ export function ReportButton({ spotId, userId }: Props) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!userId) {
-      setLoading(false);
-      return;
-    }
+    // Signed out: the button doesn't render, so there's no status to load.
+    if (!userId) return;
     let cancelled = false;
     (async () => {
       try {
@@ -87,7 +85,7 @@ export function ReportButton({ spotId, userId }: Props) {
 
   if (reported) {
     return (
-      <span className="shrink-0 rounded border border-gray-200 px-2 py-1 text-xs text-gray-400">
+      <span className="btn-chip text-stone-400">
         ⚑ Reported
       </span>
     );
@@ -99,7 +97,7 @@ export function ReportButton({ spotId, userId }: Props) {
         type="button"
         onClick={() => setOpen(true)}
         disabled={loading}
-        className="shrink-0 rounded border border-gray-300 px-2 py-1 text-xs hover:bg-gray-50 disabled:opacity-50"
+        className="btn-chip"
       >
         ⚑ Report
       </button>
@@ -107,13 +105,12 @@ export function ReportButton({ spotId, userId }: Props) {
   }
 
   return (
-    <div className="flex w-48 flex-col gap-2 rounded border border-gray-300 p-2 text-xs">
+    <div className="popover-form">
       <label className="flex flex-col gap-1">
         Issue
         <select
           value={issue}
           onChange={(e) => setIssue(e.target.value as Issue)}
-          className="rounded border border-gray-300 px-1 py-1"
         >
           {Object.entries(ISSUE_LABELS).map(([value, label]) => (
             <option key={value} value={value}>
@@ -128,7 +125,6 @@ export function ReportButton({ spotId, userId }: Props) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={2}
-          className="rounded border border-gray-300 px-1 py-1"
         />
       </label>
       {error && <p className="text-red-600">{error}</p>}
@@ -136,7 +132,7 @@ export function ReportButton({ spotId, userId }: Props) {
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="rounded border border-gray-300 px-2 py-1"
+          className="flex-1 rounded-lg border border-stone-300 px-2 py-1.5 font-medium hover:bg-stone-50"
         >
           Cancel
         </button>
@@ -144,7 +140,7 @@ export function ReportButton({ spotId, userId }: Props) {
           type="button"
           onClick={submit}
           disabled={submitting}
-          className="rounded bg-black px-2 py-1 text-white disabled:opacity-50"
+          className="flex-1 rounded-lg bg-brand-600 px-2 py-1.5 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
         >
           {submitting ? "Sending..." : "Submit"}
         </button>
