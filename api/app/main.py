@@ -2,13 +2,14 @@ import os
 
 import anthropic
 import psycopg
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.mealplan.assemble import assemble_entries
 from app.mealplan.candidates import build_day_candidates
 from app.mealplan.draft import draft_meal_plan
+from app.moderation import reports as moderation_reports
 from app.search import query as search_query
 from app.search.filters import SearchFilters, parse_query
 
@@ -128,3 +129,71 @@ def draft_meal_plan_route(
 
     entries, unresolved = assemble_entries(day_candidates, picks)
     return MealPlanDraftResponse(entries=entries, unresolved=unresolved)
+
+
+def require_admin(x_admin_token: str = Header(...)) -> None:
+    """Gate for moderation endpoints -- no mod role exists in the DB yet,
+    so a single shared admin token (set as ADMIN_TOKEN in api/.env) is the
+    whole access control story. Fine for one-instructor course-project
+    moderation; would need real per-moderator auth beyond that.
+    """
+    admin_token = os.environ.get("ADMIN_TOKEN")
+    if not admin_token:
+        raise HTTPException(status_code=500, detail="ADMIN_TOKEN is not configured")
+    if x_admin_token != admin_token:
+        raise HTTPException(status_code=403, detail="Invalid admin token")
+
+
+class ReportResponse(BaseModel):
+    id: str
+    spot_id: str
+    spot_name: str
+    spot_status: str
+    reporter_id: str
+    issue: str
+    description: str | None
+    status: str
+    created_at: str
+
+
+@app.get(
+    "/moderation/reports",
+    response_model=list[ReportResponse],
+    dependencies=[Depends(require_admin)],
+)
+def list_moderation_reports(
+    status: str = "open",
+    conn: psycopg.Connection = Depends(get_db_connection),
+) -> list[dict]:
+    return moderation_reports.list_reports(conn, status=status)
+
+
+class ResolveReportRequest(BaseModel):
+    resolution: str = Field(description="'resolved' or 'rejected'")
+    spot_status: str | None = Field(
+        default=None, description="Optional: 'active', 'closed', or 'flagged'"
+    )
+
+
+@app.post(
+    "/moderation/reports/{report_id}/resolve",
+    response_model=ReportResponse,
+    dependencies=[Depends(require_admin)],
+)
+def resolve_moderation_report(
+    report_id: str,
+    request: ResolveReportRequest,
+    conn: psycopg.Connection = Depends(get_db_connection),
+) -> dict:
+    try:
+        updated = moderation_reports.resolve_report(
+            conn,
+            report_id,
+            resolution=request.resolution,
+            spot_status=request.spot_status,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if updated is None:
+        raise HTTPException(status_code=404, detail=f"No report with id '{report_id}'")
+    return updated

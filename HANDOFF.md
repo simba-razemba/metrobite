@@ -231,6 +231,12 @@ problem for prices via a trigger instead — see Key decisions.
 - `POST /meal-plan/draft` — `days[]` (day_of_week/meal_label/station_query)
   + optional `weekly_budget_cents`/`dietary_tags` → `entries[]` +
   `unresolved[]`. Never requires auth, never saves.
+- `GET /moderation/reports` (optional `status`, default `open`) and
+  `POST /moderation/reports/{id}/resolve` (`resolution`: resolved/rejected,
+  optional `spot_status`: active/closed/flagged) — community-report
+  moderation, see `api/app/moderation/reports.py`. Requires an
+  `X-Admin-Token` header matching `ADMIN_TOKEN` in `api/.env`; 403 if
+  wrong, 500 if `ADMIN_TOKEN` isn't configured.
 
 ### Web pages (`web/src/app/*`)
 
@@ -252,12 +258,14 @@ problem for prices via a trigger instead — see Key decisions.
 
 ### Tests
 
-44 pytest (`api/tests/`, incl. `seed/`, `search/`, `mealplan/`, and a
-new top-level `test_price_submissions.py` testing the
-`price_submissions` trigger directly at the SQL level — there's no
-Python module wrapping it, students submit straight from the browser).
-Tests needing a live DB are skipped automatically if `DATABASE_URL`
-isn't set. 13 Playwright (`web/e2e/`), all passing against the real
+58 pytest (`api/tests/`, incl. `seed/`, `search/`, `mealplan/`,
+`moderation/` (`api/app/moderation/reports.py`, DB-integration tests),
+`test_moderation_auth.py` (the `ADMIN_TOKEN` gate, DB stubbed via
+`dependency_overrides`), and a top-level `test_price_submissions.py`
+testing the `price_submissions` trigger directly at the SQL level —
+there's no Python module wrapping it, students submit straight from
+the browser). Tests needing a live DB are skipped automatically if
+`DATABASE_URL` isn't set. 13 Playwright (`web/e2e/`), all passing against the real
 local stack (not mocks) — `auth`, `homepage`, `plan`, `search`,
 `favorites`, `reports`, `price-submissions`, `supabase` (RLS-boundary
 check with the anon client).
@@ -297,6 +305,7 @@ ANTHROPIC_API_KEY=...
 SUPABASE_URL=http://127.0.0.1:54321
 SUPABASE_SERVICE_ROLE_KEY=...   # from `supabase status`
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+ADMIN_TOKEN=...   # any string for local dev; gates /moderation/* (see Open issue #3)
 ```
 
 **Dev/test convention, re-confirmed this session:** the whole test
@@ -417,14 +426,19 @@ Stop-Process -Id <pid> -Force
    the real HTTP endpoint (`source: "ai"`, not `"fallback_top_ranked"`).
    One existing unit test asserting the old `"Day 0"` string format was
    updated to match. 46 pytest still green.
-3. **Community-reports UI is built (flag from `/search` and
-   `/favorites`), but moderation is not.** `community_reports` still
-   has no `update` RLS policy by design — a report can be filed but
-   never resolved through the client. Decide the moderation story
-   (service-role tooling? a mod role? reporter can self-resolve?) and
-   build it, including whether a `closed` report should flip
-   `food_spots.status` to `closed`/`flagged` automatically or only
-   after a human reviews it.
+3. ~~Community-reports UI is built (flag from `/search` and
+   `/favorites`), but moderation is not.~~ — **resolved 2026-11-17**,
+   see AI_LOG.md. `community_reports` still has no client-side `update`
+   RLS policy by design (a report is filed but never resolved through
+   the client); moderation goes through two new API endpoints instead,
+   using the API's existing `DATABASE_URL` connection (already bypasses
+   RLS, same as seeding) and gated by a shared `ADMIN_TOKEN` header —
+   deliberately not a DB mod role or reporter self-resolve, since this
+   is a one-instructor course project. A report never flips
+   `food_spots.status` automatically; a moderator must pass
+   `spot_status` explicitly when resolving. See `api/app/moderation/reports.py`
+   and the API endpoints list below. No admin UI yet — moderation is
+   done via direct API calls.
 4. **Station-name matching is literal substring (`ILIKE`)**, not
    fuzzy — "Union Square" doesn't match the MTA's actual
    "14 St-Union Sq". The AI search parser is meant to bridge this for
@@ -488,10 +502,10 @@ Roughly in priority order:
    auto-loaded by the app (`main.py` has no `python-dotenv` call) —
    fix that so the documented run command works without manually
    exporting env vars first.
-2. ~~Build community reports~~ — done this session (`ReportButton`,
-   see Current state and Open issue #3). **Still open:** the
-   moderation side (resolving a report, deciding if/when it flips a
-   spot's status) — Muziwandile's area per the proposal.
+2. ~~Build community reports~~ — done (`ReportButton`, see Current
+   state and Open issue #3). ~~Moderation side~~ — done 2026-11-17,
+   see AI_LOG.md and Open issue #3 (`GET /moderation/reports`,
+   `POST /moderation/reports/{id}/resolve`, `ADMIN_TOKEN`-gated).
 3. ~~Build a "submit a price" feature — professor-requested
    (2026-10-27 progress-update feedback)~~ — done (2026-11-01):
    `price_submissions` table + `PriceSubmissionButton`, see Key

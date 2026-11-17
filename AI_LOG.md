@@ -2,6 +2,17 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-17 — Built community-report moderation (open issue #3 / next step #2)
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "let's move on to the next" → next priority item per HANDOFF.md: `community_reports` had a working filing UI (`ReportButton`) but no way to resolve a report or flip a spot's status, since the table deliberately has no client-side `update` RLS policy.
+- **Moderation story decided (per the open question in issue #3):** service-role tooling, not a DB-level mod role or reporter self-resolve. The API already connects to Postgres directly via `DATABASE_URL` (bypassing RLS, same as seeding), so moderation is just two new endpoints gated by a single shared `ADMIN_TOKEN` header (`X-Admin-Token`) — appropriate for a one-instructor course project, explicitly not real per-moderator auth. A report's spot-status flip is never automatic: a moderator must pass `spot_status` explicitly when resolving, matching the "only after human review" option from issue #3.
+- **Added:** `api/app/moderation/reports.py` (`list_reports`, `resolve_report`), wired into `api/app/main.py` as `GET /moderation/reports` and `POST /moderation/reports/{id}/resolve`, both behind a `require_admin` dependency. `resolve_report` is idempotent on an already-decided report (returns its current row rather than erroring) and validates `resolution`/`spot_status` against the existing Postgres enums.
+- **Tests:** `api/tests/moderation/test_reports.py` (8 cases against the real local DB — list/resolve, idempotency, invalid-input rejection, spot-status flip vs. not) plus `api/tests/test_moderation_auth.py` (4 cases for the token gate, using `dependency_overrides` to stub the DB dependency so the gate is tested in isolation).
+- **Live-verified end-to-end, not just unit tests:** started the real API against the local Supabase DB, inserted a real report row via SQL, then through actual HTTP calls: no token → 422, wrong token → 403, correct token → listed the report with spot context, resolved it with `spot_status: "closed"` → report dropped out of the open list and `food_spots.status` flipped to `closed` in the DB, re-resolving an unknown id → 404. Cleaned up the test rows afterward.
+- 58 pytest green (DB connected; the new tests are DB-integration ones that skip, not fail, when no local Postgres is reachable, matching the rest of the suite's convention).
+- **Still open:** no admin UI — moderation happens via direct API calls (curl/Postman) for now, which is fine for a course project but worth a thin page later if time allows.
+
 ## 2026-11-17 — Fixed AI-key billing, live-tested both AI endpoints for real (open issue #2 / next step #1)
 
 - **Who:** Simbarashe, via Claude Code
