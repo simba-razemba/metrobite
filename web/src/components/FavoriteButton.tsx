@@ -81,7 +81,7 @@ export function FavoriteButton({ spotId, userId, initialFavorited, onChange }: P
       disabled={loading}
       aria-pressed={favorited}
       aria-label={favorited ? "Remove from favorites" : "Save to favorites"}
-      className="shrink-0 rounded border border-gray-300 px-2 py-1 text-xs hover:bg-gray-50 disabled:opacity-50"
+      className={`btn-chip ${favorited ? "border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100" : ""}`}
     >
       {favorited ? "★ Saved" : "☆ Save"}
     </button>

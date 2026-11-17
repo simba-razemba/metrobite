@@ -65,7 +65,7 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
 
   if (justSubmitted) {
     return (
-      <span className="shrink-0 rounded border border-green-200 px-2 py-1 text-xs text-green-700">
+      <span className="btn-chip border-emerald-200 bg-emerald-50 text-emerald-700">
         ✓ Price added
       </span>
     );
@@ -76,7 +76,7 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="shrink-0 rounded border border-gray-300 px-2 py-1 text-xs hover:bg-gray-50"
+        className="btn-chip"
       >
         💲 Add price
       </button>
@@ -84,7 +84,7 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
   }
 
   return (
-    <div className="flex w-48 flex-col gap-2 rounded border border-gray-300 p-2 text-xs">
+    <div className="popover-form">
       <label className="flex flex-col gap-1">
         What did you pay? (dollars)
         <input
@@ -94,7 +94,6 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
           autoFocus
           value={priceDollars}
           onChange={(e) => setPriceDollars(e.target.value)}
-          className="rounded border border-gray-300 px-1 py-1"
         />
       </label>
       <label className="flex flex-col gap-1">
@@ -104,7 +103,6 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
           value={visitedAt}
           max={today()}
           onChange={(e) => setVisitedAt(e.target.value)}
-          className="rounded border border-gray-300 px-1 py-1"
         />
       </label>
       {error && <p className="text-red-600">{error}</p>}
@@ -112,7 +110,7 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="rounded border border-gray-300 px-2 py-1"
+          className="flex-1 rounded-lg border border-stone-300 px-2 py-1.5 font-medium hover:bg-stone-50"
         >
           Cancel
         </button>
@@ -120,7 +118,7 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
           type="button"
           onClick={submit}
           disabled={submitting}
-          className="rounded bg-black px-2 py-1 text-white disabled:opacity-50"
+          className="flex-1 rounded-lg bg-brand-600 px-2 py-1.5 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
         >
           {submitting ? "Saving..." : "Submit"}
         </button>

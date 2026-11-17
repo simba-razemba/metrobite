@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ReportButton } from "@/components/ReportButton";
 import { PriceSubmissionButton } from "@/components/PriceSubmissionButton";
+import { SpotCard } from "@/components/SpotCard";
 
 type AuthState = "loading" | "signed_out" | "signed_in";
 
@@ -67,65 +68,69 @@ export default function FavoritesPage() {
 
   if (authState === "signed_out") {
     return (
-      <main className="mx-auto max-w-2xl px-4 py-12">
-        <p className="text-sm text-gray-600">
-          <Link href="/login" className="underline">
-            Sign in
-          </Link>{" "}
-          to see your saved spots.
-        </p>
+      <main className="mx-auto max-w-md px-4 py-20">
+        <div className="card flex flex-col items-center gap-3 p-8 text-center">
+          <span className="text-4xl" aria-hidden="true">
+            ⭐
+          </span>
+          <p className="text-sm text-stone-600">
+            <Link href="/login" className="font-semibold text-brand-600 underline underline-offset-2">
+              Sign in
+            </Link>{" "}
+            to see your saved spots.
+          </p>
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-semibold">Your saved spots</h1>
+    <main className="mx-auto max-w-3xl px-4 py-10">
+      <div className="mb-8 flex flex-col gap-2">
+        <h1 className="text-3xl font-bold tracking-tight text-stone-900">Your saved spots</h1>
+        <p className="text-stone-600">The places you keep coming back to.</p>
+      </div>
 
-      {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
+      {error && (
+        <p className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {error}
+        </p>
+      )}
 
       {spots.length === 0 ? (
-        <p className="text-sm text-gray-600">
-          Nothing saved yet.{" "}
-          <Link href="/search" className="underline">
-            Search for food
-          </Link>{" "}
-          and tap &ldquo;Save&rdquo; on a spot to add it here.
-        </p>
+        <div className="card flex flex-col items-center gap-3 p-10 text-center">
+          <span className="text-4xl" aria-hidden="true">
+            🍽️
+          </span>
+          <p className="text-sm text-stone-600">
+            Nothing saved yet.{" "}
+            <Link href="/search" className="font-semibold text-brand-600 underline underline-offset-2">
+              Search for food
+            </Link>{" "}
+            and tap &ldquo;Save&rdquo; on a spot to add it here.
+          </p>
+        </div>
       ) : (
         <ul className="flex flex-col gap-3">
           {spots.map((spot) => (
-            <li
-              key={spot.id}
-              className="flex items-start justify-between gap-3 rounded border border-gray-200 p-3"
-            >
-              <div>
-                <p className="font-medium">{spot.name}</p>
-                <p className="text-sm text-gray-600">
-                  {[
-                    spot.cuisine,
-                    spot.typical_meal_price_cents != null
-                      ? `~$${(spot.typical_meal_price_cents / 100).toFixed(2)}`
-                      : null,
-                    spot.health_grade ? `Grade ${spot.health_grade}` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-                {spot.address && <p className="text-xs text-gray-400">{spot.address}</p>}
-              </div>
-              <div className="flex shrink-0 flex-col items-end gap-2">
-                <FavoriteButton
-                  spotId={spot.id}
-                  userId={userId}
-                  initialFavorited
-                  onChange={(favorited) => {
-                    if (!favorited) handleUnfavorited(spot.id);
-                  }}
-                />
-                <ReportButton spotId={spot.id} userId={userId} />
-                <PriceSubmissionButton spotId={spot.id} userId={userId} />
-              </div>
+            <li key={spot.id}>
+              <SpotCard
+                spot={spot}
+                actions={
+                  <>
+                    <FavoriteButton
+                      spotId={spot.id}
+                      userId={userId}
+                      initialFavorited
+                      onChange={(favorited) => {
+                        if (!favorited) handleUnfavorited(spot.id);
+                      }}
+                    />
+                    <PriceSubmissionButton spotId={spot.id} userId={userId} />
+                    <ReportButton spotId={spot.id} userId={userId} />
+                  </>
+                }
+              />
             </li>
           ))}
         </ul>

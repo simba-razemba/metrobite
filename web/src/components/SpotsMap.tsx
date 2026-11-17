@@ -37,13 +37,13 @@ export function SpotsMap({ station, spots }: Props) {
     });
     mapRef.current = map;
 
-    new Marker({ color: "#2563eb" })
+    new Marker({ color: "#1c1917" })
       .setLngLat([station.longitude, station.latitude])
       .setPopup(new Popup().setText(station.name))
       .addTo(map);
 
     for (const spot of spots) {
-      new Marker({ color: "#16a34a" })
+      new Marker({ color: "#e4572e" })
         .setLngLat([spot.longitude, spot.latitude])
         .setPopup(
           new Popup().setHTML(
@@ -61,7 +61,7 @@ export function SpotsMap({ station, spots }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [station.id, spots]);
 
-  return <div ref={containerRef} className="h-full w-full rounded border border-gray-200" />;
+  return <div ref={containerRef} className="h-full w-full overflow-hidden rounded-2xl border border-stone-200" />;
 }
 
 function escapeHtml(value: string): string {

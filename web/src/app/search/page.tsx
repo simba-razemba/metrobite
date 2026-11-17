@@ -9,6 +9,7 @@ import {
 } from "@/lib/api";
 import { SpotsMap } from "@/components/SpotsMap";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { SpotCard } from "@/components/SpotCard";
 import { ReportButton } from "@/components/ReportButton";
 import { PriceSubmissionButton } from "@/components/PriceSubmissionButton";
 import { createClient } from "@/lib/supabase/client";
@@ -35,12 +36,11 @@ export default function SearchPage() {
       .catch((err) => console.error("SearchPage getUser failed:", err));
   }, []);
 
-  async function handleParse(event: FormEvent) {
-    event.preventDefault();
+  async function runParse(text: string) {
     setError(null);
     setLoading(true);
     try {
-      const parsed = await parseSearchQuery(queryText);
+      const parsed = await parseSearchQuery(text);
       setFilters(parsed);
       setMaxPriceDollars(
         parsed.max_price_cents != null ? String(parsed.max_price_cents / 100) : "",
@@ -54,6 +54,22 @@ export default function SearchPage() {
       setLoading(false);
     }
   }
+
+  function handleParse(event: FormEvent) {
+    event.preventDefault();
+    void runParse(queryText);
+  }
+
+  // The landing page links here as /search?q=..., so pick that query up and run it.
+  useEffect(() => {
+    const initialQuery = new URLSearchParams(window.location.search).get("q")?.trim();
+    if (!initialQuery) return;
+    const timer = setTimeout(() => {
+      setQueryText(initialQuery);
+      void runParse(initialQuery);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   function handleSkipToManualFilters() {
     setError(null);
@@ -89,36 +105,44 @@ export default function SearchPage() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-semibold">What can you eat near your station?</h1>
+    <main className="mx-auto max-w-6xl px-4 py-10">
+      <div className="mb-8 flex flex-col gap-2">
+        <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+          What can you eat near your station?
+        </h1>
+        <p className="text-stone-600">
+          Describe what you want in plain English. You&apos;ll get to check the filters before
+          we search.
+        </p>
+      </div>
 
       {step === "typing" && (
-        <form onSubmit={handleParse} className="flex gap-2">
+        <form
+          onSubmit={handleParse}
+          className="flex max-w-3xl flex-col gap-2 rounded-2xl border border-stone-200 bg-white p-2 shadow-sm sm:flex-row"
+        >
           <input
             type="text"
             required
+            aria-label="What are you looking for?"
             placeholder="vegan lunch under $10 near Union Square"
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
-            className="flex-1 rounded border border-gray-300 px-3 py-2"
+            className="flex-1 rounded-xl px-3 py-2.5 text-base outline-none placeholder:text-stone-400"
           />
-          <button
-            type="submit"
-            disabled={loading}
-            className="rounded bg-black px-4 py-2 text-white disabled:opacity-50"
-          >
+          <button type="submit" disabled={loading} className="btn-primary">
             {loading ? "Thinking..." : "Search"}
           </button>
         </form>
       )}
 
       {step === "typing" && error && (
-        <div className="mt-4 text-sm">
-          <p className="text-red-600">{error}</p>
+        <div className="mt-4 max-w-3xl rounded-xl border border-red-200 bg-red-50 p-4 text-sm">
+          <p className="text-red-700">{error}</p>
           <button
             type="button"
             onClick={handleSkipToManualFilters}
-            className="mt-1 underline text-gray-600 hover:text-black"
+            className="mt-2 font-medium text-stone-700 underline underline-offset-2 hover:text-stone-900"
           >
             Search without the AI assistant instead
           </button>
@@ -126,110 +150,127 @@ export default function SearchPage() {
       )}
 
       {step === "reviewing" && filters && (
-        <form onSubmit={handleSearch} className="flex flex-col gap-4 rounded border border-gray-200 p-4">
-          <p className="text-sm text-gray-600">
+        <form onSubmit={handleSearch} className="card flex max-w-3xl flex-col gap-5 p-6">
+          <p className="text-sm text-stone-600">
             {filtersFromAi ? (
               <>
-                Here&apos;s what we understood from &ldquo;{queryText}&rdquo; &mdash; adjust
-                anything before we search.
+                Here&apos;s what we understood from{" "}
+                <span className="font-medium text-stone-900">&ldquo;{queryText}&rdquo;</span>{" "}
+                &mdash; adjust anything before we search.
               </>
             ) : (
               "Enter a subway station and any filters, then search."
             )}
           </p>
-          <label className="flex flex-col gap-1 text-sm">
+          <label className="field-label">
             Subway station
             <input
               type="text"
               required
               value={filters.station_query ?? ""}
               onChange={(e) => setFilters({ ...filters, station_query: e.target.value })}
-              className="rounded border border-gray-300 px-3 py-2"
+              className="input"
             />
           </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Max price (dollars, optional)
-            <input
-              type="number"
-              min="0"
-              step="0.5"
-              value={maxPriceDollars}
-              onChange={(e) => setMaxPriceDollars(e.target.value)}
-              className="rounded border border-gray-300 px-3 py-2"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Cuisine (optional)
-            <input
-              type="text"
-              value={filters.cuisine ?? ""}
-              onChange={(e) => setFilters({ ...filters, cuisine: e.target.value || null })}
-              className="rounded border border-gray-300 px-3 py-2"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Dietary tags, comma-separated (optional)
-            <input
-              type="text"
-              value={dietaryTagsText}
-              onChange={(e) => setDietaryTagsText(e.target.value)}
-              className="rounded border border-gray-300 px-3 py-2"
-            />
-          </label>
+          <div className="grid gap-5 sm:grid-cols-3">
+            <label className="field-label">
+              Max price (dollars, optional)
+              <input
+                type="number"
+                min="0"
+                step="0.5"
+                value={maxPriceDollars}
+                onChange={(e) => setMaxPriceDollars(e.target.value)}
+                className="input"
+              />
+            </label>
+            <label className="field-label">
+              Cuisine (optional)
+              <input
+                type="text"
+                value={filters.cuisine ?? ""}
+                onChange={(e) => setFilters({ ...filters, cuisine: e.target.value || null })}
+                className="input"
+              />
+            </label>
+            <label className="field-label">
+              Dietary tags, comma-separated (optional)
+              <input
+                type="text"
+                value={dietaryTagsText}
+                onChange={(e) => setDietaryTagsText(e.target.value)}
+                className="input"
+              />
+            </label>
+          </div>
           <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setStep("typing")}
-              className="rounded border border-gray-300 px-4 py-2"
-            >
+            <button type="button" onClick={() => setStep("typing")} className="btn-secondary">
               Back
             </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="rounded bg-black px-4 py-2 text-white disabled:opacity-50"
-            >
+            <button type="submit" disabled={loading} className="btn-primary">
               {loading ? "Searching..." : "Find spots"}
             </button>
           </div>
         </form>
       )}
 
-      {error && step !== "typing" && <p className="mt-4 text-sm text-red-600">{error}</p>}
+      {error && step !== "typing" && (
+        <p className="mt-4 max-w-3xl rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {error}
+        </p>
+      )}
 
       {step === "results" && results && (
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <ol className="flex flex-col gap-3">
-            {results.spots.length === 0 && (
-              <p className="text-sm text-gray-600">
-                No spots matched those filters near {results.station?.name}. Try loosening the
-                price or cuisine.
-              </p>
-            )}
-            {results.spots.map((spot, index) => (
-              <li key={spot.id} className="rounded border border-gray-200 p-3">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-medium">
-                    {index + 1}. {spot.name}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    {spot.cuisine && (
-                      <span className="text-xs text-gray-500">{spot.cuisine}</span>
-                    )}
-                    <FavoriteButton spotId={spot.id} userId={userId} />
-                    <ReportButton spotId={spot.id} userId={userId} />
-                    <PriceSubmissionButton spotId={spot.id} userId={userId} />
-                  </div>
-                </div>
-                <p className="text-sm text-gray-600">{spot.reason}</p>
-                {spot.address && <p className="text-xs text-gray-400">{spot.address}</p>}
-              </li>
-            ))}
-          </ol>
-          <div className="h-[500px]">
-            {results.station && <SpotsMap station={results.station} spots={results.spots} />}
+        <>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-stone-600">
+              <span className="font-semibold text-stone-900">{results.spots.length}</span>{" "}
+              {results.spots.length === 1 ? "spot" : "spots"} near{" "}
+              <span className="font-semibold text-stone-900">{results.station?.name}</span>
+            </p>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => setStep("reviewing")} className="btn-secondary px-4! py-2!">
+                Edit filters
+              </button>
+              <button type="button" onClick={() => setStep("typing")} className="btn-secondary px-4! py-2!">
+                New search
+              </button>
+            </div>
           </div>
-        </div>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+            <div>
+              {results.spots.length === 0 && (
+                <p className="card p-6 text-sm text-stone-600">
+                  No spots matched those filters near {results.station?.name}. Try loosening the
+                  price or cuisine.
+                </p>
+              )}
+              <ol className="flex flex-col gap-3">
+                {results.spots.map((spot, index) => (
+                  <li key={spot.id}>
+                    <SpotCard
+                      spot={spot}
+                      rank={index + 1}
+                      reason={spot.reason}
+                      actions={
+                        userId && (
+                          <>
+                            <FavoriteButton spotId={spot.id} userId={userId} />
+                            <PriceSubmissionButton spotId={spot.id} userId={userId} />
+                            <ReportButton spotId={spot.id} userId={userId} />
+                          </>
+                        )
+                      }
+                    />
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="h-[360px] lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
+              {results.station && <SpotsMap station={results.station} spots={results.spots} />}
+            </div>
+          </div>
+        </>
       )}
     </main>
   );
