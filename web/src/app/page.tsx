@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { CommunityPriceStats } from "@/components/CommunityPriceStats";
 
 const EXAMPLE_QUERIES = [
   "vegan lunch under $10 near Union Square",
@@ -157,6 +158,8 @@ export default function Home() {
           </ol>
         </div>
       </section>
+
+      <CommunityPriceStats />
 
       <section className="border-t border-stone-200 bg-white px-4 py-16">
         <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-3">

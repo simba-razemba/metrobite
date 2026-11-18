@@ -97,6 +97,12 @@ def search_results(
     return SearchResultsResponse(station=station, spots=spots)
 
 
+@app.get("/stats/community")
+def community_stats(conn: psycopg.Connection = Depends(get_db_connection)) -> dict:
+    """How many prices students have shared, and how many spots still need one."""
+    return search_query.community_price_stats(conn)
+
+
 @app.get("/stations/nearest")
 def nearest_station(
     lat: float = Query(ge=-90, le=90),
