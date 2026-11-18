@@ -6,7 +6,17 @@ import { createClient } from "@/lib/supabase/client";
 type Props = {
   spotId: string;
   userId: string | null;
+  /** Draw attention to the button, e.g. when the spot has no price yet. */
+  highlight?: boolean;
+  /** Called with the submitted price so the page can show it straight away. */
+  onSubmitted?: (priceCents: number) => void;
 };
+
+function ordinal(n: number): string {
+  const suffixes = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (suffixes[(v - 20) % 10] || suffixes[v] || suffixes[0]);
+}
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -20,13 +30,14 @@ function today(): string {
  * recomputes food_spots.typical_meal_price_cents as the median of all
  * submissions and flips price_source to 'community' -- unless the spot
  * is already 'hand_checked', which a submission never overwrites. */
-export function PriceSubmissionButton({ spotId, userId }: Props) {
+export function PriceSubmissionButton({ spotId, userId, highlight, onSubmitted }: Props) {
   const [open, setOpen] = useState(false);
   const [priceDollars, setPriceDollars] = useState("");
   const [visitedAt, setVisitedAt] = useState(today);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [justSubmitted, setJustSubmitted] = useState(false);
+  const [myTotal, setMyTotal] = useState<number | null>(null);
 
   async function submit() {
     if (!userId || submitting) return;
@@ -49,8 +60,15 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
       if (insertError) throw insertError;
       setOpen(false);
       setPriceDollars("");
+      onSubmitted?.(priceCents);
+      // Students can only read their own submissions (RLS), so this is "yours".
+      const { count } = await supabase
+        .from("price_submissions")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", userId);
+      setMyTotal(count ?? null);
       setJustSubmitted(true);
-      setTimeout(() => setJustSubmitted(false), 3000);
+      setTimeout(() => setJustSubmitted(false), 5000);
     } catch (err) {
       console.error("PriceSubmissionButton submit failed:", err);
       setError(err instanceof Error ? err.message : String(err));
@@ -67,6 +85,9 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
     return (
       <span className="btn-chip border-emerald-200 bg-emerald-50 text-emerald-700">
         ✓ Price added
+        {myTotal != null && myTotal > 0 && (
+          <span className="font-normal"> — thanks! That&apos;s your {ordinal(myTotal)} price.</span>
+        )}
       </span>
     );
   }
@@ -76,7 +97,7 @@ export function PriceSubmissionButton({ spotId, userId }: Props) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="btn-chip"
+        className={`btn-chip ${highlight ? "border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100" : ""}`}
       >
         💲 Add price
       </button>

@@ -153,6 +153,32 @@ def _dietary_condition(tag: str, index: int, params: dict) -> str:
     )
 
 
+def community_price_stats(conn: psycopg.Connection) -> dict:
+    """Site-wide counts for the "help fill in prices" call to action.
+
+    Aggregates only -- never which student submitted what.
+    """
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            select
+                (select count(*) from public.price_submissions) as price_submissions,
+                (select count(distinct user_id) from public.price_submissions) as contributors,
+                (select count(*) from public.food_spots
+                  where status = 'active' and price_source = 'community') as spots_priced_by_students,
+                (select count(*) from public.food_spots
+                  where status = 'active' and typical_meal_price_cents is null) as spots_without_price
+            """
+        )
+        row = cur.fetchone()
+    return {
+        "price_submissions": row[0],
+        "contributors": row[1],
+        "spots_priced_by_students": row[2],
+        "spots_without_price": row[3],
+    }
+
+
 def search_near_station(
     conn: psycopg.Connection,
     *,
@@ -198,7 +224,8 @@ def search_near_station(
                 ssd.walk_minutes,
                 fs.typical_meal_price_cents,
                 fs.health_grade,
-                (select count(*) from public.favorites fav where fav.spot_id = fs.id) as favorites_count
+                (select count(*) from public.favorites fav where fav.spot_id = fs.id) as favorites_count,
+                fs.price_source::text
             from public.food_spots fs
             join public.spot_station_distances ssd on ssd.spot_id = fs.id
             where {where_clause}
@@ -222,6 +249,7 @@ def search_near_station(
             "longitude": row[5],
             "typical_meal_price_cents": row[7],
             "health_grade": row[8],
+            "price_source": row[10],
         }
         candidates.append(
             {

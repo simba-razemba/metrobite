@@ -150,3 +150,23 @@ def test_cuisine_filter_also_matches_names(conn: psycopg.Connection) -> None:
     assert station is not None
     spots = search_query.search_near_station(conn, station_id=station["id"], cuisine="halal")
     assert all("halal" in f"{s['cuisine']} {s['name']}".lower() for s in spots)
+
+
+def test_community_price_stats_returns_non_negative_counts(conn: psycopg.Connection) -> None:
+    stats = search_query.community_price_stats(conn)
+    assert set(stats) == {
+        "price_submissions",
+        "contributors",
+        "spots_priced_by_students",
+        "spots_without_price",
+    }
+    assert all(isinstance(v, int) and v >= 0 for v in stats.values())
+    assert stats["contributors"] <= stats["price_submissions"]
+
+
+def test_search_results_include_price_source(conn: psycopg.Connection) -> None:
+    station = search_query.find_station(conn, "Union Sq")
+    assert station is not None
+    spots = search_query.search_near_station(conn, station_id=station["id"])
+    assert spots
+    assert all(s["price_source"] in {"hand_checked", "community", "unknown"} for s in spots)

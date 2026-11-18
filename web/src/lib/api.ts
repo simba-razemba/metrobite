@@ -7,6 +7,8 @@ export type SearchFilters = {
   dietary_tags: string[];
 };
 
+export type PriceSource = "hand_checked" | "community" | "unknown";
+
 export type SearchSpot = {
   id: string;
   name: string;
@@ -16,6 +18,7 @@ export type SearchSpot = {
   longitude: number;
   typical_meal_price_cents: number | null;
   health_grade: string | null;
+  price_source?: PriceSource;
   score: number;
   reason: string;
 };
@@ -97,6 +100,21 @@ export async function fetchSearchResults(filters: SearchFilters): Promise<Search
   }
 
   const response = await fetch(`${API_BASE_URL}/search/results?${params.toString()}`);
+  if (!response.ok) {
+    throw new Error(await parseApiError(response));
+  }
+  return response.json();
+}
+
+export type CommunityStats = {
+  price_submissions: number;
+  contributors: number;
+  spots_priced_by_students: number;
+  spots_without_price: number;
+};
+
+export async function fetchCommunityStats(): Promise<CommunityStats> {
+  const response = await fetch(`${API_BASE_URL}/stats/community`);
   if (!response.ok) {
     throw new Error(await parseApiError(response));
   }
