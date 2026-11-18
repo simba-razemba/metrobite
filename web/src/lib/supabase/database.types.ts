@@ -226,7 +226,16 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            cuisine_price_estimates: {
+              Row: {
+                cuisine: string
+                sample_size: number
+                low_cents: number
+                typical_cents: number
+                high_cents: number
+              }
+              Relationships: []
+            }
           }
           Functions: {
             [_ in never]: never

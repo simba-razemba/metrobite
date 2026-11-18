@@ -12,6 +12,7 @@ import anthropic
 from pydantic import BaseModel, Field
 
 from app.mealplan.candidates import DayCandidates
+from app.search.scoring import format_estimate
 
 MODEL = "claude-opus-5"
 
@@ -59,7 +60,13 @@ def _format_candidates_prompt(days_with_candidates: list[DayCandidates]) -> str:
         spot_lines = []
         for c in day.candidates:
             price = c.get("typical_meal_price_cents")
-            price_str = f"${price / 100:.2f}" if price is not None else "unknown"
+            low, high = c.get("estimated_price_low_cents"), c.get("estimated_price_high_cents")
+            if price is not None:
+                price_str = f"${price / 100:.2f}"
+            elif low is not None and high is not None:
+                price_str = f"estimated {format_estimate(low, high).removesuffix(' est.')}"
+            else:
+                price_str = "unknown"
             spot_lines.append(
                 f"  - id={c['id']} name={c['name']!r} cuisine={c['cuisine']!r} price={price_str}"
             )

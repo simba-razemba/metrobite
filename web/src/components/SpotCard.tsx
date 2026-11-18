@@ -9,7 +9,20 @@ export type SpotCardSpot = {
   typical_meal_price_cents: number | null;
   health_grade: string | null;
   price_source?: "hand_checked" | "community" | "unknown";
+  estimated_price_low_cents?: number | null;
+  estimated_price_high_cents?: number | null;
 };
+
+/** "$7–$16 est." for a spot whose price is only estimated from its cuisine. */
+export function formatEstimate(spot: {
+  estimated_price_low_cents?: number | null;
+  estimated_price_high_cents?: number | null;
+}): string | null {
+  const low = spot.estimated_price_low_cents;
+  const high = spot.estimated_price_high_cents;
+  if (low == null || high == null) return null;
+  return "$" + Math.round(low / 100) + "–$" + Math.round(high / 100) + " est.";
+}
 
 type Props = {
   spot: SpotCardSpot;
@@ -62,6 +75,7 @@ const GRADE_STYLES: Record<string, string> = {
 
 export function SpotCard({ spot, rank, reason, actions, signedIn = true }: Props) {
   const price = formatPrice(spot.typical_meal_price_cents);
+  const estimate = price ? null : formatEstimate(spot);
   const grade = spot.health_grade?.toUpperCase() ?? null;
 
   return (
@@ -87,6 +101,13 @@ export function SpotCard({ spot, rank, reason, actions, signedIn = true }: Props
                   student-reported
                 </span>
               )}
+            </span>
+          ) : estimate ? (
+            <span
+              className="shrink-0 rounded-lg bg-stone-50 px-2 py-0.5 text-sm font-medium text-stone-400"
+              title="Estimated from similar spots. No one has reported a real price yet."
+            >
+              {estimate}
             </span>
           ) : (
             <span className="shrink-0 rounded-lg border border-dashed border-stone-300 px-2 py-0.5 text-xs font-medium text-stone-500">

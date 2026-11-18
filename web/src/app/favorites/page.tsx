@@ -17,6 +17,8 @@ type FavoriteSpot = {
   address: string | null;
   typical_meal_price_cents: number | null;
   health_grade: string | null;
+  estimated_price_low_cents?: number | null;
+  estimated_price_high_cents?: number | null;
 };
 
 export default function FavoritesPage() {
@@ -46,9 +48,31 @@ export default function FavoritesPage() {
           )
           .eq("user_id", data.user.id)
           .order("created_at", { ascending: false })
-          .then(({ data: rows, error: fetchError }) => {
+          .then(async ({ data: rows, error: fetchError }) => {
             if (fetchError) throw fetchError;
-            setSpots((rows ?? []).map((r) => r.food_spots).filter((s): s is FavoriteSpot => s != null));
+            const favorites = (rows ?? [])
+              .map((r) => r.food_spots)
+              .filter((s): s is FavoriteSpot => s != null);
+            // Attach cuisine estimates to unpriced favorites (the view is tiny).
+            const { data: estimates } = await supabase
+              .from("cuisine_price_estimates")
+              .select("cuisine, low_cents, high_cents");
+            const byCuisine = new Map((estimates ?? []).map((e) => [e.cuisine, e]));
+            setSpots(
+              favorites.map((s) => {
+                const est =
+                  s.typical_meal_price_cents == null && s.cuisine
+                    ? byCuisine.get(s.cuisine)
+                    : undefined;
+                return est
+                  ? {
+                      ...s,
+                      estimated_price_low_cents: est.low_cents,
+                      estimated_price_high_cents: est.high_cents,
+                    }
+                  : s;
+              }),
+            );
           });
       })
       .catch((err) => {
