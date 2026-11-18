@@ -127,3 +127,26 @@ def test_find_nearest_station_returns_none_far_from_the_subway(
 ) -> None:
     # Middle of the Atlantic Ocean.
     assert search_query.find_nearest_station(conn, 40.0, -60.0) is None
+
+
+def test_dietary_tag_matches_cuisine_and_name_when_tags_are_empty(
+    conn: psycopg.Connection,
+) -> None:
+    # Seeded spots never have dietary_tags set, so "vegan"/"halal" must
+    # still find spots via their DOHMH cuisine or their name.
+    station = search_query.find_station(conn, "Union Sq")
+    assert station is not None
+    for tag in ["vegan", "vegetarian", "halal"]:
+        spots = search_query.search_near_station(
+            conn, station_id=station["id"], dietary_tags=[tag]
+        )
+        for spot in spots:
+            text = f"{spot['cuisine']} {spot['name']}".lower()
+            assert tag in text or (tag == "vegetarian" and ("vegan" in text or "veggie" in text))
+
+
+def test_cuisine_filter_also_matches_names(conn: psycopg.Connection) -> None:
+    station = search_query.find_station(conn, "Union Sq")
+    assert station is not None
+    spots = search_query.search_near_station(conn, station_id=station["id"], cuisine="halal")
+    assert all("halal" in f"{s['cuisine']} {s['name']}".lower() for s in spots)

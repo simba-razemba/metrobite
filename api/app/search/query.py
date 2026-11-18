@@ -105,6 +105,54 @@ def find_nearest_station(
     }
 
 
+# food_spots.dietary_tags is empty for every seeded spot (the city's
+# inspection data has no dietary field), so a tag filter on its own always
+# returned nothing. Each known tag also matches the DOHMH cuisine
+# categories and name words that clearly imply it. Deliberately
+# conservative: no cuisine is assumed halal or kosher just from its region.
+DIETARY_MATCHES: dict[str, dict[str, list[str]]] = {
+    "vegan": {"cuisines": ["Vegan"], "name_words": ["vegan"]},
+    "vegetarian": {
+        "cuisines": ["Vegan", "Vegetarian"],
+        "name_words": ["vegan", "vegetarian", "veggie"],
+    },
+    "halal": {"cuisines": [], "name_words": ["halal"]},
+    "kosher": {"cuisines": ["Jewish/Kosher"], "name_words": ["kosher"]},
+}
+
+_TAG_SYNONYMS = {
+    "plant-based": "vegan",
+    "plant based": "vegan",
+    "veggie": "vegetarian",
+    "veg": "vegetarian",
+}
+
+
+def normalize_dietary_tags(tags: list[str] | None) -> list[str]:
+    """Lower-case, trim, map synonyms ("plant-based" -> "vegan") and dedupe."""
+    normalized: list[str] = []
+    for tag in tags or []:
+        clean = tag.strip().lower()
+        clean = _TAG_SYNONYMS.get(clean, clean)
+        if clean and clean not in normalized:
+            normalized.append(clean)
+    return normalized
+
+
+def _dietary_condition(tag: str, index: int, params: dict) -> str:
+    """SQL for one dietary tag: an explicit tag, or a cuisine/name that implies it."""
+    match = DIETARY_MATCHES.get(tag, {"cuisines": [], "name_words": [tag]})
+    tag_key, cuisines_key, names_key = f"tag_{index}", f"tag_cuisines_{index}", f"tag_names_{index}"
+    params[tag_key] = [tag]
+    params[cuisines_key] = match["cuisines"]
+    params[names_key] = [f"%{word}%" for word in match["name_words"]]
+    return (
+        f"(fs.dietary_tags @> %({tag_key})s"
+        f" or fs.cuisine = any(%({cuisines_key})s)"
+        f" or fs.name ilike any(%({names_key})s))"
+    )
+
+
 def search_near_station(
     conn: psycopg.Connection,
     *,
@@ -127,12 +175,13 @@ def search_near_station(
         params["max_price_cents"] = max_price_cents
 
     if cuisine:
-        conditions.append("fs.cuisine ilike %(cuisine)s")
+        # Names count too: the city data has no "Halal" or "Ramen" cuisine,
+        # but plenty of spots say so in their name.
+        conditions.append("(fs.cuisine ilike %(cuisine)s or fs.name ilike %(cuisine)s)")
         params["cuisine"] = f"%{cuisine}%"
 
-    if dietary_tags:
-        conditions.append("fs.dietary_tags @> %(dietary_tags)s")
-        params["dietary_tags"] = dietary_tags
+    for index, tag in enumerate(normalize_dietary_tags(dietary_tags)):
+        conditions.append(_dietary_condition(tag, index, params))
 
     where_clause = " and ".join(conditions)
 
