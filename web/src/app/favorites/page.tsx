@@ -126,7 +126,11 @@ export default function FavoritesPage() {
                         if (!favorited) handleUnfavorited(spot.id);
                       }}
                     />
-                    <PriceSubmissionButton spotId={spot.id} userId={userId} />
+                    <PriceSubmissionButton
+                      spotId={spot.id}
+                      userId={userId}
+                      highlight={spot.typical_meal_price_cents == null}
+                    />
                     <ReportButton spotId={spot.id} userId={userId} />
                   </>
                 }

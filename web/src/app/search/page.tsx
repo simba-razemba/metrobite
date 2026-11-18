@@ -19,6 +19,10 @@ import { createClient } from "@/lib/supabase/client";
 
 type Step = "typing" | "reviewing" | "results";
 
+function formatDollars(cents: number): string {
+  return "~$" + (cents / 100).toFixed(2);
+}
+
 export default function SearchPage() {
   const [userId, setUserId] = useState<string | null>(null);
   const [queryText, setQueryText] = useState("");
@@ -32,6 +36,31 @@ export default function SearchPage() {
   const [filtersFromAi, setFiltersFromAi] = useState(false);
   const [locating, setLocating] = useState(false);
   const [nearestStation, setNearestStation] = useState<NearestStation | null>(null);
+  const [onlyNeedsPrice, setOnlyNeedsPrice] = useState(false);
+  // Spots priced during this visit stay in the "Needs a price" view so the
+  // student sees their thank-you instead of the card vanishing.
+  const [pricedNow, setPricedNow] = useState<Set<string>>(new Set());
+
+  // Show a student's price on the card straight away (the server sets the
+  // spot's price to the median of submissions; for a first price that's it).
+  function handlePriceSubmitted(spotId: string, priceCents: number) {
+    setPricedNow((prev) => new Set(prev).add(spotId));
+    setResults((prev) =>
+      prev && {
+        ...prev,
+        spots: prev.spots.map((s) =>
+          s.id === spotId && s.typical_meal_price_cents == null
+            ? {
+                ...s,
+                typical_meal_price_cents: priceCents,
+                price_source: "community",
+                reason: s.reason.replace("price unknown", formatDollars(priceCents)),
+              }
+            : s,
+        ),
+      },
+    );
+  }
 
   useEffect(() => {
     const supabase = createClient();
@@ -86,6 +115,8 @@ export default function SearchPage() {
       setDietaryTagsText("");
       setFiltersFromAi(false);
       setNearestStation(station);
+      setOnlyNeedsPrice(false);
+      setPricedNow(new Set());
       setResults(data);
       setStep("results");
     } catch (err) {
@@ -138,6 +169,8 @@ export default function SearchPage() {
       };
       const data = await fetchSearchResults(confirmedFilters);
       setNearestStation(null);
+      setOnlyNeedsPrice(false);
+      setPricedNow(new Set());
       setResults(data);
       setStep("results");
     } catch (err) {
@@ -146,6 +179,9 @@ export default function SearchPage() {
       setLoading(false);
     }
   }
+
+  const unpricedCount =
+    results?.spots.filter((s) => s.typical_meal_price_cents == null).length ?? 0;
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
@@ -296,7 +332,19 @@ export default function SearchPage() {
               {results.spots.length === 1 ? "spot" : "spots"} near{" "}
               <span className="font-semibold text-stone-900">{results.station?.name}</span>
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              {(unpricedCount > 0 || onlyNeedsPrice) && (
+                <button
+                  type="button"
+                  onClick={() => setOnlyNeedsPrice((v) => !v)}
+                  aria-pressed={onlyNeedsPrice}
+                  className={`btn-secondary px-4! py-2! ${
+                    onlyNeedsPrice ? "border-brand-500! bg-brand-50! text-brand-700!" : ""
+                  }`}
+                >
+                  Needs a price ({unpricedCount})
+                </button>
+              )}
               <button type="button" onClick={() => setStep("reviewing")} className="btn-secondary px-4! py-2!">
                 Edit filters
               </button>
@@ -313,18 +361,38 @@ export default function SearchPage() {
                   price or cuisine.
                 </p>
               )}
+              {onlyNeedsPrice && (
+                <p className="mb-3 text-sm text-stone-600">
+                  These spots don&apos;t have a price yet. If you&apos;ve eaten at one, add what you
+                  paid &mdash; it helps everyone budget.
+                </p>
+              )}
               <ol className="flex flex-col gap-3">
-                {results.spots.map((spot, index) => (
+                {results.spots
+                  .map((spot, index) => ({ spot, rank: index + 1 }))
+                  .filter(
+                    ({ spot }) =>
+                      !onlyNeedsPrice ||
+                      spot.typical_meal_price_cents == null ||
+                      pricedNow.has(spot.id),
+                  )
+                  .map(({ spot, rank }) => (
                   <li key={spot.id}>
                     <SpotCard
                       spot={spot}
-                      rank={index + 1}
+                      rank={rank}
                       reason={spot.reason}
+                      signedIn={Boolean(userId)}
                       actions={
                         userId && (
                           <>
                             <FavoriteButton spotId={spot.id} userId={userId} />
-                            <PriceSubmissionButton spotId={spot.id} userId={userId} />
+                            <PriceSubmissionButton
+                              spotId={spot.id}
+                              userId={userId}
+                              highlight={spot.typical_meal_price_cents == null}
+                              onSubmitted={(cents) => handlePriceSubmitted(spot.id, cents)}
+                            />
                             <ReportButton spotId={spot.id} userId={userId} />
                           </>
                         )

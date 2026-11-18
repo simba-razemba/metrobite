@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 /** Minimal shape every spot card needs; search results and favorites both satisfy it. */
@@ -7,6 +8,7 @@ export type SpotCardSpot = {
   address: string | null;
   typical_meal_price_cents: number | null;
   health_grade: string | null;
+  price_source?: "hand_checked" | "community" | "unknown";
 };
 
 type Props = {
@@ -16,6 +18,8 @@ type Props = {
   /** One-line explanation from the API, e.g. "3-minute walk, under your budget". */
   reason?: string;
   actions?: ReactNode;
+  /** When false, an unpriced spot invites the visitor to sign in to add the first price. */
+  signedIn?: boolean;
 };
 
 const CUISINE_EMOJI: [RegExp, string][] = [
@@ -56,7 +60,7 @@ const GRADE_STYLES: Record<string, string> = {
   C: "bg-red-50 text-red-700 ring-red-200",
 };
 
-export function SpotCard({ spot, rank, reason, actions }: Props) {
+export function SpotCard({ spot, rank, reason, actions, signedIn = true }: Props) {
   const price = formatPrice(spot.typical_meal_price_cents);
   const grade = spot.health_grade?.toUpperCase() ?? null;
 
@@ -73,9 +77,20 @@ export function SpotCard({ spot, rank, reason, actions }: Props) {
           <h3 className="font-semibold leading-snug text-stone-900">
             {rank != null ? `${rank}. ${spot.name}` : spot.name}
           </h3>
-          {price && (
-            <span className="shrink-0 rounded-lg bg-stone-100 px-2 py-0.5 text-sm font-semibold text-stone-800">
-              {price}
+          {price ? (
+            <span className="flex shrink-0 flex-col items-end gap-0.5">
+              <span className="rounded-lg bg-stone-100 px-2 py-0.5 text-sm font-semibold text-stone-800">
+                {price}
+              </span>
+              {spot.price_source === "community" && (
+                <span className="text-[11px] text-stone-400" title="Median of prices students paid">
+                  student-reported
+                </span>
+              )}
+            </span>
+          ) : (
+            <span className="shrink-0 rounded-lg border border-dashed border-stone-300 px-2 py-0.5 text-xs font-medium text-stone-500">
+              No price yet
             </span>
           )}
         </div>
@@ -100,6 +115,20 @@ export function SpotCard({ spot, rank, reason, actions }: Props) {
         )}
         {reason && <p className="text-sm text-stone-600">{reason}</p>}
         {spot.address && <p className="truncate text-xs text-stone-400">{spot.address}</p>}
+        {!price && (
+          <p className="rounded-lg bg-brand-50 px-2.5 py-1.5 text-xs text-brand-700">
+            <span aria-hidden="true">💡 </span>
+            Know what a meal costs here? Be the first to add a price and help other students.
+            {!signedIn && (
+              <>
+                {" "}
+                <Link href="/login" className="font-semibold underline underline-offset-2">
+                  Sign in to add it
+                </Link>
+              </>
+            )}
+          </p>
+        )}
         {actions && <div className="mt-1 flex flex-wrap items-start gap-1.5">{actions}</div>}
       </div>
     </article>
