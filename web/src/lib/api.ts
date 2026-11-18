@@ -103,6 +103,45 @@ export async function fetchSearchResults(filters: SearchFilters): Promise<Search
   return response.json();
 }
 
+export type NearestStation = Station & {
+  /** Straight-line distance from the student, in metres. */
+  distance_m: number;
+};
+
+export async function fetchNearestStation(
+  latitude: number,
+  longitude: number,
+): Promise<NearestStation> {
+  const params = new URLSearchParams({ lat: String(latitude), lng: String(longitude) });
+  const response = await fetch(`${API_BASE_URL}/stations/nearest?${params.toString()}`);
+  if (!response.ok) {
+    throw new Error(await parseApiError(response));
+  }
+  return response.json();
+}
+
+/** The browser's current position, as a promise with student-friendly errors. */
+export function getCurrentPosition(): Promise<GeolocationPosition> {
+  return new Promise((resolve, reject) => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      reject(new Error("Your browser can't share your location. Type a station instead."));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      resolve,
+      (err) => {
+        const messages: Record<number, string> = {
+          1: "Location access was blocked. Allow it in your browser settings, or type a station instead.",
+          2: "Couldn't work out where you are right now. Type a station instead.",
+          3: "Finding your location took too long. Try again, or type a station instead.",
+        };
+        reject(new Error(messages[err.code] ?? "Couldn't get your location."));
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
+    );
+  });
+}
+
 export async function fetchMealPlanDraft(
   days: MealPlanDayInput[],
   weeklyBudgetCents: number | null,

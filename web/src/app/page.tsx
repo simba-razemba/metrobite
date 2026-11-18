@@ -104,6 +104,14 @@ export default function Home() {
             </button>
           </form>
 
+          <button
+            type="button"
+            onClick={() => router.push("/search?near=me")}
+            className="-mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 hover:underline"
+          >
+            <span aria-hidden="true">📍</span> Or use my location
+          </button>
+
           <div className="flex flex-wrap justify-center gap-2">
             {EXAMPLE_QUERIES.map((example) => (
               <button
