@@ -15,6 +15,7 @@ export default function SignUpPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [confirmEmailSentTo, setConfirmEmailSentTo] = useState<string | null>(null);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -22,7 +23,18 @@ export default function SignUpPage() {
     setSubmitting(true);
 
     const supabase = createClient();
-    const { data, error: signUpError } = await supabase.auth.signUp({ email, password });
+    const budgetCents = weeklyBudget ? Math.round(Number(weeklyBudget) * 100) : null;
+    // The profile row is created by a database trigger from this metadata
+    // (supabase/migrations/20261119000000_create_profile_on_signup.sql), so it
+    // works even when email confirmation means there's no session yet.
+    const { data, error: signUpError } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { name, school: school || null, weekly_budget_cents: budgetCents },
+        emailRedirectTo: window.location.origin,
+      },
+    });
 
     if (signUpError) {
       setError(signUpError.message);
@@ -30,29 +42,40 @@ export default function SignUpPage() {
       return;
     }
 
-    const userId = data.user?.id;
-    if (!userId) {
-      setError("Sign up succeeded but no user was returned. Try signing in.");
-      setSubmitting(false);
-      return;
-    }
-
-    const budgetCents = weeklyBudget ? Math.round(Number(weeklyBudget) * 100) : null;
-    const { error: profileError } = await supabase.from("profiles").insert({
-      id: userId,
-      name,
-      school: school || null,
-      weekly_budget_cents: budgetCents,
-    });
-
-    if (profileError) {
-      setError(`Account created, but saving your profile failed: ${profileError.message}`);
+    if (!data.session) {
+      // Email confirmation is on: the student signs in from the link we sent.
+      setConfirmEmailSentTo(email);
       setSubmitting(false);
       return;
     }
 
     router.push("/");
     router.refresh();
+  }
+
+  if (confirmEmailSentTo) {
+    return (
+      <main className="mx-auto flex max-w-md flex-col items-center px-4 py-16">
+        <LogoIcon className="mb-4 h-12 w-12" />
+        <div className="card flex w-full flex-col items-center gap-3 p-8 text-center">
+          <span className="text-4xl" aria-hidden="true">
+            📬
+          </span>
+          <h1 className="text-xl font-bold tracking-tight text-stone-900">Check your email</h1>
+          <p className="text-sm text-stone-600">
+            We sent a confirmation link to{" "}
+            <span className="font-semibold text-stone-900">{confirmEmailSentTo}</span>. Tap it to
+            finish creating your account, then sign in.
+          </p>
+          <p className="text-xs text-stone-500">
+            Can&apos;t find it? Check your spam folder.
+          </p>
+          <Link href="/login" className="btn-secondary mt-2">
+            Go to sign in
+          </Link>
+        </div>
+      </main>
+    );
   }
 
   return (
