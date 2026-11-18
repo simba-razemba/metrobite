@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import { AuthStatus } from "@/components/AuthStatus";
 import { Logo } from "@/components/Logo";
+import { InstallAppButton } from "@/components/InstallAppButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,6 +19,16 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "MetroBite",
   description: "Find cheap, good food near your subway stop.",
+  applicationName: "MetroBite",
+  appleWebApp: {
+    capable: true,
+    title: "MetroBite",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 const NAV_LINKS = [
@@ -57,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-stone-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-stone-500 sm:flex-row">
             <Logo className="scale-90" />
+            <InstallAppButton />
             <p>Cheap, good food near your subway stop.</p>
           </div>
         </footer>
