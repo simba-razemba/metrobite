@@ -196,8 +196,12 @@ def search_near_station(
     params: dict = {"station_id": station_id}
 
     if max_price_cents is not None:
-        conditions.append("fs.typical_meal_price_cents is not null")
-        conditions.append("fs.typical_meal_price_cents <= %(max_price_cents)s")
+        # A known price must fit; with no known price, the cuisine's typical
+        # estimated price must fit (shown as "likely within budget").
+        conditions.append(
+            "(fs.typical_meal_price_cents <= %(max_price_cents)s"
+            " or (fs.typical_meal_price_cents is null and est.typical_cents <= %(max_price_cents)s))"
+        )
         params["max_price_cents"] = max_price_cents
 
     if cuisine:
@@ -225,9 +229,14 @@ def search_near_station(
                 fs.typical_meal_price_cents,
                 fs.health_grade,
                 (select count(*) from public.favorites fav where fav.spot_id = fs.id) as favorites_count,
-                fs.price_source::text
+                fs.price_source::text,
+                est.low_cents,
+                est.typical_cents,
+                est.high_cents
             from public.food_spots fs
             join public.spot_station_distances ssd on ssd.spot_id = fs.id
+            left join public.cuisine_price_estimates est
+              on est.cuisine = fs.cuisine and fs.typical_meal_price_cents is null
             where {where_clause}
             order by ssd.walk_minutes asc
             limit {MAX_RESULTS * 4}
@@ -250,6 +259,9 @@ def search_near_station(
             "typical_meal_price_cents": row[7],
             "health_grade": row[8],
             "price_source": row[10],
+            "estimated_price_low_cents": row[11],
+            "estimated_price_cents": row[12],
+            "estimated_price_high_cents": row[13],
         }
         candidates.append(
             {
@@ -258,15 +270,21 @@ def search_near_station(
                 "price_cents": row[7],
                 "health_grade": row[8],
                 "favorites_count": row[9],
+                "estimated_price_cents": row[12],
+                "estimated_range": (row[11], row[13]) if row[11] is not None else None,
             }
         )
 
     ranked = rank_spots(candidates)[:MAX_RESULTS]
-    return [
-        {
-            **spots_by_id[r.spot_id],
-            "score": r.score,
-            "reason": r.reason,
-        }
-        for r in ranked
-    ]
+    results = []
+    for r in ranked:
+        spot = spots_by_id[r.spot_id]
+        reason = r.reason
+        if (
+            max_price_cents is not None
+            and spot["typical_meal_price_cents"] is None
+            and spot["estimated_price_cents"] is not None
+        ):
+            reason += ", likely within budget"
+        results.append({**spot, "score": r.score, "reason": reason})
+    return results

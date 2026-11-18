@@ -66,9 +66,27 @@ def _format_price(price_cents: int | None) -> str:
     return f"${dollars:.2f}"
 
 
-def _format_reason(walk_minutes: float, price_cents: int | None, favorites_count: int) -> str:
+def format_estimate(low_cents: int, high_cents: int) -> str:
+    """An estimated range in whole dollars, e.g. "$7–$16 est."."""
+    return f"${_whole_dollars(low_cents)}–${_whole_dollars(high_cents)} est."
+
+
+def _whole_dollars(cents: int) -> int:
+    """Round half up ($4.50 -> $5), matching how the website rounds."""
+    return int(cents / 100 + 0.5)
+
+
+def _format_reason(
+    walk_minutes: float,
+    price_cents: int | None,
+    favorites_count: int,
+    estimated_range: tuple[int, int] | None = None,
+) -> str:
     walk_part = f"{round(walk_minutes)}-minute walk"
-    price_part = _format_price(price_cents)
+    if price_cents is None and estimated_range is not None:
+        price_part = format_estimate(*estimated_range)
+    else:
+        price_part = _format_price(price_cents)
     if favorites_count > 0:
         saved_part = f"saved by {favorites_count} student{'s' if favorites_count != 1 else ''}"
         return f"{walk_part}, {price_part}, {saved_part}"
@@ -82,14 +100,19 @@ def score_spot(
     price_cents: int | None,
     health_grade: str | None,
     favorites_count: int,
+    estimated_price_cents: int | None = None,
+    estimated_range: tuple[int, int] | None = None,
 ) -> RankedSpot:
+    # A real price always wins; otherwise rank by the estimate's typical
+    # price so estimated spots compare fairly with priced ones.
+    scoring_price = price_cents if price_cents is not None else estimated_price_cents
     score = (
         WEIGHT_DISTANCE * _distance_score(walk_minutes)
-        + WEIGHT_PRICE * _price_score(price_cents)
+        + WEIGHT_PRICE * _price_score(scoring_price)
         + WEIGHT_GRADE * _grade_score(health_grade)
         + WEIGHT_POPULARITY * _popularity_score(favorites_count)
     )
-    reason = _format_reason(walk_minutes, price_cents, favorites_count)
+    reason = _format_reason(walk_minutes, price_cents, favorites_count, estimated_range)
     return RankedSpot(spot_id=spot_id, score=score, reason=reason)
 
 

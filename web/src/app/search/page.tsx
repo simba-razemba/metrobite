@@ -54,7 +54,12 @@ export default function SearchPage() {
                 ...s,
                 typical_meal_price_cents: priceCents,
                 price_source: "community",
-                reason: s.reason.replace("price unknown", formatDollars(priceCents)),
+                estimated_price_low_cents: null,
+                estimated_price_cents: null,
+                estimated_price_high_cents: null,
+                reason: s.reason
+                  .replace(/price unknown|\$\d+–\$\d+ est\./, formatDollars(priceCents))
+                  .replace(", likely within budget", ""),
               }
             : s,
         ),

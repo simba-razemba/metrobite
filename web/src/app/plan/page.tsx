@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { cuisineEmoji } from "@/components/SpotCard";
+import { cuisineEmoji, formatEstimate } from "@/components/SpotCard";
 import { createClient } from "@/lib/supabase/client";
 import {
   fetchMealPlanDraft,
@@ -270,6 +270,7 @@ export default function PlanPage() {
             {draft.entries.map((entry: MealPlanEntry) => {
               const removed = removedDays.has(entry.day_of_week);
               const price = entry.spot.typical_meal_price_cents;
+              const estimate = price == null ? formatEstimate(entry.spot) : null;
               return (
                 <li
                   key={entry.day_of_week}
@@ -294,6 +295,11 @@ export default function PlanPage() {
                       {price != null && (
                         <span className="shrink-0 rounded-lg bg-stone-100 px-2 py-0.5 text-sm font-semibold text-stone-800">
                           ~${(price / 100).toFixed(2)}
+                        </span>
+                      )}
+                      {estimate && (
+                        <span className="shrink-0 rounded-lg bg-stone-50 px-2 py-0.5 text-sm font-medium text-stone-400">
+                          {estimate}
                         </span>
                       )}
                     </div>

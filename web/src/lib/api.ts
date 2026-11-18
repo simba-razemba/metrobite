@@ -19,6 +19,10 @@ export type SearchSpot = {
   typical_meal_price_cents: number | null;
   health_grade: string | null;
   price_source?: PriceSource;
+  /** Cuisine-based estimate, only present when the spot has no known price. */
+  estimated_price_low_cents?: number | null;
+  estimated_price_cents?: number | null;
+  estimated_price_high_cents?: number | null;
   score: number;
   reason: string;
 };

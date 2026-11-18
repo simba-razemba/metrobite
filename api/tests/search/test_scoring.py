@@ -82,3 +82,38 @@ def test_rank_spots_sorts_best_first() -> None:
     ]
     ranked = rank_spots(spots)
     assert [r.spot_id for r in ranked] == ["near-pricey", "far-cheap"]
+
+
+def test_estimated_price_is_used_for_ranking_and_shown_as_a_range() -> None:
+    from app.search.scoring import score_spot
+
+    estimated = score_spot(
+        spot_id="e",
+        walk_minutes=5,
+        price_cents=None,
+        health_grade="A",
+        favorites_count=0,
+        estimated_price_cents=500,
+        estimated_range=(450, 1550),
+    )
+    unknown = score_spot(
+        spot_id="u", walk_minutes=5, price_cents=None, health_grade="A", favorites_count=0
+    )
+    assert estimated.reason == "5-minute walk, $5–$16 est."
+    # A cheap estimate ranks above a spot whose price is completely unknown.
+    assert estimated.score > unknown.score
+
+
+def test_real_price_wins_over_estimate() -> None:
+    from app.search.scoring import score_spot
+
+    spot = score_spot(
+        spot_id="r",
+        walk_minutes=2,
+        price_cents=800,
+        health_grade=None,
+        favorites_count=0,
+        estimated_price_cents=1500,
+        estimated_range=(1000, 2000),
+    )
+    assert spot.reason == "2-minute walk, $8"

@@ -170,3 +170,27 @@ def test_search_results_include_price_source(conn: psycopg.Connection) -> None:
     spots = search_query.search_near_station(conn, station_id=station["id"])
     assert spots
     assert all(s["price_source"] in {"hand_checked", "community", "unknown"} for s in spots)
+
+
+def test_unpriced_spots_get_cuisine_estimate_and_count_toward_budget(
+    conn: psycopg.Connection,
+) -> None:
+    station = search_query.find_station(conn, "Union Sq")
+    assert station is not None
+    spots = search_query.search_near_station(conn, station_id=station["id"])
+    for spot in spots:
+        if spot["typical_meal_price_cents"] is not None:
+            assert spot["estimated_price_cents"] is None
+        elif spot["estimated_price_cents"] is not None:
+            assert spot["estimated_price_low_cents"] <= spot["estimated_price_cents"]
+            assert spot["estimated_price_cents"] <= spot["estimated_price_high_cents"]
+            assert "est." in spot["reason"]
+
+    budget = search_query.search_near_station(conn, station_id=station["id"], max_price_cents=1000)
+    for spot in budget:
+        price = spot["typical_meal_price_cents"]
+        if price is not None:
+            assert price <= 1000
+        else:
+            assert spot["estimated_price_cents"] <= 1000
+            assert spot["reason"].endswith("likely within budget")
