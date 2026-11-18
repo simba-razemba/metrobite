@@ -110,3 +110,20 @@ def test_search_near_station_excludes_spots_with_unknown_price_when_filtering(
     assert unknown_price_ids, "fixture assumption: this station has unpriced spots nearby"
     filtered_ids = {r["id"] for r in filtered}
     assert not (unknown_price_ids & filtered_ids)
+
+
+def test_find_nearest_station_returns_closest_station_with_distance(
+    conn: psycopg.Connection,
+) -> None:
+    # Union Square park, a short walk from the 14 St-Union Sq station.
+    station = search_query.find_nearest_station(conn, 40.7359, -73.9906)
+    assert station is not None
+    assert "Union Sq" in station["name"]
+    assert 0 <= station["distance_m"] < 500
+
+
+def test_find_nearest_station_returns_none_far_from_the_subway(
+    conn: psycopg.Connection,
+) -> None:
+    # Middle of the Atlantic Ocean.
+    assert search_query.find_nearest_station(conn, 40.0, -60.0) is None

@@ -61,6 +61,50 @@ def find_station(conn: psycopg.Connection, station_query: str) -> dict | None:
         return {"id": str(row[0]), "name": row[1], "latitude": row[2], "longitude": row[3]}
 
 
+# Farther than this from every station, "your nearest station" stops being
+# useful (and usually means the student is outside the city).
+NEAREST_STATION_MAX_METERS = 3000
+
+# Metres per degree of latitude; longitude degrees shrink by cos(latitude).
+_METERS_PER_DEGREE = 111_320.0
+
+
+def find_nearest_station(
+    conn: psycopg.Connection, latitude: float, longitude: float
+) -> dict | None:
+    """The subway station closest to a point, with its straight-line distance.
+
+    Uses an equirectangular approximation, which is accurate to well under
+    1% over the few kilometres that matter here, and the station table is
+    small enough to scan. Returns None if nothing is within
+    NEAREST_STATION_MAX_METERS.
+    """
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            select id, name, latitude, longitude,
+                   %(m)s * sqrt(
+                     power(latitude - %(lat)s, 2)
+                     + power((longitude - %(lng)s) * cos(radians(%(lat)s)), 2)
+                   ) as distance_m
+            from public.subway_stations
+            order by distance_m asc
+            limit 1
+            """,
+            {"lat": latitude, "lng": longitude, "m": _METERS_PER_DEGREE},
+        )
+        row = cur.fetchone()
+    if row is None or row[4] > NEAREST_STATION_MAX_METERS:
+        return None
+    return {
+        "id": str(row[0]),
+        "name": row[1],
+        "latitude": row[2],
+        "longitude": row[3],
+        "distance_m": round(row[4]),
+    }
+
+
 def search_near_station(
     conn: psycopg.Connection,
     *,

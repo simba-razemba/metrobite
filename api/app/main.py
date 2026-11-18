@@ -97,6 +97,22 @@ def search_results(
     return SearchResultsResponse(station=station, spots=spots)
 
 
+@app.get("/stations/nearest")
+def nearest_station(
+    lat: float = Query(ge=-90, le=90),
+    lng: float = Query(ge=-180, le=180),
+    conn: psycopg.Connection = Depends(get_db_connection),
+) -> dict:
+    """The subway station closest to the student's location (for "Use my location")."""
+    station = search_query.find_nearest_station(conn, lat, lng)
+    if station is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No subway station within 3 km of your location. Try typing a station instead.",
+        )
+    return station
+
+
 class MealPlanDayRequest(BaseModel):
     day_of_week: int = Field(ge=0, le=6, description="0=Monday through 6=Sunday")
     meal_label: str = "Lunch"

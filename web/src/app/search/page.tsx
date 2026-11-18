@@ -2,8 +2,11 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import {
+  fetchNearestStation,
   fetchSearchResults,
+  getCurrentPosition,
   parseSearchQuery,
+  type NearestStation,
   type SearchFilters,
   type SearchResults,
 } from "@/lib/api";
@@ -27,6 +30,8 @@ export default function SearchPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [filtersFromAi, setFiltersFromAi] = useState(false);
+  const [locating, setLocating] = useState(false);
+  const [nearestStation, setNearestStation] = useState<NearestStation | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
@@ -60,13 +65,50 @@ export default function SearchPage() {
     void runParse(queryText);
   }
 
-  // The landing page links here as /search?q=..., so pick that query up and run it.
+  async function handleUseLocation() {
+    setError(null);
+    setLocating(true);
+    try {
+      const position = await getCurrentPosition();
+      const station = await fetchNearestStation(
+        position.coords.latitude,
+        position.coords.longitude,
+      );
+      const locationFilters: SearchFilters = {
+        station_query: station.name,
+        max_price_cents: null,
+        cuisine: null,
+        dietary_tags: [],
+      };
+      const data = await fetchSearchResults(locationFilters);
+      setFilters(locationFilters);
+      setMaxPriceDollars("");
+      setDietaryTagsText("");
+      setFiltersFromAi(false);
+      setNearestStation(station);
+      setResults(data);
+      setStep("results");
+    } catch (err) {
+      setStep("typing");
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setLocating(false);
+    }
+  }
+
+  // The landing page links here as /search?q=... or /search?near=me.
   useEffect(() => {
-    const initialQuery = new URLSearchParams(window.location.search).get("q")?.trim();
-    if (!initialQuery) return;
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("q")?.trim();
+    const nearMe = params.get("near") === "me";
+    if (!initialQuery && !nearMe) return;
     const timer = setTimeout(() => {
-      setQueryText(initialQuery);
-      void runParse(initialQuery);
+      if (nearMe) {
+        void handleUseLocation();
+      } else if (initialQuery) {
+        setQueryText(initialQuery);
+        void runParse(initialQuery);
+      }
     }, 0);
     return () => clearTimeout(timer);
   }, []);
@@ -95,6 +137,7 @@ export default function SearchPage() {
           .filter(Boolean),
       };
       const data = await fetchSearchResults(confirmedFilters);
+      setNearestStation(null);
       setResults(data);
       setStep("results");
     } catch (err) {
@@ -130,10 +173,25 @@ export default function SearchPage() {
             onChange={(e) => setQueryText(e.target.value)}
             className="flex-1 rounded-xl px-3 py-2.5 text-base outline-none placeholder:text-stone-400"
           />
-          <button type="submit" disabled={loading} className="btn-primary">
+          <button type="submit" disabled={loading || locating} className="btn-primary">
             {loading ? "Thinking..." : "Search"}
           </button>
         </form>
+      )}
+
+      {step === "typing" && (
+        <div className="mt-3 flex max-w-3xl items-center gap-3 text-sm text-stone-500">
+          <span>or</span>
+          <button
+            type="button"
+            onClick={handleUseLocation}
+            disabled={locating || loading}
+            className="btn-chip px-4! py-2! text-sm!"
+          >
+            <span aria-hidden="true">📍</span>
+            {locating ? "Finding your nearest station..." : "Use my location"}
+          </button>
+        </div>
       )}
 
       {step === "typing" && error && (
@@ -222,6 +280,16 @@ export default function SearchPage() {
 
       {step === "results" && results && (
         <>
+          {nearestStation && (
+            <p className="mb-3 inline-flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-700">
+              <span aria-hidden="true">📍</span>
+              Your nearest station is{" "}
+              <span className="font-semibold">{nearestStation.name}</span>
+              <span className="text-brand-600">
+                (~{Math.max(1, Math.round(nearestStation.distance_m / 80))}-minute walk)
+              </span>
+            </p>
+          )}
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-stone-600">
               <span className="font-semibold text-stone-900">{results.spots.length}</span>{" "}
