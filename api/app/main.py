@@ -1,3 +1,4 @@
+import logging
 import os
 
 import anthropic
@@ -11,7 +12,9 @@ from app.mealplan.candidates import build_day_candidates
 from app.mealplan.draft import draft_meal_plan
 from app.moderation import reports as moderation_reports
 from app.search import query as search_query
-from app.search.filters import SearchFilters, parse_query
+from app.search.filters import AssistantNoAnswer, SearchFilters, parse_query
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="MetroBite API")
 
@@ -53,6 +56,17 @@ def parse_search_query(request: ParseQueryRequest) -> SearchFilters:
     try:
         return parse_query(client, request.query)
     except anthropic.APIError as exc:
+        logger.exception("Search assistant API error")
+        raise HTTPException(status_code=502, detail=f"Search assistant failed: {exc}") from exc
+    except AssistantNoAnswer as exc:
+        logger.warning("Search assistant gave no answer: %s", exc)
+        raise HTTPException(
+            status_code=502, detail="Search assistant couldn't understand that -- try rephrasing."
+        ) from exc
+    except Exception as exc:
+        # Return a real error (with CORS headers) instead of an unhandled 500,
+        # which the browser would only report as "Failed to fetch".
+        logger.exception("Search assistant crashed")
         raise HTTPException(status_code=502, detail=f"Search assistant failed: {exc}") from exc
 
 
@@ -124,7 +138,9 @@ def draft_meal_plan_route(
         try:
             client = anthropic.Anthropic(api_key=api_key)
             picks = draft_meal_plan(client, day_candidates)
-        except anthropic.APIError:
+        except Exception:
+            # Any assistant failure falls back to the top-ranked spot per day.
+            logger.exception("Meal plan assistant failed; using top-ranked fallback")
             picks = []
 
     entries, unresolved = assemble_entries(day_candidates, picks)
