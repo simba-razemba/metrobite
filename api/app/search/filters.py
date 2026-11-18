@@ -45,6 +45,10 @@ class SearchFilters(BaseModel):
     )
 
 
+class AssistantNoAnswer(Exception):
+    """Claude returned no usable structured answer (e.g. refusal or token limit)."""
+
+
 def parse_query(client: anthropic.Anthropic, query: str) -> SearchFilters:
     """Turn free text into SearchFilters via Claude's structured output.
 
@@ -53,9 +57,14 @@ def parse_query(client: anthropic.Anthropic, query: str) -> SearchFilters:
     """
     response = client.messages.parse(
         model=MODEL,
-        max_tokens=1024,
+        # Thinking is on by default on this model and counts toward max_tokens,
+        # so leave plenty of room; extraction is simple, so keep effort low.
+        max_tokens=16000,
+        output_config={"effort": "low"},
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": query}],
         output_format=SearchFilters,
     )
+    if response.parsed_output is None:
+        raise AssistantNoAnswer(f"no structured answer (stop_reason={response.stop_reason})")
     return response.parsed_output

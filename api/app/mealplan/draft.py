@@ -81,11 +81,16 @@ def draft_meal_plan(
     prompt = _format_candidates_prompt(days_with_candidates)
     response = client.messages.parse(
         model=MODEL,
-        max_tokens=2048,
+        # Thinking is on by default on this model and counts toward max_tokens.
+        max_tokens=16000,
+        output_config={"effort": "low"},
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": prompt}],
         output_format=MealPlanPicks,
     )
+    if response.parsed_output is None:
+        # Refusal or token limit: let the caller fall back to top-ranked picks.
+        return []
 
     valid_ids_by_day = {d.day_of_week: {c["id"] for c in d.candidates} for d in days_with_candidates}
 
