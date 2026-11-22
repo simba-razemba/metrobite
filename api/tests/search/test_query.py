@@ -194,3 +194,23 @@ def test_unpriced_spots_get_cuisine_estimate_and_count_toward_budget(
         else:
             assert spot["estimated_price_cents"] <= 1000
             assert spot["reason"].endswith("likely within budget")
+
+
+def test_sort_by_distance_and_price(conn: psycopg.Connection) -> None:
+    station = search_query.find_station(conn, "Union Sq")
+    assert station is not None
+    by_distance = search_query.search_near_station(conn, station_id=station["id"], sort="distance")
+    walks = [s["walk_minutes"] for s in by_distance]
+    assert walks == sorted(walks)
+
+    by_price = search_query.search_near_station(conn, station_id=station["id"], sort="price")
+    prices = [
+        s["typical_meal_price_cents"] if s["typical_meal_price_cents"] is not None
+        else s["estimated_price_cents"]
+        for s in by_price
+    ]
+    known = [p for p in prices if p is not None]
+    assert known == sorted(known)
+    # Spots with no price or estimate come after every priced one.
+    if None in prices:
+        assert all(p is None for p in prices[prices.index(None):])

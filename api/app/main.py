@@ -1,5 +1,6 @@
 import logging
 import os
+from typing import Literal
 
 import anthropic
 import psycopg
@@ -81,6 +82,7 @@ def search_results(
     max_price_cents: int | None = None,
     cuisine: str | None = None,
     dietary_tags: list[str] | None = Query(default=None),
+    sort: Literal["best", "distance", "price"] = "best",
     conn: psycopg.Connection = Depends(get_db_connection),
 ) -> SearchResultsResponse:
     """Confirmed-filters search: resolve the station, then rank nearby spots."""
@@ -93,6 +95,7 @@ def search_results(
         max_price_cents=max_price_cents,
         cuisine=cuisine,
         dietary_tags=dietary_tags,
+        sort=sort,
     )
     return SearchResultsResponse(station=station, spots=spots)
 

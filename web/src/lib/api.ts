@@ -23,6 +23,7 @@ export type SearchSpot = {
   estimated_price_low_cents?: number | null;
   estimated_price_cents?: number | null;
   estimated_price_high_cents?: number | null;
+  walk_minutes?: number;
   score: number;
   reason: string;
 };
@@ -87,12 +88,21 @@ export async function parseSearchQuery(query: string): Promise<SearchFilters> {
   return response.json();
 }
 
-export async function fetchSearchResults(filters: SearchFilters): Promise<SearchResults> {
+/** "best" = combined ranking; "distance" = closest first; "price" = cheapest first. */
+export type SearchSort = "best" | "distance" | "price";
+
+export async function fetchSearchResults(
+  filters: SearchFilters,
+  sort: SearchSort = "best",
+): Promise<SearchResults> {
   if (!filters.station_query) {
     throw new Error("Enter a subway station to search near.");
   }
 
   const params = new URLSearchParams({ station_query: filters.station_query });
+  if (sort !== "best") {
+    params.set("sort", sort);
+  }
   if (filters.max_price_cents != null) {
     params.set("max_price_cents", String(filters.max_price_cents));
   }
