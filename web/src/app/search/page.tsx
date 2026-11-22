@@ -9,6 +9,7 @@ import {
   type NearestStation,
   type SearchFilters,
   type SearchResults,
+  type SearchSort,
 } from "@/lib/api";
 import { SpotsMap } from "@/components/SpotsMap";
 import { FavoriteButton } from "@/components/FavoriteButton";
@@ -21,6 +22,24 @@ type Step = "typing" | "reviewing" | "results";
 
 function formatDollars(cents: number): string {
   return "~$" + (cents / 100).toFixed(2);
+}
+
+const SORT_OPTIONS: { value: SearchSort; label: string }[] = [
+  { value: "best", label: "Best match" },
+  { value: "distance", label: "Closest" },
+  { value: "price", label: "Cheapest" },
+];
+
+const SORT_STORAGE_KEY = "metrobite.searchSort";
+
+/** The student's last sort choice on this device (best match if none or unavailable). */
+function loadSavedSort(): SearchSort {
+  try {
+    const saved = typeof window !== "undefined" ? localStorage.getItem(SORT_STORAGE_KEY) : null;
+    return SORT_OPTIONS.some((o) => o.value === saved) ? (saved as SearchSort) : "best";
+  } catch {
+    return "best";
+  }
 }
 
 export default function SearchPage() {
@@ -40,6 +59,30 @@ export default function SearchPage() {
   // Spots priced during this visit stay in the "Needs a price" view so the
   // student sees their thank-you instead of the card vanishing.
   const [pricedNow, setPricedNow] = useState<Set<string>>(new Set());
+  const [sort, setSort] = useState<SearchSort>(loadSavedSort);
+  // The filters behind the results on screen, so changing the sort can re-run them.
+  const [lastFilters, setLastFilters] = useState<SearchFilters | null>(null);
+  const [sorting, setSorting] = useState(false);
+
+  async function handleSortChange(next: SearchSort) {
+    if (next === sort) return;
+    setSort(next);
+    try {
+      localStorage.setItem(SORT_STORAGE_KEY, next);
+    } catch {
+      // Storage unavailable (private mode): the choice just isn't remembered.
+    }
+    if (!lastFilters) return;
+    setError(null);
+    setSorting(true);
+    try {
+      setResults(await fetchSearchResults(lastFilters, next));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSorting(false);
+    }
+  }
 
   // Show a student's price on the card straight away (the server sets the
   // spot's price to the median of submissions; for a first price that's it).
@@ -114,8 +157,9 @@ export default function SearchPage() {
         cuisine: null,
         dietary_tags: [],
       };
-      const data = await fetchSearchResults(locationFilters);
+      const data = await fetchSearchResults(locationFilters, sort);
       setFilters(locationFilters);
+      setLastFilters(locationFilters);
       setMaxPriceDollars("");
       setDietaryTagsText("");
       setFiltersFromAi(false);
@@ -147,6 +191,9 @@ export default function SearchPage() {
       }
     }, 0);
     return () => clearTimeout(timer);
+    // Deliberately only on first load: the URL is read once, with the
+    // first-render sort choice; re-running on later renders would repeat it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function handleSkipToManualFilters() {
@@ -172,7 +219,8 @@ export default function SearchPage() {
           .map((t) => t.trim())
           .filter(Boolean),
       };
-      const data = await fetchSearchResults(confirmedFilters);
+      const data = await fetchSearchResults(confirmedFilters, sort);
+      setLastFilters(confirmedFilters);
       setNearestStation(null);
       setOnlyNeedsPrice(false);
       setPricedNow(new Set());
@@ -366,13 +414,47 @@ export default function SearchPage() {
                   price or cuisine.
                 </p>
               )}
+              {results.spots.length > 1 && (
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span id="sort-label" className="text-sm text-stone-500">
+                    Sort by
+                  </span>
+                  <div
+                    role="radiogroup"
+                    aria-labelledby="sort-label"
+                    className="inline-flex rounded-xl border border-stone-200 bg-white p-1"
+                  >
+                    {SORT_OPTIONS.map((option) => (
+                      <button
+                        key={option.value}
+                        type="button"
+                        role="radio"
+                        aria-checked={sort === option.value}
+                        disabled={sorting}
+                        onClick={() => handleSortChange(option.value)}
+                        className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                          sort === option.value
+                            ? "bg-brand-600 text-white shadow-sm"
+                            : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                  {sorting && <span className="text-sm text-stone-400">Sorting...</span>}
+                </div>
+              )}
               {onlyNeedsPrice && (
                 <p className="mb-3 text-sm text-stone-600">
                   These spots don&apos;t have a price yet. If you&apos;ve eaten at one, add what you
                   paid &mdash; it helps everyone budget.
                 </p>
               )}
-              <ol className="flex flex-col gap-3">
+              <ol
+                className={`flex flex-col gap-3 transition-opacity ${sorting ? "opacity-50" : ""}`}
+                aria-busy={sorting}
+              >
                 {results.spots
                   .map((spot, index) => ({ spot, rank: index + 1 }))
                   .filter(

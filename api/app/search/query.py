@@ -10,6 +10,11 @@ from app.search.scoring import rank_spots
 
 MAX_RESULTS = 25
 
+# How results can be ordered: "best" is the combined ranking (distance,
+# price, health grade, popularity); the others sort the same nearby
+# candidates by a single thing.
+SORT_OPTIONS = ("best", "distance", "price")
+
 # Below this pg_trgm similarity, a fuzzy match is more likely noise than
 # signal -- picked from manually checking real station names against both
 # real queries ("Union Square" -> "14 St-Union Sq" scores ~0.42) and
@@ -186,12 +191,20 @@ def search_near_station(
     max_price_cents: int | None = None,
     cuisine: str | None = None,
     dietary_tags: list[str] | None = None,
+    sort: str = "best",
 ) -> list[dict]:
     """Find active food spots linked to a station, filtered and ranked.
 
     Spots with an unknown price are excluded when max_price_cents is set --
     we can't confirm a spot is "under $10" if we don't know its price.
+
+    sort="distance" orders by walking time; sort="price" orders by the known
+    price, or the cuisine estimate's typical price when there's no known
+    price, with spots that have neither last. Either way the pool is the
+    same nearest candidates, so "cheapest" never means "far away".
     """
+    if sort not in SORT_OPTIONS:
+        raise ValueError(f"sort must be one of {SORT_OPTIONS}")
     conditions = ["fs.status = 'active'", "ssd.station_id = %(station_id)s"]
     params: dict = {"station_id": station_id}
 
@@ -262,6 +275,7 @@ def search_near_station(
             "estimated_price_low_cents": row[11],
             "estimated_price_cents": row[12],
             "estimated_price_high_cents": row[13],
+            "walk_minutes": row[6],
         }
         candidates.append(
             {
@@ -275,7 +289,13 @@ def search_near_station(
             }
         )
 
-    ranked = rank_spots(candidates)[:MAX_RESULTS]
+    ranked = rank_spots(candidates)  # best first; ties keep this order below
+    if sort == "distance":
+        ranked.sort(key=lambda r: spots_by_id[r.spot_id]["walk_minutes"])
+    elif sort == "price":
+        ranked.sort(key=lambda r: _price_sort_key(spots_by_id[r.spot_id]))
+    ranked = ranked[:MAX_RESULTS]
+
     results = []
     for r in ranked:
         spot = spots_by_id[r.spot_id]
@@ -288,3 +308,13 @@ def search_near_station(
             reason += ", likely within budget"
         results.append({**spot, "score": r.score, "reason": reason})
     return results
+
+
+def _price_sort_key(spot: dict) -> tuple[int, int, float]:
+    """Known price first, then estimated typical price, then unpriced spots;
+    the closer spot wins a tie."""
+    if spot["typical_meal_price_cents"] is not None:
+        return (0, spot["typical_meal_price_cents"], spot["walk_minutes"])
+    if spot["estimated_price_cents"] is not None:
+        return (0, spot["estimated_price_cents"], spot["walk_minutes"])
+    return (1, 0, spot["walk_minutes"])
