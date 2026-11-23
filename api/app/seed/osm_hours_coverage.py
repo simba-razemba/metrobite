@@ -30,7 +30,13 @@ import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+# The main public Overpass server, then public mirrors to fall back on when
+# it's overloaded (it often answers 502/504 under load).
+OVERPASS_URLS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
 OVERPASS_QUERY = """
 [out:json][timeout:180];
 area["name"="Manhattan"]["boundary"="administrative"]["admin_level"="7"]->.m;
@@ -77,7 +83,17 @@ def load_osm(path: Path | None, save_dir: Path | None) -> list[dict]:
         raw = path.read_bytes()
     else:
         print("Downloading Manhattan food places from OpenStreetMap (can take a minute)...")
-        raw = _download(OVERPASS_URL, urllib.parse.urlencode({"data": OVERPASS_QUERY}).encode())
+        body = urllib.parse.urlencode({"data": OVERPASS_QUERY}).encode()
+        raw = None
+        for url in OVERPASS_URLS:
+            try:
+                raw = _download(url, body)
+                break
+            except OSError as exc:
+                host = urllib.parse.urlparse(url).hostname
+                print(f"  {host} didn't answer ({exc}); trying the next server...")
+        if raw is None:
+            raise OSError("every OpenStreetMap server was busy")
         if save_dir:
             (save_dir / "osm_manhattan_food.json").write_bytes(raw)
     places = []
