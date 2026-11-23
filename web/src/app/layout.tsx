@@ -69,7 +69,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-stone-500 sm:flex-row">
             <Logo className="scale-90" />
             <InstallAppButton />
-            <p>Cheap, good food near your subway stop.</p>
+            <div className="flex flex-col items-center gap-1 sm:items-end">
+              <p>Cheap, good food near your subway stop.</p>
+              <p className="text-xs text-stone-400">
+                Opening hours ©{" "}
+                <a
+                  href="https://www.openstreetmap.org/copyright"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-stone-600"
+                >
+                  OpenStreetMap contributors
+                </a>
+              </p>
+            </div>
           </div>
         </footer>
       </body>
