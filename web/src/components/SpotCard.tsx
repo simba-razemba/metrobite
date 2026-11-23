@@ -11,6 +11,8 @@ export type SpotCardSpot = {
   price_source?: "hand_checked" | "community" | "unknown";
   estimated_price_low_cents?: number | null;
   estimated_price_high_cents?: number | null;
+  open_now?: boolean | null;
+  hours_label?: string | null;
 };
 
 /** "$7–$16 est." for a spot whose price is only estimated from its cuisine. */
@@ -133,6 +135,19 @@ export function SpotCard({ spot, rank, reason, actions, signedIn = true }: Props
               </span>
             )}
           </div>
+        )}
+        {spot.hours_label && (
+          <p
+            className={`flex items-center gap-1.5 text-xs font-medium ${
+              spot.open_now ? "text-emerald-700" : "text-stone-500"
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 rounded-full ${spot.open_now ? "bg-emerald-500" : "bg-stone-300"}`}
+            />
+            {spot.hours_label}
+          </p>
         )}
         {reason && <p className="text-sm text-stone-600">{reason}</p>}
         {spot.address && <p className="truncate text-xs text-stone-400">{spot.address}</p>}

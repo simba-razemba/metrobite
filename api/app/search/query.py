@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import psycopg
 
+from app.search.hours import now_in_new_york, open_status
 from app.search.scoring import rank_spots
 
 MAX_RESULTS = 25
@@ -192,6 +193,7 @@ def search_near_station(
     cuisine: str | None = None,
     dietary_tags: list[str] | None = None,
     sort: str = "best",
+    open_now: bool = False,
 ) -> list[dict]:
     """Find active food spots linked to a station, filtered and ranked.
 
@@ -202,6 +204,9 @@ def search_near_station(
     price, or the cuisine estimate's typical price when there's no known
     price, with spots that have neither last. Either way the pool is the
     same nearest candidates, so "cheapest" never means "far away".
+
+    open_now=True hides spots whose hours say they're closed right now;
+    spots with unknown hours stay, since most spots don't have hours yet.
     """
     if sort not in SORT_OPTIONS:
         raise ValueError(f"sort must be one of {SORT_OPTIONS}")
@@ -245,7 +250,8 @@ def search_near_station(
                 fs.price_source::text,
                 est.low_cents,
                 est.typical_cents,
-                est.high_cents
+                est.high_cents,
+                fs.hours
             from public.food_spots fs
             join public.spot_station_distances ssd on ssd.spot_id = fs.id
             left join public.cuisine_price_estimates est
@@ -258,9 +264,13 @@ def search_near_station(
         )
         rows = cur.fetchall()
 
+    now = now_in_new_york()
     spots_by_id = {}
     candidates = []
     for row in rows:
+        is_open, hours_label = open_status(row[14], now)
+        if open_now and is_open is False:
+            continue
         spot_id = str(row[0])
         spots_by_id[spot_id] = {
             "id": spot_id,
@@ -276,6 +286,8 @@ def search_near_station(
             "estimated_price_cents": row[12],
             "estimated_price_high_cents": row[13],
             "walk_minutes": row[6],
+            "open_now": is_open,
+            "hours_label": hours_label,
         }
         candidates.append(
             {

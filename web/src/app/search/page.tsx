@@ -63,8 +63,24 @@ export default function SearchPage() {
   // The filters behind the results on screen, so changing the sort can re-run them.
   const [lastFilters, setLastFilters] = useState<SearchFilters | null>(null);
   const [sorting, setSorting] = useState(false);
+  // Hide spots whose hours say they're closed right now (unknown hours stay).
+  const [openNow, setOpenNow] = useState(false);
 
-  async function handleSortChange(next: SearchSort) {
+  // Re-run the search on screen with a different order or open-now setting.
+  async function rerunSearch(nextSort: SearchSort, nextOpenNow: boolean) {
+    if (!lastFilters) return;
+    setError(null);
+    setSorting(true);
+    try {
+      setResults(await fetchSearchResults(lastFilters, nextSort, nextOpenNow));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSorting(false);
+    }
+  }
+
+  function handleSortChange(next: SearchSort) {
     if (next === sort) return;
     setSort(next);
     try {
@@ -72,16 +88,13 @@ export default function SearchPage() {
     } catch {
       // Storage unavailable (private mode): the choice just isn't remembered.
     }
-    if (!lastFilters) return;
-    setError(null);
-    setSorting(true);
-    try {
-      setResults(await fetchSearchResults(lastFilters, next));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setSorting(false);
-    }
+    void rerunSearch(next, openNow);
+  }
+
+  function handleOpenNowToggle() {
+    const next = !openNow;
+    setOpenNow(next);
+    void rerunSearch(sort, next);
   }
 
   // Show a student's price on the card straight away (the server sets the
@@ -157,7 +170,7 @@ export default function SearchPage() {
         cuisine: null,
         dietary_tags: [],
       };
-      const data = await fetchSearchResults(locationFilters, sort);
+      const data = await fetchSearchResults(locationFilters, sort, openNow);
       setFilters(locationFilters);
       setLastFilters(locationFilters);
       setMaxPriceDollars("");
@@ -219,7 +232,7 @@ export default function SearchPage() {
           .map((t) => t.trim())
           .filter(Boolean),
       };
-      const data = await fetchSearchResults(confirmedFilters, sort);
+      const data = await fetchSearchResults(confirmedFilters, sort, openNow);
       setLastFilters(confirmedFilters);
       setNearestStation(null);
       setOnlyNeedsPrice(false);
@@ -408,14 +421,26 @@ export default function SearchPage() {
           </div>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
             <div>
-              {results.spots.length === 0 && (
-                <p className="card p-6 text-sm text-stone-600">
-                  No spots matched those filters near {results.station?.name}. Try loosening the
-                  price or cuisine.
-                </p>
-              )}
-              {results.spots.length > 1 && (
+              {(results.spots.length > 1 || openNow) && (
                 <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={openNow}
+                    disabled={sorting}
+                    onClick={handleOpenNowToggle}
+                    title="Hide spots we know are closed right now. Spots with unknown hours stay."
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-medium transition ${
+                      openNow
+                        ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                        : "border-stone-200 bg-white text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 w-2 rounded-full ${openNow ? "bg-emerald-500" : "bg-stone-300"}`}
+                    />
+                    Open now
+                  </button>
                   <span id="sort-label" className="text-sm text-stone-500">
                     Sort by
                   </span>
@@ -442,8 +467,21 @@ export default function SearchPage() {
                       </button>
                     ))}
                   </div>
-                  {sorting && <span className="text-sm text-stone-400">Sorting...</span>}
+                  {sorting && <span className="text-sm text-stone-400">Updating...</span>}
                 </div>
+              )}
+              {openNow && (
+                <p className="mb-3 text-xs text-stone-500">
+                  Hiding spots we know are closed right now. Spots without known hours are still
+                  shown.
+                </p>
+              )}
+              {results.spots.length === 0 && (
+                <p className="card p-6 text-sm text-stone-600">
+                  {openNow
+                    ? `Nothing we know is open near ${results.station?.name} right now. Turn off "Open now" to see everything.`
+                    : `No spots matched those filters near ${results.station?.name}. Try loosening the price or cuisine.`}
+                </p>
               )}
               {onlyNeedsPrice && (
                 <p className="mb-3 text-sm text-stone-600">

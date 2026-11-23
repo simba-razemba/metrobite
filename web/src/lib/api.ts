@@ -24,6 +24,10 @@ export type SearchSpot = {
   estimated_price_cents?: number | null;
   estimated_price_high_cents?: number | null;
   walk_minutes?: number;
+  /** From the spot's opening hours in New York time; null when hours are unknown. */
+  open_now?: boolean | null;
+  /** e.g. "Open now · closes 10 PM", "Closed · opens tomorrow 11 AM". */
+  hours_label?: string | null;
   score: number;
   reason: string;
 };
@@ -94,6 +98,7 @@ export type SearchSort = "best" | "distance" | "price";
 export async function fetchSearchResults(
   filters: SearchFilters,
   sort: SearchSort = "best",
+  openNow = false,
 ): Promise<SearchResults> {
   if (!filters.station_query) {
     throw new Error("Enter a subway station to search near.");
@@ -102,6 +107,9 @@ export async function fetchSearchResults(
   const params = new URLSearchParams({ station_query: filters.station_query });
   if (sort !== "best") {
     params.set("sort", sort);
+  }
+  if (openNow) {
+    params.set("open_now", "true");
   }
   if (filters.max_price_cents != null) {
     params.set("max_price_cents", String(filters.max_price_cents));

@@ -83,6 +83,7 @@ def search_results(
     cuisine: str | None = None,
     dietary_tags: list[str] | None = Query(default=None),
     sort: Literal["best", "distance", "price"] = "best",
+    open_now: bool = False,
     conn: psycopg.Connection = Depends(get_db_connection),
 ) -> SearchResultsResponse:
     """Confirmed-filters search: resolve the station, then rank nearby spots."""
@@ -96,6 +97,7 @@ def search_results(
         cuisine=cuisine,
         dietary_tags=dietary_tags,
         sort=sort,
+        open_now=open_now,
     )
     return SearchResultsResponse(station=station, spots=spots)
 

@@ -214,3 +214,14 @@ def test_sort_by_distance_and_price(conn: psycopg.Connection) -> None:
     # Spots with no price or estimate come after every priced one.
     if None in prices:
         assert all(p is None for p in prices[prices.index(None):])
+
+
+def test_open_now_hides_only_spots_known_to_be_closed(conn: psycopg.Connection) -> None:
+    station = search_query.find_station(conn, "Union Sq")
+    assert station is not None
+    everything = search_query.search_near_station(conn, station_id=station["id"])
+    open_only = search_query.search_near_station(conn, station_id=station["id"], open_now=True)
+    assert all(s["open_now"] is not False for s in open_only)
+    unknown_before = {s["id"] for s in everything if s["open_now"] is None}
+    unknown_after = {s["id"] for s in open_only if s["open_now"] is None}
+    assert unknown_after == unknown_before or len(open_only) == search_query.MAX_RESULTS
