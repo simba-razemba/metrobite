@@ -6,6 +6,62 @@ state, how to run everything, and what's left. `AI_LOG.md` has the
 prompt-by-prompt narrative (course deliverable — don't skip updating
 it); this file is the "pick up where we left off" summary.
 
+## Status as of 2026-11-30 (read this first)
+
+Much of the detail further down predates this and describes the local-only
+setup; where it conflicts, this section wins. Dated specifics for
+everything here are in `AI_LOG.md` (2026-11-17 onward).
+
+**Live:** web on Vercel (`https://metrobite-topaz.vercel.app`, root
+directory `web`), API on Render (`https://metrobite-api.onrender.com`, free
+plan, sleeps when idle), hosted Supabase (API and seed scripts connect via
+the **Session pooler** URI; the Direct connection is IPv6-only and fails
+from WSL and Render). Render env: `DATABASE_URL`, `ANTHROPIC_API_KEY`,
+`ADMIN_TOKEN`, `WEB_ORIGIN` (must be the Vercel URL, or the browser's CORS
+check blocks every request). Vercel env: `NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_API_BASE_URL`, all as
+**Config** (not Sensitive) and ticked for Production and Preview.
+
+**Added since 2026-11-17:** redesign + logo; "Use my location"
+(`GET /stations/nearest`); installable phone app (PWA); AI endpoints return
+readable errors instead of "Failed to fetch"; Next.js 16.4.6; community
+price prompts + live counter (`GET /stats/community`); vegan / vegetarian /
+halal / kosher search via cuisine and names (`dietary_tags` is empty in the
+seed); estimated price ranges for unpriced spots (view
+`cuisine_price_estimates`); sign-up profile trigger + backfill; password
+reset; sort by best match / distance / price; opening hours from
+OpenStreetMap with "Open now" (`food_spots.hours`, ~3,200 spots); spots
+auto-hidden after two students report them closed, and `/moderate`
+(admin page, uses `ADMIN_TOKEN`); 50-request search-accuracy eval.
+
+**Migrations added after the initial deploy** (each must be run in the
+Supabase SQL editor before merging the code that needs it):
+`20261118000000_cuisine_price_estimates.sql`,
+`20261119000000_create_profile_on_signup.sql`,
+`20261130000000_flag_spot_after_closed_reports.sql`.
+
+**Scripts run by hand from WSL (`api/` folder,
+`UV_PROJECT_ENVIRONMENT=$HOME/.venvs/metrobite-api`):**
+- `uv run python -m app.evals.search_accuracy` — the 45-of-50 criterion.
+- `uv run python -m app.seed.osm_hours_import [--apply]` — refresh hours.
+- `uv run python -m app.seed.osm_hours_coverage` — hours coverage check.
+- `uv run python -m app.seed.research_prices --limit 100 --max-cost 6`
+  (branch `price-research`, not merged, not run yet) — AI price research.
+
+**Still to do before submission** (see the proposal's success criteria):
+1. Run the search-accuracy eval and record the score (target 45/50).
+2. Re-run the Playwright e2e suite against a local Supabase; this
+   session's UI changes kept the labels the tests use but were not run.
+3. Usability test with ~10 classmates, scoring all 5 success criteria.
+4. Not built yet: students adding new spots; a profile / campus-settings
+   page; opening hours in the AI search parser ("open late"); Recharts
+   budget views; the meal plan doesn't use class times or routes.
+5. Optional, free: UptimeRobot on `/health` so the API never sleeps (speed
+   criterion); custom SMTP (e.g. Brevo) for sign-up/reset emails, since
+   Supabase's built-in sender allows only a few per hour.
+6. Final report, using `AI_LOG.md` for where AI helped and where it
+   needed fixing.
+
 ## Project goal
 
 Manhattan subway-station-based food finder for budget-conscious
@@ -468,10 +524,9 @@ Stop-Process -Id <pid> -Force
    client state or API calls; `tsc`/`eslint` clean, verified live in
    a browser (hero, how-it-works, features, header nav links all
    render; CTA buttons route to `/search`/`/signup`).
-7. **Everything is local-only.** No real Supabase project, no Vercel
-   or Render deployment yet, despite being in the proposal's tech
-   stack. All testing so far (including the live browser QA pass in
-   this session) has been against `localhost`.
+7. ~~**Everything is local-only.**~~ — resolved 2026-11-17: deployed
+   to Vercel (web), Render (API) and a hosted Supabase project; see
+   "Status as of 2026-11-30" at the top.
 8. **Windows dev-server port-squatting** — see Environment setup
    above, it's bitten multiple sessions now.
 9. **Applying a new migration locally currently means `supabase db
@@ -3174,12 +3229,12 @@ Roughly in priority order:
 5. ~~Replace the stock `/` homepage with real MetroBite content.~~ —
    done, see AI_LOG.md.
 6. Usability test with ~10 classmates per the proposal's success
-   criteria; track pass/fail against all 5 stated criteria (speed,
+   criteria (search accuracy can now be measured with
+   `app.evals.search_accuracy`, added 2026-11-30); track pass/fail against all 5 stated criteria (speed,
    search accuracy ≥45/50, zero invented meal-plan places, report in
    <15s, automated coverage of sign-up/search/favorite/meal-plan).
-7. Decide on and execute real hosting (Vercel for `/web`, Render for
-   `/api` per the proposal) and a real (non-local) Supabase project
-   before final submission.
+7. ~~Decide on and execute real hosting~~ — done 2026-11-17 (Vercel,
+   Render, hosted Supabase); see "Status as of 2026-11-30" at the top.
 8. Final report: pull directly from `AI_LOG.md` for the "where AI
    helped / where we had to fix it" section — don't reconstruct it
    from memory, the log already has the specifics dated and sourced.
