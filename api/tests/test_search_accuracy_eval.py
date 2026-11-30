@@ -9,7 +9,8 @@ def test_there_are_exactly_50_well_formed_cases() -> None:
     assert len(cases) == 50
     assert len({c["query"] for c in cases}) == 50
     for case in cases:
-        assert set(case) == {"query", "station", "max_price_cents", "food"}
+        assert {"query", "station", "max_price_cents", "food"} <= set(case) <= {
+            "query", "station", "max_price_cents", "food", "allow"}
         assert case["station"] is None or all(isinstance(s, str) for s in case["station"])
         assert case["max_price_cents"] is None or case["max_price_cents"] > 0
         assert all(group and all(isinstance(t, str) for t in group) for group in case["food"])
@@ -47,3 +48,20 @@ def test_no_station_expected_means_none_given() -> None:
     case = {"query": "pizza near me", "station": None, "max_price_cents": None, "food": [["pizza"]]}
     assert score_case(case, SearchFilters(cuisine="pizza")) == []
     assert score_case(case, SearchFilters(station_query="me", cuisine="pizza"))
+
+
+def test_street_numbers_match_ordinals() -> None:
+    case = {"query": "coffee near 23rd St", "station": ["23"], "max_price_cents": None,
+            "food": [["coffee"]]}
+    for station in ("23rd St", "23 St", "W 23rd Street", "23"):
+        assert score_case(case, SearchFilters(station_query=station, cuisine="coffee")) == []
+    assert score_case(case, SearchFilters(station_query="123rd St", cuisine="coffee"))
+    assert score_case(case, SearchFilters(station_query="230 St", cuisine="coffee"))
+
+
+def test_allowed_extra_words_are_fine_but_not_required() -> None:
+    case = {"query": "plant-based bowl", "station": None, "max_price_cents": None,
+            "food": [["vegan", "plant-based"]], "allow": ["bowl"]}
+    assert score_case(case, SearchFilters(cuisine="bowl", dietary_tags=["vegan"])) == []
+    assert score_case(case, SearchFilters(dietary_tags=["vegan"])) == []
+    assert score_case(case, SearchFilters(cuisine="lunch", dietary_tags=["vegan"]))

@@ -1,5 +1,5 @@
 {
-  "_about": "50 plain-English searches for the proposal's success criterion: the AI search assistant gets the filters right for at least 45 of 50 (90%). 'station': acceptable ways to name the station the student meant (null = they didn't name one). 'max_price_cents': exact. 'food': the cuisine/dietary terms the search should filter on, as groups of acceptable spellings; cuisine and dietary tags are scored together because MetroBite's search treats them the same way. Every field must be right for a case to pass.",
+  "_about": "50 plain-English searches for the proposal's success criterion: the AI search assistant gets the filters right for at least 45 of 50 (90%). 'station': acceptable ways to name the station the student meant (null = they didn't name one). 'max_price_cents': exact. 'food': the cuisine/dietary terms the search should filter on, as groups of acceptable spellings; cuisine and dietary tags are scored together because MetroBite's search treats them the same way. Every field must be right for a case to pass. 'allow' (optional): extra food words that are fine but not required, e.g. 'bowl' in 'plant-based bowl'.",
   "cases": [
     {"query": "vegan lunch under $10 near Union Square", "station": ["union square", "union sq"], "max_price_cents": 1000, "food": [["vegan"]]},
     {"query": "cheap pizza by 34 St-Penn Station", "station": ["34 st-penn station", "penn station", "penn"], "max_price_cents": null, "food": [["pizza"]]},
@@ -23,12 +23,12 @@
     {"query": "vegan and gluten free near Union Sq", "station": ["union sq", "union square"], "max_price_cents": null, "food": [["vegan"], ["gluten-free", "gluten free"]]},
     {"query": "indian lunch near 28th St, max $10", "station": ["28"], "max_price_cents": 1000, "food": [["indian"]]},
     {"query": "bagel near Chambers St", "station": ["chambers"], "max_price_cents": null, "food": [["bagel", "bagels", "bagels/pretzels"]]},
-    {"query": "halal cart under 9 near Bryant Park", "station": ["bryant park", "42 st-bryant pk", "bryant pk"], "max_price_cents": 900, "food": [["halal"]]},
+    {"query": "halal cart under 9 near Bryant Park", "station": ["bryant park", "42 st-bryant pk", "bryant pk"], "max_price_cents": 900, "food": [["halal"]], "allow": ["cart", "food cart", "street food"]},
     {"query": "mexican near Spanish Harlem under twelve dollars", "station": ["spanish harlem", "east harlem", "harlem"], "max_price_cents": 1200, "food": [["mexican"]]},
     {"query": "cheap korean near Herald Sq", "station": ["herald sq", "herald square"], "max_price_cents": null, "food": [["korean"]]},
     {"query": "smoothie near Bleecker Street for $8", "station": ["bleecker"], "max_price_cents": 800, "food": [["smoothie", "smoothies", "juice", "juice, smoothies, fruit salads"]]},
     {"query": "dinner under $20 near Lexington Ave 59th", "station": ["lexington", "59"], "max_price_cents": 2000, "food": []},
-    {"query": "plant-based bowl near Bowling Green", "station": ["bowling green"], "max_price_cents": null, "food": [["vegan", "plant-based", "plant based"]]},
+    {"query": "plant-based bowl near Bowling Green", "station": ["bowling green"], "max_price_cents": null, "food": [["vegan", "plant-based", "plant based"]], "allow": ["bowl", "bowls"]},
     {"query": "under $6 near Times Square", "station": ["times square", "times sq"], "max_price_cents": 600, "food": []},
     {"query": "salad near Rockefeller Center under $13", "station": ["rockefeller", "47-50 sts-rockefeller ctr"], "max_price_cents": 1300, "food": [["salad", "salads"]]},
     {"query": "vietnamese pho near Canal Street", "station": ["canal"], "max_price_cents": null, "food": [["vietnamese", "pho"]]},

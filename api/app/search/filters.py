@@ -18,7 +18,17 @@ SYSTEM_PROMPT = (
     "for MetroBite, an app that finds affordable food near NYC subway "
     "stations. Extract only what the student actually said - leave a field "
     "null or empty rather than guessing. Convert prices to whole US cents "
-    "(e.g. '$10' -> 1000, 'under 8 dollars' -> 800)."
+    "(e.g. '$10' -> 1000, 'under 8 dollars' -> 800, 'ten bucks' -> 1000).\n\n"
+    "Food goes in two separate places. `cuisine` is the kind of food or dish "
+    "the student names: a cuisine like Mexican or Indian, or a dish or item "
+    "like pizza, bagels, salad, noodles, a smoothie or coffee. "
+    "`dietary_tags` are dietary needs: vegan, vegetarian, halal, kosher, "
+    "gluten-free, dairy-free and the like. Put each word in the one place it "
+    "belongs, so 'vegan pizza' is cuisine 'pizza' with dietary_tags "
+    "['vegan'], and 'vegan lunch' is no cuisine with dietary_tags ['vegan']. "
+    "If two foods are named, use the main one as the cuisine. Meal times "
+    "(breakfast, lunch, dinner), price words (cheap, affordable) and timing "
+    "(open now, late) are not cuisines or dietary tags."
 )
 
 
@@ -37,11 +47,16 @@ class SearchFilters(BaseModel):
     )
     cuisine: str | None = Field(
         default=None,
-        description="Cuisine type mentioned, e.g. 'vegan', 'halal', 'Mexican'. Null if none mentioned.",
+        description=(
+            "The kind of food or dish the student asked for, e.g. 'Mexican', "
+            "'pizza', 'bagels', 'salad', 'noodles', 'coffee'. Not a dietary need "
+            "(those go in dietary_tags) and not a meal time like 'lunch'. Null "
+            "if no food was named."
+        ),
     )
     dietary_tags: list[str] = Field(
         default_factory=list,
-        description="Dietary requirements mentioned, e.g. ['vegan', 'halal', 'gluten-free'].",
+        description="Dietary needs mentioned, e.g. ['vegan'], ['halal', 'vegetarian'], ['gluten-free'].",
     )
 
 

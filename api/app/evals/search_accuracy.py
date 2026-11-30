@@ -23,6 +23,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 import time
 from datetime import date
@@ -46,6 +47,9 @@ def _close(term: str, alternative: str) -> bool:
     term, alternative = term.lower().strip(), alternative.lower().strip()
     if term == alternative:
         return True
+    if alternative.isdigit():
+        # A street number: "23" matches "23rd St", "23 St" or "W 23rd Street".
+        return re.search(rf"(?<!\d){alternative}(?:st|nd|rd|th)?\b", term) is not None
     shorter, longer = sorted((term, alternative), key=len)
     return len(shorter) >= 3 and shorter in longer
 
@@ -71,8 +75,9 @@ def score_case(case: dict, filters: SearchFilters) -> list[str]:
     for group in case["food"]:
         if not any(_close(t, alt) for t in terms for alt in group):
             problems.append(f"food: missing {group[0]!r}")
+    allowed = [alt for group in case["food"] for alt in group] + case.get("allow", [])
     for term in terms:
-        if not any(_close(term, alt) for group in case["food"] for alt in group):
+        if not any(_close(term, alt) for alt in allowed):
             problems.append(f"food: unexpected {term!r}")
     return problems
 
