@@ -2,6 +2,15 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-30 — Search-accuracy criterion met: 39/50 → 50/50
+
+- **Who:** Simbarashe (ran the eval locally), via Claude Code
+- **First real run of `app.evals.search_accuracy`: 39/50 (78%), target 90%: not met.** Two causes in the failures:
+  - **The assistant dropped the food the student named** when it was a dish or item — "bagel", "salad", "smoothie", "noodles", "coffee" came back with no cuisine — and for "vegan pizza" it put "vegan" in `cuisine` and lost "pizza". Root cause was our own prompt: the `cuisine` field's description gave "vegan" and "halal" as *cuisine* examples. Fixed in `app/search/filters.py`: `cuisine` is the kind of food or dish, dietary needs go in `dietary_tags`, and meal times / price words / timing are neither.
+  - **Three "station" failures were the eval's fault, not the AI's:** "23rd St", "14th Street" and "28th St" are right answers, but the matcher ignored expected alternatives shorter than 3 characters ("23"). Street numbers now match ordinals. Two cases gained optional words ("bowl", "cart") that are fine but not required. No expected answer was changed to fit what the model said.
+- **Second run: 50/50 (100%) — criterion met.**
+- **Caveat for the report:** the prompt was tuned against these same 50 requests, so 50/50 is likely optimistic for new phrasings. Worth spot-checking 10–20 fresh requests from classmates during the usability test.
+
 ## 2026-11-30 — Success criteria: 50-request search eval, auto-hiding reported spots, moderation page, docs
 
 - **Who:** Simbarashe, via Claude Code (cloud session)

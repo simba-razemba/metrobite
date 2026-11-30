@@ -49,7 +49,9 @@ Supabase SQL editor before merging the code that needs it):
   (branch `price-research`, not merged, not run yet) — AI price research.
 
 **Still to do before submission** (see the proposal's success criteria):
-1. Run the search-accuracy eval and record the score (target 45/50).
+1. ~~Run the search-accuracy eval~~ — done 2026-11-30: 39/50 first run, 50/50 after
+   tuning the search prompt (see AI_LOG.md). Spot-check fresh requests in
+   the usability test, since the prompt was tuned on these 50.
 2. Re-run the Playwright e2e suite against a local Supabase; this
    session's UI changes kept the labels the tests use but were not run.
 3. Usability test with ~10 classmates, scoring all 5 success criteria.
