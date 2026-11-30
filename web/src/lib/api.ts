@@ -201,3 +201,46 @@ export async function fetchMealPlanDraft(
   }
   return response.json();
 }
+
+// --- Moderation (admin only: every call needs the API's ADMIN_TOKEN) ---
+
+export type ModerationReport = {
+  id: string;
+  spot_id: string;
+  spot_name: string;
+  spot_status: "active" | "closed" | "flagged";
+  reporter_id: string;
+  issue: "closed" | "wrong_price" | "wrong_hours" | "wrong_address" | "other";
+  description: string | null;
+  status: "open" | "resolved" | "rejected";
+  created_at: string;
+};
+
+export async function fetchModerationReports(adminToken: string): Promise<ModerationReport[]> {
+  const response = await fetch(`${API_BASE_URL}/moderation/reports?status=open`, {
+    headers: { "X-Admin-Token": adminToken },
+  });
+  if (!response.ok) {
+    throw new Error(
+      response.status === 403 ? "That admin password isn't right." : await parseApiError(response),
+    );
+  }
+  return response.json();
+}
+
+export async function resolveModerationReport(
+  adminToken: string,
+  reportId: string,
+  resolution: "resolved" | "rejected",
+  spotStatus: "active" | "closed" | null,
+): Promise<ModerationReport> {
+  const response = await fetch(`${API_BASE_URL}/moderation/reports/${reportId}/resolve`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Admin-Token": adminToken },
+    body: JSON.stringify({ resolution, spot_status: spotStatus }),
+  });
+  if (!response.ok) {
+    throw new Error(await parseApiError(response));
+  }
+  return response.json();
+}
