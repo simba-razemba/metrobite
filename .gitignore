@@ -20,3 +20,8 @@ api/*.egg-info/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local secrets: any .env variant (e.g. api/.env.production), but keep the examples
+.env
+.env.*
+!.env.example

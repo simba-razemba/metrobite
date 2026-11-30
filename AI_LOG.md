@@ -2,6 +2,50 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-11-30 — Success criteria: 50-request search eval, auto-hiding reported spots, moderation page, docs
+
+- **Who:** Simbarashe, via Claude Code (cloud session)
+- **Prompt:** "Check if all the other project requirements are met" → an audit of `docs/PROPOSAL.md` and HANDOFF.md's checklist against the code, then "yes start with 1-3" (search-accuracy eval, flagged spots disappearing, docs).
+- **Audit findings (gaps, not just what passed):** no 50-request test set existed for the "45 of 50" search-accuracy criterion; a reported spot stayed in search until someone resolved it through the admin API, contradicting "flagged spots stop showing up"; no way for students to add a new spot; no profile/campus-settings page; the AI search parser has no opening-hours field even though the proposal lists one; Recharts is installed but unused; Playwright e2e tests not re-run after this session's UI changes; no usability test yet; this log had nothing for 2026-11-17 onward.
+- **Search eval:** `api/evals/search_cases.json` (50 requests: stations named many ways, price formats like "ten bucks"/"$7.50", cuisines, dietary needs, combinations, no-station and hours-phrased requests) + `app.evals.search_accuracy`, which runs them through the real `parse_query` and scores strictly: an extra filter the student didn't ask for fails the case, because it would narrow the real search. Cuisine and dietary tags are scored together since search treats them the same way (see the dietary-search entry). Tested offline (4 tests) and end to end against a fake Messages API; **the real 50-request run still has to be done** from a machine with the API key.
+- **Auto-hiding:** migration `20261130000000_flag_spot_after_closed_reports.sql` — once two *different* students have open 'closed' reports, the spot goes `active` → `flagged` (search only shows `active`). This reverses the earlier "a report never flips status automatically" decision on purpose, to meet the proposal's criterion; two reporters rather than one so a single mistaken report can't remove a spot. Verified on a test DB: one report, the same student twice, and three other-issue reports don't hide; a second student does; a moderator restore brings it back.
+- **Moderation page `/moderate`:** unlinked, `noindex`, unlocked with the API's `ADMIN_TOKEN` (kept in sessionStorage); groups open reports by spot, hidden spots first, one decision per spot (Confirm closed / Still open: keep listed / Mark fixed / Dismiss) using the existing endpoints. Browser-tested against a mocked API.
+
+## 2026-11-23 — Opening hours from OpenStreetMap, with "Open now"
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "is there a way of also including operating hours for the food spots" → compared OpenStreetMap, AI research, student reports and Google/Yelp (rejected: their terms don't allow storing the data). Measured coverage first: `app.seed.osm_hours_coverage` (run by Simbarashe locally — the cloud session's proxy kept dropping overpass-api.de even after the host was allowed) found hours for **3,233 of 12,305 Manhattan spots (26%)**.
+- **AI mistakes caught by tests before shipping:** the first name-matching rule let "PALMA" match "The Aperitivo Di Palma Restaurant" (substring rule too loose) and "Pizza Hut" match "Joe's Pizza" (shared generic word). Fixed by requiring a shared *distinctive* word; the traps are now permanent tests. The first hours parser also rejected a real format from the coverage output ("Mo-We 16:00-23:00, Th,Fr 16:00-24:00, ...") because it only split rules on ";".
+- **Built:** `app.search.hours` (parses common OSM `opening_hours`, works out "Open now · closes 10 PM" / "Closed · opens tomorrow 11 AM" in New York time incl. past-midnight closes; unsupported syntax stored but shown as unknown, never guessed), `app.seed.osm_hours_import` (preview by default, `--apply` to write, never overwrites non-OSM hours), `open_now` search filter that hides only spots *known* closed, card badges, footer ODbL credit, `tzdata` dependency. 23 parser tests + an end-to-end import/search test on a migrated test DB.
+
+## 2026-11-22 — Sort results by best match, distance or price
+
+- **Who:** Simbarashe, via Claude Code
+- **Decision:** sort server-side over the ~100 nearest candidates rather than reordering the 25 shown, so "Cheapest" can't hide a cheaper spot that wasn't in the best-match top 25, and can't jump to far-away places. Estimated prices sort by their typical value, unpriced spots last.
+- **AI mistake caught:** a new test cleared FastAPI's `dependency_overrides` entirely, silently breaking `test_moderation_auth.py`'s module-level override; fixed to restore the previous override.
+
+## 2026-11-19 — Fixed sign-up's "row-level security" error; added password reset
+
+- **Who:** Simbarashe, via Claude Code
+- **Bug (found by Simbarashe signing up on the live site):** "Account created, but saving your profile failed: new row violates row-level security policy for table profiles". Root cause: the hosted Supabase project has email confirmation on, so `signUp()` returns no session and the page's follow-up `profiles` insert ran unauthenticated. Worked locally only because confirmation is off there.
+- **Fix:** migration `20261119000000_create_profile_on_signup.sql` — a SECURITY DEFINER trigger on `auth.users` creates the profile from sign-up metadata, plus a backfill for accounts left without one; the page shows "Check your email" when there's no session.
+- **Password reset:** `/forgot-password` and `/reset-password`, supporting both Supabase's default same-browser link and a cross-device `token_hash` link from a custom email template.
+
+## 2026-11-18 — Price estimates, price-research trial script, dietary search fix
+
+- **Who:** Simbarashe, via Claude Code
+- **Dietary search bug:** "vegan"/"halal" searches returned nothing. Root cause: the seed sets `dietary_tags = []` for every spot (DOHMH has no dietary field), and "halal" isn't a DOHMH cuisine. Each tag now also matches the cuisine categories and name words that clearly imply it; halal/kosher are never inferred from a regional cuisine.
+- **Estimated price ranges:** view `cuisine_price_estimates` (middle 50% of known prices per cuisine, each business counted once, only with ≥10 known prices and a range no wider than 3×) covers ~6,000 of ~8,900 unpriced spots, shown as "$7–$16 est." and replaced by any real price. Simbarashe chose ranges over a single average.
+- **Price research:** `app.seed.research_prices` (Claude + web search, writes a CSV for review, spending cap). **AI estimate corrected:** the first cost estimate ($5 for 100 spots) assumed a cheaper model than the script's default; flagged before running. Not run yet.
+- **Community price prompts:** "be the first to price this", a "Needs a price" filter, a live community counter. A browser test caught a real bug: with the filter on, a just-priced card vanished before its thank-you showed.
+
+## 2026-11-17 — Deployed to Vercel + Render + hosted Supabase; redesign; AI-error fix; location; phone app; Next.js security upgrade
+
+- **Who:** Simbarashe, via Claude Code (step-by-step guidance for the dashboards, code changes in the repo)
+- **Deployment problems hit and fixed:** Supabase's Direct connection is IPv6-only and failed from both WSL and Render ("Network is unreachable") → Session pooler URI; a Windows-created `api/.venv` couldn't be replaced from WSL → `UV_PROJECT_ENVIRONMENT` outside the repo; Vercel auto-detected the repo as FastAPI → Root Directory `web`, preset Next.js; `NEXT_PUBLIC_*` variables saved as "Sensitive" weren't available at build → switched to Config; requests blocked by CORS until Render's `WEB_ORIGIN` was set to the Vercel URL. `api/.env.production` (holds the hosted database password) was found not to be git-ignored; a local `.gitignore` edit at the time never reached GitHub, so the rule (`.env`, `.env.*`, `!.env.example`) was committed on 2026-11-30.
+- **AI search "Failed to fetch":** thinking counts toward `max_tokens`, so the 1,024/2,048 limits could run out before an answer, `parsed_output` was `None`, and the unhandled 500 had no CORS headers. Fixed with more room, low effort, and readable 502s.
+- **Also:** full UI redesign and logo; "Use my location" (`GET /stations/nearest`); installable PWA; Next.js 16.4.0 → 16.4.6 (two critical advisories). One false alarm while testing the upgrade: a stale local server from an earlier test was still serving the old build.
+
 ## 2026-11-17 — Added fuzzy station-name matching (open issue #4)
 
 - **Who:** Simbarashe, via Claude Code

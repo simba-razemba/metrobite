@@ -7,9 +7,12 @@ deciding whether it should flip a spot's status, is a human-moderator
 action done through this API with the admin token, using the same direct
 Postgres connection the rest of the API uses (which already bypasses RLS).
 
-A report never flips `food_spots.status` automatically on submission --
-only a moderator calling `resolve_report` can do that, and only as an
-explicit choice at resolution time.
+One automatic rule applies on submission: once two different students have
+open 'closed' reports for a spot, a database trigger
+(supabase/migrations/20261130000000_flag_spot_after_closed_reports.sql)
+flips it from 'active' to 'flagged', which hides it from search until a
+moderator confirms it ('closed') or restores it ('active') here. Every
+other change to a spot's status is still a moderator's explicit choice.
 """
 
 from __future__ import annotations
