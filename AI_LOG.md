@@ -2,6 +2,24 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-12-01 — Playwright end-to-end suite: 13/13 passing
+
+- **Who:** Simbarashe (ran it locally in WSL with Docker), via Claude Code
+- **Result: all 13 e2e tests pass** — sign-up, sign-in, search (manual fallback and unknown station), favorites, weekly meal plan, community reports, price submissions, and the anon-key RLS check. First full run since the 2026-11-17 redesign; the UI changes kept the labels the tests rely on, as intended.
+- **Two setup traps hit along the way, both environment, not code:**
+  - `web/.env.production.local` (left by the deploy script) holds the *live* Supabase/Render URLs and, for `pnpm build`, overrides `.env.local`. The first run therefore tested the live site and created two `@example.com` test accounts in the hosted Supabase (deleted afterwards). Fix: move that file aside before building for local tests.
+  - The local Supabase reused an older database volume, so `supabase start` didn't apply migrations added since; search crashed with `relation "public.cuisine_price_estimates" does not exist`. Fix: `npx supabase migration up`.
+- Also: `next dev` on the Windows drive (`/mnt/c`) exceeded Playwright's 60 s web-server timeout; running `pnpm build && pnpm start` first and letting the suite reuse it worked.
+
+## 2026-11-30 — Search-accuracy criterion met: 39/50 → 50/50
+
+- **Who:** Simbarashe (ran the eval locally), via Claude Code
+- **First real run of `app.evals.search_accuracy`: 39/50 (78%), target 90%: not met.** Two causes in the failures:
+  - **The assistant dropped the food the student named** when it was a dish or item — "bagel", "salad", "smoothie", "noodles", "coffee" came back with no cuisine — and for "vegan pizza" it put "vegan" in `cuisine` and lost "pizza". Root cause was our own prompt: the `cuisine` field's description gave "vegan" and "halal" as *cuisine* examples. Fixed in `app/search/filters.py`: `cuisine` is the kind of food or dish, dietary needs go in `dietary_tags`, and meal times / price words / timing are neither.
+  - **Three "station" failures were the eval's fault, not the AI's:** "23rd St", "14th Street" and "28th St" are right answers, but the matcher ignored expected alternatives shorter than 3 characters ("23"). Street numbers now match ordinals. Two cases gained optional words ("bowl", "cart") that are fine but not required. No expected answer was changed to fit what the model said.
+- **Second run: 50/50 (100%) — criterion met.**
+- **Caveat for the report:** the prompt was tuned against these same 50 requests, so 50/50 is likely optimistic for new phrasings. Worth spot-checking 10–20 fresh requests from classmates during the usability test.
+
 ## 2026-11-30 — Success criteria: 50-request search eval, auto-hiding reported spots, moderation page, docs
 
 - **Who:** Simbarashe, via Claude Code (cloud session)
