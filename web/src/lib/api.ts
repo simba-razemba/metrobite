@@ -5,6 +5,10 @@ export type SearchFilters = {
   max_price_cents: number | null;
   cuisine: string | null;
   dietary_tags: string[];
+  /** Wants somewhere open right now. */
+  open_now?: boolean;
+  /** Wants somewhere open late (until 10 PM or later today). */
+  open_late?: boolean;
 };
 
 export type PriceSource = "hand_checked" | "community" | "unknown";
@@ -110,6 +114,9 @@ export async function fetchSearchResults(
   }
   if (openNow) {
     params.set("open_now", "true");
+  }
+  if (filters.open_late) {
+    params.set("open_late", "true");
   }
   if (filters.max_price_cents != null) {
     params.set("max_price_cents", String(filters.max_price_cents));
@@ -243,4 +250,46 @@ export async function resolveModerationReport(
     throw new Error(await parseApiError(response));
   }
   return response.json();
+}
+
+export type SpotSubmission = {
+  id: string;
+  submitter_id: string;
+  name: string;
+  cuisine: string | null;
+  address: string;
+  latitude: number;
+  longitude: number;
+  typical_meal_price_cents: number | null;
+  notes: string | null;
+  status: "pending" | "approved" | "rejected";
+  created_at: string;
+  nearest_station: string | null;
+  nearest_station_meters: number | null;
+};
+
+export async function fetchSpotSubmissions(adminToken: string): Promise<SpotSubmission[]> {
+  const response = await fetch(`${API_BASE_URL}/moderation/spot-submissions?status=pending`, {
+    headers: { "X-Admin-Token": adminToken },
+  });
+  if (!response.ok) {
+    throw new Error(
+      response.status === 403 ? "That admin password isn't right." : await parseApiError(response),
+    );
+  }
+  return response.json();
+}
+
+export async function decideSpotSubmission(
+  adminToken: string,
+  submissionId: string,
+  decision: "approve" | "reject",
+): Promise<void> {
+  const response = await fetch(
+    `${API_BASE_URL}/moderation/spot-submissions/${submissionId}/${decision}`,
+    { method: "POST", headers: { "X-Admin-Token": adminToken } },
+  );
+  if (!response.ok) {
+    throw new Error(await parseApiError(response));
+  }
 }

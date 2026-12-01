@@ -10,7 +10,7 @@ def test_there_are_exactly_50_well_formed_cases() -> None:
     assert len({c["query"] for c in cases}) == 50
     for case in cases:
         assert {"query", "station", "max_price_cents", "food"} <= set(case) <= {
-            "query", "station", "max_price_cents", "food", "allow"}
+            "query", "station", "max_price_cents", "food", "allow", "open_now", "open_late"}
         assert case["station"] is None or all(isinstance(s, str) for s in case["station"])
         assert case["max_price_cents"] is None or case["max_price_cents"] > 0
         assert all(group and all(isinstance(t, str) for t in group) for group in case["food"])
@@ -65,3 +65,12 @@ def test_allowed_extra_words_are_fine_but_not_required() -> None:
     assert score_case(case, SearchFilters(cuisine="bowl", dietary_tags=["vegan"])) == []
     assert score_case(case, SearchFilters(dietary_tags=["vegan"])) == []
     assert score_case(case, SearchFilters(cuisine="lunch", dietary_tags=["vegan"]))
+
+
+def test_timing_fields_are_checked_on_every_case() -> None:
+    late = {"query": "late night food", "station": None, "max_price_cents": None, "food": [],
+            "open_late": True}
+    plain = {"query": "pizza", "station": None, "max_price_cents": None, "food": [["pizza"]]}
+    assert score_case(late, SearchFilters(open_late=True)) == []
+    assert any("open_late" in p for p in score_case(late, SearchFilters()))
+    assert any("open_now" in p for p in score_case(plain, SearchFilters(cuisine="pizza", open_now=True)))

@@ -51,6 +51,18 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"spot_submissions": {
+                  Row: {
+                    "address": string,"created_at": string,"created_spot_id": string | null,"cuisine": string | null,"id": string,"latitude": number,"longitude": number,"name": string,"notes": string | null,"status": Database["public"]['Enums']["submission_status"],"submitter_id": string,"typical_meal_price_cents": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address": string,"created_at"?: string,"created_spot_id"?: string | null,"cuisine"?: string | null,"id"?: string,"latitude": number,"longitude": number,"name": string,"notes"?: string | null,"status"?: Database["public"]['Enums']["submission_status"],"submitter_id": string,"typical_meal_price_cents"?: number | null
+                  }
+                  Update: {
+                    "address"?: string,"created_at"?: string,"created_spot_id"?: string | null,"cuisine"?: string | null,"id"?: string,"latitude"?: number,"longitude"?: number,"name"?: string,"notes"?: string | null,"status"?: Database["public"]['Enums']["submission_status"],"submitter_id"?: string,"typical_meal_price_cents"?: number | null
+                  }
+                  Relationships: []
                 },"favorites": {
                   Row: {
                     "created_at": string,"spot_id": string,"user_id": string
@@ -241,7 +253,7 @@ isOneToOne: false
             [_ in never]: never
           }
           Enums: {
-            "price_source": "hand_checked"|"community"|"unknown","report_issue": "closed"|"wrong_price"|"wrong_hours"|"wrong_address"|"other","report_status": "open"|"resolved"|"rejected","spot_status": "active"|"closed"|"flagged"
+            "price_source": "hand_checked"|"community"|"unknown","report_issue": "closed"|"wrong_price"|"wrong_hours"|"wrong_address"|"other","report_status": "open"|"resolved"|"rejected","spot_status": "active"|"closed"|"flagged","submission_status": "pending"|"approved"|"rejected"
           }
           CompositeTypes: {
             [_ in never]: never

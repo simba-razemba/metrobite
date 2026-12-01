@@ -12,6 +12,7 @@ from app.mealplan.assemble import assemble_entries
 from app.mealplan.candidates import build_day_candidates
 from app.mealplan.draft import draft_meal_plan
 from app.moderation import reports as moderation_reports
+from app.moderation import spot_submissions as moderation_spots
 from app.search import query as search_query
 from app.search.filters import AssistantNoAnswer, SearchFilters, parse_query
 
@@ -84,6 +85,7 @@ def search_results(
     dietary_tags: list[str] | None = Query(default=None),
     sort: Literal["best", "distance", "price"] = "best",
     open_now: bool = False,
+    open_late: bool = False,
     conn: psycopg.Connection = Depends(get_db_connection),
 ) -> SearchResultsResponse:
     """Confirmed-filters search: resolve the station, then rank nearby spots."""
@@ -98,6 +100,7 @@ def search_results(
         dietary_tags=dietary_tags,
         sort=sort,
         open_now=open_now,
+        open_late=open_late,
     )
     return SearchResultsResponse(station=station, spots=spots)
 
@@ -240,3 +243,39 @@ def resolve_moderation_report(
     if updated is None:
         raise HTTPException(status_code=404, detail=f"No report with id '{report_id}'")
     return updated
+
+
+@app.get("/moderation/spot-submissions", dependencies=[Depends(require_admin)])
+def list_spot_submissions(
+    status: str = "pending",
+    conn: psycopg.Connection = Depends(get_db_connection),
+) -> list[dict]:
+    """Student-suggested spots waiting for review, with their nearest station."""
+    return moderation_spots.list_spot_submissions(conn, status=status)
+
+
+def _decide_spot_submission(decide, submission_id: str, conn: psycopg.Connection) -> dict:
+    try:
+        result = decide(conn, submission_id)
+    except moderation_spots.SubmissionError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except psycopg.errors.InvalidTextRepresentation as exc:
+        raise HTTPException(status_code=404, detail=f"No submission with id '{submission_id}'") from exc
+    if result is None:
+        raise HTTPException(status_code=404, detail=f"No submission with id '{submission_id}'")
+    return result
+
+
+@app.post("/moderation/spot-submissions/{submission_id}/approve", dependencies=[Depends(require_admin)])
+def approve_spot_submission(
+    submission_id: str, conn: psycopg.Connection = Depends(get_db_connection)
+) -> dict:
+    """Create the food spot, link it to nearby stations and record its price."""
+    return _decide_spot_submission(moderation_spots.approve_spot_submission, submission_id, conn)
+
+
+@app.post("/moderation/spot-submissions/{submission_id}/reject", dependencies=[Depends(require_admin)])
+def reject_spot_submission(
+    submission_id: str, conn: psycopg.Connection = Depends(get_db_connection)
+) -> dict:
+    return _decide_spot_submission(moderation_spots.reject_spot_submission, submission_id, conn)

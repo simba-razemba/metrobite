@@ -75,6 +75,11 @@ def score_case(case: dict, filters: SearchFilters) -> list[str]:
     for group in case["food"]:
         if not any(_close(t, alt) for t in terms for alt in group):
             problems.append(f"food: missing {group[0]!r}")
+    for field in ("open_now", "open_late"):
+        expected = case.get(field, False)
+        if getattr(filters, field) != expected:
+            problems.append(f"{field}: expected {expected}, got {getattr(filters, field)}")
+
     allowed = [alt for group in case["food"] for alt in group] + case.get("allow", [])
     for term in terms:
         if not any(_close(term, alt) for alt in allowed):
@@ -113,7 +118,8 @@ def main() -> int:
     started = time.time()
     with out.open("w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["query", "passed", "station", "max_price_cents", "cuisine", "dietary_tags", "problems"])
+        writer.writerow(["query", "passed", "station", "max_price_cents", "cuisine", "dietary_tags",
+                         "open_now", "open_late", "problems"])
         for number, case in enumerate(cases, start=1):
             try:
                 filters = parse_query(client, case["query"])
@@ -123,7 +129,8 @@ def main() -> int:
             ok = not problems
             passed += ok
             writer.writerow([case["query"], ok, filters.station_query, filters.max_price_cents,
-                             filters.cuisine, ", ".join(filters.dietary_tags), "; ".join(problems)])
+                             filters.cuisine, ", ".join(filters.dietary_tags), filters.open_now,
+                             filters.open_late, "; ".join(problems)])
             mark = "PASS" if ok else "FAIL"
             print(f"[{number:2}] {mark}  {case['query']}")
             for problem in problems:

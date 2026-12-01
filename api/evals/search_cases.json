@@ -1,5 +1,5 @@
 {
-  "_about": "50 plain-English searches for the proposal's success criterion: the AI search assistant gets the filters right for at least 45 of 50 (90%). 'station': acceptable ways to name the station the student meant (null = they didn't name one). 'max_price_cents': exact. 'food': the cuisine/dietary terms the search should filter on, as groups of acceptable spellings; cuisine and dietary tags are scored together because MetroBite's search treats them the same way. Every field must be right for a case to pass. 'allow' (optional): extra food words that are fine but not required, e.g. 'bowl' in 'plant-based bowl'.",
+  "_about": "50 plain-English searches for the proposal's success criterion: the AI search assistant gets the filters right for at least 45 of 50 (90%). 'station': acceptable ways to name the station the student meant (null = they didn't name one). 'max_price_cents': exact. 'food': the cuisine/dietary terms the search should filter on, as groups of acceptable spellings; cuisine and dietary tags are scored together because MetroBite's search treats them the same way. Every field must be right for a case to pass. 'allow' (optional): extra food words that are fine but not required, e.g. 'bowl' in 'plant-based bowl'. 'open_now' / 'open_late' (optional, default false): the timing the student asked for; checked on every case.",
   "cases": [
     {"query": "vegan lunch under $10 near Union Square", "station": ["union square", "union sq"], "max_price_cents": 1000, "food": [["vegan"]]},
     {"query": "cheap pizza by 34 St-Penn Station", "station": ["34 st-penn station", "penn station", "penn"], "max_price_cents": null, "food": [["pizza"]]},
@@ -42,9 +42,9 @@
     {"query": "ethiopian near Harlem", "station": ["harlem"], "max_price_cents": null, "food": [["ethiopian"]]},
     {"query": "cheap lunch near city hall", "station": ["city hall"], "max_price_cents": null, "food": []},
     {"query": "vegan pizza under $12 near Union Square", "station": ["union square", "union sq"], "max_price_cents": 1200, "food": [["vegan"], ["pizza"]]},
-    {"query": "late night food near Astor Pl", "station": ["astor"], "max_price_cents": null, "food": []},
-    {"query": "halal near Jay St, open late", "station": ["jay st", "jay street"], "max_price_cents": null, "food": [["halal"]]},
-    {"query": "somewhere open now near 23rd St with coffee", "station": ["23"], "max_price_cents": null, "food": [["coffee", "cafe", "café", "coffee/tea"]]},
+    {"query": "late night food near Astor Pl", "station": ["astor"], "max_price_cents": null, "food": [], "open_late": true},
+    {"query": "halal near Jay St, open late", "station": ["jay st", "jay street"], "max_price_cents": null, "food": [["halal"]], "open_late": true},
+    {"query": "somewhere open now near 23rd St with coffee", "station": ["23"], "max_price_cents": null, "food": [["coffee", "cafe", "café", "coffee/tea"]], "open_now": true},
     {"query": "I'm at Columbus Circle and I have $7.50", "station": ["columbus circle"], "max_price_cents": 750, "food": []},
     {"query": "noodles near Chinatown under ten bucks", "station": ["chinatown", "canal"], "max_price_cents": 1000, "food": [["noodle", "noodles", "chinese"]]},
     {"query": "dairy-free near Grand Central", "station": ["grand central"], "max_price_cents": null, "food": [["dairy-free", "dairy free"]]},

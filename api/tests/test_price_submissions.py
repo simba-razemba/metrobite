@@ -45,7 +45,8 @@ def user_id(conn: psycopg.Connection):
     email = f"price-submission-test-{uid}@example.com"
     with conn.cursor() as cur:
         cur.execute("insert into auth.users (id, email) values (%s, %s)", (uid, email))
-        cur.execute("insert into public.profiles (id, name) values (%s, %s)", (uid, "Test Student"))
+        cur.execute("insert into public.profiles (id, name) values (%s, %s) "
+            "on conflict (id) do update set name = excluded.name", (uid, "Test Student"))
     yield uid
     with conn.cursor() as cur:
         cur.execute("delete from auth.users where id = %s", (uid,))

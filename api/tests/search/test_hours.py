@@ -4,6 +4,7 @@ import pytest
 
 from app.search.hours import (
     NEW_YORK,
+    is_open_late,
     UnsupportedHours,
     hours_record,
     open_status,
@@ -135,3 +136,12 @@ def test_late_night_straight_into_next_opening_has_no_closing_time() -> None:
 def test_unknown_hours() -> None:
     assert open_status(None, at("Mon", "12:00")) == (None, None)
     assert open_status({"source": "osm", "raw": "x", "weekly": None}, at("Mon", "12:00")) == (None, None)
+
+
+def test_open_late_means_open_until_10pm_or_later_today() -> None:
+    record = lambda raw: hours_record(raw, "2026-11-23")
+    assert is_open_late(record("Mo-Su 11:00-22:00"), at("Tue", "12:00")) is True
+    assert is_open_late(record("Mo-Su 11:00-02:00"), at("Tue", "12:00")) is True
+    assert is_open_late(record("Mo-Su 07:00-15:00"), at("Tue", "12:00")) is False
+    assert is_open_late(record("Mo-Fr 07:00-23:00"), at("Sun", "12:00")) is False  # closed today
+    assert is_open_late(None, at("Tue", "12:00")) is None

@@ -181,5 +181,16 @@ def _opens_at(weekly: Weekly, day: int, minute: int) -> bool:
     return any(s <= minute < e for s, e in weekly[day])
 
 
+LATE_CLOSING_MINUTES = 22 * 60  # "open late" = still open at 10 PM
+
+
+def is_open_late(hours: dict | None, now: datetime | None = None) -> bool | None:
+    """Whether today's hours (New York) run to 10 PM or later; None if unknown."""
+    if not hours or not hours.get("weekly"):
+        return None
+    now = (now or datetime.now(NEW_YORK)).astimezone(NEW_YORK)
+    return any(end >= LATE_CLOSING_MINUTES for _, end in hours["weekly"][now.weekday()])
+
+
 def now_in_new_york() -> datetime:
     return datetime.now(NEW_YORK)
