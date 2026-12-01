@@ -2,6 +2,15 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-12-01 — Playwright end-to-end suite: 13/13 passing
+
+- **Who:** Simbarashe (ran it locally in WSL with Docker), via Claude Code
+- **Result: all 13 e2e tests pass** — sign-up, sign-in, search (manual fallback and unknown station), favorites, weekly meal plan, community reports, price submissions, and the anon-key RLS check. First full run since the 2026-11-17 redesign; the UI changes kept the labels the tests rely on, as intended.
+- **Two setup traps hit along the way, both environment, not code:**
+  - `web/.env.production.local` (left by the deploy script) holds the *live* Supabase/Render URLs and, for `pnpm build`, overrides `.env.local`. The first run therefore tested the live site and created two `@example.com` test accounts in the hosted Supabase (deleted afterwards). Fix: move that file aside before building for local tests.
+  - The local Supabase reused an older database volume, so `supabase start` didn't apply migrations added since; search crashed with `relation "public.cuisine_price_estimates" does not exist`. Fix: `npx supabase migration up`.
+- Also: `next dev` on the Windows drive (`/mnt/c`) exceeded Playwright's 60 s web-server timeout; running `pnpm build && pnpm start` first and letting the suite reuse it worked.
+
 ## 2026-11-30 — Search-accuracy criterion met: 39/50 → 50/50
 
 - **Who:** Simbarashe (ran the eval locally), via Claude Code

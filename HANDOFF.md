@@ -52,8 +52,13 @@ Supabase SQL editor before merging the code that needs it):
 1. ~~Run the search-accuracy eval~~ — done 2026-11-30: 39/50 first run, 50/50 after
    tuning the search prompt (see AI_LOG.md). Spot-check fresh requests in
    the usability test, since the prompt was tuned on these 50.
-2. Re-run the Playwright e2e suite against a local Supabase; this
-   session's UI changes kept the labels the tests use but were not run.
+2. ~~Re-run the Playwright e2e suite~~ — done 2026-12-01: 13/13 pass. To
+   run it: Docker + `npx supabase start`, then `npx supabase migration up`
+   (an existing local database doesn't get new migrations by itself), seed
+   with DATABASE_URL set to the *local* URL, start the API without
+   ANTHROPIC_API_KEY, move `web/.env.production.local` aside (it overrides
+   `.env.local` for builds), `pnpm build && pnpm start`, then
+   `pnpm exec playwright test`. Details in AI_LOG.md.
 3. Usability test with ~10 classmates, scoring all 5 success criteria.
 4. Not built yet: students adding new spots; a profile / campus-settings
    page; opening hours in the AI search parser ("open late"); Recharts
