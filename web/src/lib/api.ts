@@ -5,6 +5,10 @@ export type SearchFilters = {
   max_price_cents: number | null;
   cuisine: string | null;
   dietary_tags: string[];
+  /** Wants somewhere open right now. */
+  open_now?: boolean;
+  /** Wants somewhere open late (until 10 PM or later today). */
+  open_late?: boolean;
 };
 
 export type PriceSource = "hand_checked" | "community" | "unknown";
@@ -110,6 +114,9 @@ export async function fetchSearchResults(
   }
   if (openNow) {
     params.set("open_now", "true");
+  }
+  if (filters.open_late) {
+    params.set("open_late", "true");
   }
   if (filters.max_price_cents != null) {
     params.set("max_price_cents", String(filters.max_price_cents));

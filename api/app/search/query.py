@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import psycopg
 
-from app.search.hours import now_in_new_york, open_status
+from app.search.hours import is_open_late, now_in_new_york, open_status
 from app.search.scoring import rank_spots
 
 MAX_RESULTS = 25
@@ -194,6 +194,7 @@ def search_near_station(
     dietary_tags: list[str] | None = None,
     sort: str = "best",
     open_now: bool = False,
+    open_late: bool = False,
 ) -> list[dict]:
     """Find active food spots linked to a station, filtered and ranked.
 
@@ -207,6 +208,8 @@ def search_near_station(
 
     open_now=True hides spots whose hours say they're closed right now;
     spots with unknown hours stay, since most spots don't have hours yet.
+    open_late=True likewise hides only spots whose hours say they close
+    before 10 PM today.
     """
     if sort not in SORT_OPTIONS:
         raise ValueError(f"sort must be one of {SORT_OPTIONS}")
@@ -270,6 +273,8 @@ def search_near_station(
     for row in rows:
         is_open, hours_label = open_status(row[14], now)
         if open_now and is_open is False:
+            continue
+        if open_late and is_open_late(row[14], now) is False:
             continue
         spot_id = str(row[0])
         spots_by_id[spot_id] = {

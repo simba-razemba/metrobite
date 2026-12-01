@@ -28,7 +28,11 @@ SYSTEM_PROMPT = (
     "['vegan'], and 'vegan lunch' is no cuisine with dietary_tags ['vegan']. "
     "If two foods are named, use the main one as the cuisine. Meal times "
     "(breakfast, lunch, dinner), price words (cheap, affordable) and timing "
-    "(open now, late) are not cuisines or dietary tags."
+    "are not cuisines or dietary tags.\n\n"
+    "Timing has its own two fields. Set `open_now` when the student wants "
+    "somewhere open right now ('open now', 'still open', 'right now'). Set "
+    "`open_late` when they want somewhere open late at night ('open late', "
+    "'late night', 'after 10'). Leave both false otherwise."
 )
 
 
@@ -57,6 +61,14 @@ class SearchFilters(BaseModel):
     dietary_tags: list[str] = Field(
         default_factory=list,
         description="Dietary needs mentioned, e.g. ['vegan'], ['halal', 'vegetarian'], ['gluten-free'].",
+    )
+    open_now: bool = Field(
+        default=False,
+        description="True if the student wants somewhere open right now.",
+    )
+    open_late: bool = Field(
+        default=False,
+        description="True if the student wants somewhere open late at night (until 10 PM or later).",
     )
 
 

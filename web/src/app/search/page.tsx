@@ -141,6 +141,7 @@ export default function SearchPage() {
         parsed.max_price_cents != null ? String(parsed.max_price_cents / 100) : "",
       );
       setDietaryTagsText(parsed.dietary_tags.join(", "));
+      setOpenNow(Boolean(parsed.open_now));
       setFiltersFromAi(true);
       setStep("reviewing");
     } catch (err) {
@@ -363,6 +364,26 @@ export default function SearchPage() {
               />
             </label>
           </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-700">
+            <label className="inline-flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={openNow}
+                onChange={(e) => setOpenNow(e.target.checked)}
+                className="h-4 w-4 accent-brand-600"
+              />
+              Open now
+            </label>
+            <label className="inline-flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={Boolean(filters.open_late)}
+                onChange={(e) => setFilters({ ...filters, open_late: e.target.checked })}
+                className="h-4 w-4 accent-brand-600"
+              />
+              Open late (until 10 PM or later today)
+            </label>
+          </div>
           <div className="flex gap-2">
             <button type="button" onClick={() => setStep("typing")} className="btn-secondary">
               Back
@@ -469,6 +490,12 @@ export default function SearchPage() {
                   </div>
                   {sorting && <span className="text-sm text-stone-400">Updating...</span>}
                 </div>
+              )}
+              {lastFilters?.open_late && (
+                <p className="mb-3 text-xs text-stone-500">
+                  Hiding spots we know close before 10 PM today. Spots without known hours are
+                  still shown.
+                </p>
               )}
               {openNow && (
                 <p className="mb-3 text-xs text-stone-500">
