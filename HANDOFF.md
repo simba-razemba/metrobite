@@ -38,7 +38,8 @@ auto-hidden after two students report them closed, and `/moderate`
 Supabase SQL editor before merging the code that needs it):
 `20261118000000_cuisine_price_estimates.sql`,
 `20261119000000_create_profile_on_signup.sql`,
-`20261130000000_flag_spot_after_closed_reports.sql`.
+`20261130000000_flag_spot_after_closed_reports.sql`,
+`20261201000000_spot_submissions.sql`.
 
 **Scripts run by hand from WSL (`api/` folder,
 `UV_PROJECT_ENVIRONMENT=$HOME/.venvs/metrobite-api`):**
@@ -60,9 +61,9 @@ Supabase SQL editor before merging the code that needs it):
    `.env.local` for builds), `pnpm build && pnpm start`, then
    `pnpm exec playwright test`. Details in AI_LOG.md.
 3. Usability test with ~10 classmates, scoring all 5 success criteria.
-4. Not built yet: students adding new spots; a profile / campus-settings
-   page; opening hours in the AI search parser ("open late"); Recharts
-   budget views; the meal plan doesn't use class times or routes.
+4. Not built yet: a profile / campus-settings page; Recharts budget views;
+   the meal plan doesn't use class times or routes. (Adding new spots and
+   "open now / open late" in AI search were added 2026-12-01.)
 5. Optional, free: UptimeRobot on `/health` so the API never sleeps (speed
    criterion); custom SMTP (e.g. Brevo) for sign-up/reset emails, since
    Supabase's built-in sender allows only a few per hour.

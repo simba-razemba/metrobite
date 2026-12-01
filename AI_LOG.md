@@ -2,6 +2,15 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-12-01 — "Open now / open late" in AI search; students can add new spots
+
+- **Who:** Simbarashe, via Claude Code
+- **AI search timing:** `SearchFilters` gains `open_now` and `open_late`; search takes `open_late` (hides only spots whose known hours close before 10 PM today). The review step shows both as checkboxes. The 50-request eval now checks both fields on every case (three requests expect one of them), so **the eval needs re-running** after this change.
+- **Add a spot (proposal core feature 4):** `/spots/new` (signed-in) with a map pin picker ("I'm at the spot now" or tap the map). Submissions land in a new `spot_submissions` table (migration `20261201000000_spot_submissions.sql`, RLS: own rows, always `pending`) — never straight into `food_spots`, so every listed spot stays checked by a person. `/moderate` gains "New spots to review": approving creates the `food_spots` row, links it to every station within 1.2 km (same rule as the seed), and records the submitted price as a normal `price_submissions` row so the existing median trigger prices it; a pin with no station in range can't be approved.
+- **Two problems caught while testing:**
+  - The sign-up trigger (2026-11-19) made test fixtures that insert a profile by hand fail with a duplicate key; fixtures now upsert. This is why `tests/moderation/test_reports.py` and `tests/test_price_submissions.py` errored against a database with that trigger.
+  - Re-running the older `/moderate` browser test showed the page locking moderators out entirely if the new spots endpoint was unavailable (e.g. web deployed before the API). New-spot loading is now optional; reports still show, with a note.
+
 ## 2026-12-01 — Playwright end-to-end suite: 13/13 passing
 
 - **Who:** Simbarashe (ran it locally in WSL with Docker), via Claude Code

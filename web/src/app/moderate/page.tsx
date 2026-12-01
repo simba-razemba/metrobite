@@ -2,9 +2,12 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import {
+  decideSpotSubmission,
   fetchModerationReports,
+  fetchSpotSubmissions,
   resolveModerationReport,
   type ModerationReport,
+  type SpotSubmission,
 } from "@/lib/api";
 
 const TOKEN_KEY = "metrobite.adminToken";
@@ -65,6 +68,9 @@ export default function ModeratePage() {
   const [token, setToken] = useState("");
   const [tokenInput, setTokenInput] = useState("");
   const [reports, setReports] = useState<ModerationReport[] | null>(null);
+  const [submissions, setSubmissions] = useState<SpotSubmission[]>([]);
+  const [busySubmission, setBusySubmission] = useState<string | null>(null);
+  const [submissionsFailed, setSubmissionsFailed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [busySpot, setBusySpot] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -73,7 +79,18 @@ export default function ModeratePage() {
     setLoading(true);
     setError(null);
     try {
-      setReports(await fetchModerationReports(adminToken));
+      // Reports decide whether the password worked; new spots are a bonus,
+      // so an older API without that endpoint doesn't lock moderators out.
+      const [openReports, newSpots] = await Promise.all([
+        fetchModerationReports(adminToken),
+        fetchSpotSubmissions(adminToken).then(
+          (rows) => ({ rows, failed: false }),
+          () => ({ rows: [] as SpotSubmission[], failed: true }),
+        ),
+      ]);
+      setReports(openReports);
+      setSubmissions(newSpots.rows);
+      setSubmissionsFailed(newSpots.failed);
       setToken(adminToken);
       try {
         sessionStorage.setItem(TOKEN_KEY, adminToken);
@@ -111,6 +128,19 @@ export default function ModeratePage() {
     setToken("");
     setTokenInput("");
     setReports(null);
+  }
+
+  async function decideSubmission(submission: SpotSubmission, decision: "approve" | "reject") {
+    setBusySubmission(submission.id);
+    setError(null);
+    try {
+      await decideSpotSubmission(token, submission.id, decision);
+      setSubmissions((prev) => prev.filter((s) => s.id !== submission.id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusySubmission(null);
+    }
   }
 
   /** Apply one decision to every open report for a spot. */
@@ -171,9 +201,18 @@ export default function ModeratePage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-stone-900">Moderation</h1>
           <p className="text-stone-600">
-            {groups.length === 0
-              ? "No open reports. Nice."
-              : `${reports?.length} open ${reports?.length === 1 ? "report" : "reports"} on ${groups.length} ${groups.length === 1 ? "spot" : "spots"}.`}
+            {groups.length === 0 && submissions.length === 0
+              ? "Nothing to review. Nice."
+              : [
+                  submissions.length > 0
+                    ? `${submissions.length} new ${submissions.length === 1 ? "spot" : "spots"} to review`
+                    : null,
+                  groups.length > 0
+                    ? `${reports?.length} open ${reports?.length === 1 ? "report" : "reports"} on ${groups.length} ${groups.length === 1 ? "spot" : "spots"}`
+                    : "no open reports",
+                ]
+                  .filter(Boolean)
+                  .join(", ") + "."}
           </p>
         </div>
         <div className="flex gap-2">
@@ -190,6 +229,64 @@ export default function ModeratePage() {
         <p className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>
       )}
 
+      {submissionsFailed && (
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+          Couldn&apos;t load new spot submissions (the API may still be updating). Refresh in a minute.
+        </p>
+      )}
+      {submissions.length > 0 && (
+        <section className="mb-8">
+          <h2 className="mb-3 text-lg font-bold text-stone-900">
+            New spots to review ({submissions.length})
+          </h2>
+          <ul className="flex flex-col gap-3">
+            {submissions.map((submission) => {
+              const busy = busySubmission === submission.id;
+              const far = (submission.nearest_station_meters ?? Infinity) > 1200;
+              return (
+                <li key={submission.id} className={`card flex flex-col gap-2 p-5 ${busy ? "opacity-50" : ""}`}>
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <h3 className="font-semibold text-stone-900">{submission.name}</h3>
+                    {submission.typical_meal_price_cents != null && (
+                      <span className="rounded-lg bg-stone-100 px-2 py-0.5 text-sm font-semibold text-stone-800">
+                        ~${(submission.typical_meal_price_cents / 100).toFixed(2)}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-stone-600">
+                    {[submission.cuisine, submission.address].filter(Boolean).join(" · ")}
+                  </p>
+                  <p className={`text-xs ${far ? "font-semibold text-red-700" : "text-stone-500"}`}>
+                    {submission.nearest_station
+                      ? `Nearest station: ${submission.nearest_station}, ${submission.nearest_station_meters} m away`
+                      : "No station nearby"}
+                    {far ? " (too far to appear in search)" : ""} ·{" "}
+                    <a
+                      href={`https://www.openstreetmap.org/?mlat=${submission.latitude}&mlon=${submission.longitude}#map=18/${submission.latitude}/${submission.longitude}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2"
+                    >
+                      check the pin on a map
+                    </a>
+                  </p>
+                  {submission.notes && <p className="text-sm text-stone-600">&ldquo;{submission.notes}&rdquo;</p>}
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" disabled={busy || far} onClick={() => decideSubmission(submission, "approve")} className="btn-primary px-4! py-2!">
+                      Approve: add to MetroBite
+                    </button>
+                    <button type="button" disabled={busy} onClick={() => decideSubmission(submission, "reject")} className="btn-secondary px-4! py-2!">
+                      Reject
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {groups.length > 0 && <h2 className="mb-3 text-lg font-bold text-stone-900">Reports</h2>}
       <ul className="flex flex-col gap-3">
         {groups.map((group) => {
           const closedReports = group.reports.filter((r) => r.issue === "closed").length;

@@ -251,3 +251,45 @@ export async function resolveModerationReport(
   }
   return response.json();
 }
+
+export type SpotSubmission = {
+  id: string;
+  submitter_id: string;
+  name: string;
+  cuisine: string | null;
+  address: string;
+  latitude: number;
+  longitude: number;
+  typical_meal_price_cents: number | null;
+  notes: string | null;
+  status: "pending" | "approved" | "rejected";
+  created_at: string;
+  nearest_station: string | null;
+  nearest_station_meters: number | null;
+};
+
+export async function fetchSpotSubmissions(adminToken: string): Promise<SpotSubmission[]> {
+  const response = await fetch(`${API_BASE_URL}/moderation/spot-submissions?status=pending`, {
+    headers: { "X-Admin-Token": adminToken },
+  });
+  if (!response.ok) {
+    throw new Error(
+      response.status === 403 ? "That admin password isn't right." : await parseApiError(response),
+    );
+  }
+  return response.json();
+}
+
+export async function decideSpotSubmission(
+  adminToken: string,
+  submissionId: string,
+  decision: "approve" | "reject",
+): Promise<void> {
+  const response = await fetch(
+    `${API_BASE_URL}/moderation/spot-submissions/${submissionId}/${decision}`,
+    { method: "POST", headers: { "X-Admin-Token": adminToken } },
+  );
+  if (!response.ok) {
+    throw new Error(await parseApiError(response));
+  }
+}

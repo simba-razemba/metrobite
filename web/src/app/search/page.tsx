@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   fetchNearestStation,
@@ -553,6 +554,12 @@ export default function SearchPage() {
                   </li>
                 ))}
               </ol>
+              <p className="mt-4 text-sm text-stone-500">
+                Missing a place you know?{" "}
+                <Link href="/spots/new" className="font-semibold text-brand-600 hover:underline">
+                  Add a spot
+                </Link>
+              </p>
             </div>
             <div className="h-[360px] lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
               {results.station && <SpotsMap station={results.station} spots={results.spots} />}
