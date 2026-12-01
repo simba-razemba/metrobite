@@ -2,6 +2,14 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-12-01 — Pre-test check of the live site; one-item prices set back to unknown
+
+- **Who:** Simbarashe, via Claude Code
+- **Live check before the usability test:** health, search, sort, open now, nearest station, AI search parse (2.5 s), meal-plan draft (5 s) and every page returned correctly; the warm API answered in 0.3 s. Sign-in and moderation weren't tested (they need passwords).
+- **Problem found:** "cheapest first" was topped by prices that are one item, not a meal. 233 researched independent prices were under $4, e.g. Balthazar $3, a cinema bar $1.25, one happy-hour oyster $1. Those beat every real meal in a budget search. The research batches had been told "typical meal", but the AI often recorded the cheapest menu item, and our per-batch checks confirmed the spot and the price, not that it was a meal.
+- **Fix:** `app.seed.independent_prices` now skips prices under $4 (except the dollar-slice shops, where two slices are the meal) and sets spots that already had one back to unknown, so they show the grey estimate. Community prices are untouched. The researched numbers stay in the file as a record. New tests in `tests/seed/test_independent_prices.py`, including two that run against Postgres.
+- **Lesson:** checking that each AI-researched value is *real* isn't the same as checking it answers the question we asked. A simple range check across the whole list caught what 140 batch reviews didn't.
+
 ## 2026-12-01 — Eval re-run 49/50; live checks; AI price research left as future work
 
 - **Who:** Simbarashe, via Claude Code

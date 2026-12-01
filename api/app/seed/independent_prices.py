@@ -20,6 +20,13 @@ Usage:
     uv run python -m app.seed.independent_prices
 
 Matches by exact uppercase `name` as DOHMH stores it. Safe to rerun.
+
+Prices under MIN_MEAL_CENTS ($4) are not applied, and a spot that already
+has one is set back to unknown (it then shows the grey estimated range).
+A December 2026 check found that most of them were one cheap item -- a
+coffee, a single bun, one happy-hour oyster -- rather than a meal, e.g.
+$3 at Balthazar. The researched numbers stay below as a record. The only
+exception is DOLLAR_SLICE_SHOPS, where two slices really are the meal.
 """
 
 from __future__ import annotations
@@ -28,6 +35,29 @@ import os
 import sys
 
 import psycopg
+
+# Below this, a researched "typical meal" price was almost always a single
+# cheap item, so it is treated as unknown instead (see module docstring).
+MIN_MEAL_CENTS = 400
+
+# Counters whose name is their slice price; two slices is the realistic meal.
+DOLLAR_SLICE_SHOPS = frozenset(
+    {
+        "$1 PIZZA",
+        "$1.50 DELICIOUS PIZZA",
+        "$1.50 FRESH PIZZA",
+        "$1.50 PIZZA SLICE",
+        "1.50 FRESH PIZZA",
+        "1.50 PIZZA",
+        "1.50 PIZZA STORE",
+    }
+)
+
+
+def is_plausible_meal_price(name: str, price_cents: int) -> bool:
+    """True if this researched price can stand as a spot's typical meal."""
+    return price_cents >= MIN_MEAL_CENTS or name in DOLLAR_SLICE_SHOPS
+
 
 # name (as stored in food_spots.name) -> typical meal price, in cents.
 PRICES: dict[str, int] = {
@@ -9395,11 +9425,39 @@ PRICES: dict[str, int] = {
 }
 
 
+def clear_implausible_prices(conn: psycopg.Connection) -> dict[str, int]:
+    """Set spots back to unknown where an earlier run gave them a price under
+    MIN_MEAL_CENTS; return {name: rows_cleared}. Community prices are left alone."""
+    cleared: dict[str, int] = {}
+    with conn.cursor() as cur:
+        for name, price_cents in PRICES.items():
+            if is_plausible_meal_price(name, price_cents):
+                continue
+            cur.execute(
+                """
+                update public.food_spots
+                set typical_meal_price_cents = null,
+                    price_source = 'unknown',
+                    updated_at = now()
+                where name = %(name)s
+                  and price_source = 'hand_checked'
+                  and typical_meal_price_cents = %(price_cents)s
+                """,
+                {"name": name, "price_cents": price_cents},
+            )
+            if cur.rowcount:
+                cleared[name] = cur.rowcount
+    return cleared
+
+
 def apply_independent_prices(conn: psycopg.Connection) -> dict[str, int]:
-    """Update matching spots; return {name: rows_updated} for names that matched."""
+    """Update matching spots; return {name: rows_updated} for names that matched.
+    Prices that fail is_plausible_meal_price are skipped."""
     updated: dict[str, int] = {}
     with conn.cursor() as cur:
         for name, price_cents in PRICES.items():
+            if not is_plausible_meal_price(name, price_cents):
+                continue
             cur.execute(
                 """
                 update public.food_spots
@@ -9423,16 +9481,24 @@ def main() -> None:
         raise SystemExit(1)
 
     with psycopg.connect(database_url, autocommit=False) as conn:
+        cleared = clear_implausible_prices(conn)
         updated = apply_independent_prices(conn)
         conn.commit()
 
     total = sum(updated.values())
     for name, count in sorted(updated.items(), key=lambda kv: -kv[1]):
         print(f"  {name}: {count}")
-    unmatched = [name for name in PRICES if name not in updated]
+    skipped = [n for n, c in PRICES.items() if not is_plausible_meal_price(n, c)]
+    unmatched = [
+        name for name in PRICES if name not in updated and name not in skipped
+    ]
     if unmatched:
         print(f"No matching active rows for: {', '.join(unmatched)}")
     print(f"Updated {total} spots across {len(updated)} independent businesses.")
+    print(
+        f"Skipped {len(skipped)} prices under ${MIN_MEAL_CENTS / 100:.0f} "
+        f"(not a meal); set {sum(cleared.values())} spots back to unknown."
+    )
 
 
 if __name__ == "__main__":
