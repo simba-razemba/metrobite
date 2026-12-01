@@ -6,7 +6,7 @@ state, how to run everything, and what's left. `AI_LOG.md` has the
 prompt-by-prompt narrative (course deliverable — don't skip updating
 it); this file is the "pick up where we left off" summary.
 
-## Status as of 2026-11-30 (read this first)
+## Status as of 2026-12-01 (read this first)
 
 Much of the detail further down predates this and describes the local-only
 setup; where it conflicts, this section wins. Dated specifics for
@@ -43,15 +43,29 @@ Supabase SQL editor before merging the code that needs it):
 
 **Scripts run by hand from WSL (`api/` folder,
 `UV_PROJECT_ENVIRONMENT=$HOME/.venvs/metrobite-api`):**
-- `uv run python -m app.evals.search_accuracy` — the 45-of-50 criterion.
+- `uv run python -m app.evals.search_accuracy` — the 45-of-50 criterion
+  (latest: 49/50 on 2026-12-01).
 - `uv run python -m app.seed.osm_hours_import [--apply]` — refresh hours.
 - `uv run python -m app.seed.osm_hours_coverage` — hours coverage check.
-- `uv run python -m app.seed.research_prices --limit 100 --max-cost 6`
-  (branch `price-research`, not merged, not run yet) — AI price research.
+
+**Future work, deliberately not merged: AI price research** (branch
+`price-research`, script `app.seed.research_prices`). It asks Claude with
+web search to find a typical meal price for each unpriced spot and writes
+price, confidence and source link to a CSV for a person to review; it never
+writes to the database and stops at a `--max-cost` spending cap. It was
+written and unit-tested but never run, so its real accuracy and cost per
+spot are unknown. We left it out of the submission because (a) unpriced
+spots already show an estimated range from `cuisine_price_estimates` and
+students can add prices, (b) a paid run of unknown cost wasn't worth it in
+the final week, and (c) every price it found would still need a person to
+check before going live. Next step if picked up: run
+`--limit 100 --max-cost 6`, hand-check 20 of the results against menus,
+and only then add an apply step.
 
 **Still to do before submission** (see the proposal's success criteria):
 1. ~~Run the search-accuracy eval~~ — done 2026-11-30: 39/50 first run, 50/50 after
-   tuning the search prompt (see AI_LOG.md). Spot-check fresh requests in
+   tuning the search prompt (see AI_LOG.md); 49/50 on 2026-12-01 after
+   adding open now / open late (the miss is a judgement call, left untuned). Spot-check fresh requests in
    the usability test, since the prompt was tuned on these 50.
 2. ~~Re-run the Playwright e2e suite~~ — done 2026-12-01: 13/13 pass. To
    run it: Docker + `npx supabase start`, then `npx supabase migration up`
@@ -64,9 +78,9 @@ Supabase SQL editor before merging the code that needs it):
 4. Not built yet: a profile / campus-settings page; Recharts budget views;
    the meal plan doesn't use class times or routes. (Adding new spots and
    "open now / open late" in AI search were added 2026-12-01.)
-5. Optional, free: UptimeRobot on `/health` so the API never sleeps (speed
-   criterion); custom SMTP (e.g. Brevo) for sign-up/reset emails, since
-   Supabase's built-in sender allows only a few per hour.
+5. ~~UptimeRobot and custom SMTP~~ — done 2026-12-01: UptimeRobot pings
+   `/health` every 5 minutes so the Render API stays awake; Supabase sends
+   sign-up/reset emails through Brevo SMTP (one key, kept only in Supabase).
 6. Final report, using `AI_LOG.md` for where AI helped and where it
    needed fixing.
 

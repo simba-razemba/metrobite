@@ -2,6 +2,14 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-12-01 — Eval re-run 49/50; live checks; AI price research left as future work
+
+- **Who:** Simbarashe, via Claude Code
+- **Search eval after adding open now / open late: 49/50 (98%), target 45/50 met.** All three timing requests passed. The one miss: for "nut-free snacks" the assistant set the food to "snacks", where the expected answer had no food filter. That is arguably what the student asked for, so we left the prompt alone rather than tune it to one case: tuning until every test passes is how a test score stops meaning anything.
+- **Live check of Add a spot:** ran the `spot_submissions` migration in the hosted Supabase, submitted a test spot on the live site, saw it on `/moderate`, rejected it.
+- **Demo prep:** UptimeRobot now pings `/health` every 5 minutes so the free Render API doesn't sleep before a search. The Brevo SMTP key that had been pasted into the AI chat was replaced with a fresh one and the old one deleted. Lesson: an API key pasted into a chat should be treated as exposed, even if nothing visibly went wrong.
+- **AI price research: documented as future work, not merged.** The `price-research` branch (Claude + web search, writes a CSV for review, spending cap) was never run. With estimated price ranges and student price submissions already covering unpriced spots, a paid run of unknown cost and accuracy wasn't worth it in the final week. HANDOFF.md says how to try it later.
+
 ## 2026-12-01 — "Open now / open late" in AI search; students can add new spots
 
 - **Who:** Simbarashe, via Claude Code
