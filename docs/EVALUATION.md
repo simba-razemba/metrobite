@@ -41,7 +41,7 @@ recorded in `AI_LOG.md`.
 - **Raw output:** [`api/research/search_accuracy_2026-12-01.csv`](../api/research/search_accuracy_2026-12-01.csv),
   one row per request with the filters the model returned and why a case failed.
   It shows 49 of 50 passed; the one failure is `nut-free snacks`
-  (`food: unexpected 'snacks'`). The two 2026-11-30 runs were not kept.
+  (`food: unexpected 'snacks'`). Only this run's file is in the repo.
 
 ## API tests
 
