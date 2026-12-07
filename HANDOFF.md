@@ -86,7 +86,7 @@ and only then add an apply step.
    ANTHROPIC_API_KEY, move `web/.env.production.local` aside (it overrides
    `.env.local` for builds), `pnpm build && pnpm start`, then
    `pnpm exec playwright test`. Details in AI_LOG.md.
-3. Usability test with ~10 classmates, scoring all 5 success criteria.
+3. Usability test with ~10 classmates: **not run before the presentation** (2026-12-08). Speed and reporting time are reported as not measured; the hiding of flagged spots is now covered by `tests/moderation/test_auto_hide.py`. See `docs/EVALUATION.md`, "Success criteria".
 4. Not built yet: a profile / campus-settings page; Recharts budget views;
    the meal plan doesn't use class times or routes. (Adding new spots and
    "open now / open late" in AI search were added 2026-12-01.)
