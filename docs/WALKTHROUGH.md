@@ -84,9 +84,11 @@ or submit a price. Those go straight to Supabase under row-level security.
 | `CLAUDE.md` | 10 rules the agent reads every session, each from an incident in `AI_LOG.md` | Open a Claude Code session in the repo |
 | `.claude/settings.json` | Hooks. Permissions: tests and git reads allowed; DB SQL and the paid eval need asking; `.env` reads, pushes to master and Supabase writes denied | `cat .claude/settings.json` |
 | `.claude/hooks/guard.py` | PreToolUse. `check()` returns a reason to block, or `None`. Exit code 2 shows the reason to the agent | `echo '{"tool_name":"Bash","tool_input":{"command":"git push origin master"}}' \| python3 .claude/hooks/guard.py; echo $?` prints the reason, then `2` |
-| `.claude/hooks/test_guard.py` | 33 tests. Each blocked action is blocked, and similar normal work is not | `cd api && uv run pytest ../.claude/hooks` |
+| `.claude/hooks/test_guard.py` | 46 tests. Each blocked action is blocked, and similar normal work is not | `cd api && uv run pytest ../.claude/hooks` |
 | `.claude/hooks/after_edit.py` | PostToolUse. After an `api/**/*.py` edit it reruns the API tests, with `DATABASE_URL` removed so they can never hit the live DB. On failure it exits 2 with the output | Break a function, then watch the agent get told |
 | `.mcp.json` | Supabase MCP for this one project, `read_only=true`, so the agent can inspect the live schema but cannot change it | First use asks you to sign in to Supabase |
+| `.claude/skills/new-migration/SKILL.md` | The right way to change the schema: a new later-dated file, RLS, a throwaway-DB test, and a person runs it on live Supabase before merge | Ask the agent to add a column |
+| `.github/ci/scan_secrets.py` | Same key patterns as the guard, over every tracked file, in CI. Prints the file and the kind of key, never the value | `python3 .github/ci/scan_secrets.py` |
 | `.claude/skills/search-eval/SKILL.md` | How to run the 50-request eval, classify failures and record them, without "fixing" expected answers | Ask the agent "does search still meet 45/50?" |
 | `.github/workflows/ci.yml` | On every push: Postgres 16, `.github/ci/supabase_stubs.sql`, every migration in order, `.github/ci/fixture_seed.sql`, then all API tests (the job fails if any are skipped), the guard tests, and web lint, types and build | The Actions tab on GitHub |
 

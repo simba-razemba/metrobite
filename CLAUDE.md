@@ -10,7 +10,8 @@ incident recorded in `AI_LOG.md`.
 - `web/` — Next.js 16 app (pnpm). Read `web/AGENTS.md` first: this Next.js
   differs from your training data.
 - `api/` — FastAPI service (uv, Python 3.12): search, meal plan, moderation.
-- `supabase/migrations/` — the database schema, applied in filename order.
+- `supabase/migrations/` — the database schema, applied in filename order
+  (to change it, use the `new-migration` skill).
 - `api/evals/` — the 50-request search-accuracy eval (see the `search-eval` skill).
 
 ## Commands

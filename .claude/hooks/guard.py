@@ -5,7 +5,8 @@ Blocks, before they happen, the mistakes CLAUDE.md rules 1-3 describe:
 
 - editing a migration that is already committed (it may be live already),
 - reading or writing a real .env file (secrets; .env.example is fine),
-- pushing to master/main, or force-pushing (force-with-lease is allowed).
+- pushing to master/main, or force-pushing (force-with-lease is allowed),
+- writing a real key or a remote database password into a file or command.
 
 Claude Code sends the tool call as JSON on stdin. Exit code 2 blocks the
 call and shows our message to the agent; exit 0 lets it through.
@@ -37,6 +38,33 @@ SHELL_WRITE_TO_MIGRATION = (
     + re.escape(MIGRATIONS_DIR)
 )
 
+# Real credentials, by the shapes our providers use. A placeholder like
+# "sk-ant-..." is too short to match; the anon key (a public JWT) is not listed.
+SECRET_PATTERNS = {
+    "an Anthropic API key": r"sk-ant-[A-Za-z0-9_-]{20,}",
+    "a Brevo key": r"xkeysib-[A-Za-z0-9]{20,}|xsmtpsib-[A-Za-z0-9]{20,}",
+    "a Supabase secret key": r"sb_secret_[A-Za-z0-9_-]{20,}",
+    # A Postgres URL with a password, unless the host is this machine.
+    "a database URL with a password": (
+        r"postgres(?:ql)?://[^:/\s@]+:(?!PASSWORD@|\[?YOUR)[^@\s]+@(?!localhost\b|127\.0\.0\.1\b|HOST\b)[\w.-]+"
+    ),
+}
+
+
+def find_secret(text: str) -> str | None:
+    for label, pattern in SECRET_PATTERNS.items():
+        if re.search(pattern, text):
+            return label
+    return None
+
+
+def secret_reason(label: str) -> str:
+    return (
+        f"Blocked: this would put {label} into a file or command (CLAUDE.md rule 3). "
+        "Read it from the environment instead, and have the person set the value. "
+        "If it came from the chat, tell them to replace that key."
+    )
+
 
 def is_env_file(path: str) -> bool:
     name = Path(path).name
@@ -66,6 +94,11 @@ def check_path_tool(tool_name: str, tool_input: dict, repo_root: Path) -> str | 
             "Use .env.example for names, and ask the person to set values themselves."
         )
     if tool_name in EDIT_TOOLS:
+        written = " ".join(
+            str(tool_input.get(key) or "") for key in ("content", "new_string", "new_source")
+        ) + " ".join(str(e.get("new_string") or "") for e in tool_input.get("edits") or [])
+        if label := find_secret(written):
+            return secret_reason(label)
         path = Path(raw) if os.path.isabs(raw) else repo_root / raw
         posix = path.as_posix()
         if MIGRATIONS_DIR in posix and posix.endswith(".sql") and path.exists() and is_committed(path, repo_root):
@@ -78,8 +111,12 @@ def check_path_tool(tool_name: str, tool_input: dict, repo_root: Path) -> str | 
 
 def check_bash(command: str) -> str | None:
     cmd = " ".join(command.split())
-    for part in re.split(r"&&|\|\||;|\n", cmd):
-        part = part.strip()
+    if label := find_secret(cmd):
+        return secret_reason(label)
+    # Split on the raw command (newlines included) before tidying whitespace;
+    # tidying first glued separate lines into one part (see test_guard.py).
+    for part in re.split(r"&&|\|\||;|\n", command):
+        part = " ".join(part.split())
         if re.match(r"^git\s+push\b", part):
             if re.search(r"(?:^|\s)(?:--force(?!-with-lease)\b|-f\b)", part):
                 return "Blocked: force-push rewrites shared history (CLAUDE.md rule 1). Use --force-with-lease only if a person asked."

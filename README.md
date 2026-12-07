@@ -18,6 +18,7 @@ lunches on a budget, submit prices, report closed spots and add new ones.
 | Evaluation evidence | [`docs/EVALUATION.md`](docs/EVALUATION.md): every number, with the command that reproduces it |
 | AI-use record | [`AI_LOG.md`](AI_LOG.md): prompts, what worked, what we had to fix, how it was verified (newest first) |
 | Code walkthrough | [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md): one search traced through the code, plus the harness |
+| Code ownership | [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md): who owns what, likely questions with answers, a two-minute harness demo |
 | Planning before implementation | [`PLAN.md`](PLAN.md) (this phase), [`docs/PROPOSAL.md`](docs/PROPOSAL.md) (original plan), [`HANDOFF.md`](HANDOFF.md) (current state) |
 
 ## How we build it with AI (the harness)
@@ -26,11 +27,11 @@ lunches on a budget, submit prices, report closed spots and add new ones.
 | --- | --- | --- |
 | Persistent instructions | [`CLAUDE.md`](CLAUDE.md) | 10 rules every agent session reads, each from a real incident in `AI_LOG.md` |
 | Plan | [`PLAN.md`](PLAN.md) | Written before the work, ticked as it lands |
-| Reusable skill | [`.claude/skills/search-eval/`](.claude/skills/search-eval/SKILL.md) | Run, judge and record the 50-request AI search eval, without editing expected answers |
+| Reusable skills | [`search-eval`](.claude/skills/search-eval/SKILL.md), [`new-migration`](.claude/skills/new-migration/SKILL.md) | Run, judge and record the 50-request AI search eval without editing expected answers; add a schema change safely (new file, RLS, throwaway-DB test, run on live Supabase before merge) |
 | MCP / tool access | [`.mcp.json`](.mcp.json), [`.claude/settings.json`](.claude/settings.json) | Supabase MCP scoped to our project and **read-only**. Allow / ask / deny lists: tests allowed; SQL and the paid eval need asking; `.env` reads, pushes to master and database writes denied |
-| Guardrail hook | [`.claude/hooks/guard.py`](.claude/hooks/guard.py) | Before each tool call, blocks editing applied migrations, touching `.env` files, pushing to master and force-pushing. 33 tests |
+| Guardrail hook | [`.claude/hooks/guard.py`](.claude/hooks/guard.py) | Before each tool call, blocks editing applied migrations, touching `.env` files, writing real keys into files or commands, pushing to master and force-pushing. 46 tests |
 | Verification hook | [`.claude/hooks/after_edit.py`](.claude/hooks/after_edit.py) | After an API edit, reruns the API tests and sends failures back to the agent |
-| CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Every push: Postgres plus all migrations, then 129 API tests (fails if any are skipped), guard tests, web lint, types and build |
+| CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Every push: Postgres plus all migrations, then 129 API tests (fails if any are skipped), guard tests, a secret scan of every file, web lint, types and build |
 
 ## Layout
 

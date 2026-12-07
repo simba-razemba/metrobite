@@ -2,6 +2,23 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-12-07 — Rubric check: secret guard, second skill, ownership prep
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** the course rubric (seven weighted categories), shared after the harness work below.
+- **Gaps found and closed (details in `PLAN.md`, "Rubric check"):**
+  - **Safety:** the guard blocked *reading* env files but would let an agent *write* a real key into code or a command. It now blocks that too, for Anthropic, Brevo and Supabase secret keys and for remote database passwords; local test databases and placeholders are allowed. `.github/ci/scan_secrets.py` runs the same patterns over every tracked file in CI. The admin token is now compared in constant time (`hmac.compare_digest`).
+  - **Skills:** a second skill, `new-migration`, covers the task where mistakes cost most. Its test recipe was run as written on a throwaway database: 129 passed. Claude Code listed the skill as available as soon as the file existed.
+  - **Ownership:** `docs/OWNERSHIP.md` has an owner map (from the presentation split, for the team to confirm), likely questions with answers and file references, and a two-minute harness demo.
+- **Bugs found by using the harness on itself:**
+  - The guard blocked one of our own multi-line edit scripts as "reading an env file". `check_bash` collapsed newlines *before* splitting the command into parts, so its newline split never happened, and a reader command on the last line plus the words "env files" elsewhere in the script counted as one command. We wrote the failing regression test first, then split before tidying whitespace.
+  - After that fix, it still blocked a script whose *single* line of prose named both a reader command and an env file. That's a real limit of a text-pattern guard (it can't tell a heredoc's prose from a command). It fails safe, so we documented it in `docs/EVALUATION.md` and put such text in a file instead of loosening the rule.
+- **Verified:**
+  - 46/46 guard tests pass; new tests were written first and seen failing.
+  - The scan finds 0 secrets in 147 tracked files, and catches a planted fake key (exit 1, prints the file name, not the value).
+  - The demo commands in `OWNERSHIP.md` were run and behave as described.
+  - CI on GitHub green: 129 API tests (0 skipped), 46 guard tests, secret scan of 150 files clean (https://github.com/simba-razemba/metrobite/actions/runs/47916048431).
+
 ## 2026-12-07 — AI-native workflow harness: CLAUDE.md, plan, skill, MCP, hooks, CI
 
 - **Who:** Simbarashe, via Claude Code (cloud session)

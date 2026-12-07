@@ -63,7 +63,7 @@ flowchart TB
     claudemd["CLAUDE.md<br/>10 rules, each from a logged incident"]
     planmd["PLAN.md<br/>plan before code, ticked as it lands"]
     handoff["HANDOFF.md / AI_LOG.md<br/>current state, history"]
-    skill["Skill: search-eval<br/>.claude/skills/search-eval/SKILL.md"]
+    skill["Skills: search-eval, new-migration<br/>.claude/skills/*/SKILL.md"]
   end
 
   subgraph control[What the agent may touch]
@@ -72,11 +72,11 @@ flowchart TB
   end
 
   subgraph hooks[Checks the harness runs automatically]
-    pre["PreToolUse: guard.py<br/>blocks: editing applied migrations,<br/>reading .env files, pushing to master,<br/>force-push"]
+    pre["PreToolUse: guard.py<br/>blocks: editing applied migrations,<br/>reading .env files, writing real keys,<br/>pushing to master, force-push"]
     post["PostToolUse: after_edit.py<br/>API file edited → rerun API tests,<br/>failures go back to the agent"]
   end
 
-  ci["GitHub Actions CI<br/>.github/workflows/ci.yml<br/>Postgres + all migrations → 129 API tests,<br/>33 guard tests, web lint / tsc / build"]
+  ci["GitHub Actions CI<br/>.github/workflows/ci.yml<br/>Postgres + all migrations → 129 API tests,<br/>46 guard tests, secret scan,<br/>web lint / tsc / build"]
   manual["Manual gates<br/>paid 50-request eval (skill),<br/>Playwright e2e 13 tests,<br/>usability test"]
 
   person --> agent
