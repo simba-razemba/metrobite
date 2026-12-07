@@ -96,17 +96,25 @@ def test_search_near_station_excludes_spots_with_unknown_price_when_filtering(
         conn, station_id=station["id"], max_price_cents=1000
     )
 
-    # Every filtered result is confirmed under the cap...
-    assert all(r["typical_meal_price_cents"] is not None for r in filtered)
-    assert all(r["typical_meal_price_cents"] <= 1000 for r in filtered)
+    # Every filtered result is under the cap: a known price, or (no known
+    # price) a cuisine estimate, which the card labels "est." ...
+    for r in filtered:
+        price = r["typical_meal_price_cents"]
+        if price is None:
+            price = r["estimated_price_cents"]
+        assert price is not None and price <= 1000
 
-    # ...and at least one unknown-price spot that would otherwise rank
-    # near this station is excluded once a price filter is applied. (Not
+    # ...and at least one spot with neither a price nor an estimate that would
+    # otherwise rank near this station is excluded once a price filter is applied. (Not
     # a raw length comparison: both lists are independently capped at
     # MAX_RESULTS, so a station with >= MAX_RESULTS priced spots nearby
     # can have equal-length filtered/unfiltered lists even though
     # filtering is working correctly.)
-    unknown_price_ids = {r["id"] for r in unfiltered if r["typical_meal_price_cents"] is None}
+    unknown_price_ids = {
+        r["id"]
+        for r in unfiltered
+        if r["typical_meal_price_cents"] is None and r["estimated_price_cents"] is None
+    }
     assert unknown_price_ids, "fixture assumption: this station has unpriced spots nearby"
     filtered_ids = {r["id"] for r in filtered}
     assert not (unknown_price_ids & filtered_ids)

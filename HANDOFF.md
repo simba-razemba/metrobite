@@ -6,6 +6,18 @@ state, how to run everything, and what's left. `AI_LOG.md` has the
 prompt-by-prompt narrative (course deliverable — don't skip updating
 it); this file is the "pick up where we left off" summary.
 
+## AI workflow harness (added 2026-12-07)
+
+Agents working here: read `CLAUDE.md` (the rules) and `PLAN.md` first.
+`.claude/settings.json` runs `.claude/hooks/guard.py` before edits and shell
+commands (blocks applied-migration edits, `.env` access, pushes to master)
+and `.claude/hooks/after_edit.py` after API edits (reruns the API tests).
+`.mcp.json` gives a read-only Supabase MCP for this project. CI
+(`.github/workflows/ci.yml`) builds Postgres from every migration plus
+`.github/ci/fixture_seed.sql` and runs all 129 API tests, the 33 guard
+tests and the web checks on each push. Overview: `README.md`; evidence:
+`docs/EVALUATION.md`.
+
 ## Status as of 2026-12-01 (read this first)
 
 Much of the detail further down predates this and describes the local-only

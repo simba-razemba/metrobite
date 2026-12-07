@@ -1,0 +1,79 @@
+# Runs every free check on each push and pull request. Paid checks (the
+# 50-request search eval) and the Playwright e2e suite, which needs a full
+# local Supabase, stay manual; see docs/EVALUATION.md.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API tests (with a database) + harness tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Throwaway CI database only; never the live one (CLAUDE.md rule 9).
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ci
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Python 3.12 and API dependencies
+        working-directory: api
+        run: uv sync --frozen
+      - name: Build the schema from the migrations, plus a small test data set
+        run: |
+          psql_ci() { psql -h localhost -U postgres -d ci -q -v ON_ERROR_STOP=1 "$@"; }
+          psql_ci -f .github/ci/supabase_stubs.sql
+          for f in supabase/migrations/*.sql; do echo "applying $f"; psql_ci -f "$f"; done
+          psql_ci -f .github/ci/fixture_seed.sql
+      - name: API tests (database tests included, none may be skipped)
+        working-directory: api
+        run: |
+          uv run pytest -q -rs | tee pytest.out
+          if grep -q "skipped" pytest.out; then echo "::error::database tests were skipped"; exit 1; fi
+      - name: Guardrail hook tests
+        working-directory: api
+        run: uv run pytest -q ../.claude/hooks
+
+  web:
+    name: Web lint, types and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      # Placeholders so the build has values; no real project is contacted.
+      NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      # Route types (LayoutProps, PageProps) live in .next/types, which a
+      # fresh checkout doesn't have; generate them before type-checking.
+      - run: pnpm exec next typegen
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm build

@@ -1,40 +1,92 @@
 # MetroBite
 
-Find cheap, good food near your subway stop. See [`docs/PROPOSAL.md`](docs/PROPOSAL.md) for the full project proposal (problem, architecture, tech stack, timeline, success criteria).
+Find cheap, real food near your subway stop. Tell it what you want in plain
+English ("cheap halal near Union Square under ten bucks"), check the filters
+it understood, and get spots near that station with walk times, prices and
+whether they're open. Signed-in students can save favorites, plan a week of
+lunches on a budget, submit prices, report closed spots and add new ones.
 
-## Structure
+**Live:** https://metrobite-topaz.vercel.app (Manhattan only)
 
-- `web/` — Next.js (TypeScript, Tailwind, MapLibre, Recharts) front end, managed with pnpm
-- `api/` — FastAPI AI service (plain-English search parsing, meal-plan drafting), managed with uv
-- `docs/` — project documentation
-- `AI_LOG.md` — running log of AI-assisted development: prompts used and what we had to fix
+![CI](https://github.com/simba-razemba/metrobite/actions/workflows/ci.yml/badge.svg)
 
-## Getting started
+## Final-project deliverables
 
-### Web
+| Requirement | Where |
+| --- | --- |
+| System diagram | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the app, and the AI workflow harness |
+| Evaluation evidence | [`docs/EVALUATION.md`](docs/EVALUATION.md): every number, with the command that reproduces it |
+| AI-use record | [`AI_LOG.md`](AI_LOG.md): prompts, what worked, what we had to fix, how it was verified (newest first) |
+| Code walkthrough | [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md): one search traced through the code, plus the harness |
+| Planning before implementation | [`PLAN.md`](PLAN.md) (this phase), [`docs/PROPOSAL.md`](docs/PROPOSAL.md) (original plan), [`HANDOFF.md`](HANDOFF.md) (current state) |
+
+## How we build it with AI (the harness)
+
+| Piece | File | What it does |
+| --- | --- | --- |
+| Persistent instructions | [`CLAUDE.md`](CLAUDE.md) | 10 rules every agent session reads, each from a real incident in `AI_LOG.md` |
+| Plan | [`PLAN.md`](PLAN.md) | Written before the work, ticked as it lands |
+| Reusable skill | [`.claude/skills/search-eval/`](.claude/skills/search-eval/SKILL.md) | Run, judge and record the 50-request AI search eval, without editing expected answers |
+| MCP / tool access | [`.mcp.json`](.mcp.json), [`.claude/settings.json`](.claude/settings.json) | Supabase MCP scoped to our project and **read-only**. Allow / ask / deny lists: tests allowed; SQL and the paid eval need asking; `.env` reads, pushes to master and database writes denied |
+| Guardrail hook | [`.claude/hooks/guard.py`](.claude/hooks/guard.py) | Before each tool call, blocks editing applied migrations, touching `.env` files, pushing to master and force-pushing. 33 tests |
+| Verification hook | [`.claude/hooks/after_edit.py`](.claude/hooks/after_edit.py) | After an API edit, reruns the API tests and sends failures back to the agent |
+| CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Every push: Postgres plus all migrations, then 129 API tests (fails if any are skipped), guard tests, web lint, types and build |
+
+## Layout
+
+- `web/`: Next.js 16 front end (TypeScript, Tailwind, MapLibre), using pnpm.
+  It's deployed on Vercel.
+- `api/`: FastAPI (Python 3.12, uv). It handles AI search parsing, search,
+  meal-plan drafting and moderation, and is deployed on Render.
+- `supabase/migrations/`: the database schema (Postgres with row-level
+  security), applied in filename order.
+- `api/app/seed/`: loads MTA stations and DOHMH restaurants from NYC Open
+  Data, and opening hours from OpenStreetMap.
+- `api/evals/`: the 50-request search-accuracy test set.
+
+## Run it locally
 
 ```bash
+# API
+cd api
+cp .env.example .env        # then fill in values yourself; never commit .env
+uv sync
+uv run uvicorn app.main:app --reload
+```
+
+```bash
+# Web
 cd web
 cp .env.example .env.local
 pnpm install
 pnpm dev
 ```
 
-### API
+For a local database: `npx supabase start`, then `npx supabase migration up`,
+then `cd api && uv run python -m app.seed.run`. See `HANDOFF.md` for the
+details and the traps we hit.
+
+## Verify it
 
 ```bash
-cd api
-cp .env.example .env
-uv sync
-uv run uvicorn app.main:app --reload
+cd api && uv run pytest -q                       # unit tests (DB tests skip without DATABASE_URL)
 ```
-
-### Tests
 
 ```bash
-# API
-cd api && uv run pytest
-
-# Web end-to-end
-cd web && pnpm exec playwright test
+cd api && uv run pytest -q ../.claude/hooks      # guardrail tests
 ```
+
+```bash
+cd web && pnpm lint && pnpm exec next typegen && pnpm exec tsc --noEmit    # web checks
+```
+
+```bash
+cd web && pnpm exec playwright test --trace off  # e2e: needs local Supabase, see HANDOFF.md
+```
+
+```bash
+cd api && uv run python -m app.evals.search_accuracy   # paid: needs ANTHROPIC_API_KEY
+```
+
+To run the database tests the way CI does, against a throwaway Postgres, see
+[`docs/EVALUATION.md`](docs/EVALUATION.md#api-tests).
