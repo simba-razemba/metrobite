@@ -585,6 +585,19 @@ Stop-Process -Id <pid> -Force
     DB drift is expected, but the next batch that runs
     `app.seed.independent_prices` for real should confirm the spot/
     business counts are still exactly 2,483/2,208.
+11. **Vague searches rank cafés first** (found 2026-12-07 on the live
+    site). "cheap dinner under $12 near Union Square, open late" put a
+    macaron shop and three coffee shops at the top; "lunch under $10"
+    did the same. Ranking uses distance, price and grade, not whether a
+    spot serves a meal, and these cafés are 1–2 minutes from the
+    station with in-budget estimates. Specific searches are fine
+    ("pizza under $10 near Union Square, open late": 14 pizza spots,
+    all with real prices). A fix would lower the score of
+    Coffee/Tea and Bakery/Desserts cuisines when the request names a
+    meal; not attempted.
+12. **"cheap" alone sets no price limit.** "cheap halal near Union
+    Square" leaves Max price empty, so a ~$13 spot came first. Only an
+    explicit amount ("under $10") becomes a filter.
 
 ## Next steps (weeks 10-12: polish, testing, docs, report)
 
