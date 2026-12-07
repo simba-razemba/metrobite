@@ -90,12 +90,56 @@ def test_printing_env_files_is_blocked(command: str) -> None:
     assert blocked("Bash", command=command)
 
 
+def test_a_script_that_mentions_env_files_then_greps_something_else_is_allowed() -> None:
+    # Regression: newlines were collapsed before the command was split into
+    # parts, so "grep" on one line and the words ".env files" on another
+    # counted as grepping an env file.
+    command = "python3 - <<'EOF'\nprint('blocks reading .env files')\nEOF\ngrep -n Blocked docs/EVALUATION.md"
+    assert not blocked("Bash", command=command)
+
+
+def test_grepping_an_env_file_on_a_later_line_is_still_blocked() -> None:
+    assert blocked("Bash", command="cd api\ngrep KEY .env")
+
+
 @pytest.mark.parametrize(
     "command",
     ["cp .env.example .env", "cat api/.env.example", "uv run pytest -q", "grep -rn environ api/app"],
 )
 def test_ordinary_commands_are_allowed(command: str) -> None:
     assert not blocked("Bash", command=command)
+
+
+# Fake keys, built at runtime so this file itself never contains one.
+FAKE_ANTHROPIC = "sk-ant-api03-" + "x" * 40
+FAKE_BREVO = "xkeysib-" + "a1" * 32 + "-AbCdEf"
+FAKE_SUPABASE = "sb_secret_" + "Q" * 30
+LIVE_DB = "postgresql://postgres.abcdefgh:" + "hunter2pass" + "@aws-0-us-east-1.pooler.supabase.com:5432/postgres"
+
+
+@pytest.mark.parametrize("secret", [FAKE_ANTHROPIC, FAKE_BREVO, FAKE_SUPABASE, LIVE_DB])
+def test_writing_a_secret_into_a_file_is_blocked(secret: str) -> None:
+    assert blocked("Write", file_path="api/app/config.py", content=f'KEY = "{secret}"')
+    assert blocked("Edit", file_path="README.md", old_string="x", new_string=secret)
+
+
+@pytest.mark.parametrize("secret", [FAKE_ANTHROPIC, LIVE_DB])
+def test_putting_a_secret_in_a_command_is_blocked(secret: str) -> None:
+    assert blocked("Bash", command=f"curl -H 'x-api-key: {secret}' https://api.example.com")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres",
+        "DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ci",
+        "ANTHROPIC_API_KEY=sk-ant-...",
+        "postgresql://USER:PASSWORD@HOST:5432/postgres",
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYW5vbiJ9.abc",
+    ],
+)
+def test_placeholders_and_local_databases_are_allowed(text: str) -> None:
+    assert not blocked("Write", file_path="api/.env.example", content=text)
 
 
 # --- Rule 1: branches --------------------------------------------------------

@@ -48,6 +48,8 @@ jobs:
       - name: Guardrail hook tests
         working-directory: api
         run: uv run pytest -q ../.claude/hooks
+      - name: No secrets in tracked files
+        run: python3 .github/ci/scan_secrets.py
 
   web:
     name: Web lint, types and build

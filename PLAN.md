@@ -63,6 +63,18 @@ stale tests, fixed and logged in `AI_LOG.md`. Confirmed on GitHub Actions: https
 (the first run failed on missing Next.js route types; fixed, see `AI_LOG.md`).
 - Every number in `docs/EVALUATION.md` links to the command that produced it.
 
+## Rubric check (2026-12-07, after the rubric was shared)
+
+| Category (weight) | Evidence | Gap found → added |
+| --- | --- | --- |
+| Functional integration (20%) | Live site; CI green; e2e 13/13 | none |
+| System design and code clarity (15%) | `docs/ARCHITECTURE.md`, `docs/WALKTHROUGH.md` | none |
+| Understanding and code ownership (20%) | `docs/WALKTHROUGH.md` | No owner map or Q&A prep → `docs/OWNERSHIP.md` (team to confirm owners) |
+| Context, planning, skill quality (15%) | `CLAUDE.md`, this file, `search-eval` skill | Only one skill → `new-migration` skill, recipe tested on a throwaway DB |
+| Harness, testing, debugging, evaluation (15%) | Hooks, 46 guard tests, CI, `docs/EVALUATION.md` | none (debugging stories logged in `AI_LOG.md`) |
+| Safety, permissions, responsible AI (10%) | Deny list, read-only MCP, guard | Guard stopped *reading* secrets but not *writing* them → secret patterns in the guard + CI scan; admin token compared in constant time |
+| Documentation, demo, presentation (5%) | README, deck | Deck didn't show the harness → one slide added |
+
 ## Out of scope
 
 - Running the paid search eval in CI (costs money per run; it stays a manual

@@ -1,4 +1,5 @@
 import logging
+import hmac
 import os
 from typing import Literal
 
@@ -186,7 +187,9 @@ def require_admin(x_admin_token: str = Header(...)) -> None:
     admin_token = os.environ.get("ADMIN_TOKEN")
     if not admin_token:
         raise HTTPException(status_code=500, detail="ADMIN_TOKEN is not configured")
-    if x_admin_token != admin_token:
+    # Constant-time comparison: `!=` stops at the first wrong character, so
+    # response timing could reveal how much of a guess was right.
+    if not hmac.compare_digest(x_admin_token.encode(), admin_token.encode()):
         raise HTTPException(status_code=403, detail="Invalid admin token")
 
 

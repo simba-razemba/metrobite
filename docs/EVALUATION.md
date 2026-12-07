@@ -12,7 +12,8 @@ recorded in `AI_LOG.md`.
 | AI search accuracy (target ≥ 45/50) | **39/50 → 50/50 → 49/50** | 2026-11-30, 2026-12-01 | `cd api && uv run python -m app.evals.search_accuracy` (needs `ANTHROPIC_API_KEY`, paid) | No: paid; manual gate with the `search-eval` skill |
 | API tests, with a database | **129 passed, 0 skipped** | 2026-12-07 | See "API tests" below | Yes |
 | API tests, no database | 93 passed, 36 skipped | 2026-12-07 | `cd api && uv run pytest -q` | (subset of the above) |
-| Guardrail hook tests | **33 passed** | 2026-12-07 | `cd api && uv run pytest -q ../.claude/hooks` | Yes |
+| Guardrail hook tests | **46 passed** | 2026-12-07 | `cd api && uv run pytest -q ../.claude/hooks` | Yes |
+| Secret scan of every tracked file | **0 found** (a planted fake key is caught) | 2026-12-07 | `python3 .github/ci/scan_secrets.py` | Yes |
 | Web lint, types, production build | pass | 2026-12-07 | `cd web && pnpm lint && pnpm exec next typegen && pnpm exec tsc --noEmit && pnpm build` | Yes |
 | End-to-end browser tests (Playwright) | **13/13** | 2026-12-01 | `HANDOFF.md`, "Still to do" item 2 (needs Docker + local Supabase) | No: needs the full Supabase stack |
 | Live site check | all pages 200; API warm 0.3 s; AI parse 2.5 s; meal plan 5 s | 2026-12-01 | `curl https://metrobite-api.onrender.com/health` and the pages; `AI_LOG.md` 2026-12-01 | No |
@@ -79,12 +80,14 @@ corrected the out-of-date docstring in `search_near_station`.
 
 ## Guardrail hooks
 
-`.claude/hooks/test_guard.py` checks both directions, for 33 cases:
+`.claude/hooks/test_guard.py` checks both directions, for 46 cases:
 
 - **Blocked:** editing, appending to or deleting a committed migration;
   reading or editing `.env`, `.env.local` or `.env.production`; `cat` or
   `grep` of env files; pushing to master or main (including `HEAD:master`);
-  `--force` and `-f`.
+  `--force` and `-f`;
+  writing a real Anthropic, Brevo or Supabase secret key, or a remote
+  database password, into a file or a command.
 - **Allowed:** new migrations, reading migrations, running migrations into a
   database, `.env.example`, feature-branch pushes, `--force-with-lease`.
 - It also runs the hook as Claude Code does (JSON on stdin) to check the
@@ -106,5 +109,9 @@ corrected the out-of-date docstring in `search_near_station`.
   `/health` every 5 minutes.
 - The Supabase MCP connection: configured, but its first use needs a person
   to sign in, so it hasn't been exercised in CI.
+- The guard reads commands as text: it can't tell a heredoc's prose from
+  a real command, so a line that names both a reader like `grep` and an
+  env file is blocked even when nothing reads one. We accept that false
+  positive (put such text in a file); it fails safe.
 - Researched prices: range-checked as a whole list (no meal under $4), but
   each value is not checked against a menu.
