@@ -1,6 +1,7 @@
 # Evaluation evidence
 
-Every number we quote, how it was produced, and how to reproduce it. Free
+Every number we quote, how it was produced, and how to reproduce it.
+First green CI run on GitHub: [47914855500](https://github.com/simba-razemba/metrobite/actions/runs/47914855500) (2026-12-07). Free
 checks run in CI on every push; paid or manual ones are run on purpose and
 recorded in `AI_LOG.md`.
 

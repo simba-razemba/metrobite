@@ -26,8 +26,8 @@ Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) d
   - `pnpm lint`, `tsc --noEmit` and `pnpm build` passed with placeholder env values.
   - `guard.py` returned exit 2 with the reason for `git push origin master`.
   - `after_edit.py` returned exit 0 on a clean edit and exit 2 on a broken one.
+- **On GitHub:** second CI run green, 129 API + 33 guard tests and all web checks (https://github.com/simba-razemba/metrobite/actions/runs/47914855500).
 - **Not verified yet:**
-  - The workflow's first run on GitHub (check the Actions tab after pushing).
   - The Supabase MCP, which needs a person to sign in on first use.
   - The paid eval wasn't re-run; nothing in search changed.
 

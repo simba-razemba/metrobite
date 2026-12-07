@@ -59,8 +59,8 @@ All steps done. Locally, the CI sequence on a fresh Postgres 16 applies all
 and the web lint, typecheck and build pass. Two changes from the plan:
 the CI database needs a small fixture seed (`.github/ci/fixture_seed.sql`),
 because a real seed downloads ~140k rows; and the first DB run exposed two
-stale tests, fixed and logged in `AI_LOG.md`. Still to confirm: the first
-run on GitHub Actions.
+stale tests, fixed and logged in `AI_LOG.md`. Confirmed on GitHub Actions: https://github.com/simba-razemba/metrobite/actions/runs/47914855500
+(the first run failed on missing Next.js route types; fixed, see `AI_LOG.md`).
 - Every number in `docs/EVALUATION.md` links to the command that produced it.
 
 ## Out of scope
