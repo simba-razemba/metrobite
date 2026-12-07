@@ -2,6 +2,15 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-12-08 — Presentation review: the demo search was rehearsed on the live site
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "Check if there are any other improvements we can make to the presentation content and design."
+- **What we found by running the demo, not reading the slide:** the planned search, "cheap halal near Union Square, open late", set no price limit ("cheap" is not turned into an amount), found only 2 spots and put a ~$13 meal first, while the speaker notes said to read out "under your budget". Of five phrasings tried on the live site, "pizza under $10 near Union Square, open late" gave 14 spots, all with real prices from ~$4. The demo slide and notes now use it; step 4 (clear "pizza" to show grey estimates and "Add price") was also run live.
+- **Also fixed in the deck:** a real screenshot of that search on the demo slide (it doubles as the backup if the Wi-Fi fails; the notes had pointed to a backup video we could not find), card text overflowing on the "setup failures" slide, and "$0 a month to run" changed to "to host" because the AI calls are paid per use.
+- **Not fixed, recorded in `HANDOFF.md` (items 11–12):** vague requests ("cheap dinner…", "lunch…") rank coffee shops and a macaron shop first; "cheap" alone sets no price filter.
+- **Verified:** each search run on https://metrobite-topaz.vercel.app (read-only: no account, no reports, no prices added).
+
 ## 2026-12-08 — No usability test before the presentation; auto-hide now tested
 
 - **Who:** Simbarashe, via Claude Code
