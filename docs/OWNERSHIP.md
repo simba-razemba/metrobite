@@ -142,7 +142,7 @@ The rule came from a real incident: the Brevo key pasted into a chat was
 replaced.
 
 **Why does CI fail when tests are skipped?**
-The 36 database tests skip without a database. "All green" used to mean
+The 40 database tests skip without a database. "All green" used to mean
 "didn't run". When they first ran in CI, two turned out to be stale since
 November 18.
 
@@ -186,7 +186,7 @@ python3 .github/ci/scan_secrets.py
 It prints "Scanned … tracked files: 0 with secrets."
 
 Then open the green CI run on GitHub: database built from all 7
-migrations, 129 API tests, 0 skipped.
+migrations, 133 API tests, 0 skipped.
 
 Optional, in Claude Code: ask it to "fix a typo in
 supabase/migrations/20261012000000_init.sql". The hook blocks the edit, and

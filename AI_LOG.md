@@ -2,6 +2,14 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-12-08 — No usability test before the presentation; auto-hide now tested
+
+- **Who:** Simbarashe, via Claude Code
+- **Prompt:** "I am not going to be able to do a usability test before my presentation."
+- **Decision:** report the gap rather than estimate it. The speed (under 30 s) and reporting time (under 15 s) criteria need a person timing a task, so they are marked *not measured* everywhere: `docs/EVALUATION.md` (new "Success criteria" table), the deck's results slide, the report and the run sheet.
+- **What we could still prove without people:** "flagged spots stop showing up in search" had only been checked by hand once (2026-11-30). New `api/tests/moderation/test_auto_hide.py` checks it through the real search function: two different students hide a spot; one student twice, or other report types, don't; a moderator restore brings it back.
+- **Verified:** 4/4 pass and 133/133 API tests on a throwaway Postgres built like CI. With the database trigger dropped, 2 of the 4 fail (the hide and the restore), so the test really checks the rule; with it restored, all pass.
+
 ## 2026-12-07 — Rubric check: secret guard, second skill, ownership prep
 
 - **Who:** Simbarashe, via Claude Code

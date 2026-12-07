@@ -31,7 +31,7 @@ lunches on a budget, submit prices, report closed spots and add new ones.
 | MCP / tool access | [`.mcp.json`](.mcp.json), [`.claude/settings.json`](.claude/settings.json) | Supabase MCP scoped to our project and **read-only**. Allow / ask / deny lists: tests allowed; SQL and the paid eval need asking; `.env` reads, pushes to master and database writes denied |
 | Guardrail hook | [`.claude/hooks/guard.py`](.claude/hooks/guard.py) | Before each tool call, blocks editing applied migrations, touching `.env` files, writing real keys into files or commands, pushing to master and force-pushing. 46 tests |
 | Verification hook | [`.claude/hooks/after_edit.py`](.claude/hooks/after_edit.py) | After an API edit, reruns the API tests and sends failures back to the agent |
-| CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Every push: Postgres plus all migrations, then 129 API tests (fails if any are skipped), guard tests, a secret scan of every file, web lint, types and build |
+| CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Every push: Postgres plus all migrations, then 133 API tests (fails if any are skipped), guard tests, a secret scan of every file, web lint, types and build |
 
 ## Layout
 

@@ -14,7 +14,7 @@ commands (blocks applied-migration edits, `.env` access, pushes to master)
 and `.claude/hooks/after_edit.py` after API edits (reruns the API tests).
 `.mcp.json` gives a read-only Supabase MCP for this project. CI
 (`.github/workflows/ci.yml`) builds Postgres from every migration plus
-`.github/ci/fixture_seed.sql` and runs all 129 API tests, the 46 guard
+`.github/ci/fixture_seed.sql` and runs all 133 API tests, the 46 guard
 tests and the web checks on each push. Overview: `README.md`; evidence:
 `docs/EVALUATION.md`.
 
@@ -86,7 +86,7 @@ and only then add an apply step.
    ANTHROPIC_API_KEY, move `web/.env.production.local` aside (it overrides
    `.env.local` for builds), `pnpm build && pnpm start`, then
    `pnpm exec playwright test`. Details in AI_LOG.md.
-3. Usability test with ~10 classmates, scoring all 5 success criteria.
+3. Usability test with ~10 classmates: **not run before the presentation** (2026-12-08). Speed and reporting time are reported as not measured; the hiding of flagged spots is now covered by `tests/moderation/test_auto_hide.py`. See `docs/EVALUATION.md`, "Success criteria".
 4. Not built yet: a profile / campus-settings page; Recharts budget views;
    the meal plan doesn't use class times or routes. (Adding new spots and
    "open now / open late" in AI search were added 2026-12-01.)

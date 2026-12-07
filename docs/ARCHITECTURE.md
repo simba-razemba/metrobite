@@ -76,7 +76,7 @@ flowchart TB
     post["PostToolUse: after_edit.py<br/>API file edited → rerun API tests,<br/>failures go back to the agent"]
   end
 
-  ci["GitHub Actions CI<br/>.github/workflows/ci.yml<br/>Postgres + all migrations → 129 API tests,<br/>46 guard tests, secret scan,<br/>web lint / tsc / build"]
+  ci["GitHub Actions CI<br/>.github/workflows/ci.yml<br/>Postgres + all migrations → 133 API tests,<br/>46 guard tests, secret scan,<br/>web lint / tsc / build"]
   manual["Manual gates<br/>paid 50-request eval (skill),<br/>Playwright e2e 13 tests,<br/>usability test"]
 
   person --> agent
