@@ -6,21 +6,25 @@ This page gives each area an owner, lists the questions a reviewer is likely
 to ask with short answers and where to look, and includes a two-minute live
 demo of the harness.
 
-> **Owners below follow the presentation split and are a suggestion.**
-> Edit the table to match who actually built what. Everyone should still be
-> able to answer the questions in sections 1 to 3.
+> Owners as confirmed by the team on 2026-12-07 (the same split as the
+> report's team table). Everyone should still be able to answer the
+> questions in sections 1 to 3.
 
 ## Who owns what
 
-| Area | Key files | Owner (confirm) |
+| Area | Key files | Owner |
 | --- | --- | --- |
-| Web app: search page, spot cards, map, meal plan UI, PWA | `web/src/app/*`, `web/src/components/*`, `web/src/lib/api.ts` | Ingrid |
-| Data: seed pipeline, prices, estimates, hours | `api/app/seed/*`, `supabase/migrations/20261118000000_cuisine_price_estimates.sql` | Simbarashe |
-| AI search + the 50-request eval | `api/app/search/filters.py`, `api/app/evals/search_accuracy.py`, `api/evals/search_cases.json` | Simbarashe |
-| Search SQL and ranking | `api/app/search/query.py`, `api/app/search/scoring.py`, `hours.py` | Simbarashe / Muziwandile |
-| Meal plan (AI picks, database check) | `api/app/mealplan/*` | Muziwandile |
-| Community data, moderation, row-level security | `supabase/migrations/*`, `api/app/moderation/*`, `web/src/app/moderate` | Muziwandile |
+| Student side: login, search screen with map and filters, favorites, "my spots" / add a spot | `web/src/app/{login,signup,search,favorites,spots}`, `web/src/components/*`, `web/src/lib/api.ts` | Ingrid Razemba |
+| AI search assistant (plain English → filters, the review step) | `api/app/search/filters.py`, `web/src/app/search/page.tsx` | Ingrid Razemba |
+| Data model and seed data pipeline (stations, spots, prices, estimates, hours) | `supabase/migrations/*`, `api/app/seed/*` | Simbarashe Razemba |
+| Search and scoring API, recommendations | `api/app/search/query.py`, `scoring.py`, `hours.py`, `api/app/main.py` | Simbarashe Razemba |
+| The 50-request search eval | `api/app/evals/search_accuracy.py`, `api/evals/search_cases.json` | Simbarashe Razemba |
+| Budget meal-plan assistant and weekly plan view | `api/app/mealplan/*`, `web/src/app/plan` | Muziwandile Moyo |
+| Community reports and moderation | `api/app/moderation/*`, `web/src/app/moderate`, migration `20261130000000_flag_spot_after_closed_reports.sql` | Muziwandile Moyo |
 | AI workflow harness: CLAUDE.md, hooks, skills, MCP, CI | `CLAUDE.md`, `.claude/*`, `.mcp.json`, `.github/*` | Everyone (Muziwandile presents) |
+
+The proposal also listed campus settings (Muziwandile); that page was not
+built, see `HANDOFF.md`, "Still to do", item 4.
 
 ## 1. The product
 
