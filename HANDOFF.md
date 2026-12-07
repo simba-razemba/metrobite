@@ -14,7 +14,7 @@ commands (blocks applied-migration edits, `.env` access, pushes to master)
 and `.claude/hooks/after_edit.py` after API edits (reruns the API tests).
 `.mcp.json` gives a read-only Supabase MCP for this project. CI
 (`.github/workflows/ci.yml`) builds Postgres from every migration plus
-`.github/ci/fixture_seed.sql` and runs all 129 API tests, the 46 guard
+`.github/ci/fixture_seed.sql` and runs all 133 API tests, the 46 guard
 tests and the web checks on each push. Overview: `README.md`; evidence:
 `docs/EVALUATION.md`.
 
