@@ -38,8 +38,10 @@ recorded in `AI_LOG.md`.
      which is a reasonable reading. We left it rather than tune to one case.
 - **Caveat:** the prompt was tuned on these same 50 requests, so the score is an upper bound for new phrasings.
   The usability test logs fresh requests from students to check this.
-- **Raw output:** each run writes `api/research/search_accuracy_<date>.csv` on the machine that ran it. *To do:
-  commit the 2026-12-01 CSV as evidence* (it was produced on a local machine and is not in the repo yet).
+- **Raw output:** [`api/research/search_accuracy_2026-12-01.csv`](../api/research/search_accuracy_2026-12-01.csv),
+  one row per request with the filters the model returned and why a case failed.
+  It shows 49 of 50 passed; the one failure is `nut-free snacks`
+  (`food: unexpected 'snacks'`). The two 2026-11-30 runs were not kept.
 
 ## API tests
 
