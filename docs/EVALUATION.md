@@ -1,7 +1,7 @@
 # Evaluation evidence
 
 Every number we quote, how it was produced, and how to reproduce it.
-First green CI run on GitHub: [47914855500](https://github.com/simba-razemba/metrobite/actions/runs/47914855500) (2026-12-07). Free
+Latest green CI run on GitHub: [47916048431](https://github.com/simba-razemba/metrobite/actions/runs/47916048431) (2026-12-07): 129 API tests, 0 skipped; 46 guard tests; 0 secrets in 150 files.
 checks run in CI on every push; paid or manual ones are run on purpose and
 recorded in `AI_LOG.md`.
 

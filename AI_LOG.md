@@ -17,7 +17,7 @@ Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) d
   - 46/46 guard tests pass; new tests were written first and seen failing.
   - The scan finds 0 secrets in 147 tracked files, and catches a planted fake key (exit 1, prints the file name, not the value).
   - The demo commands in `OWNERSHIP.md` were run and behave as described.
-  - CI result: see the run linked in `docs/EVALUATION.md`.
+  - CI on GitHub green: 129 API tests (0 skipped), 46 guard tests, secret scan of 150 files clean (https://github.com/simba-razemba/metrobite/actions/runs/47916048431).
 
 ## 2026-12-07 — AI-native workflow harness: CLAUDE.md, plan, skill, MCP, hooks, CI
 
