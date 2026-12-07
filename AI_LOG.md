@@ -2,6 +2,34 @@
 
 Running log of prompts used with AI coding tools (Claude Code, GitHub Copilot) during MetroBite development: what we asked, what came back, and what we had to fix. Newest entries at the top.
 
+## 2026-12-07 — AI-native workflow harness: CLAUDE.md, plan, skill, MCP, hooks, CI
+
+- **Who:** Simbarashe, via Claude Code (cloud session)
+- **Prompt:** the final-project brief ("integrate persistent instructions, PLAN.md, a reusable skill, MCP/tool access, and a harness, hook, or guardrail with automated verification … check if all the requirements are met and make adjustments").
+- **Audit first:** only `web/AGENTS.md` (Next.js boilerplate) existed. There was no root instructions file, plan, skill, MCP config, hook or CI, and the 36 database tests only ever ran on a developer's laptop. `PLAN.md` was written before any code, and lists each requirement against the file that meets it.
+- **What was added:**
+  - `CLAUDE.md`: 10 rules, each traced to an incident in this log.
+  - `.claude/hooks/guard.py`: PreToolUse. It blocks editing applied migrations, reading or writing `.env` files, pushing to master and force-pushing. It has 33 tests.
+  - `.claude/hooks/after_edit.py`: PostToolUse. It reruns the API tests after an API edit, with no `DATABASE_URL`.
+  - `.claude/settings.json`: allow / ask / deny permissions.
+  - `.mcp.json`: Supabase MCP, scoped to our project, `read_only=true`.
+  - The `search-eval` skill.
+  - `.github/workflows/ci.yml`: Postgres, then every migration, then a small fixture seed, then all API tests (the job fails if any are skipped), then the guard tests, then web lint, types and build.
+  - `docs/ARCHITECTURE.md`, `docs/EVALUATION.md` and `docs/WALKTHROUGH.md`, plus a rewritten README.
+- **What went wrong and was fixed (improvement through iteration):**
+  - **Our own guard blocked us.** Its first migration rule blocked any shell write in a command that mentioned `supabase/migrations/`. It stopped a heredoc writing `.github/ci/supabase_stubs.sql`, because the file's comment named the folder. We narrowed it to the real write target (a redirect, or the arguments of `sed -i`, `rm`, `mv`, `truncate` and `tee`) and added two regression tests.
+  - **Running the DB tests in CI-like conditions exposed two stale tests.** They assumed a budget search returns only spots with a known price. That stopped being true on 2026-11-18, when cuisine estimates began counting toward a budget, labelled "est.". Nothing ran these tests routinely, so nobody noticed. We fixed the tests, not the code, since the intended rule already had its own test, and corrected the docstring that still described the old rule.
+  - **The CI stubs weren't re-runnable,** because Postgres roles belong to the whole server. They now create each role only if it is missing.
+- **Verified:**
+  - In a fresh local Postgres 16, run exactly as CI does: 7/7 migrations applied, 129 API tests passed with none skipped, 33 guard tests passed.
+  - `pnpm lint`, `tsc --noEmit` and `pnpm build` passed with placeholder env values.
+  - `guard.py` returned exit 2 with the reason for `git push origin master`.
+  - `after_edit.py` returned exit 0 on a clean edit and exit 2 on a broken one.
+- **Not verified yet:**
+  - The workflow's first run on GitHub (check the Actions tab after pushing).
+  - The Supabase MCP, which needs a person to sign in on first use.
+  - The paid eval wasn't re-run; nothing in search changed.
+
 ## 2026-12-01 — Pre-test check of the live site; one-item prices set back to unknown
 
 - **Who:** Simbarashe, via Claude Code

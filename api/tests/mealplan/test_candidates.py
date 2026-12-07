@@ -73,9 +73,13 @@ def test_budget_is_split_evenly_across_days(conn: psycopg.Connection) -> None:
 
     assert result[0].per_meal_budget_cents == 1000
     assert result[1].per_meal_budget_cents == 1000
-    # Every returned candidate actually respects that per-day cap.
+    # Every returned candidate respects that per-day cap: a known price under
+    # it, or (no known price) a cuisine estimate under it. A spot with neither
+    # is never offered once there is a budget.
     for day in result:
         for candidate in day.candidates:
             price = candidate["typical_meal_price_cents"]
+            if price is None:
+                price = candidate["estimated_price_cents"]
             assert price is not None
             assert price <= 1000

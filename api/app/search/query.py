@@ -198,8 +198,10 @@ def search_near_station(
 ) -> list[dict]:
     """Find active food spots linked to a station, filtered and ranked.
 
-    Spots with an unknown price are excluded when max_price_cents is set --
-    we can't confirm a spot is "under $10" if we don't know its price.
+    When max_price_cents is set, a spot passes with a known price under it,
+    or with no known price but a cuisine estimate under it (shown as "est.",
+    reason "likely within budget"). Spots with neither are excluded -- we
+    can't say a spot is "under $10" if we know nothing about its price.
 
     sort="distance" orders by walking time; sort="price" orders by the known
     price, or the cuisine estimate's typical price when there's no known
