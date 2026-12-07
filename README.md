@@ -77,7 +77,7 @@ cd api && uv run pytest -q ../.claude/hooks      # guardrail tests
 ```
 
 ```bash
-cd web && pnpm lint && pnpm exec tsc --noEmit    # web checks
+cd web && pnpm lint && pnpm exec next typegen && pnpm exec tsc --noEmit    # web checks
 ```
 
 ```bash

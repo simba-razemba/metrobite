@@ -72,5 +72,8 @@ jobs:
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      # Route types (LayoutProps, PageProps) live in .next/types, which a
+      # fresh checkout doesn't have; generate them before type-checking.
+      - run: pnpm exec next typegen
       - run: pnpm exec tsc --noEmit
       - run: pnpm build

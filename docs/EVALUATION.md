@@ -12,7 +12,7 @@ recorded in `AI_LOG.md`.
 | API tests, with a database | **129 passed, 0 skipped** | 2026-12-07 | See "API tests" below | Yes |
 | API tests, no database | 93 passed, 36 skipped | 2026-12-07 | `cd api && uv run pytest -q` | (subset of the above) |
 | Guardrail hook tests | **33 passed** | 2026-12-07 | `cd api && uv run pytest -q ../.claude/hooks` | Yes |
-| Web lint, types, production build | pass | 2026-12-07 | `cd web && pnpm lint && pnpm exec tsc --noEmit && pnpm build` | Yes |
+| Web lint, types, production build | pass | 2026-12-07 | `cd web && pnpm lint && pnpm exec next typegen && pnpm exec tsc --noEmit && pnpm build` | Yes |
 | End-to-end browser tests (Playwright) | **13/13** | 2026-12-01 | `HANDOFF.md`, "Still to do" item 2 (needs Docker + local Supabase) | No: needs the full Supabase stack |
 | Live site check | all pages 200; API warm 0.3 s; AI parse 2.5 s; meal plan 5 s | 2026-12-01 | `curl https://metrobite-api.onrender.com/health` and the pages; `AI_LOG.md` 2026-12-01 | No |
 | Price plausibility | 233 one-item prices (< $4) found; 240 spots set back to unknown | 2026-12-01 | `cd api && uv run python -m app.seed.independent_prices` (prints the counts) | Unit + DB tests yes |

@@ -18,7 +18,7 @@ incident recorded in `AI_LOG.md`.
 ```bash
 cd api && uv run pytest -q                      # API tests (DB tests need DATABASE_URL)
 cd api && uv run python -m app.evals.search_accuracy   # paid: needs ANTHROPIC_API_KEY
-cd web && pnpm lint && pnpm exec tsc --noEmit   # web checks
+cd web && pnpm lint && pnpm exec next typegen && pnpm exec tsc --noEmit   # web checks
 cd web && pnpm exec playwright test --trace off # e2e: needs local Supabase, see HANDOFF.md
 ```
 
